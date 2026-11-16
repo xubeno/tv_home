@@ -1,0 +1,6 @@
+tv-launcher-backup/
+cleanyourtv-living/private/
+cleanyourtv-living/launcher/local.properties
+cleanyourtv-living/launcher/.gradle/
+cleanyourtv-living/launcher/app/build/
+cleanyourtv-living/**/__pycache__/
