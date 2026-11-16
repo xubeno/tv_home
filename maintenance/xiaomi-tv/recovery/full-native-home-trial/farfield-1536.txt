@@ -1,0 +1,1416 @@
+--------- beginning of main
+11-17 00:01:23.376 I/i.wakeupservice( 1536): Using CollectorTypeCC GC.
+11-17 00:01:23.384 E/i.wakeupservice( 1536): Not starting debugger since process cannot load the jdwp agent.
+11-17 00:01:23.420 D/msgpool ( 1536): initMainMsgPollUnLocked initSize:150 sPoolSize:150
+11-17 00:01:23.487 D/CompatibilityChangeReporter( 1536): Compat change id reported: 171979766; UID 1000; state: ENABLED
+11-17 00:01:23.487 D/CompatibilityChangeReporter( 1536): Compat change id reported: 242716250; UID 1000; state: ENABLED
+11-17 00:01:23.488 I/Typeface( 1536): Preloading /system/fonts/Roboto-Regular.ttf
+11-17 00:01:23.488 I/Typeface( 1536): Preloading /system/fonts/RobotoStatic-Regular.ttf
+11-17 00:01:23.537 D/CompatibilityChangeReporter( 1536): Compat change id reported: 247079863; UID 1000; state: ENABLED
+11-17 00:01:23.556 I/Typeface( 1536): Preloading /system/fonts/NotoSansCJK-Regular.ttc
+--------- beginning of system
+11-17 00:01:23.582 I/ActivityThread( 1536): mPackageName: com.xiaomi.wakeupservice
+11-17 00:01:23.582 I/ActivityThread( 1536): primary abi: armeabi-v7a
+11-17 00:01:23.586 I/ActivityThread( 1536): secondary abi: null
+11-17 00:01:23.586 D/ApplicationLoaders( 1536): Returning zygote-cached class loader: /system/framework/mitvmiddlewareimpl.jar
+11-17 00:01:23.586 D/ApplicationLoaders( 1536): Returning zygote-cached class loader: /system/framework/MitvAPIImpl.jar
+11-17 00:01:23.586 D/ApplicationLoaders( 1536): Returning zygote-cached class loader: /system/framework/mitvmiddlewareimpl.jar
+11-17 00:01:23.723 D/nativeloader( 1536): Configuring clns-shared-9 for other apk /system/app/wakeupservice-TV-101001018-1.1.18.c8hl-release/wakeupservice-TV-101001018-1.1.18.c8hl-release.apk. target_sdk_version=34, uses_libraries=, library_path=/system/app/wakeupservice-TV-101001018-1.1.18.c8hl-release/lib/arm:/system/app/wakeupservice-TV-101001018-1.1.18.c8hl-release/wakeupservice-TV-101001018-1.1.18.c8hl-release.apk!/lib/armeabi-v7a:/system/lib:/system/system_ext/lib:/vendor/lib, permitted_path=/data:/mnt/expand:/data/user/0/com.xiaomi.wakeupservice:/system/app/wakeupservice-TV-101001018-1.1.18.c8hl-release:/system/lib:/system/system_ext/lib
+11-17 00:01:23.796 V/GraphicsEnvironment( 1536): Currently set values for:
+11-17 00:01:23.800 V/GraphicsEnvironment( 1536):   angle_gl_driver_selection_pkgs=[]
+11-17 00:01:23.800 V/GraphicsEnvironment( 1536):   angle_gl_driver_selection_values=[]
+11-17 00:01:23.803 V/GraphicsEnvironment( 1536): ANGLE GameManagerService for com.xiaomi.wakeupservice: false
+11-17 00:01:23.803 V/GraphicsEnvironment( 1536): com.xiaomi.wakeupservice is not listed in per-application setting
+11-17 00:01:23.803 V/GraphicsEnvironment( 1536): Neither updatable production driver nor prerelease driver is supported.
+11-17 00:01:23.831 W/ContextImpl( 1536): Calling a method in the system process without a qualified user: android.app.ContextImpl.startForegroundService:1908 android.content.ContextWrapper.startForegroundService:830 com.xiaomi.wakeupservice.MainApplication.onCreate:20 android.app.Instrumentation.callApplicationOnCreate:1316 android.app.ActivityThread.handleBindApplication:7159 
+11-17 00:01:23.832 W/MainApplication( 1536): application start MainService success
+11-17 00:01:24.992 W/ContextImpl( 1536): Calling a method in the system process without a qualified user: android.app.ContextImpl.startService:1902 android.content.ContextWrapper.startService:825 android.content.ContextWrapper.startService:825 com.xiaomi.wakeupservice.WakeUpService.d:9 com.xiaomi.wakeupservice.WakeUpService$PackageReceiver.onReceive:244 
+11-17 00:01:25.017 I/GlobalConfig( 1536): use internal storage dir
+11-17 00:01:25.017 I/WakeUpService( 1536): current Android api version: 34, Android 14
+11-17 00:01:25.027 I/WakeUpService( 1536): main | [device info] category: TV, device name: DL5N, rom version: 14.OS3.0.28.0.UFTMATV, sn: 54371155600093594, pid: 1273, storage path: /data/user/0/com.xiaomi.wakeupservice/files, wakeup test mode: false
+11-17 00:01:25.041 I/WakeUpService( 1536): main | WakeUpService onCreate
+11-17 00:01:25.041 I/WakeUpService( 1536): main | onStartCommand
+11-17 00:01:25.041 I/WakeUpService( 1536): main | stat main service build info: 20251208-17:21:10 git commit: 6b19c46
+11-17 00:01:25.041 I/WakeUpService( 1536): main | platform: commonTvProdStable version: 101001018
+11-17 00:01:25.230 I/WakeUpService( 1536): Thread-2 | init WakeupService enter ...
+11-17 00:01:25.235 I/AbstractVoiceControl( 1536): Thread-2 | initInstance use xiaoai fw: true
+11-17 00:01:25.295 I/WakeupSettings( 1536): Thread-2 | get mute status from mico disable wakeup: 0
+11-17 00:01:25.300 I/[ wakeup_ablct ]( 1536): Thread-2 | init muteLedEffectStatus: true
+11-17 00:01:25.300 I/[ wakeup_ablc ]( 1536): Thread-2 | init MiTvApiSysCfgLedControl
+11-17 00:01:25.302 I/MiTvApiManagerProxy( 1536): MiTvApiManagerProxy new
+11-17 00:01:25.302 D/MiTvApiManagerProxy( 1536): getMiTvFApiSysCfg
+11-17 00:01:25.302 D/MiTvApiManagerProxy( 1536): getServerProxy
+11-17 00:01:25.319 I/android_os_HwBinder( 1536): HwBinder: Starting thread pool for getting: vendor.mi.hardware.bspmserver@2.0::IBspMServer/default
+11-17 00:01:25.328 I/AIVSE_WakeupConnManager( 1536): setOnDuplexInfoChangeListener2: K.a@54fb6cb
+11-17 00:01:25.413 I/Wakeup_Jni( 1536): jni_OnLoad enter...
+11-17 00:01:25.414 I/Wakeup_Jni( 1536): init FindClass
+11-17 00:01:25.414 I/Wakeup_Jni( 1536): JNI_OnLoad Succ
+11-17 00:01:25.421 I/[ mdspeech_bluetooth ]( 1536): Platform:MiTV-MFTR0
+11-17 00:01:25.421 I/[ mdspeech ]( 1536): Platform:MiTV-MFTR0
+11-17 00:01:25.421 I/Wakeup_MdSpeechWrapper( 1536): Thread-2 | get file path: /data/user/0/com.xiaomi.wakeupservice/files
+11-17 00:01:25.425 I/TrackerManager( 1536): Thread-2 | last wakeup event report time: 1794842288449
+11-17 00:01:25.425 I/TrackerManager( 1536): Thread-2 | wakeup event report count: 2
+11-17 00:01:25.425 I/TrackerManager( 1536): Thread-2 | last error event report time: 1789820263054
+11-17 00:01:25.425 I/TrackerManager( 1536): Thread-2 | error event report count: 1
+11-17 00:01:25.444 D/CompatibilityChangeReporter( 1536): Compat change id reported: 183155436; UID 1000; state: ENABLED
+11-17 00:01:25.462 D/BaseOneTrackImp( 1536): OneTrackImp init : Configuration{appId='31*******28', pluginId='null', channel='xiaomi', international=false, region='null', overrideMiuiRegionSetting=false, mode=APP, GAIDEnable=true, IMSIEnable=true, IMEIEnable=true, ExceptionCatcherEnable=true, instanceId=null}
+11-17 00:01:25.462 D/BaseOneTrackImp( 1536): OneTrackImp sdk ver : 3.0.4
+11-17 00:01:25.462 I/OneTrackManager( 1536): Thread-2 | deviceCategory: TV instance_id: 5f1c5e76-e275-4e52-9661-d1fc66bcbf3c app: 31000402228
+11-17 00:01:25.462 D/OneTrackSdk( 1536): updateDebugSwitch sEnable: false sDebugMode：false sDebugProperty：false
+11-17 00:01:25.463 I/OneTrackManager( 1536): Thread-2 | onetrack manager init success
+11-17 00:01:25.463 I/TrackerManager( 1536): Thread-2 | TrackerManager init success
+11-17 00:01:25.465 I/Wakeup_AbstractService( 1536): Thread-2 | current device name: DL5N
+11-17 00:01:25.466 D/BroadcastExecutor( 1536): initIfNeeded : 32
+11-17 00:01:25.476 I/Wakeup_AbstractService( 1536): Thread-2 | ======Recorder======
+11-17 00:01:25.476 I/Wakeup_AbstractService( 1536): type: oboe, sampleRate: 48000, channels: 4, bits: 16
+11-17 00:01:25.476 I/Wakeup_AbstractService( 1536): ======Recorder.params======
+11-17 00:01:25.476 I/Wakeup_AbstractService( 1536): api: AAudio, isReadMode: null, audioTime: null, isFarField: true, isUnspecifiedFormat: null, card: null, deviceID: null
+11-17 00:01:25.476 I/Wakeup_AbstractService( 1536): ======mdSpeechAudioMeta======
+11-17 00:01:25.476 I/Wakeup_AbstractService( 1536): micNum: 2, refNum: 2, sampleRate: 48000, bits: 16
+11-17 00:01:25.476 I/Wakeup_ServiceImpl( 1536): Thread-2 | init wakeup service enter ...
+11-17 00:01:25.478 D/OneTrackSdk( 1536): updateDebugSwitch sEnable: false sDebugMode：false sDebugProperty：false
+11-17 00:01:25.479 D/OneTrackSdk( 1536): updateTestSwitch sTestEnable: false sTestMode：false sTestProperty：false
+11-17 00:01:25.479 D/OneTrackSdk( 1536): log on: false, quick upload on: false
+11-17 00:01:25.498 D/OneTrack-Api-BroadcastManager( 1536): register net receiver
+11-17 00:01:25.924 D/CrashAnalysis( 1536): xc_trace_signal_init->res: 0
+11-17 00:01:25.934 D/CrashAnalysis( 1536): xc_trace_dumper->waiting for quit signal!
+11-17 00:01:27.169 I/AiFramework_AIVSE_WakeupConnManager( 1536): init start
+11-17 00:01:27.177 I/AIVSE_WakeupConnManager( 1536): setOnDuplexInfoChangeListener1: K.a@54fb6cb
+11-17 00:01:27.177 I/AiFramework_AIVSE_WakeupConnManager( 1536): sendBindServiceMessage
+11-17 00:01:27.180 W/ContextImpl( 1536): Calling a method in the system process without a qualified user: android.app.ContextImpl.bindService:1991 android.content.ContextWrapper.bindService:861 com.xiaomi.aivse.wakeupconn.c.b:84 com.xiaomi.aivse.wakeupconn.c.a:12 com.xiaomi.aivse.wakeupconn.d.handleMessage:150 
+11-17 00:01:27.563 I/Wakeup_ServiceImpl( 1536): Thread-2 | enter init wakeup
+11-17 00:01:27.563 I/Wakeup_Wrapper( 1536): Thread-2 | wakeup wrapper init, path: /data/user/0/com.xiaomi.wakeupservice/files/config
+11-17 00:01:27.563 E/DUBHE_LIB( 1536): [DUBHE][E]set record args 2 48000
+11-17 00:01:27.564 E/DUBHE_LIB( 1536): [DUBHE][E]set record args 3 16
+11-17 00:01:27.564 E/DUBHE_LIB( 1536): [DUBHE][E]set record args 1 4
+11-17 00:01:27.564 E/DUBHE_LIB( 1536): [DUBHE][E]set record args 13 0
+11-17 00:01:27.564 E/DUBHE_LIB( 1536): [DUBHE][E]set record args 14 0
+11-17 00:01:27.564 E/DUBHE_LIB( 1536): [DUBHE][E]set record args 11 1
+11-17 00:01:27.564 I/Wakeup_Jni( 1536): initDubheJni enter ...
+11-17 00:01:27.599 E/[wakeupservice]( 1536): Thread-2 | [DUBHE][E]dubhe_engine_create line:82 start call
+11-17 00:01:27.600 E/[wakeupservice]( 1536): Thread-2 | [DUBHE][E]dubhe_engine_create line:116 end call
+11-17 00:01:27.600 I/Wakeup_Jni( 1536): dubhe engine init, device_name: DL5N
+11-17 00:01:27.600 E/[wakeupservice]( 1536): Thread-2 | [DUBHE][E]dubhe_engine_common_init line:331 start call
+11-17 00:01:27.600 E/[wakeupservice]( 1536): Thread-2 | [DUBHE][E]manager init success,with build:Dec  8 2025 16:58:36
+11-17 00:01:27.600 E/[wakeupservice]( 1536): Thread-2 | [DUBHE][E]dubhe_engine_common_init line:451 g_vpm_Config.recorder_type:0
+11-17 00:01:27.600 E/[wakeupservice]( 1536): Thread-2 | [DUBHE][E]recorder ch:4
+11-17 00:01:27.600 E/[wakeupservice]( 1536): Thread-2 | [DUBHE][E]recorder sample_rate:48000
+11-17 00:01:27.600 E/[wakeupservice]( 1536): Thread-2 | [DUBHE][E]recorder bits:16
+11-17 00:01:27.600 E/[wakeupservice]( 1536): Thread-2 | [DUBHE][E]recorder period_size:768
+11-17 00:01:27.600 E/[wakeupservice]( 1536): Thread-2 | [DUBHE][E]recorder period_count:16
+11-17 00:01:27.600 E/[wakeupservice]( 1536): Thread-2 | [DUBHE][E]recorder card:0
+11-17 00:01:27.600 E/[wakeupservice]( 1536): Thread-2 | [DUBHE][E]recorder device:7
+11-17 00:01:27.600 E/[wakeupservice]( 1536): Thread-2 | [DUBHE][E]recorder device_id:0
+11-17 00:01:27.600 E/[wakeupservice]( 1536): Thread-2 | [DUBHE][E]manager_push_to_process_chain line:133 call, proc:0xee19eac0,manager:0xee190020,manager->process_list:0xee190024
+11-17 00:01:27.600 E/[wakeupservice]( 1536): Thread-2 | [DUBHE][E]init_buffer_process line:306 start call
+11-17 00:01:27.600 E/[wakeupservice]( 1536): Thread-2 | [DUBHE][E]init_buffer_process line:326 start call end
+11-17 00:01:27.600 E/[wakeupservice]( 1536): Thread-2 | [DUBHE][E]process_manager push buffer_process:0xee19ec40
+11-17 00:01:27.600 E/[wakeupservice]( 1536): Thread-2 | [DUBHE][E]manager_push_to_process_chain line:133 call, proc:0xee19ec40,manager:0xee190020,manager->process_list:0xee190024
+11-17 00:01:27.601 E/[wakeupservice]( 1536): Thread-2 | [DUBHE][E]init_common_flexkws_process line:2007 start call
+11-17 00:01:27.601 E/[wakeupservice]( 1536): Thread-2 | [DUBHE][E]init_common_flexkws_process line:2038 end call
+11-17 00:01:27.601 E/[wakeupservice]( 1536): Thread-2 | [DUBHE][E]process_manager push audio_flow_process:0xee19ee80
+11-17 00:01:27.601 E/[wakeupservice]( 1536): Thread-2 | [DUBHE][E]manager_push_to_process_chain line:133 call, proc:0xee19ee80,manager:0xee190020,manager->process_list:0xee190024
+11-17 00:01:27.601 E/[wakeupservice]( 1536): Thread-2 | [DUBHE][E]init with OBOE OboeVersion1.6.1
+11-17 00:01:27.601 E/[wakeupservice]( 1536): Thread-2 | [DUBHE][E]init process recorder_oboe success
+11-17 00:01:27.601 E/[wakeupservice]( 1536): Thread-2 | [DUBHE][E]process_buffer_init line:79 start call
+11-17 00:01:27.601 E/[wakeupservice]( 1536): Thread-2 | [DUBHE][E]process_buffer_init line:102 end call, buffer init size:614400 3072 24
+11-17 00:01:27.601 E/[wakeupservice]( 1536): Thread-2 | [DUBHE][E]init process buffer success
+11-17 00:01:27.601 E/[wakeupservice]( 1536): Thread-2 | [DUBHE][E]process_flexkws_init line:1713 start call
+11-17 00:01:27.601 E/[wakeupservice]( 1536): Thread-2 | [DUBHE][E]exp_flexkws_set_log_level line:152 log level: 0 
+11-17 00:01:27.601 E/[wakeupservice]( 1536): Thread-2 | [DUBHE][E]init flexkws with config:/data/user/0/com.xiaomi.wakeupservice/files/config,config name:flexkws,device name:DL5N start,log level:0
+11-17 00:01:27.601 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]flexkws_version: common_v1.1.6.1_flexkws_Release_git_2025-12-05_17:36:44_+0800_7c6aec4
+11-17 00:01:27.601 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]device name: DL5N ==> proj name N32
+11-17 00:01:27.601 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]zpl thread stack size: 8192Byte
+11-17 00:01:27.612 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]/data/user/0/com.xiaomi.wakeupservice/files/config/common/N32/flexkws.json5 md5sum : 
+11-17 00:01:27.612 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]683284838965f056aceae51d458da09a
+11-17 00:01:27.612 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]json file size: 45132
+11-17 00:01:27.612 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]line:482, model_path:/data/user/0/com.xiaomi.wakeupservice/files/config
+11-17 00:01:27.612 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]file str len: 45132
+11-17 00:01:27.612 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]malloc len: 45173
+11-17 00:01:27.613 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]malloc len: 45213
+11-17 00:01:27.613 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]malloc len: 45253
+11-17 00:01:27.613 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]malloc len: 45293
+11-17 00:01:27.613 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]malloc len: 45333
+11-17 00:01:27.613 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]malloc len: 45373
+11-17 00:01:27.613 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]malloc len: 45413
+11-17 00:01:27.614 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]malloc len: 45453
+11-17 00:01:27.622 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]malloc len: 45493
+11-17 00:01:27.622 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]malloc len: 45533
+11-17 00:01:27.623 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]malloc len: 45573
+11-17 00:01:27.623 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]init json size: 45572
+11-17 00:01:27.623 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]audioflow version 0.1.2_Release_git_2025-10-10_16:20:11_+0800_7d20fed
+11-17 00:01:27.624 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]component 'diag' is static-linked
+11-17 00:01:27.624 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]component 'resample' is static-linked
+11-17 00:01:27.624 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]component 'speexaec' is static-linked
+11-17 00:01:27.624 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]component 'frkalman' is static-linked
+11-17 00:01:27.624 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]component 'dereverb' is static-linked
+11-17 00:01:27.625 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]component 'agc' is static-linked
+11-17 00:01:27.625 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]component 'iva' is static-linked
+11-17 00:01:27.625 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]component 'hpf' is static-linked
+11-17 00:01:27.625 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]component 'combine' is static-linked
+11-17 00:01:27.625 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]component 'feature' is static-linked
+11-17 00:01:27.625 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]component 'decoder' is static-linked
+11-17 00:01:27.625 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]component 'wkpsel' is static-linked
+11-17 00:01:27.625 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]component 'select' is static-linked
+11-17 00:01:27.625 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]component 'inference' is static-linked
+11-17 00:01:27.625 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]component 'wkppost' is static-linked
+11-17 00:01:27.625 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]component 'aecpost' is static-linked
+11-17 00:01:27.625 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]component 'stft' is static-linked
+11-17 00:01:27.625 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]component 'pitch' is static-linked
+11-17 00:01:27.625 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]component 'pitchsel' is static-linked
+11-17 00:01:27.625 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]component 'limiter' is static-linked
+11-17 00:01:27.625 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]component 'comfortnoise' is static-linked
+11-17 00:01:27.625 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]comp 'diag' version '1.0.1_Release_git_2025-09-23_11:24:11_+0800_1ff10a5', audioflow version '0.1.2'
+11-17 00:01:27.625 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]diag: diag version 1.0.1_Release_git_2025-09-23_11:24:11_+0800_1ff10a5
+11-17 00:01:27.625 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]diag: diag init ok
+11-17 00:01:27.625 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]comp 'resample' version '1.0.1_Release_git_2025-02-20_14:10:38_+0800_d7887f5', audioflow version '0.1.1'
+11-17 00:01:27.625 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]resample: resample version 1.0.1_Release_git_2025-02-20_14:10:38_+0800_d7887f5
+11-17 00:01:27.626 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]resample: resample init ok
+11-17 00:01:27.626 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]comp 'speexaec' version '1.0.1_Release_git_2025-03-26_16:18:25_+0800_6e269ae', audioflow version '0.1.1'
+11-17 00:01:27.626 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]speexaec: speexaec version 1.0.1_Release_git_2025-03-26_16:18:25_+0800_6e269ae
+11-17 00:01:27.626 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]speexaec: speexaec init ok
+11-17 00:01:27.626 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]comp 'frkalman' version '1.0.1_Release_git_2025-08-25_20:41:01_+0800_d66711c', audioflow version '0.1.2'
+11-17 00:01:27.626 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]frkalman: frkalman version 1.0.1_Release_git_2025-08-25_20:41:01_+0800_d66711c
+11-17 00:01:27.626 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]frkalman: frkalman init ok
+11-17 00:01:27.626 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]comp 'dereverb' version '1.0.1_Release_git_2025-06-18_16:45:20_+0800_5c29717', audioflow version '0.1.2'
+11-17 00:01:27.626 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]dereverb: dereverb version 1.0.1_Release_git_2025-06-18_16:45:20_+0800_5c29717
+11-17 00:01:27.626 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]dereverb: dereverb init ok
+11-17 00:01:27.626 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]comp 'iva' version '1.0.1_Release_git_2025-08-05_09:56:37_+0800_1618b72', audioflow version '0.1.2'
+11-17 00:01:27.626 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]iva: iva version 1.0.1_Release_git_2025-08-05_09:56:37_+0800_1618b72
+11-17 00:01:27.638 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]iva: iva init ok
+11-17 00:01:27.639 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]comp 'hpf' version '1.0.1_Release_git_2025-10-11_14:01:19_+0800_4402d8d', audioflow version '0.1.2'
+11-17 00:01:27.639 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]hpf: hpf version 1.0.1_Release_git_2025-10-11_14:01:19_+0800_4402d8d
+11-17 00:01:27.641 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]hpf: hpf init ok
+11-17 00:01:27.642 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]comp 'feature' version '1.0.1_Release_git_2025-02-20_11:03:07_+0800_6a927e3', audioflow version '0.1.1'
+11-17 00:01:27.642 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]feature: feature version 1.0.1_Release_git_2025-02-20_11:03:07_+0800_6a927e3
+11-17 00:01:27.642 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]feature: feature init ok
+11-17 00:01:27.642 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]comp 'decoder' version '1.0.1_Release_git_2025-09-23_11:23:11_+0800_b229c3d', audioflow version '0.1.1'
+11-17 00:01:27.642 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]decoder: decoder version 1.0.1_Release_git_2025-09-23_11:23:11_+0800_b229c3d
+11-17 00:01:27.642 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]decoder: decoder init ok
+11-17 00:01:27.642 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]comp 'wkpsel' version '1.0.1_Release_git_2025-11-17_15:16:17_+0800_10cbe48', audioflow version '0.1.1'
+11-17 00:01:27.642 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]wkpsel: wkpsel version 1.0.1_Release_git_2025-11-17_15:16:17_+0800_10cbe48
+11-17 00:01:27.642 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]wkpsel: wkpsel init ok
+11-17 00:01:27.642 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]comp 'wkppost' version '1.0.1_Release_git_2025-12-04_10:58:33_+0800_1fd8417', audioflow version '0.1.2'
+11-17 00:01:27.643 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]wkppost: wkppost version 1.0.1_Release_git_2025-12-04_10:58:33_+0800_1fd8417
+11-17 00:01:27.643 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]wkppost: wkppost init ok
+11-17 00:01:27.643 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]comp 'inference' version '1.0.1_Release_git_2025-09-01_15:05:42_+0800_8076896', audioflow version '0.1.2'
+11-17 00:01:27.643 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]inference: inference version 1.0.1_Release_git_2025-09-01_15:05:42_+0800_8076896
+11-17 00:01:27.643 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]inference: inference init ok
+11-17 00:01:27.643 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]comp 'select' version '1.0.2_Release_git_2025-09-23_13:57:25_+0800_cbe0c56', audioflow version '0.1.1'
+11-17 00:01:27.643 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]select: select version 1.0.2_Release_git_2025-09-23_13:57:25_+0800_cbe0c56
+11-17 00:01:27.643 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]select: select init ok
+11-17 00:01:27.643 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]comp 'combine' version '1.0.2_Release_git_2025-02-20_10:45:47_+0800_ba840ed', audioflow version '0.1.2'
+11-17 00:01:27.643 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]combine: combine version 1.0.2_Release_git_2025-02-20_10:45:47_+0800_ba840ed
+11-17 00:01:27.643 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]combine: combine init ok
+11-17 00:01:27.643 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]comp 'stft' version '1.0.1_Release_git_2025-05-26_19:41:50_+0800_cb920d1', audioflow version '0.1.2'
+11-17 00:01:27.643 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]stft: stft version 1.0.1_Release_git_2025-05-26_19:41:50_+0800_cb920d1
+11-17 00:01:27.643 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]stft: stft init ok
+11-17 00:01:27.643 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]comp 'pitch' version '1.0.1_Release_git_2025-03-03_17:14:00_+0800_ff54a41', audioflow version '0.1.2'
+11-17 00:01:27.644 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]pitch: pitch version 1.0.1_Release_git_2025-03-03_17:14:00_+0800_ff54a41
+11-17 00:01:27.644 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]pitch: pitch init ok
+11-17 00:01:27.644 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]comp 'pitchsel' version '1.0.1_Release_git_2025-06-27_17:05:47_+0800_a25be98', audioflow version '0.1.2'
+11-17 00:01:27.644 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]pitchsel: pitchsel version 1.0.1_Release_git_2025-06-27_17:05:47_+0800_a25be98
+11-17 00:01:27.655 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]pitchsel: pitchsel init ok
+11-17 00:01:27.655 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]comp 'limiter' version '1.0.1_Release_git_2025-09-23_11:27:51_+0800_9ccbce2', audioflow version '0.1.2'
+11-17 00:01:27.655 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]limiter: limiter version 1.0.1_Release_git_2025-09-23_11:27:51_+0800_9ccbce2
+11-17 00:01:27.655 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]limiter: limiter init ok
+11-17 00:01:27.658 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]audioflow init ok
+11-17 00:01:27.658 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]line:497, audioflow_init ret:0.
+11-17 00:01:27.659 E/[wakeupservice]( 1536): Thread-2 | [DUBHE][E]init flexkws with config:/data/user/0/com.xiaomi.wakeupservice/files/config sucess
+11-17 00:01:27.659 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]line:672, model_path:/data/user/0/com.xiaomi.wakeupservice/files/config. config_name:flexkws
+11-17 00:01:27.659 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]line:694, json_file_path:/data/user/0/com.xiaomi.wakeupservice/files/config/common/N32/flexkws.json5
+11-17 00:01:27.659 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]malloc len: 45173
+11-17 00:01:27.659 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]malloc len: 45213
+11-17 00:01:27.659 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]malloc len: 45253
+11-17 00:01:27.663 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]malloc len: 45293
+11-17 00:01:27.663 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]malloc len: 45333
+11-17 00:01:27.663 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]malloc len: 45373
+11-17 00:01:27.663 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]malloc len: 45413
+11-17 00:01:27.665 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]malloc len: 45453
+11-17 00:01:27.665 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]malloc len: 45493
+11-17 00:01:27.666 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]malloc len: 45533
+11-17 00:01:27.666 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]malloc len: 45573
+11-17 00:01:27.666 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]handle new json size: 45572
+11-17 00:01:27.666 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]mmkws init
+11-17 00:01:27.666 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]model id: 1, input stream mode: 0
+11-17 00:01:27.666 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]line:734 
+11-17 00:01:27.668 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]diag: in diag new
+11-17 00:01:27.668 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]diag: in diag new stream info after in
+11-17 00:01:27.668 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]diag: diag new handle 0xeb3ad000
+11-17 00:01:27.668 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]resample: resample new handle 0xed6b5940
+11-17 00:01:27.668 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]resample: resample new handle 0xed6b59a0
+11-17 00:01:27.668 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]resample: resample new handle 0xed6b5a00
+11-17 00:01:27.668 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]resample: resample new handle 0xed6b5a60
+11-17 00:01:27.668 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]combine: combine new handle 0xeabd30e0
+11-17 00:01:27.668 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]hpf: hpf new handle 0xed6b5ac0
+11-17 00:01:27.668 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]speexaec: speexaec new handle 0xeb285a00
+11-17 00:01:27.703 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]limiter: limiter new handle 0xed6b5b20
+11-17 00:01:27.703 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]combine: combine new handle 0xeabd31c0
+11-17 00:01:27.703 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]frkalman: frkalman new handle 0xeb902100
+11-17 00:01:27.704 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]dereverb: dereverb new handle 0xed6b5b80
+11-17 00:01:27.704 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]iva: iva new handle 0xeb3ad0c0
+11-17 00:01:27.704 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]limiter: limiter new handle 0xed6b5be0
+11-17 00:01:27.704 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]pitch: pitch new handle 0xeae9ca00
+11-17 00:01:27.704 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]pitch: pitch new handle 0xeae9caa0
+11-17 00:01:27.704 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]feature: feature new handle 0xeabd3230
+11-17 00:01:27.704 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]feature: feature new handle 0xeabd32a0
+11-17 00:01:27.704 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]feature: feature new handle 0xeabd3310
+11-17 00:01:27.704 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]inference: inference new handle 0xee1aac00
+11-17 00:01:27.704 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]inference: inference new handle 0xee1ab100
+11-17 00:01:27.704 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]decoder: decoder new handle 0xee19ab00
+11-17 00:01:27.705 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]decoder: decoder[set_param] set keywords XIAOAITONGXUE.
+11-17 00:01:27.705 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]decoder: decoder new handle 0xee19ac80
+11-17 00:01:27.705 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]decoder: decoder[set_param] set keywords XIAOAITONGXUE.
+11-17 00:01:27.705 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]decoder: decoder new handle 0xee19ae00
+11-17 00:01:27.705 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]decoder: decoder[set_param] set keywords XIAOAITONGXUE.
+11-17 00:01:27.705 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]inference: inference new handle 0xee1ab600
+11-17 00:01:27.705 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]inference: inference new handle 0xee1abb00
+11-17 00:01:27.705 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]inference: inference new handle 0xeaa84000
+11-17 00:01:27.705 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]decoder: decoder new handle 0xee19af80
+11-17 00:01:27.705 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]decoder: decoder[set_param] set keywords XIAOAITONGXUE.
+11-17 00:01:27.705 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]decoder: decoder new handle 0xee19b100
+11-17 00:01:27.705 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]decoder: decoder[set_param] set keywords XIAOAITONGXUE.
+11-17 00:01:27.710 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]decoder: decoder new handle 0xee19b280
+11-17 00:01:27.710 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]decoder: decoder[set_param] set keywords XIAOAITONGXUE.
+11-17 00:01:27.710 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]wkpsel: wkpsel new handle 0xee19b400
+11-17 00:01:27.716 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]wkpsel: wkpsel new handle 0xee19b700
+11-17 00:01:27.716 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]pitchsel: pitchsel new handle 0xeaa84500
+11-17 00:01:27.716 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]wkppost: wkppost new handle 0xeac9bd00
+11-17 00:01:27.716 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]select: select new handle 0xeae9cb40
+11-17 00:01:27.717 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]select: select new handle 0xeae9cb90
+11-17 00:01:27.717 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]combine: combine new handle 0xeabd3380
+11-17 00:01:27.717 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]combine: combine new handle 0xeabd33f0
+11-17 00:01:27.717 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]audioflow new handle
+11-17 00:01:27.717 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]line:743 
+11-17 00:01:27.717 I/[wakeupservice]( 1536): Thread-2 | [FLEXKWS][I]device name: N32, support duplex diag: 0, support pre wkp: 1, support nick wkp: 0, thread stack size: 8192Bytes
+11-17 00:01:27.717 E/[wakeupservice]( 1536): Thread-2 | [DUBHE][E]current flexkws not support duplex diag!
+11-17 00:01:27.718 E/[wakeupservice]( 1536): Thread-2 | [DUBHE][E]current flexkws support pre wkp!
+11-17 00:01:27.718 E/[wakeupservice]( 1536): Thread-2 | [DUBHE][E]init flexkws flags 8
+11-17 00:01:27.718 E/[wakeupservice]( 1536): Thread-2 | [DUBHE][E]init flexkws streams 1
+11-17 00:01:27.718 E/[wakeupservice]( 1536): Thread-2 | [DUBHE][E]init_flexkws_flags line:1279 start call
+11-17 00:01:27.718 E/[wakeupservice]( 1536): Thread-2 | [DUBHE][E]init_flexkws_flags line:1293 end call
+11-17 00:01:27.718 E/[wakeupservice]( 1536): Thread-2 | [DUBHE][E]init_flexkws_streams line:1299 start call
+11-17 00:01:27.718 E/[wakeupservice]( 1536): Thread-2 | [DUBHE][E]init_flexkws_streams line:1324 end call
+11-17 00:01:27.718 E/[wakeupservice]( 1536): Thread-2 | [DUBHE][E]init flexkws item size 3072
+11-17 00:01:27.731 E/[wakeupservice]( 1536): Thread-2 | [DUBHE][E]init flexkws ok, version common_v1.1.6.1_flexkws_Release_git_2025-12-05_17:36:44_+0800_7c6aec4
+11-17 00:01:27.731 E/[wakeupservice]( 1536): Thread-2 | [DUBHE][E]init process flexkws success
+11-17 00:01:27.732 E/[wakeupservice]( 1536): Thread-2 | [DUBHE][E]dubhe_engine_common_init line:556 end call
+11-17 00:01:27.732 E/[wakeupservice]( 1536): Thread-2 | [DUBHE][E]dubhe_engine_set_data_callback line:1034 start call
+11-17 00:01:27.732 E/[wakeupservice]( 1536): Thread-2 | [DUBHE][E]dubhe_engine_set_status_callback line:1090 start call
+11-17 00:01:27.732 E/[wakeupservice]( 1536): Thread-2 | [DUBHE][E]dubhe_engine_set_recorder_callback line:1047 start call
+11-17 00:01:27.732 E/[wakeupservice]( 1536): Thread-2 | [DUBHE][E]dubhe_engine_set_tid_callback line:1103 start call
+11-17 00:01:27.732 I/Wakeup_Jni( 1536): initDubheJni success
+11-17 00:01:27.732 I/Wakeup_Jni( 1536): dubhe jni start enter ...
+11-17 00:01:27.732 E/[wakeupservice]( 1536): Thread-2 | [DUBHE][E]dubhe_engine_start line:793 start call
+11-17 00:01:27.732 E/[wakeupservice]( 1536): Thread-2 | [DUBHE][E]process_flexkws_start line:1853 start call
+11-17 00:01:27.732 E/[wakeupservice]( 1536): Thread-2 | [DUBHE][E]start process flexkws success
+11-17 00:01:27.734 E/[wakeupservice]( 1536): Thread-2 | [DUBHE][E]start process buffer success
+11-17 00:01:27.734 E/[wakeupservice]( 1536): Thread-2 | [DUBHE][E]recorder InputPreset FarFieldVoiceRecognition!
+11-17 00:01:27.734 I/OboeAudio( 1536): openStream() INPUT -------- OboeVersion1.6.1 --------
+11-17 00:01:27.737 I/Wakeup_Jni( 1536): attach native thread: periodic_task success
+11-17 00:01:27.737 I/[wakeupservice]( 1536): Thread-3 | [DUBHE_INSIGHT][I]start periodic task
+11-17 00:01:27.739 D/OboeAudio( 1536): AAudioLoader():  dlopen(libaaudio.so) returned 0x8efcf69b
+11-17 00:01:27.740 I/AAudio  ( 1536): AAudioStreamBuilder_openStream() called ----------------------------------------
+11-17 00:01:27.740 I/AudioStreamBuilder( 1536): rate   =  48000, channels  = 4, channelMask = 0x8000000f, format   = 1, sharing = SH, dir = INPUT
+11-17 00:01:27.740 I/AudioStreamBuilder( 1536): device =      0, sessionId = -1, perfMode = 10, callback: ON with frames = 960
+11-17 00:01:27.740 I/AudioStreamBuilder( 1536): usage  =      1, contentType = 2, inputPreset = 2001, allowedCapturePolicy = 0
+11-17 00:01:27.740 I/AudioStreamBuilder( 1536): privacy sensitive = false, opPackageName = (null), attributionTag = (null)
+11-17 00:01:27.743 I/Wakeup_Jni( 1536): attach native thread: buffer success
+11-17 00:01:27.743 E/[wakeupservice]( 1536): Thread-4 | [DUBHE][E]buffer_worker line:18 buffer_tid:2977
+11-17 00:01:27.743 E/[wakeupservice]( 1536): Thread-4 | [DUBHE][E]buffer thread run
+11-17 00:01:27.744 D/AudioStreamBuilder( 1536): build() MMAP not used because AAUDIO_PERFORMANCE_MODE_LOW_LATENCY not requested.
+11-17 00:01:27.744 D/i.wakeupservice( 1536): PlayerBase::PlayerBase()
+11-17 00:01:27.745 I/AudioRecord( 1536): [XIAOMI][AudioRecord][196] 
+11-17 00:01:27.745 I/AudioRecord( 1536): [MITVLOG][] set(): inputSource 0, sampleRate 48000, format 0x1, channelMask 0x8000000f, frameCount 0, notificationFrames 0, sessionId 0, transferType 1, flags 0, attributionSource AttributionSourceState{pid: 1536, uid: 1000, packageName: (null), attributionTag: (null), token: binder:0xeb4d0ac8, renouncedPermissions: (null), next: []}uid -1, pid -1
+11-17 00:01:27.745 I/AudioRecord( 1536): [XIAOMI][set][464] replace src 0x000007d1 -> SOURCE_MIC
+11-17 00:01:27.747 I/Wakeup_Jni( 1536): attach native thread: flexkws_task success
+11-17 00:01:27.747 E/[wakeupservice]( 1536): Thread-5 | [DUBHE][E]flexkws_task line:1383 task_tid:2976
+11-17 00:01:27.748 I/AudioRecord( 1536): [XIAOMI][xmSelectPreferredDevice][354] [0/9]   2:  2:  1:                              :0x00000002 
+11-17 00:01:27.748 I/AudioRecord( 1536): [XIAOMI][xmSelectPreferredDevice][354] [1/9]   8:  1:  1:                              :0x80000004 [*]
+11-17 00:01:27.748 I/AudioRecord( 1536): [XIAOMI][xmSelectPreferredDevice][354] [2/9]  18:  1:  1:             MIBT.VoiceControl:0x80000010 
+11-17 00:01:27.749 I/AudioRecord( 1536): [XIAOMI][xmSelectPreferredDevice][354] [3/9]  10:  1:  1:                              :0x80000020 
+11-17 00:01:27.749 I/AudioRecord( 1536): [XIAOMI][xmSelectPreferredDevice][354] [4/9]  17:  1:  1:                              :0x80000100 
+11-17 00:01:27.749 I/AudioRecord( 1536): [XIAOMI][xmSelectPreferredDevice][354] [5/9]  11:  1:  1:                              :0x80004000 
+11-17 00:01:27.749 I/AudioRecord( 1536): [XIAOMI][xmSelectPreferredDevice][354] [6/9]  12:  1:  1:                              :0x80008000 
+11-17 00:01:27.749 I/AudioRecord( 1536): [XIAOMI][xmSelectPreferredDevice][354] [7/9]  13:  1:  1:                              :0x80040000 
+11-17 00:01:27.749 I/AudioRecord( 1536): [XIAOMI][xmSelectPreferredDevice][354] [8/9]   1:  1:  2:                primary output:0x0000000d 
+11-17 00:01:27.749 I/AudioRecord( 1536): [XIAOMI][xmSelectPreferredDevice][357] replace prferred device 0x00000000 -> 0x00000008
+11-17 00:01:27.749 I/AudioRecord( 1536): [XIAOMI][set][496] set: mSessionId 0
+11-17 00:01:27.752 I/Wakeup_Jni( 1536): attach native thread: vpm_flexkws success
+11-17 00:01:27.753 E/[wakeupservice]( 1536): Thread-6 | [DUBHE][E]flexkws_worker line:1497 pthread_setname_np vpm_flexkws success
+11-17 00:01:27.753 E/[wakeupservice]( 1536): Thread-6 | [DUBHE][E]flexkws_worker line:1513 vpm_flexkws_tid:2975
+11-17 00:01:27.753 E/[wakeupservice]( 1536): Thread-6 | [DUBHE][E]flexkws worker run
+11-17 00:01:27.885 I/AudioRecord( 1536): [XIAOMI][set][571] set(24): status 0
+11-17 00:01:27.885 I/AudioRecord( 1536): [XIAOMI][set][596] set(24): acquire session id 73
+11-17 00:01:27.886 D/AAudioStream( 1536): setState(s#1) from 0 to 2
+11-17 00:01:27.890 I/AAudio  ( 1536): AAudioStreamBuilder_openStream() returns 0 = AAUDIO_OK for s#1 ----------------
+11-17 00:01:27.890 D/OboeAudio( 1536): AudioStreamAAudio.open() format=1, sampleRate=48000, capacity = 2304
+11-17 00:01:27.890 D/OboeAudio( 1536): AudioStreamAAudio.open: AAudioStream_Open() returned AAUDIO_OK
+11-17 00:01:27.890 E/[wakeupservice]( 1536): Thread-2 | [DUBHE][E][process_recorder_oboe_start_new_stream]check stream configuration:sharing mode=1,direction=1,performance mode=10,format=1,channel count=4,sample rate=48000,frames per data cb=960,input preset=2001.
+11-17 00:01:27.890 E/[wakeupservice]( 1536): Thread-2 | [DUBHE][E]oboe_recorder_start:open stream done!!
+11-17 00:01:27.890 D/AAudio  ( 1536): AAudioStream_requestStart(s#1) called --------------
+11-17 00:01:27.890 D/AAudioStream( 1536): setState(s#1) from 2 to 3
+11-17 00:01:27.890 I/AudioRecord( 1536): [MITVLOG][] start(24): sync event 0 trigger session 0
+11-17 00:01:27.923 D/AAudio  ( 1536): AAudioStream_requestStart(s#1) returned 0 ---------
+11-17 00:01:27.924 E/[wakeupservice]( 1536): Thread-2 | [DUBHE][E]start oboe:StreamID: 0xeb3ad240
+11-17 00:01:27.924 E/[wakeupservice]( 1536): DeviceId: 8
+11-17 00:01:27.924 E/[wakeupservice]( 1536): Direction: Input
+11-17 00:01:27.924 E/[wakeupservice]( 1536): API type: AAudio
+11-17 00:01:27.924 E/[wakeupservice]( 1536): BufferCapacity: 2304
+11-17 00:01:27.924 E/[wakeupservice]( 1536): BufferSize: 2304
+11-17 00:01:27.924 E/[wakeupservice]( 1536): FramesPerBurst: 768
+11-17 00:01:27.924 E/[wakeupservice]( 1536): FramesPerDataCallback: 960
+11-17 00:01:27.924 E/[wakeupservice]( 1536): SampleRate: 48000
+11-17 00:01:27.924 E/[wakeupservice]( 1536): ChannelCount: 4
+11-17 00:01:27.924 E/[wakeupservice]( 1536): Format: I16
+11-17 00:01:27.924 E/[wakeupservice]( 1536): SharingMode: Shared
+11-17 00:01:27.924 E/[wakeupservice]( 1536): PerformanceMode: None
+11-17 00:01:27.924 E/[wakeupservice]( 1536): Curr
+11-17 00:01:27.924 E/[wakeupservice]( 1536): Thread-2 | [DUBHE][E]start process recorder_oboe success
+11-17 00:01:27.924 E/[wakeupservice]( 1536): Thread-2 | [DUBHE][E]dubhe_engine_start line:823 end call
+11-17 00:01:27.924 D/AudioStreamLegacy( 1536): onAudioDeviceUpdate(deviceId = 8)
+11-17 00:01:27.924 D/AudioStreamLegacy( 1536): onAudioDeviceUpdate(deviceId = 8)
+11-17 00:01:27.935 I/Wakeup_ServiceImpl( 1536): Thread-2 | init wakeup end
+11-17 00:01:27.935 I/Wakeup_ServiceImpl( 1536): Thread-2 | init wakeup service end ...
+11-17 00:01:27.940 I/Wakeup_AbstractService( 1536): Thread-2 | synchronizeConfig supportFullDuplex: false
+11-17 00:01:27.943 D/AAudioStream( 1536): setState(s#1) from 3 to 4
+11-17 00:01:27.948 I/Wakeup_AbstractService( 1536): Thread-2 | synchronizeConfig supportPreWakeup: true
+11-17 00:01:27.949 I/WakeUpService( 1536): Thread-2 | init WakeupService end ...
+11-17 00:01:27.951 W/AiFramework_AIVSE_WakeupConnManager( 1536): execCommand: service is null
+11-17 00:01:27.951 W/[wakeupservice]( 1536): MdSpeechWorker | execCommand: service is null
+11-17 00:01:27.951 I/Wakeup_MdSpeechWrapper( 1536): MdSpeechWorker | token info is invalid!
+11-17 00:01:27.951 W/Wakeup_MdSpeechWrapper( 1536): MdSpeechWorker | client info invalid, cannot init mdspeech, reinit in 5 secs
+11-17 00:01:27.951 I/Wakeup_MdSpeechWrapper( 1536): MdSpeechWorker | MdSpeech worker handle message type: 1 time consume: 1
+11-17 00:01:27.951 I/FrameworkVoiceControl( 1536): VoiceControl | init wakeup conn, current retry count: 0
+11-17 00:01:27.951 I/AiFramework_AIVSE_WakeupConnManager( 1536): sendBindServiceMessage
+11-17 00:01:27.951 I/[wakeupservice]( 1536): VoiceControl | sendBindServiceMessage
+11-17 00:01:28.103 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]iva: skip_unvoiced_bin is turned on
+11-17 00:01:28.119 I/AiFramework_AIVSE_WakeupConnManager( 1536): Service connected
+11-17 00:01:28.119 I/[wakeupservice]( 1536): main | Service connected
+11-17 00:01:28.120 I/AiFramework_AIVSE_WakeupConnManager( 1536): Bind service success!
+11-17 00:01:28.120 I/[wakeupservice]( 1536): wakeup-conn | Bind service success!
+11-17 00:01:28.120 I/AiFramework_AIVSE_WakeupConnManager( 1536): Bind service success!
+11-17 00:01:28.120 I/[wakeupservice]( 1536): wakeup-conn | Bind service success!
+11-17 00:01:28.120 I/FrameworkVoiceControl( 1536): wakeup-conn | init wakeup conn success!!!
+11-17 00:01:28.123 I/Wakeup_AbstractService( 1536): binder:1536_3 | onClientInfoUpdate!!! 
+11-17 00:01:28.134 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]wkpsel: wkp_select_init OK!
+11-17 00:01:28.140 I/[ mdspeech ]( 1536): updateParam begin
+11-17 00:01:28.140 I/[ mdspeech ]( 1536): updateParam uid: 13127
+11-17 00:01:28.140 I/[ mdspeech ]( 1536): MdSpeech task thread is not running, restarting...
+11-17 00:01:28.141 I/Wakeup_MdSpeechWrapper( 1536): MdSpeechWorker | MdSpeech worker handle message type: 3 time consume: 17
+11-17 00:01:28.145 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]wkpsel: wkp_select_init OK!
+11-17 00:01:28.147 I/[ mdspeech ]( 1536): checkStateTask started
+11-17 00:01:28.147 W/[ mdspeech ]( 1536): queueProcess UPDATE queue: 0
+11-17 00:01:28.155 I/[ mdspeech ]( 1536): State change: READY -> RESTARTING
+11-17 00:01:28.156 I/[ mdspeech ]( 1536): queueProcess uid:13127 token:DO-TOKEN-V1 app_id:917837463907468288,scope_data:eyJkIjoiMjhkNjBjN2IxZGI2MmM2YjliMTM2ZjI4YWI1NmNhMGEiLCJtZCI6Ijc1NzQ1MzQ5MiJ9,access_token:V3_jX5AcKTsvQafMh31qS-ePVZI-c5-vITqMTpD
+11-17 00:01:28.156 I/[ mdspeech ]( 1536): checkStateTask RESTARTING
+11-17 00:01:28.156 I/[ mdspeech ]( 1536): restartProcess lastState: READY state: RESTARTING
+11-17 00:01:28.156 I/[ mdspeech ]( 1536): startingProcess start
+11-17 00:01:28.156 I/[ mdspeech ]( 1536): initMdSpeech
+11-17 00:01:28.156 I/[ mdspeech ]( 1536): uid: 13127,"deviceName": "DL5N", "micNum": 2, "refNum": 2,"path": "/data/user/0/com.xiaomi.wakeupservice/files"} status: 0
+11-17 00:01:28.156 I/[ mdspeech_bluetooth ]( 1536): platformType:2
+11-17 00:01:28.198 W/[ mdspeech_bluetooth ]( 1536): AIVSBT:BlueWakeEngineImpl:Aivs Bluetooth SDK versionName=1.1.4 FLAVOR=BOX, GIT_COMMIT=ba78359, BUILD_DATA=2023090807
+11-17 00:01:28.202 D/CompatibilityChangeReporter( 1536): Compat change id reported: 263076149; UID 1000; state: ENABLED
+11-17 00:01:28.214 I/ControlService( 1536): main | ControlService onCreate, start WakeUpService
+11-17 00:01:28.215 W/ContextImpl( 1536): Calling a method in the system process without a qualified user: android.app.ContextImpl.startService:1902 android.content.ContextWrapper.startService:825 com.xiaomi.wakeupservice.WakeUpService.d:9 com.xiaomi.wakeupservice.ControlService.onCreate:10 android.app.ActivityThread.handleCreateService:4717 
+11-17 00:01:28.238 I/[ mdspeech ]( 1536): aivsBluetoothStart success done
+11-17 00:01:28.238 I/[ mdspeech ]( 1536): initMdSpeech start native create
+11-17 00:01:28.244 I/WakeUpService( 1536): main | ====== begin notify current initial setting ======
+11-17 00:01:28.266 I/[ mdspeech ]( 1536): checkStateTask | [mdspeech]<INFO>[1794844888266] mdspeech create(ability:255)... 
+11-17 00:01:28.268 I/[ mdspeech ]( 1536): checkStateTask | [mdspeech]<INFO>[1794844888267] System default policy is OTHER, priority is 0, scope:SCOPE_SYSTEM
+11-17 00:01:28.268 I/[ mdspeech ]( 1536): checkStateTask | [mdspeech]<INFO>[1794844888268] building(with iotdcm lib): 2025-10-27 20:24:07, version[5.2.4_6] 
+11-17 00:01:28.268 I/Wakeup_AbstractService( 1536): main | setting event type: 104 status: false
+11-17 00:01:28.269 I/WakeUpService( 1536): main | notify multi dialog status: false
+11-17 00:01:28.269 I/WakeupSettings( 1536): main | get mute status from mico disable wakeup: 0
+11-17 00:01:28.269 I/Wakeup_AbstractService( 1536): main | setting event type: 101 status: false
+11-17 00:01:28.269 I/WakeUpService( 1536): main | notify wakeup mute status: false
+11-17 00:01:28.270 I/Wakeup_Wrapper( 1536): VpmWorker | notifyEvent, event: MULTI_DIALOG_STATUS status: false
+11-17 00:01:28.270 E/[wakeupservice]( 1536): VpmWorker | [DUBHE][E]dubhe_engine_continuous_dialogue_switch line:1252 start call, b_switch:0 
+11-17 00:01:28.272 E/[wakeupservice]( 1536): VpmWorker | [DUBHE][E]process_flexkws_set_duplex_status line:2207 start call
+11-17 00:01:28.272 I/Wakeup_AbstractService( 1536): VpmWorker | setMuteStatus: false
+11-17 00:01:28.273 I/MuteManager( 1536): VpmWorker | mute status changed: false
+11-17 00:01:28.273 I/[ wakeup_ablct ]( 1536): VpmWorker | setMuteStatus: false
+11-17 00:01:28.273 I/[ wakeup_ablct ]( 1536): VpmWorker | voiceStatusUpdate: 10
+11-17 00:01:28.273 W/ContextImpl( 1536): Calling a method in the system process without a qualified user: android.app.ContextImpl.startService:1902 android.content.ContextWrapper.startService:825 F.b.c:38 com.xiaomi.wakeupservice.b.run:282 android.os.Handler.handleCallback:958 
+11-17 00:01:28.277 I/WakeupTracker( 1536): VpmWorker | notifyWakeupEnableEvent, enable: true
+11-17 00:01:28.278 I/Wakeup_MdSpeechWrapper( 1536): MdSpeechWorker | MdSpeech worker handle message type: 7 time consume: 0
+11-17 00:01:28.279 W/ContextImpl( 1536): Calling a method in the system process without a qualified user: android.app.ContextImpl.sendBroadcast:1238 android.content.ContextWrapper.sendBroadcast:509 J.c.a:35 J.b.n:44 K.e.n:0 
+11-17 00:01:28.282 I/Wakeup_AbstractService( 1536): main | setting event type: 103 status: true
+11-17 00:01:28.282 I/WakeUpService( 1536): main | notify answer tone status: true
+11-17 00:01:28.282 I/WakeUpService( 1536): main | ====== end notify current initial setting ======
+11-17 00:01:28.282 I/ControlEventBus( 1536): main | getAppIdToken
+11-17 00:01:28.287 I/[wakeupservice]( 1536): Thread-6 | [DUBHE_INSIGHT][I]flexkws process 8 cost too much time 212 with buffer usage:0.00
+11-17 00:01:28.287 E/[wakeupservice]( 1536): Thread-6 | [DUBHE][E]flexkws_worker line:1569 set duplex_diag_status_flag:0
+11-17 00:01:28.287 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]input_flags(duplex_diag_status),int(0),f32(0.000000)
+11-17 00:01:28.288 I/[wakeupservice]( 1536): Thread-4 | [DUBHE_INSIGHT][I]buffer process 8 cost too much time 290 with buffer usage:0.18
+11-17 00:01:28.296 I/[ mdspeech ]( 1536): checkStateTask | [mdspeech]<INFO>[1794844888269] building branch:mdspeechSDKv5.2.2_fix, commit id:ce213f177aabda3618e620476baa92f2ce11be70 
+11-17 00:01:28.297 I/[ mdspeech ]( 1536): checkStateTask | [mdspeech]<INFO>[1794844888297] MdsWkpCallback start [0] threads:3200541120
+11-17 00:01:28.297 I/[ mdspeech ]( 1536): checkStateTask | [mdspeech]<INFO>[1794844888297] MdsNetworkCreate init ble state  
+11-17 00:01:28.302 I/[ mdspeech ]( 1536): checkStateTask | [mdspeech]<INFO>[1794844888302] MdsNetworkTask start [1] threads:3199488448
+11-17 00:01:28.302 I/[ mdspeech ]( 1536): checkStateTask | [mdspeech]<INFO>[1794844888302] MdsNetworkAivsCallbackRegister callback_aivs_cmd:0xbed96fa4, callback_aivs_send:0xbed96d50, usr_data:0xbedb8ea4 
+11-17 00:01:28.302 I/FrameworkVoiceControl( 1536): VpmWorker | setMuteStatusChanged: false
+11-17 00:01:28.303 I/Wakeup_Wrapper( 1536): VpmWorker | notifyEvent, event: MUTE_STATUS status: false
+11-17 00:01:28.303 E/[wakeupservice]( 1536): VpmWorker | [DUBHE][E]dubhe_engine_unmute line:928 start call
+11-17 00:01:28.303 E/[wakeupservice]( 1536): VpmWorker | [DUBHE][E]dubhe_engine is not mute ,  unnecessary unmute
+11-17 00:01:28.304 I/Wakeup_Wrapper( 1536): VpmWorker | event notify failed, ret=-1
+11-17 00:01:28.304 I/WakeUpService( 1536): main | onStartCommand
+11-17 00:01:28.305 I/WakeUpService( 1536): main | onStartCommand
+11-17 00:01:28.305 I/WakeUpService( 1536): main | receive action: com.xiaomi.farfield.VOICE_STATUS
+11-17 00:01:28.305 I/WakeUpService( 1536): main | VOICE_STATUS status = 10
+11-17 00:01:28.305 I/[ wakeup_ablc ]( 1536): main | mLedMode: 10 mLastLedMode: -1
+11-17 00:01:28.320 I/[ mdspeech ]( 1536): Thread-7 | [mdspeech]<INFO>[1794844888319] MdsNetworkTask enter 
+11-17 00:01:28.331 I/[ mdspeech ]( 1536): checkStateTask | [mdspeech]<INFO>[1794844888331] find file file_type = 2 
+11-17 00:01:28.331 I/[ mdspeech ]( 1536): checkStateTask | [mdspeech]<INFO>[1794844888331] log_files_str[343]: ["/data/user/0/com.xiaomi.wakeupservice/files/mdspeech.log","/data/log/logcat.log","/data/log/logcat.log.01","/data/log/logcat.log.02","/data/log/logcat.log.03","/data/log/logcat.log.04","/data/log/logcat.log.05","/data/log/logcat.log.06","/data/log/logcat.log.07","/data/log/logcat.log.08","/data/log/logcat.log.09","/data/log/logcat.log.10"] 
+11-17 00:01:28.333 I/[ mdspeech ]( 1536): Thread-8 | [mdspeech]<INFO>[1794844888332] MdsWakeupCallbackTask start 
+11-17 00:01:28.335 I/[ mdspeech ]( 1536): checkStateTask | [mdspeech]<INFO>[1794844888335] LoadCacheConfigs version[1.0.15] checksum[55509]
+11-17 00:01:28.398 I/i.wakeupservice( 1536): FetchAndCacheResolvedClassesAndMethods
+11-17 00:01:28.402 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]decoder: set wakeup keywords:XIAOAITONGXUE, ret:0
+11-17 00:01:28.464 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]decoder: set wakeup keywords:XIAOAITONGXUE, ret:0
+11-17 00:01:28.465 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]decoder: set wakeup keywords:XIAOAITONGXUE, ret:0
+11-17 00:01:28.510 I/[ mdspeech ]( 1536): checkStateTask | [mdspeech]<INFO>[1794844888510] MdsGroupTask start [2] threads:3198435776
+11-17 00:01:28.511 I/[ mdspeech ]( 1536): checkStateTask | [mdspeech]<INFO>[1794844888511] mdspeech timesync create
+11-17 00:01:28.511 I/[ mdspeech ]( 1536): Thread-9 | [mdspeech]<INFO>[1794844888511] MdsGroupManageTask start!!! 
+11-17 00:01:28.511 I/[ mdspeech ]( 1536): checkStateTask | [mdspeech]<INFO>[1794844888511] mds_ts start [3] threads:3197383104
+11-17 00:01:28.511 I/[ mdspeech ]( 1536): checkStateTask | [mdspeech]<INFO>[1794844888511] network version(iotdcm)[5.0.18b003]
+11-17 00:01:28.521 I/[ mdspeech ]( 1536): Thread-10 | [mdspeech]<INFO>[1794844888511] MdsTimesyncMainTask enter
+11-17 00:01:28.533 I/[ mdspeech ]( 1536): checkStateTask | [mdspeech] dir_path:/data/user/0/com.xiaomi.wakeupservice/files, channels = 4, env = 0 
+11-17 00:01:28.534 I/[ mdspeech ]( 1536): checkStateTask | [mdspeech]<INFO>[1794844888534] WAKEUP IS ENABLE 
+11-17 00:01:28.534 I/[ mdspeech ]( 1536): checkStateTask | [mdspeech]<INFO>[1794844888534] MdsProcess start [4] threads:3196330432
+11-17 00:01:28.539 I/[ mdspeech ]( 1536): checkStateTask | [mdspeech]<INFO>[1794844888534] MdsWakeup start [5] threads:3195277760
+11-17 00:01:28.539 I/[ mdspeech ]( 1536): checkStateTask | [mdspeech]<WARN>[1794844888539] mdspeech_status_wakeup_get now is an empty function!!!  
+11-17 00:01:28.539 I/[ mdspeech ]( 1536): checkStateTask | [mdspeech]<INFO>[1794844888539] set pcm data type rate = 0, data_bit = 1 
+11-17 00:01:28.540 I/[ mdspeech ]( 1536): checkStateTask | [mdspeech]<INFO>[1794844888540] mdspeech create success, h_mdspeech:0xeae9e800 status = 0 
+11-17 00:01:28.540 I/[ mdspeech ]( 1536): checkStateTask | MdSpeechCreate Succ
+11-17 00:01:28.540 I/[ mdspeech ]( 1536): initMdSpeech native success
+11-17 00:01:28.543 I/[ mdspeech ]( 1536): Thread-11 | attach native thread: checkStateTask success
+11-17 00:01:28.543 I/[ mdspeech ]( 1536): Thread-11 | [mdspeech]<INFO>[1794844888543] MdsWakeupProcessTask enter ... 
+11-17 00:01:28.543 I/[ mdspeech ]( 1536): Thread-11 | [mdspeech]<INFO>[1794844888543] MdsWakeupProcessTask start, mic_num = 2, ref_num = 2
+11-17 00:01:28.544 I/[ mdspeech ]( 1536): Thread-12 | attach native thread: MdsWakeup success
+11-17 00:01:28.544 I/[ mdspeech ]( 1536): Thread-12 | [mdspeech]<INFO>[1794844888544] [algorithm cloud] device_name:dl5n, mic_num = 2, ref_num = 2, local_algo_version = 18, global_algo_version = 18, pak_num = 120, frame_length = 128, noise_offset = 150, psd_gain = 13.700000, wakeup_delay = 0, mic_gain = 1.000000, psd_thes = 1.580000, cos_score_thres = 0.665000, psd_min = 0.200000, mics_mic1_x = 0.035000, mics_mic1_y = 0.000000, mics_mic2_x = -0.035000, mics_mic2_y = 0.000000, mics_mic3_x = 0.000000, mics_mic3_y = 0.000000, mics_mic4_x = 0.000000, mics_mic4_y = 0.000000, mics_mic5_x = 0.000000, mics_mic5_y = 0.000000, mics_mic6_x = 0.000000, mics_mic6_y = 0.000000
+11-17 00:01:28.544 I/[ mdspeech ]( 1536): Thread-12 | [MIAIalgorithm]<INFO>[1794844888544]algorithm, building time: 2023-03-09 16:20:55, branch:version_3, commit id:fff89c4da10a6a900766597e82e6380ed2d3cbec
+11-17 00:01:28.544 I/[ mdspeech ]( 1536): Thread-12 | [MIAIalgorithm]<INFO>[1794844888544]device_name:dl5n
+11-17 00:01:28.544 I/[ mdspeech ]( 1536): Thread-12 | [MIAIalgorithm]<INFO>[1794844888544]dev_type:58
+11-17 00:01:28.544 I/[ mdspeech ]( 1536): Thread-12 | [MIAIalgorithm]<INFO>[1794844888544]mic_num:2
+11-17 00:01:28.545 I/[ mdspeech ]( 1536): Thread-12 | [MIAIalgorithm]<INFO>[1794844888545]ref_num:2
+11-17 00:01:28.545 I/[ mdspeech ]( 1536): Thread-12 | [MIAIalgorithm]<INFO>[1794844888545]local_algo_version:18
+11-17 00:01:28.545 I/[ mdspeech ]( 1536): Thread-12 | [MIAIalgorithm]<INFO>[1794844888545]global_algo_version:18
+11-17 00:01:28.545 I/[ mdspeech ]( 1536): Thread-12 | [MIAIalgorithm]<INFO>[1794844888545]pak_num:120
+11-17 00:01:28.545 I/[ mdspeech ]( 1536): Thread-12 | [MIAIalgorithm]<INFO>[1794844888545]frame_length:128
+11-17 00:01:28.545 I/[ mdspeech ]( 1536): Thread-12 | [MIAIalgorithm]<INFO>[1794844888545]noise_offset:150
+11-17 00:01:28.545 I/[ mdspeech ]( 1536): Thread-12 | [MIAIalgorithm]<INFO>[1794844888545]wakeup_delay:0
+11-17 00:01:28.545 I/[ mdspeech ]( 1536): Thread-12 | [MIAIalgorithm]<INFO>[1794844888545]psd_gain:13.700000
+11-17 00:01:28.545 I/[ mdspeech ]( 1536): Thread-12 | [MIAIalgorithm]<INFO>[1794844888545]psd_thes:1.580000
+11-17 00:01:28.545 I/[ mdspeech ]( 1536): Thread-12 | [MIAIalgorithm]<INFO>[1794844888545]psd_min:0.200000
+11-17 00:01:28.545 I/[ mdspeech ]( 1536): Thread-12 | [MIAIalgorithm]<INFO>[1794844888545]cos_score_thres:0.665000
+11-17 00:01:28.545 I/[ mdspeech ]( 1536): Thread-12 | [MIAIalgorithm]<ERROR>[1794844888545]##########Preprocessor->PP_FRAMESIZE: 128, global_algo_version :18########
+11-17 00:01:28.546 I/[ mdspeech ]( 1536): Thread-12 | [MIAIalgorithm]<INFO>[1794844888546]####NE10 FFT acceleration;myFFT->FFT_SIZE: 128
+11-17 00:01:28.552 I/[ mdspeech ]( 1536): receive action: android.net.conn.CONNECTIVITY_CHANGE
+11-17 00:01:28.554 I/[ mdspeech ]( 1536): register BT Receiver
+11-17 00:01:28.554 I/[ mdspeech ]( 1536): State change: RESTARTING -> STARTED
+11-17 00:01:28.554 I/Wakeup_AbstractService( 1536): checkStateTask | mdspeech.onCreateSuccessCallback
+11-17 00:01:28.554 I/[ mdspeech ]( 1536): mdSpeech create success
+11-17 00:01:28.554 I/[ mdspeech ]( 1536): State change: STARTED -> STARTED
+11-17 00:01:28.554 I/[ mdspeech ]( 1536): notify event: 0
+11-17 00:01:28.555 I/[ mdspeech ]( 1536): MdSpeechWorker | [mdspeech]<INFO>[1794844888554] mdspeech_event_notify event = 0 
+11-17 00:01:28.555 I/[ mdspeech ]( 1536): MdSpeechWorker | [mdspeech]<INFO>[1794844888555] set pcm data type rate = 1, data_bit = 1 
+11-17 00:01:28.555 I/Wakeup_MdSpeechWrapper( 1536): MdSpeechWorker | MdSpeech worker handle message type: 5 time consume: 1
+11-17 00:01:28.556 I/[ mdspeech ]( 1536): Thread-12 | [MIAIalgorithm]<INFO>[1794844888555]####NE10 FFT acceleration;myFFT->FFT_SIZE: 128
+11-17 00:01:28.556 I/[ mdspeech ]( 1536): Thread-12 | [MIAIalgorithm]<INFO>[1794844888556]########PSD_Decision: GLOBAL_FRAMESIZE_PSD  128; FREQ_BIN_PSD: 20---35; STEP_FREQ_BIN_PSD : 5########
+11-17 00:01:28.556 I/[ mdspeech ]( 1536): Thread-12 | [MIAIalgorithm]<INFO>[1794844888556]compile time Mar  9 2023-16:20:55
+11-17 00:01:28.556 I/[ mdspeech ]( 1536): Thread-12 | [mdspeech]<INFO>[1794844888556] create algorithm handler OK 
+11-17 00:01:28.556 I/[ mdspeech ]( 1536): Thread-12 | [MIAIalgorithm]<INFO>[1794844888556]#####################global_algo_version: 18.3.1#####################
+11-17 00:01:28.556 I/[ mdspeech ]( 1536): Thread-12 | [mdspeech]<INFO>[1794844888556] decision_algo_version = 18 
+11-17 00:01:28.556 I/[ mdspeech ]( 1536): Thread-12 | [mdspeech]<INFO>[1794844888556] MdsWakeupTask start, get uid ... 
+11-17 00:01:28.556 I/[ mdspeech ]( 1536): Thread-12 | [mdspeech]<INFO>[1794844888556] uid = D7DB7FFAD4D1AA5B06C40EB81F1D49BA 
+11-17 00:01:28.556 I/[ mdspeech ]( 1536): Thread-12 | [mdspeech]<INFO>[1794844888556] groupid:[6760273feed36122b68029fed58f180c00535476c79769c703efe90d51341cf6] 
+11-17 00:01:28.557 I/[ mdspeech ]( 1536): Thread-7 | [mdspeech]<INFO>[1794844888557] self dev_sign = 7692961485835816927
+11-17 00:01:28.557 I/[ mdspeech ]( 1536): Thread-7 | [mdspeech]<INFO>[1794844888557] MdsAivsBtCreate ble_state 3
+11-17 00:01:28.557 I/[ mdspeech ]( 1536): Thread-7 | [mdspeech]<INFO>[1794844888557] create aivs bluetooth success 
+11-17 00:01:28.557 I/[ mdspeech ]( 1536): Thread-7 | [mdspeech]<INFO>[1794844888557] callback json str : {"cmd":3,"args":{"uuid":"6ac2e3b65a014fdf"}} 
+11-17 00:01:28.557 I/[ mdspeech ]( 1536): aivsCmdCallBack:{"cmd":3,"args":{"uuid":"6ac2e3b65a014fdf"}}
+11-17 00:01:28.557 I/[ mdspeech_bluetooth ]( 1536): AIVSBT:BlueWakeEngineImpl:Command:{"cmd":3,"args":{"uuid":"6ac2e3b65a014fdf"}}
+11-17 00:01:28.557 I/[ mdspeech_bluetooth ]( 1536): AIVSBT:BlueWakeEngineImpl:localUUID:6ac2e3b65a014fdf
+11-17 00:01:28.557 I/[ mdspeech_bluetooth ]( 1536): AIVSBT:BlueWakeEngineImpl:response command:{"value":0}
+11-17 00:01:28.558 I/[ mdspeech ]( 1536): Thread-7 | AivsCmdCallBack ret:[0]
+11-17 00:01:28.558 I/[ mdspeech ]( 1536): Thread-7 | [mdspeech]<INFO>[1794844888558] aivs ble create success!!! 
+11-17 00:01:28.558 I/[ mdspeech ]( 1536): Thread-7 | [mdspeech]<INFO>[1794844888558] callback json str : {"cmd":8,"args":{}} 
+11-17 00:01:28.558 I/[ mdspeech ]( 1536): aivsCmdCallBack:{"cmd":8,"args":{}}
+11-17 00:01:28.558 I/[ mdspeech_bluetooth ]( 1536): AIVSBT:BlueWakeEngineImpl:Command:{"cmd":8,"args":{}}
+11-17 00:01:28.558 I/[ mdspeech_bluetooth ]( 1536): AIVSBT:BlueWakeEngineImpl:response command:{"status":0,"value":0}
+11-17 00:01:28.559 I/[ mdspeech ]( 1536): Thread-7 | AivsCmdCallBack ret:[0]
+11-17 00:01:28.559 I/[ mdspeech ]( 1536): Thread-7 | [mdspeech]<INFO>[1794844888559] MdsNetworkCloudConfigAnalysis ble_type_platform:android 
+11-17 00:01:28.559 I/[ mdspeech ]( 1536): Thread-7 | [mdspeech]<INFO>[1794844888559] [ble cloud cfg] scan_switch[1] = 1, adv_switch[1] = 1, [normal] adv.interval = 80, adv.time = 0, scan.mode = 1, scan.time = 0, [wakeup] adv.interval = 40, adv.time = 0, scan.mode = 3, scan.time = 500
+11-17 00:01:28.559 I/[ mdspeech ]( 1536): Thread-7 | [mdspeech]<INFO>[1794844888559] [network cfg] ssdp_status = 0, multicast_status = 0
+11-17 00:01:28.559 I/[ mdspeech ]( 1536): Thread-7 | [mdspeech]<INFO>[1794844888559] MdsUpdateDevicePriority:0 
+11-17 00:01:28.559 I/[wakeupservice]( 1536): Thread-4 | [DUBHE_INSIGHT][I]buffer process 8 cost too much time 161 with buffer usage:0.18
+11-17 00:01:28.560 E/app_process( 1536): [iotdcm]<INFO> [cert_manager.cpp][446][getCertConfig][3199488448]read cert config from file, key: refresh_time
+11-17 00:01:28.560 I/[ mdspeech ]( 1536): BluetoothHandler | [mdspeech]<INFO>[1794844888560] aivs cmd(8) mesh status:0
+11-17 00:01:28.561 I/[ mdspeech ]( 1536): Thread-12 | [mdspeech]<INFO>[1794844888561] base_info :[data_len = 511] {"host_env":0,"channel":"current","hardware":"dl5n","version":"14.OS3.0.28.0.UFTMATV_1.1.18.c8","vendor":"xiaomi","bindid":"","appid":"917837463907468288","mdspeech_version":"5.2.4_6","iotdcm_version":"5.0.18b003","groupid":"6760273feed36122b68029fed58f180c00535476c79769c703efe90d51341cf6","algo_version":18,"miot_did":"","deviceid":"4389A7CCD5C1B9BEF3FB5FEC4E4E262C6F6DD43C546ED60A0CDF79F984FD2E68","sn":"4389A7CCD5C1B9BEF3FB5FEC4E4E262C6F6DD43C546ED60A0CDF79F984FD2E68","sign":"6ac2e3b65a014fdf","encrypt":1}  
+11-17 00:01:28.562 E/app_process( 1536): [iotdcm]<INFO> [cert_manager.cpp][42][startRefresh][3199488448]initial last refresh time: 1793809198343 
+11-17 00:01:28.562 E/app_process( 1536): [iotdcm]<INFO> [cert_manager.cpp][446][getCertConfig][3199488448]read cert config from file, key: interval_secs
+11-17 00:01:28.562 E/app_process( 1536): [iotdcm]<INFO> [cert_manager.cpp][52][startRefresh][3199488448]initial cert refresh interval: 2199408s
+11-17 00:01:28.562 E/app_process( 1536): [iotdcm]<INFO> [cert_manager.cpp][53][startRefresh][3199488448]env: 0
+11-17 00:01:28.563 E/app_process( 1536): [iotdcm]<INFO> [iotdcm_common.cpp][82][iotdcm_start_cert_refresh][3199488448]cert refresh start ! storage dir: /data/user/0/com.xiaomi.wakeupservice/files/cacerts, config dir: /data/user/0/com.xiaomi.wakeupservice/files
+11-17 00:01:28.563 E/app_process( 1536): [iotdcm]<WARNING> [stat.cpp][43][set_base][3199488448][P]base json string: 511
+11-17 00:01:28.563 E/app_process( 1536): [iotdcm]<INFO> [stat.h][155][Start][3199488448]stat task start success
+11-17 00:01:28.563 W/[ mdspeech ]( 1536): Thread-7 | [mdspeech]<ERROR>[1794844888563] upload_log_dirs parse fail, json: 
+11-17 00:01:28.563 I/[ mdspeech ]( 1536): Thread-7 | [mdspeech]<INFO>[1794844888563] hardware:dl5n, appid:917837463907468288, device_id:4389A7CCD5C1B9BEF3FB5FEC4E4E262C6F6DD43C546ED60A0CDF79F984FD2E68, bind_id:, miot_did: 
+11-17 00:01:28.563 I/[ mdspeech ]( 1536): Thread-7 | [iotdcm]<INFO> [iotdcm_v1.cpp][23][iotdcm_create][3199488448]iotdcm version: 5.0.18b003, build time: Mar 25 2025 11:31:48
+11-17 00:01:28.564 I/[ mdspeech ]( 1536): Thread-7 | [iotdcm]<INFO> [iotdcm_v1.cpp][24][iotdcm_create][3199488448]iotdcm git_commit: 991c22aabe0a129800b4c963ee3eedb7dc073bdf, platform: t40-armv7a
+11-17 00:01:28.564 I/[ mdspeech ]( 1536): Thread-7 | [iotdcm]<INFO> [iotdcm_v1.cpp][53][iotdcm_create][3199488448]ability: 1, resource: wakeup
+11-17 00:01:28.569 I/[ mdspeech ]( 1536): Thread-7 | [mdspeech]<INFO>[1794844888569] set config: {"env":0,"upload_log_files":["/data/user/0/com.xiaomi.wakeupservice/files/mdspeech.log","/data/log/logcat.log","/data/log/logcat.log.01","/data/log/logcat.log.02","/data/log/logcat.log.03","/data/log/logcat.log.04","/data/log/logcat.log.05","/data/log/logcat.log.06","/data/log/logcat.log.07","/data/log/logcat.log.08","/data/log/logcat.log.09","/data/log/logcat.log.10"],"tmp_dir":"/data/user/0/com.xiaomi.wakeupservice/files","v0_heartbeat_interval":10000,"lan_resend_delay":5,"lan_resend_count":3,"relay_resend_delay":30,"relay_resend_count":3,"enable_xmd_qos":1,"enable_enet_qos":1,"ping_req_config_interval":1,"ping_req_time_interval":1} 
+11-17 00:01:28.570 W/[ mdspeech ]( 1536): Thread-7 | [iotdcm]<WARNING> [iotdcm_main.cpp][59][SetConfig][3199488448]config is {"env":0,"upload_log_files":["/data/user/0/com.xiaomi.wakeupservice/files/mdspeech.log","/data/log/logcat.log","/data/log/logcat.log.01","/data/log/logcat.log.02","/data/log/logcat.log.03","/data/log/logcat.log.04","/data/log/logcat.log.05","/data/log/logcat.log.06","/data/log/logcat.log.07","/data/log/logcat.log.08","/data/log/logcat.log.09","/data/log/logcat.log.10"],"tmp_dir":"/data/user/0/com.xiaomi.wakeupservice/files","v0_heartbeat_interval":10000,"lan_resend_delay":5,"lan_resend_count":3,"relay_resend_delay":30,"relay_resend_count":3,"enable_xmd_qos":1,"enable_enet_qos":1,"ping_req_config_interval":1,"ping_req_time_interval":1}
+11-17 00:01:28.570 W/[ mdspeech ]( 1536): Thread-7 | [iotdcm]<WARNING> [config_manager.cpp][121][SetConfig][3199488448]config is {"env":0,"upload_log_files":["/data/user/0/com.xiaomi.wakeupservice/files/mdspeech.log","/data/log/logcat.log","/data/log/logcat.log.01","/data/log/logcat.log.02","/data/log/logcat.log.03","/data/log/logcat.log.04","/data/log/logcat.log.05","/data/log/logcat.log.06","/data/log/logcat.log.07","/data/log/logcat.log.08","/data/log/logcat.log.09","/data/log/logcat.log.10"],"tmp_dir":"/data/user/0/com.xiaomi.wakeupservice/files","v0_heartbeat_interval":10000,"lan_resend_delay":5,"lan_resend_count":3,"relay_resend_delay":30,"relay_resend_count":3,"enable_xmd_qos":1,"enable_enet_qos":1,"ping_req_config_interval":1,"ping_req_time_interval":1}
+11-17 00:01:28.604 I/[ mdspeech ]( 1536): Thread-12 | GetApinfoCallBack Apinfo:{"ssid":"unknown ssid","rssi":-127}
+11-17 00:01:28.604 I/[ mdspeech ]( 1536): Thread-12 | GetApinfoCallBack bssId: ssid:unknown ssid rssi:-127
+11-17 00:01:28.605 I/[ mdspeech ]( 1536): Thread-12 | [mdspeech]<INFO>[1794844888605] bssid[] ssid[3337E1F5540506AE2B75743AF5FD5A7B], rssi[-127]
+11-17 00:01:28.605 I/[ mdspeech ]( 1536): Thread-12 | [mdspeech]<INFO>[1794844888605] mdspeech set group decision time:400
+11-17 00:01:28.605 I/[ mdspeech ]( 1536): Thread-12 | [mdspeech]<INFO>[1794844888605] [wakeup config] decision_timeout = 400, single_decision_switch = 1 single_decision_timeout = 0, msg_send_delay = 0, adv_time = 800, svr_decision_timeout = 0, msg_rtt_status = 0, ignore_engine:,delay_stat_time = 0, snd_decision_master_status = 0, snd_decision_save_status = 0 stat_point_off = 0
+11-17 00:01:28.680 I/[ mdspeech ]( 1536): Thread-7 | [iotdcm]<INFO> [enet_service.cpp][211][InitEnet][3199488448]enable enet qos
+11-17 00:01:28.680 I/[ mdspeech ]( 1536): Thread-7 | [iotdcm]<INFO> [enet_service.cpp][234][InitEnet][3199488448]dcm-v0 enet communicate port 42941
+11-17 00:01:28.681 I/[ mdspeech ]( 1536): Thread-7 | [iotdcm]<INFO> [enet_service.cpp][169][Init][3199488448]create enet local host ok
+11-17 00:01:28.683 I/[ mdspeech ]( 1536): Thread-13 | attach native thread: dcm-v1 success
+11-17 00:01:28.683 I/[ mdspeech ]( 1536): Thread-7 | [iotdcm]<INFO> [enet_service.cpp][110][Start][3199488448]dcm-v0 network_enable success
+11-17 00:01:28.683 I/[ mdspeech ]( 1536): Thread-13 | [iotdcm]<INFO> [iotdcm_main.cpp][366][UserLogin][3189981632]start request token
+11-17 00:01:28.683 I/[ mdspeech ]( 1536): Thread-7 | [mdspeech]<INFO>[1794844888683] iotdcm create success! user_id = D7DB7FFAD4D1AA5B06C40EB81F1D49BA 
+11-17 00:01:28.683 I/[ mdspeech ]( 1536): Thread-7 | [mdspeech]<INFO>[1794844888683] MdsNetworkTask start comm = 4, network->fd_pull = 4
+11-17 00:01:28.698 I/[ mdspeech ]( 1536): AuthGetCallBack:DO-TOKEN-V1 app_id:917837463907468288,scope_data:eyJkIjoiMjhkNjBjN2IxZG...
+11-17 00:01:28.698 I/[ mdspeech ]( 1536): Thread-13 | AuthGetCallBack token len:356
+11-17 00:01:28.699 I/[ mdspeech ]( 1536): Thread-13 | [iotdcm]<INFO> [iotdcm_main.cpp][381][UserLogin][3189981632][P]tokenlen: 356, token_type:2
+11-17 00:01:28.700 I/[ mdspeech ]( 1536): Thread-13 | [iotdcm]<INFO> [config_manager.cpp][202][PrintConfig][3189981632]configs: env: 0, waiting_for_exit_time: 100, lan_resend_delay: 5, lan_resend_count: 3, relay_resend_delay: 30, relay_resend_count: 3, packet_delay_stat_enable: 1, packet_delay_stat_time: 1800, upload_log_files: [ /data/user/0/com.xiaomi.wakeupservice/files/mdspeech.log ,/data/log/logcat.log ,/data/log/logcat.log.01 ,/data/log/logcat.log.02 ,/data/log/logcat.log.03 ,/data/log/logcat.log.04 ,/data/log/logcat.log.05 ,/data/log/logcat.log.06 ,/data/log/logcat.log.07 ,/data/log/logcat.log.08 ,/data/log/logcat.log.09 ,/data/log/logcat.log.10 ], upload_log_dirs: [  ], tmp_dir: /data/user/0/com.xiaomi.wakeupservice/files, ping_req_time_interval: 2, ping_req_config_interval: 1, duplicate_packet_detection_time: 60000, enable_xmd_qos: 1, v0_heartbeat_interval: 10000, ssdp_heartbeat_interval: 10000, main_thread_condition_timeout: 20, send_thread_sleep_time: 5000, lan_id_negotiation_period: 60, p2p_connect_timeout: 60, lan_stream_timeout: 400, local_ip_check_interval: 5, enable_xmd_lan_network: 1, enable_v0_network: 1, relay_ping_interval: -1
+11-17 00:01:28.701 I/[ mdspeech ]( 1536): Thread-13 | [iotdcm]<INFO> [user.cpp][99][Init][3189981632]tmp_dir = /data/user/0/com.xiaomi.wakeupservice/files has read-write permission
+11-17 00:01:28.704 I/[ mdspeech ]( 1536): Thread-14 | attach native thread: dcm-event success
+11-17 00:01:28.705 I/[ mdspeech ]( 1536): Thread-14 | [mdspeech]<INFO>[1794844888704] MdsChannelStatusChanged : type = 2, status = 2 
+11-17 00:01:28.708 I/[ mdspeech ]( 1536): Thread-7 | [mdspeech]<INFO>[1794844888708] MdsIotdcmStatusChangedDeal type:2, status:2 
+11-17 00:01:28.822 I/[ mdspeech ]( 1536): Thread-15 | attach native thread: dcm-udp success
+11-17 00:01:28.823 I/[ mdspeech ]( 1536): Thread-15 | [iotdcm]<INFO> [udp_packet_recv_thread.cpp][343][process][3183665600]UdpPacketRecvThread started
+11-17 00:01:28.837 I/[wakeupservice]( 1536): Thread-4 | [DUBHE_INSIGHT][I]buffer process 8 cost too much time 88 with buffer usage:0.18
+11-17 00:01:28.902 I/[ mdspeech ]( 1536): Thread-13 | [iotdcm]<INFO> [udp_packet_manager.cpp][30][Init][3189981632]udp packet mag init success
+11-17 00:01:28.903 I/[ mdspeech ]( 1536): Thread-13 | [iotdcm]<INFO> [xmd_cloud_conection.cpp][172][GetRelay][3189981632]use env 0
+11-17 00:01:28.915 I/[ mdspeech ]( 1536): Thread-13 | [iotdcm]<INFO> [http_dns.h][328][GetServerInfoFromLocal][3189981632]read local server infos: {"domain_name":"relay-dcm.xiaomixiaoai.com","expire_at":1795407923778,"srv_list":[{"ip":"60.28.217.97","port":6666},{"ip":"60.28.217.98","port":6666},{"ip":"60.28.217.96","port":6666},{"ip":"60.28.217.99","port":6666}],"valid_srv_index":0}
+11-17 00:01:28.915 I/[ mdspeech ]( 1536): Thread-13 | [iotdcm]<INFO> [xmd_cloud_conection.cpp][201][GetRelay][3189981632]get relay from http dns success, ip: 60.28.217.97, port: 6666
+11-17 00:01:28.919 I/[ mdspeech ]( 1536): Thread-13 | [iotdcm]<INFO> [relay_ping_interval_manager.cpp][86][GetPingInterval][3189981632]ping interval info: {"ping_interval":180,"expired_time":1794861059}
+11-17 00:01:28.920 I/[ mdspeech ]( 1536): Thread-13 | [iotdcm]<INFO> [xmd_cloud_conection.cpp][132][Init][3189981632]connect relay: relay-dcm.xiaomixiaoai.com, ip: 60.28.217.97, timout: 450
+11-17 00:01:28.921 I/[ mdspeech ]( 1536): Thread-13 | [iotdcm]<INFO> [xmd_cloud_conection.cpp][150][Init][3189981632]relay_conn_id: 2217890236724166376
+11-17 00:01:28.962 I/[ mdspeech ]( 1536): Thread-16 | attach native thread: xmd-decode success
+11-17 00:01:28.962 I/[ mdspeech ]( 1536): Thread-16 | [iotdcm]<INFO> [connection_handler_impl.cpp][44][ConnCreateSucc][3184718272]conn_id: 2217890236724166376 connect success
+11-17 00:01:28.966 W/[ mdspeech ]( 1536): Thread-13 | [iotdcm]<WARNING> [cloud_connection.cpp][57][TryConnect][3189981632]connect cloud success
+11-17 00:01:28.966 I/[ mdspeech ]( 1536): Thread-13 | [iotdcm]<INFO> [xmd_cloud_conection.cpp][218][SendConnRequest][3189981632]new stream id: 2
+11-17 00:01:29.004 I/[ mdspeech ]( 1536): Thread-17 | attach native thread: dcm-v0 success
+11-17 00:01:29.005 I/[ mdspeech ]( 1536): Thread-17 | [iotdcm]<INFO> [transceiver.cpp][180][Shout][3188928960]shout socket port 42941
+11-17 00:01:29.008 W/[ mdspeech ]( 1536): Thread-13 | [iotdcm]<WARNING> [cloud_connection.cpp][84][CheckChannelAvailability][3189981632]cloud channel is available
+11-17 00:01:29.009 I/[ mdspeech ]( 1536): Thread-13 | [iotdcm]<INFO> [xmd_cloud_conection.cpp][41][FillNetAddress][3189981632]local_ip: 192.168.2.120, local_port: 44473
+11-17 00:01:29.051 I/[ mdspeech ]( 1536): Thread-16 | [iotdcm]<INFO> [cloud_connection.cpp][560][HandleBindReponse][3184718272]recv BIND_RESPONSE!
+11-17 00:01:29.051 I/[ mdspeech ]( 1536): Thread-16 | [mdspeech]<INFO>[1794844889051] MdsLoginResult CONNECTED callback.... 
+11-17 00:01:29.051 I/[ mdspeech ]( 1536): ServiceStatusCallBack status:1
+11-17 00:01:29.051 I/Wakeup_AbstractService( 1536): Thread-16 | mdspeech.onServiceStatusCallBack, status=1
+11-17 00:01:29.052 I/[ mdspeech ]( 1536): Thread-16 | [iotdcm]<INFO> [cloud_connection.cpp][575][HandleBindReponse][3184718272]bind success
+11-17 00:01:29.052 I/[ mdspeech ]( 1536): Thread-16 | [iotdcm]<INFO> [cloud_connection.cpp][627][HandleBindResponse][3184718272]ping interval: 60000
+11-17 00:01:29.052 I/[ mdspeech ]( 1536): Thread-16 | [mdspeech]<INFO>[1794844889052] MdsSetWakeupStatus switch = 1, ev_type = 7
+11-17 00:01:29.052 I/[ mdspeech ]( 1536): Thread-16 | [mdspeech]<INFO>[1794844889052] set BluetoothSwitch to 1
+11-17 00:01:29.052 I/[ mdspeech ]( 1536): Thread-16 | [mdspeech]<INFO>[1794844889052] MdsSetWakeupStatus wakeup status callback.... 
+11-17 00:01:29.052 I/[ mdspeech ]( 1536): WakeupStatusCallBack status:1 FirstStatus:0
+11-17 00:01:29.052 I/[ mdspeech ]( 1536): Thread-16 | [iotdcm]<INFO> [lan_networking.cpp][490][HandleBindResponse][3184718272]last_lan_id: 2, lan_id: 2
+11-17 00:01:29.053 I/[ mdspeech ]( 1536): getMdSpeechWakeUpStatus
+11-17 00:01:29.053 I/[ mdspeech ]( 1536): getCloudStatus start 
+11-17 00:01:29.053 W/[ mdspeech ]( 1536): Thread-13 | [iotdcm]<WARNING> [cloud_connection.cpp][297][Login][3189981632]login succeed
+11-17 00:01:29.053 W/[ mdspeech ]( 1536): Thread-13 | [iotdcm]<WARNING> [token_refresh_manager.cpp][20][TokenRefreshManager][3189981632]token refresh check period: 394989
+11-17 00:01:29.053 I/[ mdspeech ]( 1536): Thread-13 | [iotdcm]<INFO> [reconnect_relay_wait_manager.hpp][67][Reset][3189981632]reset reconnect info
+11-17 00:01:29.054 I/[ mdspeech ]( 1536): Thread-13 | [mdspeech]<INFO>[1794844889053] MdsChannelStatusChanged : type = 4, status = 2 
+11-17 00:01:29.055 I/[ mdspeech ]( 1536): Thread-7 | [mdspeech]<INFO>[1794844889054] pull cloud config 
+11-17 00:01:29.055 I/[ mdspeech ]( 1536): Thread-7 | [iotdcm]<INFO> [cloud_connection.cpp][1142][TriggerCloudConfig][3199488448]trigger cloud config: 1
+11-17 00:01:29.056 I/[ mdspeech ]( 1536): Thread-7 | [iotdcm]<INFO> [key_data_stat.h][29][operator++][3199488448]init ping stat time: 20755, first trigger time: 21009
+11-17 00:01:29.056 I/[ mdspeech ]( 1536): Thread-7 | [mdspeech]<INFO>[1794844889056] MdsIotdcmStatusChangedDeal type:4, status:2 
+11-17 00:01:29.064 I/[ mdspeech ]( 1536): Thread-13 | [iotdcm]<INFO> [cloud_connection.cpp][730][HandleUpdateMembers][3189981632]recv UPDATE_MEMBERS msg
+11-17 00:01:29.064 W/[ mdspeech ]( 1536): Thread-13 | [iotdcm]<WARNING> [networking_device_manager.cpp][61][Update][3189981632]is local device instance
+11-17 00:01:29.071 I/[ mdspeech ]( 1536): Thread-12 | GetApinfoCallBack Apinfo:{"ssid":"unknown ssid","rssi":-127}
+11-17 00:01:29.071 I/[ mdspeech ]( 1536): Thread-12 | GetApinfoCallBack bssId: ssid:unknown ssid rssi:-127
+11-17 00:01:29.071 I/[ mdspeech ]( 1536): Thread-12 | [mdspeech]<INFO>[1794844889071] bssid[] ssid[3337E1F5540506AE2B75743AF5FD5A7B], rssi[-127]
+11-17 00:01:29.071 I/[ mdspeech ]( 1536): Thread-12 | [mdspeech]<WARN>[1794844889071] deal WAKEUP_EVENT_NET_EVENT > 5ms(use 20ms) 
+11-17 00:01:29.080 I/[ mdspeech ]( 1536): AuthGetCallBack:DO-TOKEN-V1 app_id:917837463907468288,scope_data:eyJkIjoiMjhkNjBjN2IxZG...
+11-17 00:01:29.080 I/Wakeup_MdSpeechWrapper( 1536): MdSpeechWorker | MdSpeech worker handle message type: 12 time consume: 27
+11-17 00:01:29.097 I/[ mdspeech ]( 1536): Thread-13 | [iotdcm]<INFO> [key_data_stat.h][29][operator++][3189981632]init pong stat time: 20755, first trigger time: 21050
+11-17 00:01:29.100 I/[ mdspeech ]( 1536): Thread-13 | [mdspeech]<INFO>[1794844889097] MdsIotdcmCloudCfgNotifyCallback : len = 681, {"version":"1.0.15","wakeup":{"common":{"local_decision_timeout":400,"group_decision_timeout":400,"adv_time":800,"algorithm":{"pak_num":120,"frame_length":128,"noise_offset":150,"wakeup_delay":0,"dev_type":58,"psd_thes":1.58,"psd_min":0.2,"psd_gain":13.7,"mic_gain":1,"cos_score_thres":0.665,"mics_mic1_x":0.035,"mics_mic1_y":0,"mics_mic2_x":-0.035,"mics_mic2_y":0,"mics_mic3_x":0,"mics_mic3_y":0,"mics_mic4_x":0,"mics_mic4_y":0,"mics_mic5_x":0,"mics_mic5_y":0,"mics_mic6_x":0,"mics_mic6_y":0}}},"network":{"ble":{"android":{"adv_switch":1,"scan_switch":1,"wakeup":{"scan_mode":3,"adv_interval":40,"scan_time":500},"normal":{"scan_mode":1,"adv_interval":80}}}},"check_value":55509} 
+11-17 00:01:29.100 I/[ mdspeech ]( 1536): Thread-13 | [iotdcm]<INFO> [cloud_connection.cpp][708][HandlePong][3189981632]ping interval change to 604800000 
+11-17 00:01:29.100 I/[ mdspeech ]( 1536): Thread-13 | [iotdcm]<INFO> [cloud_connection.cpp][730][HandleUpdateMembers][3189981632]recv UPDATE_MEMBERS msg
+11-17 00:01:29.100 W/[ mdspeech ]( 1536): Thread-13 | [iotdcm]<WARNING> [networking_device_manager.cpp][61][Update][3189981632]is local device instance
+11-17 00:01:29.101 I/[ mdspeech ]( 1536): Thread-7 | [mdspeech]<INFO>[1794844889101] MdsNetworkCloudConfigAnalysis ble_type_platform:android 
+11-17 00:01:29.101 I/[ mdspeech ]( 1536): Thread-7 | [mdspeech]<INFO>[1794844889101] [ble cloud cfg] scan_switch[1] = 1, adv_switch[1] = 1, [normal] adv.interval = 80, adv.time = 0, scan.mode = 1, scan.time = 0, [wakeup] adv.interval = 40, adv.time = 0, scan.mode = 3, scan.time = 500
+11-17 00:01:29.101 I/[ mdspeech ]( 1536): Thread-7 | [mdspeech]<INFO>[1794844889101] [network cfg] ssdp_status = 0, multicast_status = 0
+11-17 00:01:29.101 I/[ mdspeech ]( 1536): Thread-12 | [mdspeech]<INFO>[1794844889101] mdspeech set group decision time:400
+11-17 00:01:29.101 I/[ mdspeech ]( 1536): Thread-12 | [mdspeech]<INFO>[1794844889101] [wakeup config] decision_timeout = 400, single_decision_switch = 1 single_decision_timeout = 0, msg_send_delay = 0, adv_time = 800, svr_decision_timeout = 0, msg_rtt_status = 0, ignore_engine:,delay_stat_time = 0, snd_decision_master_status = 0, snd_decision_save_status = 0 stat_point_off = 0
+11-17 00:01:29.109 D/TrafficStats( 1536): tagSocket(123) with statsTag=0xffffffff, statsUid=-1
+11-17 00:01:29.322 E/[wakeupservice]( 1536): Thread-6 | [DUBHE][E]flexkws_worker line:1657 get_tid_consuming:8
+11-17 00:01:29.453 I/[ mdspeech_http ]( 1536): onGetStsSuccess :TURN_ON
+11-17 00:01:29.453 I/[ mdspeech ]( 1536): getCloudStatus success
+11-17 00:01:29.453 I/Wakeup_AbstractService( 1536): OkHttp https://pusherapi-iotdcm.xiaomixiaoai.com/... | mdspeech.onGetStatusCallback status: 0
+11-17 00:01:29.456 I/Wakeup_MdSpeechWrapper( 1536): MdSpeechWorker | MdSpeech worker handle message type: 13 time consume: 3
+11-17 00:01:32.475 I/[wakeupservice]( 1536): Thread-4 | [DUBHE_INSIGHT][I]buffer process 8 cost too much time 102 with buffer usage:0.18
+11-17 00:01:32.820 I/[wakeupservice]( 1536): Thread-6 | [DUBHE_INSIGHT][I]flexkws process 8 cost too much time 90 with buffer usage:0.00
+11-17 00:01:32.949 I/Wakeup_AbstractService( 1536): pool-4-thread-1 | [monitor] current status: AnswerToneStatus=true GameModeStatus=false MultiDialogStatus=false MuteStatus=false InstanceID=5f1c5e76-e275-4e52-9661-d1fc66bcbf3c
+11-17 00:01:32.956 I/Wakeup_MdSpeechWrapper( 1536): MdSpeechWorker | MdSpeech worker handle message type: 1 time consume: 0
+11-17 00:01:33.501 I/i.wakeupservice( 1536): Background concurrent copying GC freed 93125(8649KB) AllocSpace objects, 14(352KB) LOS objects, 52% free, 1370KB/2906KB, paused 147us,92us total 113.189ms
+11-17 00:01:37.046 I/[wakeupservice]( 1536): Thread-3 | [DUBHE_INSIGHT][I]periodic task index:1 with diff_time:0 expect_time:180000 running_time:9310
+11-17 00:01:37.046 I/[wakeupservice]( 1536): Thread-3 | [DUBHE_INSIGHT][I]insight periodic:recorder proc:3525120 lproc:0 rmax:1 smax:50 pmax:50 rtf:0.00 bu:0.00 pr:459 pavg:19.80ms status:2 stage:6
+11-17 00:01:37.047 E/[wakeupservice]( 1536): Thread-3 | [DUBHE][E][insight callback][get info] recorder 0xc14f9df0 1 [1] 0 0.000000
+11-17 00:01:37.047 E/[wakeupservice]( 1536): Thread-3 | [DUBHE][E][insight callback][get info] recorder 0xc14f9df0 1 [2] 3525120 0.000000
+11-17 00:01:37.047 E/[wakeupservice]( 1536): Thread-3 | [DUBHE][E][insight callback][get info] recorder 0xc14f9df0 1 [3] 0 0.000000
+11-17 00:01:37.048 I/[wakeupservice]( 1536): Thread-3 | [DUBHE_INSIGHT][I]start get custom event recorder_status 1:2
+11-17 00:01:37.048 I/[wakeupservice]( 1536): Thread-3 | [DUBHE_INSIGHT][I]end get custom event recorder_status 1:2
+11-17 00:01:37.048 E/[wakeupservice]( 1536): Thread-3 | [DUBHE][E][insight callback][get custom event] recorder 0xc14f9df0 1 [recorder_status] 0 0.000000
+11-17 00:01:37.048 I/[wakeupservice]( 1536): Thread-3 | [DUBHE_INSIGHT][I]start get custom event stream_state 2:2
+11-17 00:01:37.048 I/[wakeupservice]( 1536): Thread-3 | [DUBHE_INSIGHT][I]end get custom event stream_state 2:2
+11-17 00:01:37.048 E/[wakeupservice]( 1536): Thread-3 | [DUBHE][E][insight callback][get custom event] recorder 0xc14f9df0 1 [stream_state] 4 0.000000
+11-17 00:01:37.048 I/[wakeupservice]( 1536): Thread-3 | [DUBHE_INSIGHT][I]insight periodic:buffer proc:3532800 lproc:0 rmax:290 smax:50 pmax:290 rtf:0.00 bu:0.18 pr:1150 pavg:2.23ms status:2 stage:1
+11-17 00:01:37.048 E/[wakeupservice]( 1536): Thread-3 | [DUBHE][E][insight callback][get info] buffer 0xc14f9df0 2 [1] 0 0.000000
+11-17 00:01:37.048 E/[wakeupservice]( 1536): Thread-3 | [DUBHE][E][insight callback][get info] buffer 0xc14f9df0 2 [2] 3532800 0.000000
+11-17 00:01:37.049 E/[wakeupservice]( 1536): Thread-3 | [DUBHE][E][insight callback][get info] buffer 0xc14f9df0 2 [3] 0 0.185000
+11-17 00:01:37.049 I/Wakeup_AbstractService( 1536): Thread-3 | wakeup status notify, status: 7
+11-17 00:01:37.049 I/Wakeup_AbstractService( 1536): Thread-3 | status value: 0.185
+11-17 00:01:37.049 E/[wakeupservice]( 1536): Thread-3 | [DUBHE][E]report_status line:151 report_status, status type:7, time consuming:0
+11-17 00:01:37.049 I/[wakeupservice]( 1536): Thread-3 | [DUBHE_INSIGHT][I]insight periodic:flexkws proc:3532800 lproc:0 rmax:212 smax:55 pmax:212 rtf:0.00 bu:0.00 pr:1150 pavg:4.46ms status:2 stage:1
+11-17 00:01:37.049 E/[wakeupservice]( 1536): Thread-3 | [DUBHE][E][insight callback][get info] flexkws 0xc14f9df0 3 [1] 0 0.000000
+11-17 00:01:37.049 I/Wakeup_AbstractService( 1536): Thread-3 | wakeup status notify, status: 8
+11-17 00:01:37.049 I/Wakeup_AbstractService( 1536): Thread-3 | status value: 
+11-17 00:01:37.049 E/[wakeupservice]( 1536): Thread-3 | [DUBHE][E]report_status line:151 report_status, status type:8, time consuming:0
+11-17 00:01:37.049 E/[wakeupservice]( 1536): Thread-3 | [DUBHE][E][insight callback][get info] flexkws 0xc14f9df0 3 [2] 3532800 0.000000
+11-17 00:01:37.049 E/[wakeupservice]( 1536): Thread-3 | [DUBHE][E][insight callback][get info] flexkws 0xc14f9df0 3 [3] 0 0.000000
+11-17 00:01:37.054 I/[wakeupservice]( 1536): Thread-3 | [DUBHE_INSIGHT][I]mallinfo:arena:0 ordblks:0 smblks:0 hblks:0 hblkhd:18276352
+11-17 00:01:37.054 I/[wakeupservice]( 1536): Thread-3 | [DUBHE_INSIGHT][I]mallinfo:usmblks:18276352 fsmblks:0 uordblks:17531112 fordblks:745240 keepcost:0
+11-17 00:01:37.054 E/[wakeupservice]( 1536): Thread-3 | [DUBHE][E][insight callback][get info] global 0xc14f9df0 0 [4] 17531112 0.000000
+11-17 00:01:37.055 E/[wakeupservice]( 1536): Thread-3 | [DUBHE][E][insight callback][get info] global 0xc14f9df0 0 [5] 745240 0.000000
+11-17 00:01:37.055 I/[wakeupservice]( 1536): Thread-3 | [DUBHE_INSIGHT][I]insight: wakeup_count 0, suspect_count 0 
+11-17 00:01:37.055 I/[wakeupservice]( 1536): Thread-3 | [DUBHE_INSIGHT][I]insight: DUBHE_INSIGHT_MIC_NO_MUTE! 
+11-17 00:01:37.055 I/[wakeupservice]( 1536): Thread-3 | [DUBHE_INSIGHT][I]meminfo: MemTotal:        3860200 kB MemFree:          302336 kB MemAvailable:    2517464 kB 
+11-17 00:01:37.056 I/[wakeupservice]( 1536): Thread-3 | [DUBHE_INSIGHT][I]pagesize:4096 process_meminfo: 319913 30248 17412 3 0 153289 0 
+11-17 00:01:37.058 I/[wakeupservice]( 1536): Thread-3 | [DUBHE_INSIGHT][I]cpu0 freq: max_freq:1390000  thermal:63000 
+11-17 00:01:37.382 I/ControlEventBus( 1536): binder:1536_4 | setAppIdToken, appid: appid token: MIOT-TOKEN-V1 app_id:917837463907468288,token:b2zjwsptd1,session_id:3847_757453492_1794844897326045060
+11-17 00:01:38.555 I/[ mdspeech ]( 1536): MdSpeech task state: STARTED wait: 1 queue: 0
+11-17 00:01:44.557 I/[ mdspeech ]( 1536): MdSpeech task state: STARTED wait: 4 queue: 0
+11-17 00:01:53.558 I/[ mdspeech ]( 1536): MdSpeech task state: STARTED wait: 9 queue: 0
+11-17 00:02:07.558 I/[ mdspeech ]( 1536): MdSpeech task state: STARTED wait: 16 queue: 0
+11-17 00:02:07.840 E/[wakeupservice]( 1536): AudioRecord | [DUBHE][E]onAudioReady line:99 upload recorder data, data size:7680, time consuming:0 
+11-17 00:02:28.558 I/[ mdspeech ]( 1536): MdSpeech task state: STARTED wait: 25 queue: 0
+11-17 00:02:37.040 I/[wakeupservice]( 1536): AudioRecord | [DUBHE_INSIGHT][I]recorder process 60000 ms data cost 60005 real ms, with RTF:1.000083
+11-17 00:02:37.040 I/[wakeupservice]( 1536): Thread-4 | [DUBHE_INSIGHT][I]buffer process 60000 ms data cost 3428 real ms, with RTF:0.057133
+11-17 00:02:37.054 I/[wakeupservice]( 1536): Thread-6 | [DUBHE_INSIGHT][I]flexkws process 60000 ms data cost 16412 real ms, with RTF:0.273533
+11-17 00:02:37.876 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]decoder: [XIAOAITONGXUE][decoder_xatx_0_in_stream_1_], decoder pre_wkp event, index:6968.
+11-17 00:02:37.876 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]output flag 'pre_wkp' => output (offset -128 ms)
+11-17 00:02:37.880 E/[wakeupservice]( 1536): Thread-6 | [DUBHE][E]process_audio_flow_event line:905 output_flags[6].name:pre_wkp,value:1
+11-17 00:02:37.880 E/[wakeupservice]( 1536): Thread-5 | [DUBHE][E]clear_wakeup_data line:382 start call
+11-17 00:02:37.880 E/[wakeupservice]( 1536): Thread-5 | [DUBHE][E]clear_wakeup_data line:394 end call
+11-17 00:02:37.880 E/[wakeupservice]( 1536): Thread-5 | [DUBHE][E]send pre_wakeup event with flexkws version common_v1.1.6.1_flexkws_Release_git_2025-12-05_17:36:44_+0800_7c6aec4, sdk version:hozeh_v1.0.8_3_aarch32_20251208
+11-17 00:02:37.881 I/WakeupTracker( 1536): Thread-5 | notifyPreWakeupEvent, rid: 8907058b93e3494dbe1b24b68441dc72
+11-17 00:02:37.881 W/ContextImpl( 1536): Calling a method in the system process without a qualified user: android.app.ContextImpl.sendBroadcast:1238 android.content.ContextWrapper.sendBroadcast:509 J.c.a:35 J.b.j:48 K.e.j:0 
+11-17 00:02:37.881 I/FrameworkVoiceControl( 1536): Thread-5 | send pre-wakeup to aivse
+11-17 00:02:37.882 I/AiFramework_AIVSE_WakeupConnManager( 1536): prepareWakeup B.a@727c13d
+11-17 00:02:37.882 I/[wakeupservice]( 1536): Thread-5 | prepareWakeup B.a@727c13d
+11-17 00:02:37.882 I/[wakeupservice]( 1536): Thread-5 | [DUBHE_INSIGHT][I]wkevent_cb callback stat: rounds:1 max:1 total:1 avg:1.00 data_len:0
+11-17 00:02:37.882 E/[wakeupservice]( 1536): Thread-5 | [DUBHE][E]send_wakeup_event line:523 send wakeup event time consuming:2
+11-17 00:02:39.936 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]decoder: [XIAOAITONGXUE][decoder_xatx_2_in_stream_1_], decoder pre_wkp event, index:7184.
+11-17 00:02:39.998 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]output flag 'pre_wkp' => output (offset -140 ms)
+11-17 00:02:40.001 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]decoder: [XIAOAITONGXUE][decoder_xatx_0_in_stream_1_], decoder pre_wkp event, index:7184.
+11-17 00:02:40.003 E/[wakeupservice]( 1536): Thread-6 | [DUBHE][E]process_audio_flow_event line:905 output_flags[6].name:pre_wkp,value:1
+11-17 00:02:40.004 E/[wakeupservice]( 1536): Thread-5 | [DUBHE][E]clear_wakeup_data line:382 start call
+11-17 00:02:40.004 E/[wakeupservice]( 1536): Thread-5 | [DUBHE][E]clear_wakeup_data line:394 end call
+11-17 00:02:40.004 E/[wakeupservice]( 1536): Thread-5 | [DUBHE][E]send pre_wakeup event with flexkws version common_v1.1.6.1_flexkws_Release_git_2025-12-05_17:36:44_+0800_7c6aec4, sdk version:hozeh_v1.0.8_3_aarch32_20251208
+11-17 00:02:40.004 I/WakeupTracker( 1536): Thread-5 | notifyPreWakeupEvent, rid: 8907058b93e3494dbe1b24b68441dc72
+11-17 00:02:40.004 W/ContextImpl( 1536): Calling a method in the system process without a qualified user: android.app.ContextImpl.sendBroadcast:1238 android.content.ContextWrapper.sendBroadcast:509 J.c.a:35 J.b.j:48 K.e.j:0 
+11-17 00:02:40.005 I/FrameworkVoiceControl( 1536): Thread-5 | send pre-wakeup to aivse
+11-17 00:02:40.005 I/AiFramework_AIVSE_WakeupConnManager( 1536): prepareWakeup B.a@afc0d32
+11-17 00:02:40.005 I/[wakeupservice]( 1536): Thread-5 | prepareWakeup B.a@afc0d32
+11-17 00:02:40.005 I/[wakeupservice]( 1536): Thread-5 | [DUBHE_INSIGHT][I]wkevent_cb callback stat: rounds:1 max:2 total:2 avg:2.00 data_len:0
+11-17 00:02:40.006 E/[wakeupservice]( 1536): Thread-5 | [DUBHE][E]send_wakeup_event line:523 send wakeup event time consuming:1
+11-17 00:02:40.012 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]decoder: [XIAOAITONGXUE][decoder_xatx_2_in_stream_1_], decoder event:(-51~0), index:7192(last:0), score:11.152249, confidence:0.000000
+11-17 00:02:40.032 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]decoder: set wakeup keywords:XIAOAITONGXUE, ret:0
+11-17 00:02:40.074 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]decoder: [XIAOAITONGXUE][decoder_xatx_2_in_stream_1_], decoder ue_end event, index:7195.
+11-17 00:02:40.078 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]wkpsel: bypass, window_target:7233,cur:7207,(wkp_ch+1):101, bitmask:0x1
+11-17 00:02:40.079 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]wkpsel: [wkpsel] report wkp:(7156~7207), last_rpt:(0~0), min dur:500ms, cur:7207, energy:666666(th:0)
+11-17 00:02:40.079 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]wkpsel: wkpsel(wkpsel_xatx_level1_in_flag_1_) event:1, (ch+1):101, (0~0), (7156~7237), score:0.000000, wkp_num:1, energy:666666, wkpsel->frame_index:7207
+11-17 00:02:40.121 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]decoder: [XIAOAITONGXUE][decoder_xatx_0_in_stream_1_], decoder event:(-55~0), index:7193(last:0), score:17.460009, confidence:0.000000
+11-17 00:02:40.142 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]decoder: set wakeup keywords:XIAOAITONGXUE, ret:0
+11-17 00:02:40.211 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]decoder: [XIAOAITONGXUE][decoder_xatx_0_in_stream_1_], decoder ue_end event, index:7199.
+11-17 00:02:40.304 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]wkpsel: bypass, select max_score_ch:2. cur:7233, bitmask:0x1.
+11-17 00:02:40.305 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]wkpsel: [statics] first_bypass[ch:100]:7207, [ch:0]first_sep:7220, offset:13
+11-17 00:02:40.305 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]wkpsel: [wkpsel] report wkp:(7165~7220), last_rpt:(0~0), min dur:500ms, cur:7236, energy:0(th:0)
+11-17 00:02:40.305 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]wkpsel: time_offset_ms:-270
+11-17 00:02:40.305 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]wkpsel: wkpsel(wkpsel_xatx_level1_in_flag_1_) event:2, (ch+1):1, (-980~-430), (7165~7250), score:17.460009, wkp_num:1, energy:0, wkpsel->frame_index:7236
+11-17 00:02:40.593 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]inference: inference process, is_end:1.
+11-17 00:02:40.594 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]decoder: decoder:0xee19b280, data end 222, reset
+11-17 00:02:40.632 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]wkpsel: [wkpsel]:channel_num = 3 in_flags[12].is_valid = 0 wkpsel->frame_index = 7265 wkpsel->p_wkp_select->last_wkp_index = 0
+11-17 00:02:40.633 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]wkpsel: [wkpsel]:channel_num = 3 in_flags[13].is_valid = 0 wkpsel->frame_index = 7265 wkpsel->p_wkp_select->last_wkp_index = 0
+11-17 00:02:40.633 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]wkpsel: [wkpsel]:channel_num = 3 in_flags[14].is_valid = 1 wkpsel->frame_index = 7265 wkpsel->p_wkp_select->last_wkp_index = 0
+11-17 00:02:40.633 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]wkpsel: wkp event: 4, channel_num 3, in_flags 0 0 1, wkpsel->frame_index 7265, last_wkp_index 0
+11-17 00:02:40.689 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]inference: inference process, is_end:1.
+11-17 00:02:40.690 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]decoder: decoder:0xee19af80, data end 222, reset
+11-17 00:02:40.753 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]wkpsel: [wkpsel]:channel_num = 3 in_flags[12].is_valid = 1 wkpsel->frame_index = 7277 wkpsel->p_wkp_select->last_wkp_index = 0
+11-17 00:02:40.754 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]wkpsel: wkp event: 4, channel_num 3, in_flags 1 0 0, wkpsel->frame_index 7277, last_wkp_index 0
+11-17 00:02:40.889 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]wkpsel: wkp event: 6, after suspect thers is no real wkp in 15 frames
+11-17 00:02:40.889 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]output flag 'suspect_wakeup' => output (offset -106 ms)
+11-17 00:02:40.890 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]wkppost: suspect wakeup[frame:7288], selected channel[frame:7231]: 0, wkp begin[frame:7231]: -980(offset: 50), wkp end[frame:7231]: -430(offset: 50)
+11-17 00:02:40.904 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]select: [select_level1_wkp_data_in_stream_1_]change select index from 0 to 0
+11-17 00:02:40.913 E/[wakeupservice]( 1536): Thread-6 | [DUBHE][E]process_audio_flow_event line:905 output_flags[1].name:suspect_wakeup,value:0
+11-17 00:02:40.913 E/[wakeupservice]( 1536): Thread-6 | [DUBHE][E]process_audio_flow_data line:1112 stream_data.name:WAKEUP_SUSPECT, stream_data.is_end:1
+11-17 00:02:40.913 E/[wakeupservice]( 1536): Thread-5 | [DUBHE][E]clear_wakeup_data line:382 start call
+11-17 00:02:40.913 E/[wakeupservice]( 1536): Thread-5 | [DUBHE][E]clear_wakeup_data line:394 end call
+11-17 00:02:40.913 E/[wakeupservice]( 1536): Thread-5 | [DUBHE][E]send suspect_wakeup event with flexkws version common_v1.1.6.1_flexkws_Release_git_2025-12-05_17:36:44_+0800_7c6aec4, sdk version:hozeh_v1.0.8_3_aarch32_20251208
+11-17 00:02:40.914 I/Wakeup_AbstractService( 1536): Thread-5 | do not report suspect wakeup event
+11-17 00:02:40.914 I/[wakeupservice]( 1536): Thread-5 | [DUBHE_INSIGHT][I]wkevent_cb callback stat: rounds:1 max:1 total:1 avg:1.00 data_len:0
+11-17 00:02:40.915 E/[wakeupservice]( 1536): Thread-5 | [DUBHE][E]send_wakeup_event line:523 send wakeup event time consuming:1
+11-17 00:02:40.915 E/[wakeupservice]( 1536): Thread-6 | [DUBHE][E]process_audio_flow_data line:1128 stream_data.name:stream_out_suspect_wkp_3ch, stream_data.is_end:1
+11-17 00:02:40.915 E/[wakeupservice]( 1536): Thread-5 | [DUBHE][E]send_wakeup_data line:548 wakeup_buffer_size:0 is invalid
+11-17 00:02:40.915 E/[wakeupservice]( 1536): Thread-6 | [DUBHE][E]process_audio_flow_data line:1147 stream_data.name:stream_out_suspect_original_input, stream_data.is_end:1
+11-17 00:02:40.916 E/[wakeupservice]( 1536): Thread-5 | [DUBHE][E]send_wakeup_data line:553 send wakeup data,data_size:172032, data_type:11
+11-17 00:02:40.917 I/[wakeupservice]( 1536): Thread-5 | [DUBHE_INSIGHT][I]wkdata_cb callback stat: rounds:1 max:0 total:0 avg:0.00 data_len:172032
+11-17 00:02:40.917 E/[wakeupservice]( 1536): Thread-5 | [DUBHE][E]send_wakeup_data line:590 end call wakeup_data_callback, time consuming:1
+11-17 00:02:40.917 E/[wakeupservice]( 1536): Thread-5 | [DUBHE][E]send_wakeup_data line:553 send wakeup data,data_size:672000, data_type:13
+11-17 00:02:40.919 I/[wakeupservice]( 1536): Thread-5 | [DUBHE_INSIGHT][I]wkdata_cb callback stat: rounds:1 max:2 total:2 avg:2.00 data_len:672000
+11-17 00:02:40.920 E/[wakeupservice]( 1536): Thread-5 | [DUBHE][E]send_wakeup_data line:590 end call wakeup_data_callback, time consuming:2
+11-17 00:02:41.915 D/AudioMeta( 1536): AudioMeta()
+11-17 00:02:41.916 I/FrameworkVoiceControl( 1536): pool-3-thread-1 | start process wakeupData:  size:172032 realtime:false Info:rate:16000 ch:3 bit:16 codec:flac info:null wakeup_word:小爱同学 aivs_zone:0 wakeup_time:1794844960914 wakeup_vendor:XiaoMi wakeup_type:WAKEUP_SUSP request_id:cb283f17015a4dd2bc1866e157959089
+11-17 00:02:41.917 W/FrameworkVoiceControl( 1536): pool-3-thread-1 | end process size 172032 info:rate:16000 ch:3 bit:16 codec:flac info:null wakeup_word:小爱同学 aivs_zone:0 wakeup_time:1794844960914 wakeup_vendor:XiaoMi wakeup_type:WAKEUP_SUSP request_id:cb283f17015a4dd2bc1866e157959089
+11-17 00:02:41.917 D/AudioMeta( 1536): AudioMeta()
+11-17 00:02:41.917 I/FrameworkVoiceControl( 1536): pool-3-thread-1 | start process wakeupData:  size:672000 realtime:false Info:rate:48000 ch:4 bit:16 codec:flac info:null wakeup_word:小爱同学 aivs_zone:0 wakeup_time:1794844960914 wakeup_vendor:XiaoMi wakeup_type:WAKEUP_SUSP request_id:cb283f17015a4dd2bc1866e157959089
+11-17 00:02:41.919 W/FrameworkVoiceControl( 1536): pool-3-thread-1 | end process size 672000 info:rate:48000 ch:4 bit:16 codec:flac info:null wakeup_word:小爱同学 aivs_zone:0 wakeup_time:1794844960914 wakeup_vendor:XiaoMi wakeup_type:WAKEUP_SUSP request_id:cb283f17015a4dd2bc1866e157959089
+11-17 00:02:42.339 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]decoder: [XIAOAITONGXUE][decoder_xatx_0_in_stream_1_], decoder pre_wkp event, index:7417.
+11-17 00:02:42.339 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]output flag 'pre_wkp' => output (offset -128 ms)
+11-17 00:02:42.342 E/[wakeupservice]( 1536): Thread-6 | [DUBHE][E]process_audio_flow_event line:905 output_flags[6].name:pre_wkp,value:1
+11-17 00:02:42.343 E/[wakeupservice]( 1536): Thread-5 | [DUBHE][E]clear_wakeup_data line:382 start call
+11-17 00:02:42.343 E/[wakeupservice]( 1536): Thread-5 | [DUBHE][E]clear_wakeup_data line:394 end call
+11-17 00:02:42.343 E/[wakeupservice]( 1536): Thread-5 | [DUBHE][E]send pre_wakeup event with flexkws version common_v1.1.6.1_flexkws_Release_git_2025-12-05_17:36:44_+0800_7c6aec4, sdk version:hozeh_v1.0.8_3_aarch32_20251208
+11-17 00:02:42.343 I/WakeupTracker( 1536): Thread-5 | notifyPreWakeupEvent, rid: cb283f17015a4dd2bc1866e157959089
+11-17 00:02:42.343 W/ContextImpl( 1536): Calling a method in the system process without a qualified user: android.app.ContextImpl.sendBroadcast:1238 android.content.ContextWrapper.sendBroadcast:509 J.c.a:35 J.b.j:48 K.e.j:0 
+11-17 00:02:42.344 I/FrameworkVoiceControl( 1536): Thread-5 | send pre-wakeup to aivse
+11-17 00:02:42.344 I/AiFramework_AIVSE_WakeupConnManager( 1536): prepareWakeup B.a@2d19400
+11-17 00:02:42.344 I/[wakeupservice]( 1536): Thread-5 | prepareWakeup B.a@2d19400
+11-17 00:02:42.344 I/[wakeupservice]( 1536): Thread-5 | [DUBHE_INSIGHT][I]wkevent_cb callback stat: rounds:1 max:1 total:1 avg:1.00 data_len:0
+11-17 00:02:42.344 E/[wakeupservice]( 1536): Thread-5 | [DUBHE][E]send_wakeup_event line:523 send wakeup event time consuming:1
+11-17 00:02:42.351 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]decoder: [XIAOAITONGXUE][decoder_xatx_2_in_stream_1_], decoder event:(-65~0), index:7426(last:7192), score:4.873995, confidence:0.000000
+11-17 00:02:42.397 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]decoder: [XIAOAITONGXUE][decoder_xatx_2_in_stream_1_], decoder ue_end event, index:7429.
+11-17 00:02:42.407 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]wkpsel: bypass, window_target:7470,cur:7444,(wkp_ch+1):101, bitmask:0x1
+11-17 00:02:42.407 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]wkpsel: [wkpsel] report wkp:(7379~7444), last_rpt:(7165~7220), min dur:500ms, cur:7444, energy:666666(th:0)
+11-17 00:02:42.408 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]wkpsel: wkpsel(wkpsel_xatx_level1_in_flag_1_) event:1, (ch+1):101, (0~0), (7379~7474), score:0.000000, wkp_num:1, energy:666666, wkpsel->frame_index:7444
+11-17 00:02:42.477 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]decoder: [XIAOAITONGXUE][decoder_xatx_0_in_stream_1_], decoder event:(-72~0), index:7430(last:7193), score:16.949726, confidence:0.000000
+11-17 00:02:42.547 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]decoder: [XIAOAITONGXUE][decoder_xatx_0_in_stream_1_], decoder ue_end event, index:7435.
+11-17 00:02:42.679 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]wkpsel: bypass, select max_score_ch:2. cur:7470, bitmask:0x1.
+11-17 00:02:42.679 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]wkpsel: [statics] first_bypass[ch:100]:7444, [ch:0]first_sep:7457, offset:13
+11-17 00:02:42.679 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]wkpsel: [wkpsel] report wkp:(7385~7457), last_rpt:(7165~7220), min dur:500ms, cur:7473, energy:0(th:0)
+11-17 00:02:42.679 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]wkpsel: time_offset_ms:-270
+11-17 00:02:42.679 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]wkpsel: wkpsel(wkpsel_xatx_level1_in_flag_1_) event:2, (ch+1):1, (-1150~-430), (7385~7487), score:16.949726, wkp_num:1, energy:0, wkpsel->frame_index:7473
+11-17 00:02:42.945 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]inference: inference process, is_end:1.
+11-17 00:02:42.945 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]decoder: decoder:0xee19b280, data end 222, reset
+11-17 00:02:42.990 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]wkpsel: [wkpsel]:channel_num = 3 in_flags[12].is_valid = 0 wkpsel->frame_index = 7501 wkpsel->p_wkp_select->last_wkp_index = 0
+11-17 00:02:42.990 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]wkpsel: [wkpsel]:channel_num = 3 in_flags[13].is_valid = 0 wkpsel->frame_index = 7501 wkpsel->p_wkp_select->last_wkp_index = 0
+11-17 00:02:42.990 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]wkpsel: [wkpsel]:channel_num = 3 in_flags[14].is_valid = 1 wkpsel->frame_index = 7501 wkpsel->p_wkp_select->last_wkp_index = 0
+11-17 00:02:42.990 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]wkpsel: wkp event: 4, channel_num 3, in_flags 0 0 1, wkpsel->frame_index 7501, last_wkp_index 0
+11-17 00:02:43.049 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]inference: inference process, is_end:1.
+11-17 00:02:43.049 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]decoder: decoder:0xee19af80, data end 222, reset
+11-17 00:02:43.126 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]wkpsel: [wkpsel]:channel_num = 3 in_flags[12].is_valid = 1 wkpsel->frame_index = 7514 wkpsel->p_wkp_select->last_wkp_index = 0
+11-17 00:02:43.126 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]wkpsel: wkp event: 4, channel_num 3, in_flags 1 0 0, wkpsel->frame_index 7514, last_wkp_index 0
+11-17 00:02:43.252 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]wkpsel: wkp event: 6, after suspect thers is no real wkp in 15 frames
+11-17 00:02:43.252 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]output flag 'suspect_wakeup' => output (offset -104 ms)
+11-17 00:02:43.253 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]wkppost: suspect wakeup[frame:7525], selected channel[frame:7467]: 0, wkp begin[frame:7467]: -1150(offset: 60), wkp end[frame:7467]: -430(offset: 60)
+11-17 00:02:43.259 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]select: [select_level1_wkp_data_in_stream_1_]change select index from 0 to 0
+11-17 00:02:43.267 E/[wakeupservice]( 1536): Thread-6 | [DUBHE][E]process_audio_flow_event line:905 output_flags[1].name:suspect_wakeup,value:0
+11-17 00:02:43.267 E/[wakeupservice]( 1536): Thread-6 | [DUBHE][E]process_audio_flow_data line:1112 stream_data.name:WAKEUP_SUSPECT, stream_data.is_end:1
+11-17 00:02:43.267 E/[wakeupservice]( 1536): Thread-6 | [DUBHE][E]process_audio_flow_data line:1128 stream_data.name:stream_out_suspect_wkp_3ch, stream_data.is_end:1
+11-17 00:02:43.267 E/[wakeupservice]( 1536): Thread-6 | [DUBHE][E]process_audio_flow_data line:1147 stream_data.name:stream_out_suspect_original_input, stream_data.is_end:1
+11-17 00:02:43.268 E/[wakeupservice]( 1536): Thread-5 | [DUBHE][E]clear_wakeup_data line:382 start call
+11-17 00:02:43.268 E/[wakeupservice]( 1536): Thread-5 | [DUBHE][E]clear_wakeup_data line:394 end call
+11-17 00:02:43.269 E/[wakeupservice]( 1536): Thread-5 | [DUBHE][E]send suspect_wakeup event with flexkws version common_v1.1.6.1_flexkws_Release_git_2025-12-05_17:36:44_+0800_7c6aec4, sdk version:hozeh_v1.0.8_3_aarch32_20251208
+11-17 00:02:43.269 I/Wakeup_AbstractService( 1536): Thread-5 | do not report suspect wakeup event
+11-17 00:02:43.269 I/[wakeupservice]( 1536): Thread-5 | [DUBHE_INSIGHT][I]wkevent_cb callback stat: rounds:1 max:0 total:0 avg:0.00 data_len:0
+11-17 00:02:43.269 E/[wakeupservice]( 1536): Thread-5 | [DUBHE][E]send_wakeup_event line:523 send wakeup event time consuming:0
+11-17 00:02:43.269 E/[wakeupservice]( 1536): Thread-5 | [DUBHE][E]send_wakeup_data line:548 wakeup_buffer_size:0 is invalid
+11-17 00:02:43.269 E/[wakeupservice]( 1536): Thread-5 | [DUBHE][E]send_wakeup_data line:548 wakeup_buffer_size:0 is invalid
+11-17 00:02:43.270 E/[wakeupservice]( 1536): Thread-5 | [DUBHE][E]send_wakeup_data line:553 send wakeup data,data_size:737280, data_type:13
+11-17 00:02:43.274 I/[wakeupservice]( 1536): Thread-5 | [DUBHE_INSIGHT][I]wkdata_cb callback stat: rounds:1 max:4 total:4 avg:4.00 data_len:737280
+11-17 00:02:43.274 E/[wakeupservice]( 1536): Thread-5 | [DUBHE][E]send_wakeup_data line:590 end call wakeup_data_callback, time consuming:4
+11-17 00:02:44.270 D/AudioMeta( 1536): AudioMeta()
+11-17 00:02:44.270 I/FrameworkVoiceControl( 1536): pool-3-thread-1 | start process wakeupData:  size:737280 realtime:false Info:rate:48000 ch:4 bit:16 codec:flac info:null wakeup_word:小爱同学 aivs_zone:0 wakeup_time:1794844963269 wakeup_vendor:XiaoMi wakeup_type:WAKEUP_SUSP request_id:48f9f38a40f444b095b58dc78f9dc071
+11-17 00:02:44.273 W/FrameworkVoiceControl( 1536): pool-3-thread-1 | end process size 737280 info:rate:48000 ch:4 bit:16 codec:flac info:null wakeup_word:小爱同学 aivs_zone:0 wakeup_time:1794844963269 wakeup_vendor:XiaoMi wakeup_type:WAKEUP_SUSP request_id:48f9f38a40f444b095b58dc78f9dc071
+11-17 00:02:47.835 E/[wakeupservice]( 1536): AudioRecord | [DUBHE][E]onAudioReady line:99 upload recorder data, data size:7680, time consuming:0 
+11-17 00:02:58.559 I/[ mdspeech ]( 1536): MdSpeech task state: STARTED wait: 36 queue: 0
+11-17 00:03:27.828 E/[wakeupservice]( 1536): AudioRecord | [DUBHE][E]onAudioReady line:99 upload recorder data, data size:7680, time consuming:0 
+11-17 00:03:37.040 I/[wakeupservice]( 1536): AudioRecord | [DUBHE_INSIGHT][I]recorder process 60000 ms data cost 60000 real ms, with RTF:1.000000
+11-17 00:03:37.043 I/[wakeupservice]( 1536): Thread-4 | [DUBHE_INSIGHT][I]buffer process 60000 ms data cost 5475 real ms, with RTF:0.091250
+11-17 00:03:37.045 I/[wakeupservice]( 1536): Thread-6 | [DUBHE_INSIGHT][I]flexkws process 60000 ms data cost 20212 real ms, with RTF:0.336867
+11-17 00:03:38.047 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]decoder: [XIAOAITONGXUE][decoder_xatx_2_in_stream_1_], decoder pre_wkp event, index:12997.
+11-17 00:03:38.087 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]output flag 'pre_wkp' => output (offset -142 ms)
+11-17 00:03:38.090 E/[wakeupservice]( 1536): Thread-6 | [DUBHE][E]process_audio_flow_event line:905 output_flags[6].name:pre_wkp,value:1
+11-17 00:03:38.091 E/[wakeupservice]( 1536): Thread-5 | [DUBHE][E]clear_wakeup_data line:382 start call
+11-17 00:03:38.091 E/[wakeupservice]( 1536): Thread-5 | [DUBHE][E]clear_wakeup_data line:394 end call
+11-17 00:03:38.091 E/[wakeupservice]( 1536): Thread-5 | [DUBHE][E]send pre_wakeup event with flexkws version common_v1.1.6.1_flexkws_Release_git_2025-12-05_17:36:44_+0800_7c6aec4, sdk version:hozeh_v1.0.8_3_aarch32_20251208
+11-17 00:03:38.091 I/WakeupTracker( 1536): Thread-5 | notifyPreWakeupEvent, rid: 48f9f38a40f444b095b58dc78f9dc071
+11-17 00:03:38.091 W/ContextImpl( 1536): Calling a method in the system process without a qualified user: android.app.ContextImpl.sendBroadcast:1238 android.content.ContextWrapper.sendBroadcast:509 J.c.a:35 J.b.j:48 K.e.j:0 
+11-17 00:03:38.092 I/FrameworkVoiceControl( 1536): Thread-5 | send pre-wakeup to aivse
+11-17 00:03:38.092 I/AiFramework_AIVSE_WakeupConnManager( 1536): prepareWakeup B.a@6543439
+11-17 00:03:38.092 I/[wakeupservice]( 1536): Thread-5 | prepareWakeup B.a@6543439
+11-17 00:03:38.092 I/[wakeupservice]( 1536): Thread-5 | [DUBHE_INSIGHT][I]wkevent_cb callback stat: rounds:1 max:2 total:2 avg:2.00 data_len:0
+11-17 00:03:38.092 E/[wakeupservice]( 1536): Thread-5 | [DUBHE][E]send_wakeup_event line:523 send wakeup event time consuming:1
+11-17 00:03:38.116 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]decoder: [XIAOAITONGXUE][decoder_xatx_2_in_stream_1_], decoder event:(-54~0), index:13003(last:7426), score:4.595635, confidence:0.000000
+11-17 00:03:38.173 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]wkpsel: bypass, window_target:13044,cur:13018,(wkp_ch+1):101, bitmask:0x1
+11-17 00:03:38.174 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]wkpsel: [wkpsel] report wkp:(12964~13018), last_rpt:(7385~7457), min dur:500ms, cur:13018, energy:666666(th:0)
+11-17 00:03:38.174 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]wkpsel: wkpsel(wkpsel_xatx_level1_in_flag_1_) event:1, (ch+1):101, (0~0), (12964~13048), score:0.000000, wkp_num:1, energy:666666, wkpsel->frame_index:13018
+11-17 00:03:38.176 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]decoder: [XIAOAITONGXUE][decoder_xatx_0_in_stream_1_], decoder pre_wkp event, index:12995.
+11-17 00:03:38.180 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]decoder: [XIAOAITONGXUE][decoder_xatx_2_in_stream_1_], decoder ue_end event, index:13006.
+11-17 00:03:38.227 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]decoder: [XIAOAITONGXUE][decoder_xatx_0_in_stream_1_], decoder event:(-59~0), index:13006(last:7430), score:18.584898, confidence:0.000000
+11-17 00:03:38.396 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]wkpsel: bypass, select max_score_ch:2. cur:13044, bitmask:0x1.
+11-17 00:03:38.397 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]wkpsel: [statics] first_bypass[ch:100]:13018, [ch:0]first_sep:13031, offset:13
+11-17 00:03:38.397 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]wkpsel: [wkpsel] report wkp:(12972~13031), last_rpt:(7385~7457), min dur:500ms, cur:13047, energy:0(th:0)
+11-17 00:03:38.398 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]wkpsel: time_offset_ms:-250
+11-17 00:03:38.398 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]wkpsel: wkpsel(wkpsel_xatx_level1_in_flag_1_) event:2, (ch+1):1, (-1000~-410), (12972~13061), score:18.584898, wkp_num:1, energy:0, wkpsel->frame_index:13047
+11-17 00:03:38.400 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]decoder: [XIAOAITONGXUE][decoder_xatx_0_in_stream_1_], decoder ue_end event, index:13025.
+11-17 00:03:38.686 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]inference: inference process, is_end:1.
+11-17 00:03:38.686 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]decoder: decoder:0xee19b280, data end 222, reset
+11-17 00:03:38.723 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]wkpsel: [wkpsel]:channel_num = 3 in_flags[12].is_valid = 0 wkpsel->frame_index = 13076 wkpsel->p_wkp_select->last_wkp_index = 0
+11-17 00:03:38.723 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]wkpsel: [wkpsel]:channel_num = 3 in_flags[13].is_valid = 0 wkpsel->frame_index = 13076 wkpsel->p_wkp_select->last_wkp_index = 0
+11-17 00:03:38.723 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]wkpsel: [wkpsel]:channel_num = 3 in_flags[14].is_valid = 1 wkpsel->frame_index = 13076 wkpsel->p_wkp_select->last_wkp_index = 0
+11-17 00:03:38.723 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]wkpsel: wkp event: 4, channel_num 3, in_flags 0 0 1, wkpsel->frame_index 13076, last_wkp_index 0
+11-17 00:03:38.812 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]inference: inference process, is_end:1.
+11-17 00:03:38.812 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]decoder: decoder:0xee19af80, data end 222, reset
+11-17 00:03:38.873 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]wkpsel: [wkpsel]:channel_num = 3 in_flags[12].is_valid = 1 wkpsel->frame_index = 13089 wkpsel->p_wkp_select->last_wkp_index = 0
+11-17 00:03:38.873 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]wkpsel: wkp event: 4, channel_num 3, in_flags 1 0 0, wkpsel->frame_index 13089, last_wkp_index 0
+11-17 00:03:38.995 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]wkpsel: wkp event: 6, after suspect thers is no real wkp in 15 frames
+11-17 00:03:38.995 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]output flag 'suspect_wakeup' => output (offset -98 ms)
+11-17 00:03:38.996 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]wkppost: suspect wakeup[frame:13099], selected channel[frame:13042]: 0, wkp begin[frame:13042]: -1000(offset: 50), wkp end[frame:13042]: -410(offset: 50)
+11-17 00:03:39.005 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]select: [select_level1_wkp_data_in_stream_1_]change select index from 0 to 0
+11-17 00:03:39.014 E/[wakeupservice]( 1536): Thread-6 | [DUBHE][E]process_audio_flow_event line:905 output_flags[1].name:suspect_wakeup,value:0
+11-17 00:03:39.015 E/[wakeupservice]( 1536): Thread-6 | [DUBHE][E]process_audio_flow_data line:1112 stream_data.name:WAKEUP_SUSPECT, stream_data.is_end:1
+11-17 00:03:39.015 E/[wakeupservice]( 1536): Thread-5 | [DUBHE][E]clear_wakeup_data line:382 start call
+11-17 00:03:39.015 E/[wakeupservice]( 1536): Thread-5 | [DUBHE][E]clear_wakeup_data line:394 end call
+11-17 00:03:39.015 E/[wakeupservice]( 1536): Thread-5 | [DUBHE][E]send suspect_wakeup event with flexkws version common_v1.1.6.1_flexkws_Release_git_2025-12-05_17:36:44_+0800_7c6aec4, sdk version:hozeh_v1.0.8_3_aarch32_20251208
+11-17 00:03:39.015 I/Wakeup_AbstractService( 1536): Thread-5 | do not report suspect wakeup event
+11-17 00:03:39.015 I/[wakeupservice]( 1536): Thread-5 | [DUBHE_INSIGHT][I]wkevent_cb callback stat: rounds:1 max:1 total:1 avg:1.00 data_len:0
+11-17 00:03:39.015 E/[wakeupservice]( 1536): Thread-5 | [DUBHE][E]send_wakeup_event line:523 send wakeup event time consuming:0
+11-17 00:03:39.015 E/[wakeupservice]( 1536): Thread-6 | [DUBHE][E]process_audio_flow_data line:1128 stream_data.name:stream_out_suspect_wkp_3ch, stream_data.is_end:1
+11-17 00:03:39.015 E/[wakeupservice]( 1536): Thread-6 | [DUBHE][E]process_audio_flow_data line:1147 stream_data.name:stream_out_suspect_original_input, stream_data.is_end:1
+11-17 00:03:39.015 E/[wakeupservice]( 1536): Thread-5 | [DUBHE][E]send_wakeup_data line:548 wakeup_buffer_size:0 is invalid
+11-17 00:03:39.016 E/[wakeupservice]( 1536): Thread-5 | [DUBHE][E]send_wakeup_data line:553 send wakeup data,data_size:172032, data_type:11
+11-17 00:03:39.016 I/[wakeupservice]( 1536): Thread-5 | [DUBHE_INSIGHT][I]wkdata_cb callback stat: rounds:1 max:1 total:1 avg:1.00 data_len:172032
+11-17 00:03:39.016 E/[wakeupservice]( 1536): Thread-5 | [DUBHE][E]send_wakeup_data line:590 end call wakeup_data_callback, time consuming:0
+11-17 00:03:39.018 E/[wakeupservice]( 1536): Thread-5 | [DUBHE][E]send_wakeup_data line:553 send wakeup data,data_size:687360, data_type:13
+11-17 00:03:39.019 I/[wakeupservice]( 1536): Thread-5 | [DUBHE_INSIGHT][I]wkdata_cb callback stat: rounds:1 max:1 total:1 avg:1.00 data_len:687360
+11-17 00:03:39.019 E/[wakeupservice]( 1536): Thread-5 | [DUBHE][E]send_wakeup_data line:590 end call wakeup_data_callback, time consuming:1
+11-17 00:03:39.559 I/[ mdspeech ]( 1536): MdSpeech task state: STARTED wait: 49 queue: 0
+11-17 00:03:40.015 D/AudioMeta( 1536): AudioMeta()
+11-17 00:03:40.016 I/FrameworkVoiceControl( 1536): pool-3-thread-1 | start process wakeupData:  size:172032 realtime:false Info:rate:16000 ch:3 bit:16 codec:flac info:null wakeup_word:小爱同学 aivs_zone:0 wakeup_time:1794845019015 wakeup_vendor:XiaoMi wakeup_type:WAKEUP_SUSP request_id:5f98323f0d4d4715acd4a225babc8db4
+11-17 00:03:40.016 W/FrameworkVoiceControl( 1536): pool-3-thread-1 | end process size 172032 info:rate:16000 ch:3 bit:16 codec:flac info:null wakeup_word:小爱同学 aivs_zone:0 wakeup_time:1794845019015 wakeup_vendor:XiaoMi wakeup_type:WAKEUP_SUSP request_id:5f98323f0d4d4715acd4a225babc8db4
+11-17 00:03:40.016 D/AudioMeta( 1536): AudioMeta()
+11-17 00:03:40.016 I/FrameworkVoiceControl( 1536): pool-3-thread-1 | start process wakeupData:  size:687360 realtime:false Info:rate:48000 ch:4 bit:16 codec:flac info:null wakeup_word:小爱同学 aivs_zone:0 wakeup_time:1794845019015 wakeup_vendor:XiaoMi wakeup_type:WAKEUP_SUSP request_id:5f98323f0d4d4715acd4a225babc8db4
+11-17 00:03:40.018 W/FrameworkVoiceControl( 1536): pool-3-thread-1 | end process size 687360 info:rate:48000 ch:4 bit:16 codec:flac info:null wakeup_word:小爱同学 aivs_zone:0 wakeup_time:1794845019015 wakeup_vendor:XiaoMi wakeup_type:WAKEUP_SUSP request_id:5f98323f0d4d4715acd4a225babc8db4
+11-17 00:04:07.840 E/[wakeupservice]( 1536): AudioRecord | [DUBHE][E]onAudioReady line:99 upload recorder data, data size:7680, time consuming:0 
+11-17 00:04:32.949 I/Wakeup_AbstractService( 1536): pool-4-thread-1 | [monitor] current status: AnswerToneStatus=true GameModeStatus=false MultiDialogStatus=false MuteStatus=false InstanceID=5f1c5e76-e275-4e52-9661-d1fc66bcbf3c
+11-17 00:04:33.559 I/[ mdspeech ]( 1536): MdSpeech task state: STARTED wait: 64 queue: 0
+11-17 00:04:37.030 I/[wakeupservice]( 1536): AudioRecord | [DUBHE_INSIGHT][I]recorder process 60000 ms data cost 59990 real ms, with RTF:0.999833
+11-17 00:04:37.042 I/[wakeupservice]( 1536): Thread-4 | [DUBHE_INSIGHT][I]buffer process 60000 ms data cost 3973 real ms, with RTF:0.066217
+11-17 00:04:37.045 I/[wakeupservice]( 1536): Thread-6 | [DUBHE_INSIGHT][I]flexkws process 60000 ms data cost 15687 real ms, with RTF:0.261450
+11-17 00:04:37.046 I/[wakeupservice]( 1536): Thread-3 | [DUBHE_INSIGHT][I]periodic task index:2 with diff_time:180000 expect_time:180000 running_time:189310
+11-17 00:04:37.046 I/[wakeupservice]( 1536): Thread-3 | [DUBHE_INSIGHT][I]insight periodic:recorder proc:72645120 lproc:3525120 rmax:2 smax:52 pmax:52 rtf:1.00 bu:0.00 pr:9000 pavg:21.01ms status:2 stage:6
+11-17 00:04:37.046 E/[wakeupservice]( 1536): Thread-3 | [DUBHE][E][insight callback][get info] recorder 0xc14f9df0 1 [1] 0 0.999833
+11-17 00:04:37.047 E/[wakeupservice]( 1536): Thread-3 | [DUBHE][E][insight callback][get info] recorder 0xc14f9df0 1 [2] 72645120 0.000000
+11-17 00:04:37.047 E/[wakeupservice]( 1536): Thread-3 | [DUBHE][E][insight callback][get info] recorder 0xc14f9df0 1 [3] 0 0.000000
+11-17 00:04:37.047 I/[wakeupservice]( 1536): Thread-3 | [DUBHE_INSIGHT][I]start get custom event recorder_status 1:2
+11-17 00:04:37.047 I/[wakeupservice]( 1536): Thread-3 | [DUBHE_INSIGHT][I]end get custom event recorder_status 1:2
+11-17 00:04:37.047 E/[wakeupservice]( 1536): Thread-3 | [DUBHE][E][insight callback][get custom event] recorder 0xc14f9df0 1 [recorder_status] 0 0.000000
+11-17 00:04:37.047 I/[wakeupservice]( 1536): Thread-3 | [DUBHE_INSIGHT][I]start get custom event stream_state 2:2
+11-17 00:04:37.047 I/[wakeupservice]( 1536): Thread-3 | [DUBHE_INSIGHT][I]end get custom event stream_state 2:2
+11-17 00:04:37.047 E/[wakeupservice]( 1536): Thread-3 | [DUBHE][E][insight callback][get custom event] recorder 0xc14f9df0 1 [stream_state] 4 0.000000
+11-17 00:04:37.047 I/[wakeupservice]( 1536): Thread-3 | [DUBHE_INSIGHT][I]insight periodic:buffer proc:72652800 lproc:3532800 rmax:76 smax:51 pmax:76 rtf:0.07 bu:0.05 pr:22500 pavg:0.69ms status:2 stage:1
+11-17 00:04:37.047 E/[wakeupservice]( 1536): Thread-3 | [DUBHE][E][insight callback][get info] buffer 0xc14f9df0 2 [1] 0 0.066217
+11-17 00:04:37.047 E/[wakeupservice]( 1536): Thread-3 | [DUBHE][E][insight callback][get info] buffer 0xc14f9df0 2 [2] 72652800 0.000000
+11-17 00:04:37.047 E/[wakeupservice]( 1536): Thread-3 | [DUBHE][E][insight callback][get info] buffer 0xc14f9df0 2 [3] 0 0.047500
+11-17 00:04:37.047 I/Wakeup_AbstractService( 1536): Thread-3 | wakeup status notify, status: 7
+11-17 00:04:37.048 I/Wakeup_AbstractService( 1536): Thread-3 | status value: 0.0475
+11-17 00:04:37.048 E/[wakeupservice]( 1536): Thread-3 | [DUBHE][E]report_status line:151 report_status, status type:7, time consuming:1
+11-17 00:04:37.048 I/[wakeupservice]( 1536): Thread-3 | [DUBHE_INSIGHT][I]insight periodic:flexkws proc:72652800 lproc:3532800 rmax:76 smax:47 pmax:76 rtf:0.26 bu:0.00 pr:22500 pavg:2.55ms status:2 stage:1
+11-17 00:04:37.048 E/[wakeupservice]( 1536): Thread-3 | [DUBHE][E][insight callback][get info] flexkws 0xc14f9df0 3 [1] 0 0.261450
+11-17 00:04:37.048 I/Wakeup_AbstractService( 1536): Thread-3 | wakeup status notify, status: 8
+11-17 00:04:37.048 I/Wakeup_AbstractService( 1536): Thread-3 | status value: 0.26145
+11-17 00:04:37.048 E/[wakeupservice]( 1536): Thread-3 | [DUBHE][E]report_status line:151 report_status, status type:8, time consuming:0
+11-17 00:04:37.048 E/[wakeupservice]( 1536): Thread-3 | [DUBHE][E][insight callback][get info] flexkws 0xc14f9df0 3 [2] 72652800 0.000000
+11-17 00:04:37.048 E/[wakeupservice]( 1536): Thread-3 | [DUBHE][E][insight callback][get info] flexkws 0xc14f9df0 3 [3] 0 0.000000
+11-17 00:04:37.048 I/[wakeupservice]( 1536): Thread-3 | [DUBHE_INSIGHT][I]mallinfo:arena:0 ordblks:0 smblks:0 hblks:0 hblkhd:20774912
+11-17 00:04:37.048 I/[wakeupservice]( 1536): Thread-3 | [DUBHE_INSIGHT][I]mallinfo:usmblks:20774912 fsmblks:0 uordblks:19997712 fordblks:777200 keepcost:0
+11-17 00:04:37.048 E/[wakeupservice]( 1536): Thread-3 | [DUBHE][E][insight callback][get info] global 0xc14f9df0 0 [4] 19997712 0.000000
+11-17 00:04:37.048 E/[wakeupservice]( 1536): Thread-3 | [DUBHE][E][insight callback][get info] global 0xc14f9df0 0 [5] 777200 0.000000
+11-17 00:04:37.048 I/[wakeupservice]( 1536): Thread-3 | [DUBHE_INSIGHT][I]insight: wakeup_count 0, suspect_count 3 
+11-17 00:04:37.048 I/[wakeupservice]( 1536): Thread-3 | [DUBHE_INSIGHT][I]insight: DUBHE_INSIGHT_MIC_NO_MUTE! 
+11-17 00:04:37.049 I/[wakeupservice]( 1536): Thread-3 | [DUBHE_INSIGHT][I]meminfo: MemTotal:        3860200 kB MemFree:           69720 kB MemAvailable:    2537020 kB 
+11-17 00:04:37.049 I/[wakeupservice]( 1536): Thread-3 | [DUBHE_INSIGHT][I]pagesize:4096 process_meminfo: 318928 31150 17568 3 0 152328 0 
+11-17 00:04:37.051 I/[wakeupservice]( 1536): Thread-3 | [DUBHE_INSIGHT][I]cpu0 freq: max_freq:1390000  thermal:60000 
+11-17 00:04:47.833 E/[wakeupservice]( 1536): AudioRecord | [DUBHE][E]onAudioReady line:99 upload recorder data, data size:7680, time consuming:0 
+11-17 00:05:27.842 E/[wakeupservice]( 1536): AudioRecord | [DUBHE][E]onAudioReady line:99 upload recorder data, data size:7680, time consuming:1 
+11-17 00:05:37.042 I/[wakeupservice]( 1536): AudioRecord | [DUBHE_INSIGHT][I]recorder process 60000 ms data cost 60012 real ms, with RTF:1.000200
+11-17 00:05:37.045 I/[wakeupservice]( 1536): Thread-4 | [DUBHE_INSIGHT][I]buffer process 60000 ms data cost 5873 real ms, with RTF:0.097883
+11-17 00:05:37.046 I/[wakeupservice]( 1536): Thread-6 | [DUBHE_INSIGHT][I]flexkws process 60000 ms data cost 17638 real ms, with RTF:0.293967
+11-17 00:05:42.560 I/[ mdspeech ]( 1536): MdSpeech task state: STARTED wait: 81 queue: 0
+11-17 00:06:07.828 E/[wakeupservice]( 1536): AudioRecord | [DUBHE][E]onAudioReady line:99 upload recorder data, data size:7680, time consuming:0 
+11-17 00:06:27.846 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I][audioflow input_time at 0-05-00.000 clock_time at 0-04-59.900, proc_time 0.729 ms af_time 0.295 ms node_time 0.434 ms, total_time 88561.206 ms total_af_time 21681.052 ms total_node_time 66880.154 ms]
+11-17 00:06:37.036 I/[wakeupservice]( 1536): AudioRecord | [DUBHE_INSIGHT][I]recorder process 60000 ms data cost 59995 real ms, with RTF:0.999917
+11-17 00:06:37.037 I/[wakeupservice]( 1536): Thread-4 | [DUBHE_INSIGHT][I]buffer process 60000 ms data cost 5403 real ms, with RTF:0.090050
+11-17 00:06:37.049 I/[wakeupservice]( 1536): Thread-6 | [DUBHE_INSIGHT][I]flexkws process 60000 ms data cost 16990 real ms, with RTF:0.283167
+11-17 00:06:47.838 E/[wakeupservice]( 1536): AudioRecord | [DUBHE][E]onAudioReady line:99 upload recorder data, data size:7680, time consuming:0 
+11-17 00:07:08.560 I/[ mdspeech ]( 1536): MdSpeech task state: STARTED wait: 100 queue: 0
+11-17 00:07:27.832 E/[wakeupservice]( 1536): AudioRecord | [DUBHE][E]onAudioReady line:99 upload recorder data, data size:7680, time consuming:0 
+11-17 00:07:32.950 I/Wakeup_AbstractService( 1536): pool-4-thread-1 | [monitor] current status: AnswerToneStatus=true GameModeStatus=false MultiDialogStatus=false MuteStatus=false InstanceID=5f1c5e76-e275-4e52-9661-d1fc66bcbf3c
+11-17 00:07:37.031 I/[wakeupservice]( 1536): AudioRecord | [DUBHE_INSIGHT][I]recorder process 60000 ms data cost 59994 real ms, with RTF:0.999900
+11-17 00:07:37.034 I/[wakeupservice]( 1536): Thread-4 | [DUBHE_INSIGHT][I]buffer process 60000 ms data cost 5535 real ms, with RTF:0.092250
+11-17 00:07:37.034 I/[wakeupservice]( 1536): Thread-6 | [DUBHE_INSIGHT][I]flexkws process 60000 ms data cost 16289 real ms, with RTF:0.271483
+11-17 00:07:37.046 I/[wakeupservice]( 1536): Thread-3 | [DUBHE_INSIGHT][I]periodic task index:3 with diff_time:180000 expect_time:180000 running_time:369310
+11-17 00:07:37.046 I/[wakeupservice]( 1536): Thread-3 | [DUBHE_INSIGHT][I]insight periodic:recorder proc:141765120 lproc:72645120 rmax:1 smax:53 pmax:53 rtf:1.00 bu:0.00 pr:9000 pavg:41.01ms status:2 stage:6
+11-17 00:07:37.046 E/[wakeupservice]( 1536): Thread-3 | [DUBHE][E][insight callback][get info] recorder 0xc14f9df0 1 [1] 0 0.999900
+11-17 00:07:37.046 E/[wakeupservice]( 1536): Thread-3 | [DUBHE][E][insight callback][get info] recorder 0xc14f9df0 1 [2] 141765120 0.000000
+11-17 00:07:37.047 E/[wakeupservice]( 1536): Thread-3 | [DUBHE][E][insight callback][get info] recorder 0xc14f9df0 1 [3] 0 0.000000
+11-17 00:07:37.047 I/[wakeupservice]( 1536): Thread-3 | [DUBHE_INSIGHT][I]start get custom event recorder_status 1:2
+11-17 00:07:37.047 I/[wakeupservice]( 1536): Thread-3 | [DUBHE_INSIGHT][I]end get custom event recorder_status 1:2
+11-17 00:07:37.047 E/[wakeupservice]( 1536): Thread-3 | [DUBHE][E][insight callback][get custom event] recorder 0xc14f9df0 1 [recorder_status] 0 0.000000
+11-17 00:07:37.047 I/[wakeupservice]( 1536): Thread-3 | [DUBHE_INSIGHT][I]start get custom event stream_state 2:2
+11-17 00:07:37.047 I/[wakeupservice]( 1536): Thread-3 | [DUBHE_INSIGHT][I]end get custom event stream_state 2:2
+11-17 00:07:37.047 E/[wakeupservice]( 1536): Thread-3 | [DUBHE][E][insight callback][get custom event] recorder 0xc14f9df0 1 [stream_state] 4 0.000000
+11-17 00:07:37.047 I/[wakeupservice]( 1536): Thread-3 | [DUBHE_INSIGHT][I]insight periodic:buffer proc:141772800 lproc:72652800 rmax:50 smax:52 pmax:50 rtf:0.09 bu:0.04 pr:22500 pavg:1.43ms status:2 stage:1
+11-17 00:07:37.047 E/[wakeupservice]( 1536): Thread-3 | [DUBHE][E][insight callback][get info] buffer 0xc14f9df0 2 [1] 0 0.092250
+11-17 00:07:37.048 E/[wakeupservice]( 1536): Thread-3 | [DUBHE][E][insight callback][get info] buffer 0xc14f9df0 2 [2] 141772800 0.000000
+11-17 00:07:37.048 E/[wakeupservice]( 1536): Thread-3 | [DUBHE][E][insight callback][get info] buffer 0xc14f9df0 2 [3] 0 0.035000
+11-17 00:07:37.048 I/Wakeup_AbstractService( 1536): Thread-3 | wakeup status notify, status: 7
+11-17 00:07:37.048 I/Wakeup_AbstractService( 1536): Thread-3 | status value: 0.035
+11-17 00:07:37.048 E/[wakeupservice]( 1536): Thread-3 | [DUBHE][E]report_status line:151 report_status, status type:7, time consuming:0
+11-17 00:07:37.048 I/[wakeupservice]( 1536): Thread-3 | [DUBHE_INSIGHT][I]insight periodic:flexkws proc:141772800 lproc:72652800 rmax:48 smax:48 pmax:48 rtf:0.27 bu:0.00 pr:22500 pavg:4.82ms status:2 stage:1
+11-17 00:07:37.048 E/[wakeupservice]( 1536): Thread-3 | [DUBHE][E][insight callback][get info] flexkws 0xc14f9df0 3 [1] 0 0.271483
+11-17 00:07:37.048 I/Wakeup_AbstractService( 1536): Thread-3 | wakeup status notify, status: 8
+11-17 00:07:37.048 I/Wakeup_AbstractService( 1536): Thread-3 | status value: 0.27148333333333335
+11-17 00:07:37.049 E/[wakeupservice]( 1536): Thread-3 | [DUBHE][E]report_status line:151 report_status, status type:8, time consuming:1
+11-17 00:07:37.049 E/[wakeupservice]( 1536): Thread-3 | [DUBHE][E][insight callback][get info] flexkws 0xc14f9df0 3 [2] 141772800 0.000000
+11-17 00:07:37.049 E/[wakeupservice]( 1536): Thread-3 | [DUBHE][E][insight callback][get info] flexkws 0xc14f9df0 3 [3] 0 0.000000
+11-17 00:07:37.049 I/[wakeupservice]( 1536): Thread-3 | [DUBHE_INSIGHT][I]mallinfo:arena:0 ordblks:0 smblks:0 hblks:0 hblkhd:20770816
+11-17 00:07:37.049 I/[wakeupservice]( 1536): Thread-3 | [DUBHE_INSIGHT][I]mallinfo:usmblks:20770816 fsmblks:0 uordblks:20016064 fordblks:754752 keepcost:0
+11-17 00:07:37.049 E/[wakeupservice]( 1536): Thread-3 | [DUBHE][E][insight callback][get info] global 0xc14f9df0 0 [4] 20016064 0.000000
+11-17 00:07:37.049 E/[wakeupservice]( 1536): Thread-3 | [DUBHE][E][insight callback][get info] global 0xc14f9df0 0 [5] 754752 0.000000
+11-17 00:07:37.049 I/[wakeupservice]( 1536): Thread-3 | [DUBHE_INSIGHT][I]insight: wakeup_count 0, suspect_count 3 
+11-17 00:07:37.049 I/[wakeupservice]( 1536): Thread-3 | [DUBHE_INSIGHT][I]insight: DUBHE_INSIGHT_MIC_NO_MUTE! 
+11-17 00:07:37.049 I/[wakeupservice]( 1536): Thread-3 | [DUBHE_INSIGHT][I]meminfo: MemTotal:        3860200 kB MemFree:           52324 kB MemAvailable:    2460068 kB 
+11-17 00:07:37.050 I/[wakeupservice]( 1536): Thread-3 | [DUBHE_INSIGHT][I]pagesize:4096 process_meminfo: 318637 30843 17569 3 0 152041 0 
+11-17 00:07:37.052 I/[wakeupservice]( 1536): Thread-3 | [DUBHE_INSIGHT][I]cpu0 freq: max_freq:1390000  thermal:60000 
+11-17 00:08:07.848 E/[wakeupservice]( 1536): AudioRecord | [DUBHE][E]onAudioReady line:99 upload recorder data, data size:7680, time consuming:1 
+11-17 00:08:37.045 I/[wakeupservice]( 1536): AudioRecord | [DUBHE_INSIGHT][I]recorder process 60000 ms data cost 60015 real ms, with RTF:1.000250
+11-17 00:08:37.046 I/[wakeupservice]( 1536): Thread-4 | [DUBHE_INSIGHT][I]buffer process 60000 ms data cost 5579 real ms, with RTF:0.092983
+11-17 00:08:37.059 I/[wakeupservice]( 1536): Thread-6 | [DUBHE_INSIGHT][I]flexkws process 60000 ms data cost 17195 real ms, with RTF:0.286583
+11-17 00:08:47.845 E/[wakeupservice]( 1536): AudioRecord | [DUBHE][E]onAudioReady line:99 upload recorder data, data size:7680, time consuming:0 
+11-17 00:08:53.561 I/[ mdspeech ]( 1536): MdSpeech task state: STARTED wait: 121 queue: 0
+11-17 00:09:27.838 E/[wakeupservice]( 1536): AudioRecord | [DUBHE][E]onAudioReady line:99 upload recorder data, data size:7680, time consuming:0 
+11-17 00:09:37.041 I/[wakeupservice]( 1536): AudioRecord | [DUBHE_INSIGHT][I]recorder process 60000 ms data cost 59995 real ms, with RTF:0.999917
+11-17 00:09:37.044 I/[wakeupservice]( 1536): Thread-4 | [DUBHE_INSIGHT][I]buffer process 60000 ms data cost 5149 real ms, with RTF:0.085817
+11-17 00:09:37.045 I/[wakeupservice]( 1536): Thread-6 | [DUBHE_INSIGHT][I]flexkws process 60000 ms data cost 16129 real ms, with RTF:0.268817
+11-17 00:10:07.834 E/[wakeupservice]( 1536): AudioRecord | [DUBHE][E]onAudioReady line:99 upload recorder data, data size:7680, time consuming:0 
+11-17 00:10:32.950 I/Wakeup_AbstractService( 1536): pool-4-thread-1 | [monitor] current status: AnswerToneStatus=true GameModeStatus=false MultiDialogStatus=false MuteStatus=false InstanceID=5f1c5e76-e275-4e52-9661-d1fc66bcbf3c
+11-17 00:10:37.041 I/[wakeupservice]( 1536): AudioRecord | [DUBHE_INSIGHT][I]recorder process 60000 ms data cost 60000 real ms, with RTF:1.000000
+11-17 00:10:37.046 I/[wakeupservice]( 1536): Thread-3 | [DUBHE_INSIGHT][I]periodic task index:4 with diff_time:180000 expect_time:180000 running_time:549310
+11-17 00:10:37.046 I/[wakeupservice]( 1536): Thread-3 | [DUBHE_INSIGHT][I]insight periodic:recorder proc:210885120 lproc:141765120 rmax:1 smax:51 pmax:51 rtf:1.00 bu:0.00 pr:9000 pavg:61.01ms status:2 stage:6
+11-17 00:10:37.046 E/[wakeupservice]( 1536): Thread-3 | [DUBHE][E][insight callback][get info] recorder 0xc14f9df0 1 [1] 0 1.000000
+11-17 00:10:37.047 E/[wakeupservice]( 1536): Thread-3 | [DUBHE][E][insight callback][get info] recorder 0xc14f9df0 1 [2] 210885120 0.000000
+11-17 00:10:37.047 E/[wakeupservice]( 1536): Thread-3 | [DUBHE][E][insight callback][get info] recorder 0xc14f9df0 1 [3] 0 0.000000
+11-17 00:10:37.047 I/[wakeupservice]( 1536): Thread-3 | [DUBHE_INSIGHT][I]start get custom event recorder_status 1:2
+11-17 00:10:37.047 I/[wakeupservice]( 1536): Thread-3 | [DUBHE_INSIGHT][I]end get custom event recorder_status 1:2
+11-17 00:10:37.047 E/[wakeupservice]( 1536): Thread-3 | [DUBHE][E][insight callback][get custom event] recorder 0xc14f9df0 1 [recorder_status] 0 0.000000
+11-17 00:10:37.048 I/[wakeupservice]( 1536): Thread-3 | [DUBHE_INSIGHT][I]start get custom event stream_state 2:2
+11-17 00:10:37.048 I/[wakeupservice]( 1536): Thread-3 | [DUBHE_INSIGHT][I]end get custom event stream_state 2:2
+11-17 00:10:37.048 E/[wakeupservice]( 1536): Thread-3 | [DUBHE][E][insight callback][get custom event] recorder 0xc14f9df0 1 [stream_state] 4 0.000000
+11-17 00:10:37.048 I/[wakeupservice]( 1536): Thread-3 | [DUBHE_INSIGHT][I]insight periodic:buffer proc:210886656 lproc:141772800 rmax:27 smax:51 pmax:27 rtf:0.09 bu:0.03 pr:22498 pavg:2.15ms status:2 stage:5
+11-17 00:10:37.048 E/[wakeupservice]( 1536): Thread-3 | [DUBHE][E][insight callback][get info] buffer 0xc14f9df0 2 [1] 0 0.085817
+11-17 00:10:37.048 E/[wakeupservice]( 1536): Thread-3 | [DUBHE][E][insight callback][get info] buffer 0xc14f9df0 2 [2] 210886656 0.000000
+11-17 00:10:37.048 E/[wakeupservice]( 1536): Thread-3 | [DUBHE][E][insight callback][get info] buffer 0xc14f9df0 2 [3] 0 0.025000
+11-17 00:10:37.048 I/Wakeup_AbstractService( 1536): Thread-3 | wakeup status notify, status: 7
+11-17 00:10:37.048 I/Wakeup_AbstractService( 1536): Thread-3 | status value: 0.025
+11-17 00:10:37.048 E/[wakeupservice]( 1536): Thread-3 | [DUBHE][E]report_status line:151 report_status, status type:7, time consuming:0
+11-17 00:10:37.048 I/[wakeupservice]( 1536): Thread-3 | [DUBHE_INSIGHT][I]insight periodic:flexkws proc:210883584 lproc:141772800 rmax:27 smax:48 pmax:27 rtf:0.27 bu:0.00 pr:22497 pavg:7.01ms status:2 stage:3
+11-17 00:10:37.048 E/[wakeupservice]( 1536): Thread-3 | [DUBHE][E][insight callback][get info] flexkws 0xc14f9df0 3 [1] 0 0.268817
+11-17 00:10:37.048 I/Wakeup_AbstractService( 1536): Thread-3 | wakeup status notify, status: 8
+11-17 00:10:37.048 I/Wakeup_AbstractService( 1536): Thread-3 | status value: 0.26881666666666665
+11-17 00:10:37.048 E/[wakeupservice]( 1536): Thread-3 | [DUBHE][E]report_status line:151 report_status, status type:8, time consuming:0
+11-17 00:10:37.049 E/[wakeupservice]( 1536): Thread-3 | [DUBHE][E][insight callback][get info] flexkws 0xc14f9df0 3 [2] 210883584 0.000000
+11-17 00:10:37.049 E/[wakeupservice]( 1536): Thread-3 | [DUBHE][E][insight callback][get info] flexkws 0xc14f9df0 3 [3] 0 0.000000
+11-17 00:10:37.049 I/[wakeupservice]( 1536): Thread-3 | [DUBHE_INSIGHT][I]mallinfo:arena:0 ordblks:0 smblks:0 hblks:0 hblkhd:20770816
+11-17 00:10:37.049 I/[wakeupservice]( 1536): Thread-3 | [DUBHE_INSIGHT][I]mallinfo:usmblks:20770816 fsmblks:0 uordblks:20008840 fordblks:761976 keepcost:0
+11-17 00:10:37.049 E/[wakeupservice]( 1536): Thread-3 | [DUBHE][E][insight callback][get info] global 0xc14f9df0 0 [4] 20008840 0.000000
+11-17 00:10:37.049 E/[wakeupservice]( 1536): Thread-3 | [DUBHE][E][insight callback][get info] global 0xc14f9df0 0 [5] 761976 0.000000
+11-17 00:10:37.049 I/[wakeupservice]( 1536): Thread-3 | [DUBHE_INSIGHT][I]insight: wakeup_count 0, suspect_count 3 
+11-17 00:10:37.049 I/[wakeupservice]( 1536): Thread-3 | [DUBHE_INSIGHT][I]insight: DUBHE_INSIGHT_MIC_NO_MUTE! 
+11-17 00:10:37.049 I/[wakeupservice]( 1536): Thread-3 | [DUBHE_INSIGHT][I]meminfo: MemTotal:        3860200 kB MemFree:           28704 kB MemAvailable:    2406404 kB 
+11-17 00:10:37.050 I/[wakeupservice]( 1536): Thread-3 | [DUBHE_INSIGHT][I]pagesize:4096 process_meminfo: 318637 31044 17569 3 0 152041 0 
+11-17 00:10:37.052 I/[wakeupservice]( 1536): Thread-3 | [DUBHE_INSIGHT][I]cpu0 freq: max_freq:1390000  thermal:58000 
+11-17 00:10:46.336 I/WakeUpService( 1536): main | receive action: android.intent.action.PACKAGE_REPLACED, packageName: com.ts.launcher
+11-17 00:10:47.845 E/[wakeupservice]( 1536): AudioRecord | [DUBHE][E]onAudioReady line:99 upload recorder data, data size:7680, time consuming:0 
+11-17 00:10:59.561 I/[ mdspeech ]( 1536): MdSpeech task state: STARTED wait: 144 queue: 0
+11-17 00:11:15.180 I/Wakeup_AbstractService( 1536): VpmWorker | setting event type: 10001 status: true
+11-17 00:11:15.180 I/Wakeup_ServiceImpl( 1536): VpmWorker | notifyTtsPlayState: true
+11-17 00:11:15.180 I/Wakeup_Wrapper( 1536): VpmWorker | setExternalState, state: 6
+11-17 00:11:15.180 E/[wakeupservice]( 1536): VpmWorker | [DUBHE][E]dubhe_engine_set_external_state call, line:1156 state:6
+11-17 00:11:15.180 E/[wakeupservice]( 1536): VpmWorker | [DUBHE][E]dubhe_engine_set_tts_start line:1193 start call
+11-17 00:11:15.180 E/[wakeupservice]( 1536): VpmWorker | [DUBHE][E]process_flexkws_set_tts_start line:2227 start call
+11-17 00:11:15.182 E/[wakeupservice]( 1536): Thread-6 | [DUBHE][E]flexkws_worker line:1576 set tts_play_start_flag:1
+11-17 00:11:15.182 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]input_flags(tts_play_status),int(1),f32(0.000000)
+11-17 00:11:15.182 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]input => input flag 'tts_play_status'
+11-17 00:11:15.183 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]frkalman: TTS flag begin received!
+11-17 00:11:16.810 I/Wakeup_AbstractService( 1536): VpmWorker | setting event type: 10001 status: false
+11-17 00:11:16.810 I/Wakeup_ServiceImpl( 1536): VpmWorker | notifyTtsPlayState: false
+11-17 00:11:16.810 I/Wakeup_Wrapper( 1536): VpmWorker | setExternalState, state: 7
+11-17 00:11:16.812 E/[wakeupservice]( 1536): VpmWorker | [DUBHE][E]dubhe_engine_set_external_state call, line:1156 state:7
+11-17 00:11:16.812 E/[wakeupservice]( 1536): VpmWorker | [DUBHE][E]dubhe_engine_set_tts_end line:1206 start call
+11-17 00:11:16.812 E/[wakeupservice]( 1536): VpmWorker | [DUBHE][E]process_flexkws_set_tts_end line:2243 start call
+11-17 00:11:16.842 E/[wakeupservice]( 1536): Thread-6 | [DUBHE][E]flexkws_worker line:1576 set tts_play_start_flag:2
+11-17 00:11:16.842 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]input_flags(tts_play_status),int(2),f32(0.000000)
+11-17 00:11:16.842 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]input => input flag 'tts_play_status'
+11-17 00:11:16.867 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]frkalman: TTS flag end received, linear cnt 20, post cnt 20!
+11-17 00:11:19.050 I/Wakeup_AbstractService( 1536): VpmWorker | setting event type: 10001 status: true
+11-17 00:11:19.050 I/Wakeup_ServiceImpl( 1536): VpmWorker | notifyTtsPlayState: true
+11-17 00:11:19.050 I/Wakeup_Wrapper( 1536): VpmWorker | setExternalState, state: 6
+11-17 00:11:19.050 E/[wakeupservice]( 1536): VpmWorker | [DUBHE][E]dubhe_engine_set_external_state call, line:1156 state:6
+11-17 00:11:19.050 E/[wakeupservice]( 1536): VpmWorker | [DUBHE][E]dubhe_engine_set_tts_start line:1193 start call
+11-17 00:11:19.050 E/[wakeupservice]( 1536): VpmWorker | [DUBHE][E]process_flexkws_set_tts_start line:2227 start call
+11-17 00:11:19.059 E/[wakeupservice]( 1536): Thread-6 | [DUBHE][E]flexkws_worker line:1576 set tts_play_start_flag:1
+11-17 00:11:19.060 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]input_flags(tts_play_status),int(1),f32(0.000000)
+11-17 00:11:19.060 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]input => input flag 'tts_play_status'
+11-17 00:11:19.077 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]frkalman: TTS flag begin received!
+11-17 00:11:19.315 I/Wakeup_AbstractService( 1536): VpmWorker | setting event type: 10001 status: false
+11-17 00:11:19.316 I/Wakeup_ServiceImpl( 1536): VpmWorker | notifyTtsPlayState: false
+11-17 00:11:19.316 I/Wakeup_Wrapper( 1536): VpmWorker | setExternalState, state: 7
+11-17 00:11:19.316 E/[wakeupservice]( 1536): VpmWorker | [DUBHE][E]dubhe_engine_set_external_state call, line:1156 state:7
+11-17 00:11:19.316 E/[wakeupservice]( 1536): VpmWorker | [DUBHE][E]dubhe_engine_set_tts_end line:1206 start call
+11-17 00:11:19.316 E/[wakeupservice]( 1536): VpmWorker | [DUBHE][E]process_flexkws_set_tts_end line:2243 start call
+11-17 00:11:19.322 E/[wakeupservice]( 1536): Thread-6 | [DUBHE][E]flexkws_worker line:1576 set tts_play_start_flag:2
+11-17 00:11:19.322 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]input_flags(tts_play_status),int(2),f32(0.000000)
+11-17 00:11:19.323 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]input => input flag 'tts_play_status'
+11-17 00:11:19.339 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]frkalman: TTS flag end received, linear cnt 1, post cnt 1!
+11-17 00:11:25.600 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]decoder: [XIAOAITONGXUE][decoder_xatx_2_in_stream_1_], decoder pre_wkp event, index:59752.
+11-17 00:11:25.606 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]output flag 'pre_wkp' => output (offset -142 ms)
+11-17 00:11:25.610 E/[wakeupservice]( 1536): Thread-6 | [DUBHE][E]process_audio_flow_event line:905 output_flags[6].name:pre_wkp,value:1
+11-17 00:11:25.611 E/[wakeupservice]( 1536): Thread-5 | [DUBHE][E]clear_wakeup_data line:382 start call
+11-17 00:11:25.611 E/[wakeupservice]( 1536): Thread-5 | [DUBHE][E]clear_wakeup_data line:394 end call
+11-17 00:11:25.611 E/[wakeupservice]( 1536): Thread-5 | [DUBHE][E]send pre_wakeup event with flexkws version common_v1.1.6.1_flexkws_Release_git_2025-12-05_17:36:44_+0800_7c6aec4, sdk version:hozeh_v1.0.8_3_aarch32_20251208
+11-17 00:11:25.611 I/WakeupTracker( 1536): Thread-5 | notifyPreWakeupEvent, rid: 5f98323f0d4d4715acd4a225babc8db4
+11-17 00:11:25.611 W/ContextImpl( 1536): Calling a method in the system process without a qualified user: android.app.ContextImpl.sendBroadcast:1238 android.content.ContextWrapper.sendBroadcast:509 J.c.a:35 J.b.j:48 K.e.j:0 
+11-17 00:11:25.612 I/FrameworkVoiceControl( 1536): Thread-5 | send pre-wakeup to aivse
+11-17 00:11:25.612 I/AiFramework_AIVSE_WakeupConnManager( 1536): prepareWakeup B.a@6d9ca7e
+11-17 00:11:25.612 I/[wakeupservice]( 1536): Thread-5 | prepareWakeup B.a@6d9ca7e
+11-17 00:11:25.612 I/[wakeupservice]( 1536): Thread-5 | [DUBHE_INSIGHT][I]wkevent_cb callback stat: rounds:1 max:1 total:1 avg:1.00 data_len:0
+11-17 00:11:25.612 E/[wakeupservice]( 1536): Thread-5 | [DUBHE][E]send_wakeup_event line:523 send wakeup event time consuming:1
+11-17 00:11:25.675 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]decoder: [XIAOAITONGXUE][decoder_xatx_1_in_stream_1_], decoder pre_wkp event, index:59751.
+11-17 00:11:25.678 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]decoder: [XIAOAITONGXUE][decoder_xatx_2_in_stream_1_], decoder event:(-52~0), index:59761(last:13003), score:4.314326, confidence:0.000000
+11-17 00:11:25.740 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]wkpsel: bypass, window_target:59803,cur:59777,(wkp_ch+1):101, bitmask:0x1
+11-17 00:11:25.740 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]wkpsel: [wkpsel] report wkp:(59725~59777), last_rpt:(12972~13031), min dur:500ms, cur:59777, energy:666666(th:0)
+11-17 00:11:25.740 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]wkpsel: wkpsel(wkpsel_xatx_level1_in_flag_1_) event:1, (ch+1):101, (0~0), (59725~59807), score:0.000000, wkp_num:1, energy:666666, wkpsel->frame_index:59777
+11-17 00:11:25.744 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]decoder: [XIAOAITONGXUE][decoder_xatx_1_in_stream_1_], decoder event:(-54~0), index:59759(last:0), score:10.669378, confidence:0.000000
+11-17 00:11:25.762 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]decoder: set wakeup keywords:XIAOAITONGXUE, ret:0
+11-17 00:11:25.801 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]decoder: [XIAOAITONGXUE][decoder_xatx_2_in_stream_1_], decoder ue_end event, index:59767.
+11-17 00:11:25.913 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]wkpsel: [statics] first_bypass[ch:100]:59777, [ch:1]first_sep:59783, offset:6
+11-17 00:11:25.913 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]wkpsel: [wkpsel] report wkp:(59729~59783), last_rpt:(12972~13031), min dur:500ms, cur:59799, energy:0(th:0)
+11-17 00:11:25.913 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]wkpsel: time_offset_ms:-240
+11-17 00:11:25.913 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]wkpsel: wkpsel(wkpsel_xatx_level1_in_flag_1_) event:2, (ch+1):2, (-940~-400), (59729~59813), score:10.669378, wkp_num:1, energy:0, wkpsel->frame_index:59799
+11-17 00:11:25.919 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]decoder: [XIAOAITONGXUE][decoder_xatx_1_in_stream_1_], decoder ue_end event, index:59775.
+11-17 00:11:25.996 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]wkpsel: bypass, select max_score_ch:2. cur:59803, bitmask:0x1.
+11-17 00:11:26.282 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]inference: inference process, is_end:1.
+11-17 00:11:26.282 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]decoder: decoder:0xee19b280, data end 222, reset
+11-17 00:11:26.319 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]wkpsel: [wkpsel]:channel_num = 3 in_flags[12].is_valid = 0 wkpsel->frame_index = 59834 wkpsel->p_wkp_select->last_wkp_index = 0
+11-17 00:11:26.319 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]wkpsel: [wkpsel]:channel_num = 3 in_flags[13].is_valid = 0 wkpsel->frame_index = 59834 wkpsel->p_wkp_select->last_wkp_index = 0
+11-17 00:11:26.319 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]wkpsel: [wkpsel]:channel_num = 3 in_flags[14].is_valid = 1 wkpsel->frame_index = 59834 wkpsel->p_wkp_select->last_wkp_index = 0
+11-17 00:11:26.319 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]wkpsel: wkp event: 4, channel_num 3, in_flags 0 0 1, wkpsel->frame_index 59834, last_wkp_index 0
+11-17 00:11:26.324 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]inference: inference process, is_end:1.
+11-17 00:11:26.324 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]decoder: decoder:0xee19b100, data end 222, reset
+11-17 00:11:26.386 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]wkpsel: [wkpsel]:channel_num = 3 in_flags[12].is_valid = 0 wkpsel->frame_index = 59841 wkpsel->p_wkp_select->last_wkp_index = 0
+11-17 00:11:26.387 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]wkpsel: [wkpsel]:channel_num = 3 in_flags[13].is_valid = 1 wkpsel->frame_index = 59841 wkpsel->p_wkp_select->last_wkp_index = 0
+11-17 00:11:26.387 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]wkpsel: wkp event: 4, channel_num 3, in_flags 0 1 0, wkpsel->frame_index 59841, last_wkp_index 0
+11-17 00:11:26.508 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]wkpsel: wkp event: 6, after suspect thers is no real wkp in 15 frames
+11-17 00:11:26.508 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]output flag 'suspect_wakeup' => output (offset -98 ms)
+11-17 00:11:26.508 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]wkppost: suspect wakeup[frame:59851], selected channel[frame:59794]: 1, wkp begin[frame:59794]: -940(offset: 50), wkp end[frame:59794]: -400(offset: 50)
+11-17 00:11:26.519 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]select: [select_level1_wkp_data_in_stream_1_]change select index from 0 to 1
+11-17 00:11:26.528 E/[wakeupservice]( 1536): Thread-6 | [DUBHE][E]process_audio_flow_event line:905 output_flags[1].name:suspect_wakeup,value:0
+11-17 00:11:26.528 E/[wakeupservice]( 1536): Thread-6 | [DUBHE][E]process_audio_flow_data line:1112 stream_data.name:WAKEUP_SUSPECT, stream_data.is_end:1
+11-17 00:11:26.528 E/[wakeupservice]( 1536): Thread-5 | [DUBHE][E]clear_wakeup_data line:382 start call
+11-17 00:11:26.528 E/[wakeupservice]( 1536): Thread-5 | [DUBHE][E]clear_wakeup_data line:394 end call
+11-17 00:11:26.528 E/[wakeupservice]( 1536): Thread-5 | [DUBHE][E]send suspect_wakeup event with flexkws version common_v1.1.6.1_flexkws_Release_git_2025-12-05_17:36:44_+0800_7c6aec4, sdk version:hozeh_v1.0.8_3_aarch32_20251208
+11-17 00:11:26.528 I/Wakeup_AbstractService( 1536): Thread-5 | do not report suspect wakeup event
+11-17 00:11:26.528 I/[wakeupservice]( 1536): Thread-5 | [DUBHE_INSIGHT][I]wkevent_cb callback stat: rounds:1 max:0 total:0 avg:0.00 data_len:0
+11-17 00:11:26.528 E/[wakeupservice]( 1536): Thread-5 | [DUBHE][E]send_wakeup_event line:523 send wakeup event time consuming:0
+11-17 00:11:26.529 E/[wakeupservice]( 1536): Thread-6 | [DUBHE][E]process_audio_flow_data line:1128 stream_data.name:stream_out_suspect_wkp_3ch, stream_data.is_end:1
+11-17 00:11:26.529 E/[wakeupservice]( 1536): Thread-6 | [DUBHE][E]process_audio_flow_data line:1147 stream_data.name:stream_out_suspect_original_input, stream_data.is_end:1
+11-17 00:11:26.529 E/[wakeupservice]( 1536): Thread-5 | [DUBHE][E]send_wakeup_data line:548 wakeup_buffer_size:0 is invalid
+11-17 00:11:26.529 E/[wakeupservice]( 1536): Thread-5 | [DUBHE][E]send_wakeup_data line:553 send wakeup data,data_size:172032, data_type:11
+11-17 00:11:26.530 I/[wakeupservice]( 1536): Thread-5 | [DUBHE_INSIGHT][I]wkdata_cb callback stat: rounds:1 max:0 total:0 avg:0.00 data_len:172032
+11-17 00:11:26.530 E/[wakeupservice]( 1536): Thread-5 | [DUBHE][E]send_wakeup_data line:590 end call wakeup_data_callback, time consuming:1
+11-17 00:11:26.531 E/[wakeupservice]( 1536): Thread-5 | [DUBHE][E]send_wakeup_data line:553 send wakeup data,data_size:668160, data_type:13
+11-17 00:11:26.532 I/[wakeupservice]( 1536): Thread-5 | [DUBHE_INSIGHT][I]wkdata_cb callback stat: rounds:1 max:0 total:0 avg:0.00 data_len:668160
+11-17 00:11:26.532 E/[wakeupservice]( 1536): Thread-5 | [DUBHE][E]send_wakeup_data line:590 end call wakeup_data_callback, time consuming:1
+11-17 00:11:27.529 D/AudioMeta( 1536): AudioMeta()
+11-17 00:11:27.529 I/FrameworkVoiceControl( 1536): pool-3-thread-1 | start process wakeupData:  size:172032 realtime:false Info:rate:16000 ch:3 bit:16 codec:flac info:null wakeup_word:小爱同学 aivs_zone:0 wakeup_time:1794845486528 wakeup_vendor:XiaoMi wakeup_type:WAKEUP_SUSP request_id:3b575e559d5a49268dde0b402e9deb55
+11-17 00:11:27.529 W/FrameworkVoiceControl( 1536): pool-3-thread-1 | end process size 172032 info:rate:16000 ch:3 bit:16 codec:flac info:null wakeup_word:小爱同学 aivs_zone:0 wakeup_time:1794845486528 wakeup_vendor:XiaoMi wakeup_type:WAKEUP_SUSP request_id:3b575e559d5a49268dde0b402e9deb55
+11-17 00:11:27.530 D/AudioMeta( 1536): AudioMeta()
+11-17 00:11:27.530 I/FrameworkVoiceControl( 1536): pool-3-thread-1 | start process wakeupData:  size:668160 realtime:false Info:rate:48000 ch:4 bit:16 codec:flac info:null wakeup_word:小爱同学 aivs_zone:0 wakeup_time:1794845486528 wakeup_vendor:XiaoMi wakeup_type:WAKEUP_SUSP request_id:3b575e559d5a49268dde0b402e9deb55
+11-17 00:11:27.531 W/FrameworkVoiceControl( 1536): pool-3-thread-1 | end process size 668160 info:rate:48000 ch:4 bit:16 codec:flac info:null wakeup_word:小爱同学 aivs_zone:0 wakeup_time:1794845486528 wakeup_vendor:XiaoMi wakeup_type:WAKEUP_SUSP request_id:3b575e559d5a49268dde0b402e9deb55
+11-17 00:11:27.682 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]decoder: [XIAOAITONGXUE][decoder_xatx_2_in_stream_1_], decoder pre_wkp event, index:59960.
+11-17 00:11:27.737 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]output flag 'pre_wkp' => output (offset -144 ms)
+11-17 00:11:27.741 E/[wakeupservice]( 1536): Thread-6 | [DUBHE][E]process_audio_flow_event line:905 output_flags[6].name:pre_wkp,value:1
+11-17 00:11:27.741 E/[wakeupservice]( 1536): Thread-5 | [DUBHE][E]clear_wakeup_data line:382 start call
+11-17 00:11:27.741 E/[wakeupservice]( 1536): Thread-5 | [DUBHE][E]clear_wakeup_data line:394 end call
+11-17 00:11:27.741 E/[wakeupservice]( 1536): Thread-5 | [DUBHE][E]send pre_wakeup event with flexkws version common_v1.1.6.1_flexkws_Release_git_2025-12-05_17:36:44_+0800_7c6aec4, sdk version:hozeh_v1.0.8_3_aarch32_20251208
+11-17 00:11:27.741 I/WakeupTracker( 1536): Thread-5 | notifyPreWakeupEvent, rid: 3b575e559d5a49268dde0b402e9deb55
+11-17 00:11:27.742 W/ContextImpl( 1536): Calling a method in the system process without a qualified user: android.app.ContextImpl.sendBroadcast:1238 android.content.ContextWrapper.sendBroadcast:509 J.c.a:35 J.b.j:48 K.e.j:0 
+11-17 00:11:27.743 I/FrameworkVoiceControl( 1536): Thread-5 | send pre-wakeup to aivse
+11-17 00:11:27.743 I/AiFramework_AIVSE_WakeupConnManager( 1536): prepareWakeup B.a@1e1cbdf
+11-17 00:11:27.743 I/[wakeupservice]( 1536): Thread-5 | prepareWakeup B.a@1e1cbdf
+11-17 00:11:27.743 I/[wakeupservice]( 1536): Thread-5 | [DUBHE_INSIGHT][I]wkevent_cb callback stat: rounds:1 max:1 total:1 avg:1.00 data_len:0
+11-17 00:11:27.743 E/[wakeupservice]( 1536): Thread-5 | [DUBHE][E]send_wakeup_event line:523 send wakeup event time consuming:2
+11-17 00:11:27.750 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]decoder: [XIAOAITONGXUE][decoder_xatx_2_in_stream_1_], decoder event:(-52~0), index:59968(last:59761), score:11.824167, confidence:0.000000
+11-17 00:11:27.803 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]wkpsel: bypass, window_target:60007,cur:59981,(wkp_ch+1):101, bitmask:0x1
+11-17 00:11:27.803 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]wkpsel: [wkpsel] report wkp:(59929~59981), last_rpt:(59729~59783), min dur:500ms, cur:59981, energy:666666(th:0)
+11-17 00:11:27.803 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]wkpsel: wkpsel(wkpsel_xatx_level1_in_flag_1_) event:1, (ch+1):101, (0~0), (59929~60011), score:0.000000, wkp_num:1, energy:666666, wkpsel->frame_index:59981
+11-17 00:11:27.805 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]decoder: [XIAOAITONGXUE][decoder_xatx_1_in_stream_1_], decoder pre_wkp event, index:59958.
+11-17 00:11:27.834 E/[wakeupservice]( 1536): AudioRecord | [DUBHE][E]onAudioReady line:99 upload recorder data, data size:7680, time consuming:0 
+11-17 00:11:27.837 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]decoder: [XIAOAITONGXUE][decoder_xatx_2_in_stream_1_], decoder ue_end event, index:59975.
+11-17 00:11:27.845 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]decoder: [XIAOAITONGXUE][decoder_xatx_1_in_stream_1_], decoder event:(-54~0), index:59967(last:59759), score:19.360077, confidence:0.000000
+11-17 00:11:27.888 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]decoder: [XIAOAITONGXUE][decoder_xatx_level2_1_in_stream_1_], decoder event:(-60~0), index:104(last:0), score:0.540112, confidence:0.000000
+11-17 00:11:27.892 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I][audioflow input_time at 0-10-00.000 clock_time at 0-09-59.946, proc_time 54.048 ms af_time 4.197 ms node_time 49.851 ms, total_time 170753.355 ms total_af_time 42796.797 ms total_node_time 127956.558 ms]
+11-17 00:11:27.924 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]wkpsel: [wkpsel] report wkp:(59934~59994), last_rpt:(0~0), min dur:500ms, cur:59994, energy:0(th:0)
+11-17 00:11:27.924 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]wkpsel: wkpsel(wkpsel_xatx_in_flag_1_) event:1, (ch+1):2, (0~0), (59934~60024), score:0.000000, wkp_num:1, energy:0, wkpsel->frame_index:59994
+11-17 00:11:27.924 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]output flag 'real_wakeup' => output (offset -126 ms)
+11-17 00:11:27.925 E/[wakeupservice]( 1536): Thread-6 | [DUBHE][E]process_audio_flow_event line:905 output_flags[0].name:real_wakeup,value:1
+11-17 00:11:27.925 E/[wakeupservice]( 1536): Thread-6 | [DUBHE][E]wakeup time: 619878!
+11-17 00:11:27.925 E/[wakeupservice]( 1536): Thread-6 | [DUBHE][E]clear_asr_data line:399 start call
+11-17 00:11:27.925 E/[wakeupservice]( 1536): Thread-6 | [DUBHE][E]clear_asr_data line:411 end call
+11-17 00:11:27.925 E/[wakeupservice]( 1536): Thread-6 | [DUBHE][E]wakeup_context select_channel_index: -1
+11-17 00:11:27.925 E/[wakeupservice]( 1536): Thread-5 | [DUBHE][E]clear_wakeup_data line:382 start call
+11-17 00:11:27.925 E/[wakeupservice]( 1536): Thread-5 | [DUBHE][E]clear_wakeup_data line:394 end call
+11-17 00:11:27.925 E/[wakeupservice]( 1536): Thread-5 | [DUBHE][E]wakeup_context process_stage from 0 to 2
+11-17 00:11:27.925 E/[wakeupservice]( 1536): Thread-5 | [DUBHE][E]awaken,time:2026-11-17T00:11:27.925
+11-17 00:11:27.925 E/[wakeupservice]( 1536): Thread-5 | [DUBHE][E]send real_wakeup event with flexkws version common_v1.1.6.1_flexkws_Release_git_2025-12-05_17:36:44_+0800_7c6aec4, sdk version:hozeh_v1.0.8_3_aarch32_20251208
+11-17 00:11:27.925 I/WakeupTracker( 1536): Thread-5 | notifyRawWakeupEvent, rid: e6830ccdfd0242a186ebde829a97ec37
+11-17 00:11:27.926 W/ContextImpl( 1536): Calling a method in the system process without a qualified user: android.app.ContextImpl.sendBroadcast:1238 android.content.ContextWrapper.sendBroadcast:509 J.c.a:35 com.xiaomi.wakeupservice.j.onEventCallback:146 com.xiaomi.wakeupservice.WakeupWrapper.eventCallback:4 
+11-17 00:11:27.927 I/Wakeup_MdSpeechWrapper( 1536): Thread-5 | mdspeech status: CREATED state: true
+11-17 00:11:27.927 I/[wakeupservice]( 1536): Thread-5 | [DUBHE_INSIGHT][I]wkevent_cb callback stat: rounds:1 max:1 total:1 avg:1.00 data_len:0
+11-17 00:11:27.927 E/[wakeupservice]( 1536): Thread-5 | [DUBHE][E]send_wakeup_event line:523 send wakeup event time consuming:2
+11-17 00:11:27.927 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]decoder: [XIAOAITONGXUE][decoder_xatx_level2_1_in_stream_1_], decoder ue_end event, index:107.
+11-17 00:11:27.927 I/[ mdspeech ]( 1536): notifyWakeUpInfo: score: 0.0 angle: 0.0
+11-17 00:11:27.927 I/[ mdspeech ]( 1536): MdSpeechWorker | [mdspeech]<INFO>[1794845487927] --- enter mdspeech_wakeup_info_send, wakeup_result:1, angle:0.000000, wuwid:---
+11-17 00:11:27.927 I/[ mdspeech ]( 1536): MdSpeechWorker | [iotdcm]<INFO> [reconnect_relay_wait_manager.hpp][53][StopWait][3233321408]stop waiting, reason: 2
+11-17 00:11:27.927 I/[ mdspeech ]( 1536): MdSpeechWorker | [mdspeech]<INFO>[1794845487927] player_status:0, detect_play_times = 8, cpu load averages:45.34,39.46,22.00, freeram:58324k
+11-17 00:11:27.927 I/[ mdspeech ]( 1536): MdSpeechWorker | [mdspeech]<INFO>[1794845487927] !!!wakeup_event_delay:0
+11-17 00:11:27.928 I/[ mdspeech ]( 1536): MdSpeechWorker | MdSpeechSndWakeUpInfo Succ
+11-17 00:11:27.928 I/Wakeup_MdSpeechWrapper( 1536): MdSpeechWorker | MdSpeech worker handle message type: 6 time consume: 1
+11-17 00:11:27.928 I/[ mdspeech ]( 1536): Thread-12 | [mdspeech]<INFO>[1794845487927] mdspeech_awaken: group just me, mdspeech use time:0ms 
+11-17 00:11:27.928 I/[ mdspeech ]( 1536): Thread-12 | [mdspeech]<INFO>[1794845487928] MdsWakeupPackBtDataSend, msg_type = 1, psd_power = 0, priority = 0, type:58, diff:4294347415
+11-17 00:11:27.928 I/[ mdspeech ]( 1536): Thread-12 | [mdspeech]<INFO>[1794845487928] MdsAivs Judge adv time pass, current:3
+11-17 00:11:27.928 I/[ mdspeech ]( 1536): Thread-12 | AivsDataSendCallBack data len:[14]
+11-17 00:11:27.928 I/[ mdspeech ]( 1536): AivsDataSendCallBack len: 14
+11-17 00:11:27.928 I/[ mdspeech_bluetooth ]( 1536): AIVSBT:BlueWakeController:build version:34, permit:true
+11-17 00:11:27.929 I/[ mdspeech ]( 1536): Thread-12 | AivsDataSendCallBack ret:[0]
+11-17 00:11:27.929 I/[ mdspeech_bluetooth ]( 1536): AIVSBT:BlueWakeController:send Advdata Once
+11-17 00:11:27.929 I/[ mdspeech ]( 1536): Thread-12 | [mdspeech]<INFO>[1794845487929] MdsAivs Judge scan time pass, current:3
+11-17 00:11:27.929 I/[ mdspeech ]( 1536): Thread-12 | [mdspeech]<INFO>[1794845487929] callback json str : {"cmd":1,"args":{"scanMode":3,"time":500}} 
+11-17 00:11:27.929 I/[ mdspeech ]( 1536): aivsCmdCallBack:{"cmd":1,"args":{"scanMode":3,"time":500}}
+11-17 00:11:27.929 I/[ mdspeech_bluetooth ]( 1536): AIVSBT:BlueWakeEngineImpl:Command:{"cmd":1,"args":{"scanMode":3,"time":500}}
+11-17 00:11:27.929 I/[ mdspeech_bluetooth ]( 1536): AIVSBT:BLEAdvController:startAdvdata:17186AC2E3B65A014FDF010600000000013A000000000000
+11-17 00:11:27.929 I/[ mdspeech_bluetooth ]( 1536): AIVSBT:BlueWakeController:build version:34, permit:true
+11-17 00:11:27.929 I/[ mdspeech_bluetooth ]( 1536): AIVSBT:BlueWakeEngineImpl:response command:{"value":0}
+11-17 00:11:27.929 I/[ mdspeech ]( 1536): Thread-12 | AivsCmdCallBack ret:[0]
+11-17 00:11:27.929 I/[ mdspeech ]( 1536): WakeupCallBack: result:1;angle:0.0
+11-17 00:11:27.929 I/WakeupTracker( 1536): Thread-8 | notifyFinalWakeupEvent, rid: e6830ccdfd0242a186ebde829a97ec37
+11-17 00:11:27.930 W/ContextImpl( 1536): Calling a method in the system process without a qualified user: android.app.ContextImpl.sendBroadcast:1238 android.content.ContextWrapper.sendBroadcast:509 J.c.a:35 J.b.k:48 K.e.k:0 
+11-17 00:11:27.930 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]decoder: [XIAOAITONGXUE][decoder_xatx_1_in_stream_1_], decoder ue_end event, index:59974.
+11-17 00:11:27.932 I/[ mdspeech_bluetooth ]( 1536): AIVSBT:BLEAdvController:startAdvertising:AdvertisingSetParameters [connectable=false, discoverable=false, isLegacy=true, isAnonymous=false, includeTxPower=false, primaryPhy=1, secondaryPhy=1, interval=64, txPowerLevel=1, ownAddressType=0]
+11-17 00:11:27.932 I/FrameworkVoiceControl( 1536): Thread-8 | wakeup to aivse, requestID: e6830ccdfd0242a186ebde829a97ec37 enable realtime audio: true
+11-17 00:11:27.932 I/AiFramework_AIVSE_WakeupConnManager( 1536): [Performance]: FarFieldEngine -> wakeup, wakeupZone is -1
+11-17 00:11:27.932 D/BluetoothAdapter( 1536): isLeEnabled(): ON
+11-17 00:11:27.932 I/[wakeupservice]( 1536): Thread-8 | [Performance]: FarFieldEngine -> wakeup, wakeupZone is -1
+11-17 00:11:27.932 I/AiFramework_RecordCallbackWrapper( 1536): onWakeup
+11-17 00:11:27.932 I/[wakeupservice]( 1536): Thread-8 | onWakeup
+11-17 00:11:27.937 W/[ mdspeech_bluetooth ]( 1536): AIVSBT:Timer:setTimer id: BLE_ADV_TIMER time: 800 ms
+11-17 00:11:27.937 I/[ mdspeech_bluetooth ]( 1536): AIVSBT:Timer:containsTimer timer id:BLE_SCAN_PERIOD_START, false
+11-17 00:11:27.937 I/[ mdspeech_bluetooth ]( 1536): AIVSBT:Timer:containsTimer timer id:BLE_SCAN_PERIOD_TIMEOUT, false
+11-17 00:11:27.937 I/[ mdspeech_bluetooth ]( 1536): AIVSBT:Timer:containsTimer timer id:BLE_SCAN_TIMER, false
+11-17 00:11:27.938 I/[ mdspeech ]( 1536): Thread-8 | [mdspeech]<INFO>[1794845487937] mdspeech_awaken, mdspeech use time:2ms, wakeup callback use time:8ms, result = 1 
+11-17 00:11:27.939 I/[ mdspeech_bluetooth ]( 1536): AIVSBT:BLEScanController:startScan-scanMode:SCAN MODE LOW LATENCY
+11-17 00:11:27.939 D/BluetoothAdapter( 1536): isLeEnabled(): ON
+11-17 00:11:27.940 I/OneTrackManager( 1536): TrackerManager | onetrack event: awake
+11-17 00:11:27.940 I/TrackerManager( 1536): TrackerManager | report track, instance_id: 5f1c5e76-e275-4e52-9661-d1fc66bcbf3c
+11-17 00:11:27.942 I/BLEAdvController( 1536): onAdvertisingSetStarted status:0
+11-17 00:11:27.943 W/Settings( 1536): Setting android_id has moved from android.provider.Settings.System to android.provider.Settings.Secure, returning read-only value.
+11-17 00:11:27.944 I/AiFramework_AIVSE_WakeupConnManager( 1536): onRecordStart
+11-17 00:11:27.944 I/[wakeupservice]( 1536): binder:1536_4 | onRecordStart
+11-17 00:11:27.944 I/AiFramework_RecordCallbackWrapper( 1536): [Performance]: onRecordStart
+11-17 00:11:27.944 I/[wakeupservice]( 1536): binder:1536_4 | [Performance]: onRecordStart
+11-17 00:11:27.945 D/BluetoothLeScanner( 1536): onScannerRegistered() - status=0 scannerId=2 mScannerId=0
+11-17 00:11:27.949 I/Wakeup_Wrapper( 1536): VpmWorker | startAsr, reason: 0
+11-17 00:11:27.949 E/[wakeupservice]( 1536): VpmWorker | [DUBHE][E]dubhe_engine_set_asr_type line:1116 start call, asr_type:0 
+11-17 00:11:27.949 E/[wakeupservice]( 1536): VpmWorker | [DUBHE][E]process_flexkws_set_asr_type line:1196 start call, asr_type:0
+11-17 00:11:27.949 E/[wakeupservice]( 1536): VpmWorker | [DUBHE][E]process_flexkws_set_asr_pickup_status line:2300 start call, status: 1
+11-17 00:11:27.950 E/[wakeupservice]( 1536): VpmWorker | [DUBHE][E]wakeup_context select_channel_index: 2
+11-17 00:11:27.950 E/[wakeupservice]( 1536): VpmWorker | [DUBHE][E]wakeup_context process_stage from 2 to 4
+11-17 00:11:27.950 I/WakeupTracker( 1536): VpmWorker | notifyAsrStartEvent, rid: e6830ccdfd0242a186ebde829a97ec37
+11-17 00:11:27.950 W/ContextImpl( 1536): Calling a method in the system process without a qualified user: android.app.ContextImpl.sendBroadcast:1238 android.content.ContextWrapper.sendBroadcast:509 J.c.a:35 J.b.m:70 com.xiaomi.wakeupservice.d.run:14 
+11-17 00:11:27.955 E/[wakeupservice]( 1536): Thread-6 | [DUBHE][E]flexkws_worker line:1583 set asr_pickup_status_flag:1
+11-17 00:11:27.955 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]input_flags(asr_pickup_status),int(1),f32(0.000000)
+11-17 00:11:27.955 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]input => input flag 'asr_pickup_status'
+11-17 00:11:27.973 W/[ mdspeech_bluetooth ]( 1536): AIVSBT:Timer:setTimer id: BLE_SCAN_TIMER time: 500 ms
+11-17 00:11:27.989 I/[ wakeup_ablc ]( 1536): binder:1536_2 | mLedMode: 0 mLastLedMode: -1
+11-17 00:11:27.989 I/[ wakeup_ablc ]( 1536): binder:1536_2 | ledMode = 0; lastMode = -1
+11-17 00:11:27.995 D/MiTvApiSysCfg( 1536): oseaService -- MiTvApiSysCfg set LED state:on
+11-17 00:11:27.998 D/MiTvApiSysCfg( 1536): oseaService -- MiTvApiSysCfg set LED state success
+11-17 00:11:28.021 I/Wakeup_AbstractService( 1536): VpmWorker | setting event type: 10002 status: true
+11-17 00:11:28.022 I/Wakeup_Wrapper( 1536): VpmWorker | setExternalState, state: 3
+11-17 00:11:28.022 E/[wakeupservice]( 1536): VpmWorker | [DUBHE][E]dubhe_engine_set_external_state call, line:1156 state:3
+11-17 00:11:28.024 E/[wakeupservice]( 1536): VpmWorker | [DUBHE][E]dubhe_engine_set_answer_start line:1220 start call
+11-17 00:11:28.024 E/[wakeupservice]( 1536): VpmWorker | [DUBHE][E]process_flexkws_set_answer_start line:2263 start call,voice_id:0
+11-17 00:11:28.031 E/[wakeupservice]( 1536): Thread-6 | [DUBHE][E]flexkws_worker line:1556 set play_start_flag:1
+11-17 00:11:28.031 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]input_flags(answer_play_status),int(1),f32(0.000000)
+11-17 00:11:28.031 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]input => input flag 'answer_play_status'
+11-17 00:11:28.031 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]speexaec: SPEEXAEC: AEC_PLAY_START = 1, FRAME_CNT = 75020
+11-17 00:11:28.079 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]wkpsel: bypass, select max_score_ch:2. cur:60007, bitmask:0x1.
+11-17 00:11:28.079 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]wkpsel: [statics] first_bypass[ch:100]:59981, [ch:1]first_sep:59994, offset:13
+11-17 00:11:28.079 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]wkpsel: [wkpsel] report wkp:(59940~59994), last_rpt:(59729~59783), min dur:500ms, cur:60010, energy:0(th:0)
+11-17 00:11:28.079 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]wkpsel: time_offset_ms:-270
+11-17 00:11:28.079 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]wkpsel: wkpsel(wkpsel_xatx_level1_in_flag_1_) event:2, (ch+1):2, (-970~-430), (59940~60024), score:19.360077, wkp_num:1, energy:0, wkpsel->frame_index:60010
+11-17 00:11:28.080 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]wkpsel: [statics] first_bypass[ch:0]:0, [ch:1]first_sep:59994, only_one_case_wkp
+11-17 00:11:28.080 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]wkpsel: [wkpsel] report wkp:(59934~59994), last_rpt:(0~0), min dur:500ms, cur:60010, energy:0(th:0)
+11-17 00:11:28.080 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]wkpsel: time_offset_ms:-230
+11-17 00:11:28.080 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]wkpsel: wkpsel(wkpsel_xatx_in_flag_1_) event:2, (ch+1):2, (-990~-390), (59934~60024), score:0.540112, wkp_num:1, energy:0, wkpsel->frame_index:60010
+11-17 00:11:28.088 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]output flag 'asr_select_channel' => output (offset -94 ms)
+11-17 00:11:28.117 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]select: [select_wkp_data_in_stream_1_]change select index from 0 to 1
+11-17 00:11:28.148 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]wkppost: get ue end(val: 0  offset: -180) of selected channel(1)  (wkppost frame index: 60005, ue end frame index: 59992)
+11-17 00:11:28.148 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]output flag 'asr_start_offset_flag' => output (offset -144 ms)
+11-17 00:11:28.152 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]af_output_streams(WAKEUP_REAL),data_bytes 51840, is_end 0, ts:600184.
+11-17 00:11:28.152 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]af_output_flags(asr_select_channel),value:1, ts:0.
+11-17 00:11:28.152 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]af_output_flags(asr_start_offset_flag), val:-310, time_offset_ms:-144, mdkws_ms:600184, raw_offset_ms:0.
+11-17 00:11:28.152 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]flexkws_output_flags(asr_start_offset_flag), val:-382, time_offset_ms:-144, mdkws_ms:600184.
+11-17 00:11:28.152 E/[wakeupservice]( 1536): Thread-6 | [DUBHE][E]process_audio_flow_event line:905 output_flags[2].name:asr_select_channel,value:1
+11-17 00:11:28.153 E/[wakeupservice]( 1536): Thread-6 | [DUBHE][E]wakeup_context select_channel_index: 1
+11-17 00:11:28.153 E/[wakeupservice]( 1536): Thread-6 | [DUBHE][E]process_audio_flow_event line:905 output_flags[3].name:asr_start_offset_flag,value:-382
+11-17 00:11:28.153 E/[wakeupservice]( 1536): Thread-6 | [DUBHE][E]clear_asr_data line:399 start call
+11-17 00:11:28.153 E/[wakeupservice]( 1536): Thread-6 | [DUBHE][E]clear_asr_data line:411 end call
+11-17 00:11:28.153 E/[wakeupservice]( 1536): Thread-6 | [DUBHE][E]wakeup_context process_stage from 4 to 5
+11-17 00:11:28.153 E/[wakeupservice]( 1536): Thread-6 | [DUBHE][E]process_audio_flow_data line:1104 stream_data.name:WAKEUP_REAL,stream_data.is_end:0
+11-17 00:11:28.154 E/[wakeupservice]( 1536): Thread-5 | [DUBHE][E]send_asr_data line:626 send asr head,data_type:5
+11-17 00:11:28.154 E/[wakeupservice]( 1536): Thread-5 | [DUBHE][E]send_asr_data line:636 end call asr head data_callback, time consuming:0
+11-17 00:11:28.155 E/[wakeupservice]( 1536): Thread-6 | [DUBHE][E]process_audio_flow_data line:1120 stream_data.name:stream_out_real_wkp_3ch, stream_data.is_end:0
+11-17 00:11:28.156 E/[wakeupservice]( 1536): Thread-5 | [DUBHE][E]send_asr_data line:643 send asr offset data, buffer_size:12224
+11-17 00:11:28.156 E/[wakeupservice]( 1536): Thread-5 | [DUBHE][E]send_asr_data line:653 send asr offset data_callback, time consuming:0
+11-17 00:11:28.156 E/[wakeupservice]( 1536): Thread-5 | [DUBHE][E]wakeup_context process_stage from 5 to 6
+11-17 00:11:28.156 E/[wakeupservice]( 1536): Thread-6 | [DUBHE][E]process_audio_flow_data line:1139 stream_data.name:stream_out_real_original_input, stream_data.is_end:0
+11-17 00:11:28.157 I/[wakeupservice]( 1536): Thread-6 | [DUBHE_INSIGHT][I]flexkws process 8 cost too much time 105 with buffer usage:0.00
+11-17 00:11:28.158 E/[wakeupservice]( 1536): Thread-6 | [DUBHE][E]flexkws_worker line:1591 set kws_ch_index:1
+11-17 00:11:28.158 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]input_flags(kws_ch),int(1),f32(0.000000)
+11-17 00:11:28.158 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]input => input flag 'kws_ch'
+11-17 00:11:28.167 E/[wakeupservice]( 1536): Thread-6 | [DUBHE][E]process_audio_flow_data line:1139 stream_data.name:stream_out_real_original_input, stream_data.is_end:0
+11-17 00:11:28.167 I/[wakeupservice]( 1536): Thread-4 | [DUBHE_INSIGHT][I]buffer process 8 cost too much time 100 with buffer usage:0.07
+11-17 00:11:28.167 I/i.wakeupservice( 1536): Background young concurrent copying GC freed 9819(1318KB) AllocSpace objects, 11(960KB) LOS objects, 43% free, 2731KB/4835KB, paused 9.072ms,1.195ms total 117.186ms
+11-17 00:11:28.169 E/[wakeupservice]( 1536): Thread-6 | [DUBHE][E]process_audio_flow_data line:1139 stream_data.name:stream_out_real_original_input, stream_data.is_end:0
+11-17 00:11:28.170 E/[wakeupservice]( 1536): Thread-6 | [DUBHE][E]process_audio_flow_data line:1139 stream_data.name:stream_out_real_original_input, stream_data.is_end:0
+11-17 00:11:28.172 E/[wakeupservice]( 1536): Thread-6 | [DUBHE][E]process_audio_flow_data line:1139 stream_data.name:stream_out_real_original_input, stream_data.is_end:0
+11-17 00:11:28.173 E/[wakeupservice]( 1536): Thread-6 | [DUBHE][E]process_audio_flow_data line:1139 stream_data.name:stream_out_real_original_input, stream_data.is_end:0
+11-17 00:11:28.176 E/[wakeupservice]( 1536): Thread-6 | [DUBHE][E]process_audio_flow_data line:1139 stream_data.name:stream_out_real_original_input, stream_data.is_end:0
+11-17 00:11:28.177 E/[wakeupservice]( 1536): Thread-6 | [DUBHE][E]process_audio_flow_data line:1139 stream_data.name:stream_out_real_original_input, stream_data.is_end:0
+11-17 00:11:28.180 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]iva: kws_ch = 1, iva_kws_ch = 1, iva starts freezing!
+11-17 00:11:28.191 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]af_output_streams(WAKEUP_REAL),data_bytes 2240, is_end 0, ts:600248.
+11-17 00:11:28.191 E/[wakeupservice]( 1536): Thread-6 | [DUBHE][E]process_audio_flow_data line:1104 stream_data.name:WAKEUP_REAL,stream_data.is_end:0
+11-17 00:11:28.192 E/[wakeupservice]( 1536): Thread-6 | [DUBHE][E]process_audio_flow_data line:1120 stream_data.name:stream_out_real_wkp_3ch, stream_data.is_end:0
+11-17 00:11:28.192 E/[wakeupservice]( 1536): Thread-6 | [DUBHE][E]process_audio_flow_data line:1139 stream_data.name:stream_out_real_original_input, stream_data.is_end:0
+11-17 00:11:28.194 E/[wakeupservice]( 1536): Thread-6 | [DUBHE][E]process_audio_flow_data line:1139 stream_data.name:stream_out_real_original_input, stream_data.is_end:0
+11-17 00:11:28.195 E/[wakeupservice]( 1536): Thread-6 | [DUBHE][E]process_audio_flow_data line:1139 stream_data.name:stream_out_real_original_input, stream_data.is_end:0
+11-17 00:11:28.197 E/[wakeupservice]( 1536): Thread-6 | [DUBHE][E]process_audio_flow_data line:1139 stream_data.name:stream_out_real_original_input, stream_data.is_end:0
+11-17 00:11:28.198 E/[wakeupservice]( 1536): Thread-6 | [DUBHE][E]process_audio_flow_data line:1139 stream_data.name:stream_out_real_original_input, stream_data.is_end:0
+11-17 00:11:28.200 E/[wakeupservice]( 1536): Thread-6 | [DUBHE][E]process_audio_flow_data line:1139 stream_data.name:stream_out_real_original_input, stream_data.is_end:0
+11-17 00:11:28.201 E/[wakeupservice]( 1536): Thread-6 | [DUBHE][E]process_audio_flow_data line:1139 stream_data.name:stream_out_real_original_input, stream_data.is_end:1
+11-17 00:11:28.203 E/[wakeupservice]( 1536): Thread-5 | [DUBHE][E]send_wakeup_data line:553 send wakeup data,data_size:691200, data_type:12
+11-17 00:11:28.204 I/[wakeupservice]( 1536): Thread-5 | [DUBHE_INSIGHT][I]wkdata_cb callback stat: rounds:1 max:1 total:1 avg:1.00 data_len:691200
+11-17 00:11:28.204 E/[wakeupservice]( 1536): Thread-5 | [DUBHE][E]send_wakeup_data line:590 end call wakeup_data_callback, time consuming:1
+11-17 00:11:28.219 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]af_output_streams(WAKEUP_REAL),data_bytes 1920, is_end 0, ts:600312.
+11-17 00:11:28.219 E/[wakeupservice]( 1536): Thread-6 | [DUBHE][E]process_audio_flow_data line:1104 stream_data.name:WAKEUP_REAL,stream_data.is_end:0
+11-17 00:11:28.220 E/[wakeupservice]( 1536): Thread-6 | [DUBHE][E]process_audio_flow_data line:1120 stream_data.name:stream_out_real_wkp_3ch, stream_data.is_end:0
+11-17 00:11:28.248 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]af_output_streams(WAKEUP_REAL),data_bytes 1600, is_end 1, ts:600376.
+11-17 00:11:28.248 E/[wakeupservice]( 1536): Thread-6 | [DUBHE][E]process_audio_flow_data line:1104 stream_data.name:WAKEUP_REAL,stream_data.is_end:1
+11-17 00:11:28.248 E/[wakeupservice]( 1536): Thread-6 | [DUBHE][E]process_audio_flow_data line:1120 stream_data.name:stream_out_real_wkp_3ch, stream_data.is_end:1
+11-17 00:11:28.250 E/[wakeupservice]( 1536): Thread-5 | [DUBHE][E]send_wakeup_data line:553 send wakeup data,data_size:57600, data_type:1
+11-17 00:11:28.252 I/[wakeupservice]( 1536): Thread-5 | [DUBHE_INSIGHT][I]wkdata_cb callback stat: rounds:1 max:3 total:3 avg:3.00 data_len:57600
+11-17 00:11:28.252 E/[wakeupservice]( 1536): Thread-5 | [DUBHE][E]send_wakeup_data line:590 end call wakeup_data_callback, time consuming:2
+11-17 00:11:28.253 D/AudioMeta( 1536): AudioMeta()
+11-17 00:11:28.253 D/AudioMeta( 1536): AudioMeta()
+11-17 00:11:28.253 E/[wakeupservice]( 1536): Thread-5 | [DUBHE][E]send_wakeup_data line:553 send wakeup data,data_size:178176, data_type:10
+11-17 00:11:28.253 I/FrameworkVoiceControl( 1536): pool-3-thread-1 | start process wakeupData:  size:57600 realtime:true Info:rate:16000 ch:1 bit:16 codec:opus info:real_wkp_1ch wakeup_word:小爱同学 aivs_zone:0 wakeup_time:1794845487925 wakeup_vendor:XiaoMi wakeup_type:WAKEUP_REAL request_id:e6830ccdfd0242a186ebde829a97ec37
+11-17 00:11:28.253 I/[wakeupservice]( 1536): Thread-5 | [DUBHE_INSIGHT][I]wkdata_cb callback stat: rounds:1 max:1 total:1 avg:1.00 data_len:178176
+11-17 00:11:28.253 E/[wakeupservice]( 1536): Thread-5 | [DUBHE][E]send_wakeup_data line:590 end call wakeup_data_callback, time consuming:0
+11-17 00:11:28.255 W/FrameworkVoiceControl( 1536): pool-3-thread-1 | end process size 57600 info:rate:16000 ch:1 bit:16 codec:opus info:real_wkp_1ch wakeup_word:小爱同学 aivs_zone:0 wakeup_time:1794845487925 wakeup_vendor:XiaoMi wakeup_type:WAKEUP_REAL request_id:e6830ccdfd0242a186ebde829a97ec37
+11-17 00:11:28.257 I/WakeupTracker( 1536): pool-3-thread-1 | notifyRealtimeWakeupAudioUploadEvent, rid: e6830ccdfd0242a186ebde829a97ec37
+11-17 00:11:28.258 W/ContextImpl( 1536): Calling a method in the system process without a qualified user: android.app.ContextImpl.sendBroadcast:1238 android.content.ContextWrapper.sendBroadcast:509 J.c.a:35 J.b.p:46 K.e.p:125 
+11-17 00:11:28.262 D/AudioMeta( 1536): AudioMeta()
+11-17 00:11:28.262 I/FrameworkVoiceControl( 1536): pool-3-thread-1 | start process wakeupData:  size:57600 realtime:false Info:rate:16000 ch:1 bit:16 codec:flac info:real_wkp_1ch wakeup_word:小爱同学 aivs_zone:0 wakeup_time:1794845487925 wakeup_vendor:XiaoMi wakeup_type:WAKEUP_REAL request_id:e6830ccdfd0242a186ebde829a97ec37
+11-17 00:11:28.262 W/FrameworkVoiceControl( 1536): pool-3-thread-1 | end process size 57600 info:rate:16000 ch:1 bit:16 codec:flac info:real_wkp_1ch wakeup_word:小爱同学 aivs_zone:0 wakeup_time:1794845487925 wakeup_vendor:XiaoMi wakeup_type:WAKEUP_REAL request_id:e6830ccdfd0242a186ebde829a97ec37
+11-17 00:11:28.353 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]inference: inference process, is_end:1.
+11-17 00:11:28.353 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]decoder: decoder:0xee19b280, data end 222, reset
+11-17 00:11:28.368 I/Wakeup_AbstractService( 1536): VpmWorker | setting event type: 10002 status: false
+11-17 00:11:28.368 I/Wakeup_Wrapper( 1536): VpmWorker | setExternalState, state: 4
+11-17 00:11:28.368 E/[wakeupservice]( 1536): VpmWorker | [DUBHE][E]dubhe_engine_set_external_state call, line:1156 state:4
+11-17 00:11:28.368 E/[wakeupservice]( 1536): VpmWorker | [DUBHE][E]dubhe_engine_set_answer_end line:1236 start call
+11-17 00:11:28.368 E/[wakeupservice]( 1536): VpmWorker | [DUBHE][E]process_flexkws_set_answer_end line:2280 start call,voice_id:0
+11-17 00:11:28.393 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]wkpsel: [wkpsel]:channel_num = 3 in_flags[12].is_valid = 0 wkpsel->frame_index = 60039 wkpsel->p_wkp_select->last_wkp_index = 59994
+11-17 00:11:28.393 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]wkpsel: [wkpsel]:channel_num = 3 in_flags[13].is_valid = 0 wkpsel->frame_index = 60039 wkpsel->p_wkp_select->last_wkp_index = 59994
+11-17 00:11:28.393 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]wkpsel: [wkpsel]:channel_num = 3 in_flags[14].is_valid = 1 wkpsel->frame_index = 60039 wkpsel->p_wkp_select->last_wkp_index = 59994
+11-17 00:11:28.405 E/[wakeupservice]( 1536): Thread-6 | [DUBHE][E]flexkws_worker line:1556 set play_start_flag:2
+11-17 00:11:28.406 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]input_flags(answer_play_status),int(2),f32(0.000000)
+11-17 00:11:28.406 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]input => input flag 'answer_play_status'
+11-17 00:11:28.406 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]speexaec: SPEEXAEC: AEC_PLAY_END = 1, FRAME_CNT = 75064
+11-17 00:11:28.463 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]inference: inference process, is_end:1.
+11-17 00:11:28.465 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]decoder: decoder:0xee19b100, data end 111 reset!
+11-17 00:11:28.473 W/[ mdspeech_bluetooth ]( 1536): AIVSBT:Timer:Run timer id: BLE_SCAN_TIMER
+11-17 00:11:28.474 I/[ mdspeech_bluetooth ]( 1536): AIVSBT:BlueWakeController:scan timeout
+11-17 00:11:28.474 I/[ mdspeech_bluetooth ]( 1536): AIVSBT:BLEScanController:Scan-stop
+11-17 00:11:28.474 D/BluetoothAdapter( 1536): isLeEnabled(): ON
+11-17 00:11:28.704 D/AudioMeta( 1536): AudioMeta()
+11-17 00:11:28.704 I/FrameworkVoiceControl( 1536): pool-3-thread-1 | start process wakeupData:  size:691200 realtime:false Info:rate:48000 ch:4 bit:16 codec:flac info:null wakeup_word:小爱同学 aivs_zone:0 wakeup_time:1794845487925 wakeup_vendor:XiaoMi wakeup_type:WAKEUP_REAL request_id:e6830ccdfd0242a186ebde829a97ec37
+11-17 00:11:28.706 W/FrameworkVoiceControl( 1536): pool-3-thread-1 | end process size 691200 info:rate:48000 ch:4 bit:16 codec:flac info:null wakeup_word:小爱同学 aivs_zone:0 wakeup_time:1794845487925 wakeup_vendor:XiaoMi wakeup_type:WAKEUP_REAL request_id:e6830ccdfd0242a186ebde829a97ec37
+11-17 00:11:28.731 I/[ mdspeech ]( 1536): Thread-12 | GetApinfoCallBack Apinfo:{"ssid":"unknown ssid","rssi":-127}
+11-17 00:11:28.732 I/[ mdspeech ]( 1536): Thread-12 | GetApinfoCallBack bssId: ssid:unknown ssid rssi:-127
+11-17 00:11:28.732 I/[ mdspeech ]( 1536): Thread-12 | [mdspeech]<INFO>[1794845488732] bssid[] ssid[3337E1F5540506AE2B75743AF5FD5A7B], rssi[-127]
+11-17 00:11:28.738 W/[ mdspeech_bluetooth ]( 1536): AIVSBT:Timer:Run timer id: BLE_ADV_TIMER
+11-17 00:11:28.741 I/[ mdspeech_bluetooth ]( 1536): AIVSBT:BlueWakeController:adv timeout, stop timer
+11-17 00:11:28.741 I/[ mdspeech_bluetooth ]( 1536): AIVSBT:BLEAdvController:stopAdvertise
+11-17 00:11:28.741 I/[ mdspeech_bluetooth ]( 1536): AIVSBT:BLEAdvController:stop current AdvertisingSet
+11-17 00:11:28.753 D/AudioMeta( 1536): AudioMeta()
+11-17 00:11:28.754 I/FrameworkVoiceControl( 1536): pool-3-thread-1 | start process wakeupData:  size:178176 realtime:false Info:rate:16000 ch:3 bit:16 codec:flac info:null wakeup_word:小爱同学 aivs_zone:0 wakeup_time:1794845487925 wakeup_vendor:XiaoMi wakeup_type:WAKEUP_REAL request_id:e6830ccdfd0242a186ebde829a97ec37
+11-17 00:11:28.754 W/FrameworkVoiceControl( 1536): pool-3-thread-1 | end process size 178176 info:rate:16000 ch:3 bit:16 codec:flac info:null wakeup_word:小爱同学 aivs_zone:0 wakeup_time:1794845487925 wakeup_vendor:XiaoMi wakeup_type:WAKEUP_REAL request_id:e6830ccdfd0242a186ebde829a97ec37
+11-17 00:11:29.070 E/[wakeupservice]( 1536): Thread-5 | [DUBHE][E]send_asr_data line:669 send asr middle,data_type:6
+11-17 00:11:30.099 E/[wakeupservice]( 1536): Thread-5 | [DUBHE][E]send_asr_data line:669 send asr middle,data_type:6
+11-17 00:11:30.968 I/[ wakeup_ablc ]( 1536): binder:1536_2 | mLedMode: -999 mLastLedMode: 0
+11-17 00:11:30.968 I/[ wakeup_ablc ]( 1536): binder:1536_2 | mLedMode undefine, ignore
+11-17 00:11:31.129 E/[wakeupservice]( 1536): Thread-5 | [DUBHE][E]send_asr_data line:669 send asr middle,data_type:6
+11-17 00:11:32.155 E/[wakeupservice]( 1536): Thread-5 | [DUBHE][E]send_asr_data line:669 send asr middle,data_type:6
+11-17 00:11:32.636 I/[ wakeup_ablc ]( 1536): binder:1536_2 | mLedMode: 1 mLastLedMode: 0
+11-17 00:11:32.636 I/[ wakeup_ablc ]( 1536): binder:1536_2 | ledMode = 1; lastMode = 0
+11-17 00:11:32.636 D/MiTvApiSysCfg( 1536): oseaService -- MiTvApiSysCfg set LED state:flicker
+11-17 00:11:32.638 D/MiTvApiSysCfg( 1536): oseaService -- MiTvApiSysCfg set LED state success
+11-17 00:11:32.642 I/[ wakeup_ablc ]( 1536): binder:1536_2 | mLedMode: 2 mLastLedMode: 1
+11-17 00:11:32.642 I/[ wakeup_ablc ]( 1536): binder:1536_2 | ledMode = 2; lastMode = 1
+11-17 00:11:32.642 D/MiTvApiSysCfg( 1536): oseaService -- MiTvApiSysCfg set LED state:off
+11-17 00:11:32.645 D/MiTvApiSysCfg( 1536): oseaService -- MiTvApiSysCfg set LED state success
+11-17 00:11:32.670 I/AiFramework_AIVSE_WakeupConnManager( 1536): onRecordStop
+11-17 00:11:32.670 I/[wakeupservice]( 1536): binder:1536_2 | onRecordStop
+11-17 00:11:32.670 I/AiFramework_RecordCallbackWrapper( 1536): onRecordStop
+11-17 00:11:32.671 I/[wakeupservice]( 1536): binder:1536_2 | onRecordStop
+11-17 00:11:32.671 I/Wakeup_Wrapper( 1536): VpmWorker | stopAsr
+11-17 00:11:32.671 E/[wakeupservice]( 1536): VpmWorker | [DUBHE][E]dubhe_engine_set_asr_type line:1116 start call, asr_type:2 
+11-17 00:11:32.671 E/[wakeupservice]( 1536): VpmWorker | [DUBHE][E]process_flexkws_set_asr_type line:1196 start call, asr_type:2
+11-17 00:11:32.671 E/[wakeupservice]( 1536): VpmWorker | [DUBHE][E]process_flexkws_set_asr_pickup_status line:2300 start call, status: 2
+11-17 00:11:32.671 E/[wakeupservice]( 1536): VpmWorker | [DUBHE][E]process_asr_stop line:417 start call, 
+11-17 00:11:32.671 E/[wakeupservice]( 1536): VpmWorker | [DUBHE][E]wakeup_context process_stage from 6 to 7
+11-17 00:11:32.671 I/WakeupTracker( 1536): VpmWorker | notifyAsrStopEvent, rid: e6830ccdfd0242a186ebde829a97ec37, total_bytes: 160066, buffer_count: 79
+11-17 00:11:32.672 W/ContextImpl( 1536): Calling a method in the system process without a qualified user: android.app.ContextImpl.sendBroadcast:1238 android.content.ContextWrapper.sendBroadcast:509 J.c.a:35 J.b.m:140 com.xiaomi.wakeupservice.e.run:28 
+11-17 00:11:32.682 I/[ wakeup_ablc ]( 1536): binder:1536_2 | mLedMode: -999 mLastLedMode: 2
+11-17 00:11:32.682 I/[ wakeup_ablc ]( 1536): binder:1536_2 | mLedMode undefine, ignore
+11-17 00:11:32.684 E/[wakeupservice]( 1536): Thread-6 | [DUBHE][E]flexkws_worker line:1583 set asr_pickup_status_flag:2
+11-17 00:11:32.684 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]input_flags(asr_pickup_status),int(2),f32(0.000000)
+11-17 00:11:32.685 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]input => input flag 'asr_pickup_status'
+11-17 00:11:32.721 I/[wakeupservice]( 1536): Thread-6 | [FLEXKWS][I]iva: asr status = 2, kws_ch = -1, asr end, iva is no longer frozen!
+11-17 00:11:32.732 E/[wakeupservice]( 1536): Thread-5 | [DUBHE][E]send_asr_data line:701 send asr tail,data_type:7
+11-17 00:11:32.732 E/[wakeupservice]( 1536): Thread-5 | [DUBHE][E]send_asr_data line:711 end call asr tail data_callback, time consuming:0
+11-17 00:11:32.732 I/[wakeupservice]( 1536): Thread-5 | [DUBHE_INSIGHT][I]asr_cb callback stat: rounds:80 max:1 total:13 avg:0.16 data_len:160068
+11-17 00:11:32.732 E/[wakeupservice]( 1536): Thread-5 | [DUBHE][E]wakeup_context process_stage from 7 to 1
+11-17 00:11:37.021 I/[wakeupservice]( 1536): Thread-6 | [DUBHE_INSIGHT][I]flexkws process 60000 ms data cost 17880 real ms, with RTF:0.298000
+11-17 00:11:37.053 I/[wakeupservice]( 1536): AudioRecord | [DUBHE_INSIGHT][I]recorder process 60000 ms data cost 60012 real ms, with RTF:1.000200
+11-17 00:11:37.053 I/[wakeupservice]( 1536): Thread-4 | [DUBHE_INSIGHT][I]buffer process 60000 ms data cost 5857 real ms, with RTF:0.097617

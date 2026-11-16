@@ -1,0 +1,49 @@
+{
+  "package": "com.ts.launcher",
+  "home_component": "com.ts.launcher/com.gathin.tvhome.MainActivity",
+  "apk_bytes": 610933,
+  "apk_sha256": "b718da1bb4f1e9a61d1b5dfd6aa451a5a5e4abb8996c741254caff1b5e862263",
+  "java_tests": 290,
+  "lint": "passed",
+  "theme_files_verified": true,
+  "ordinary_launch_8_seconds": [
+    "com.ts.launcher/com.gathin.tvhome.MainActivity",
+    "com.ts.launcher/com.gathin.tvhome.MainActivity",
+    "com.ts.launcher/com.gathin.tvhome.MainActivity"
+  ],
+  "system_home": "passed: system resolver and home task owned by complete native launcher",
+  "standby": "passed: user confirmed normal; system events show direct native Home resume",
+  "reboot": "passed: native Home persisted; /proc/uptime and fresh boot logs verified",
+  "source": "https://github.com/Gathin23/cleanyourtv/issues/1355#issuecomment-6634831784",
+  "rollback": "passed before activation; prior Home and guard clean/enabled/bound",
+  "ui_migration": "user waived data migration; copied actual config.json and wallpaper.jpg byte-for-byte",
+  "guard": "old guard held, accessibility membership removed; old launcher disabled with data retained",
+  "physical_home": "passed: user confirmed settings and app Home normal",
+  "wake_native_resume_delay_ms": 17,
+  "physical_confirmation": "这次正常，待机下是正常的，但没试过重启系统",
+  "boot_theme_fix": {
+    "cause": "MEDIA_MOUNTED true while getExternalFilesDir returned null; readOverlay treated this as reset",
+    "file_loss": false,
+    "config_and_wallpaper_hashes_match": true,
+    "fix": "extend upstream #614: require readable app directory before treating storage as ready; opt-in static wallpaper cache; banner fallback uses cached config",
+    "tests": 293,
+    "lint": "passed",
+    "installed": true,
+    "reboot_verification": "passed: final post-reboot screenshot shows mountain wallpaper and static banners, theme files match, Home remained native",
+    "apk_sha256": "270699165bcb4ca37606f5b8634c89ebecad4f6be9d9c44e931006af4de7b0c3"
+  },
+  "voice": {
+    "remote_voice_key": "passed by user report",
+    "farfield": "user believes working; prior failure may have been speech not heard",
+    "wakeup_switch": 1,
+    "mic_muted": 0,
+    "voice_services_bound": true,
+    "stock_enabled_compatibility": "failed: resolves chooser; native mode restored",
+    "final_settings": {
+      "switch": "1",
+      "mic_muted": "0"
+    }
+  },
+  "current_scheme": "complete native launcher com.ts.launcher; no Home bridge or custom accessibility Home guard",
+  "cold_boot": "not_tested"
+}

@@ -1,0 +1,24 @@
+{
+  "uptime": "232.17 499.18",
+  "boot_count": "578",
+  "home": "priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=true\ncom.ts.launcher/com.gathin.tvhome.MainActivity",
+  "role": "com.ts.launcher",
+  "packages": {
+    "com.ts.launcher": 0,
+    "com.gathin.tvhome": 3,
+    "com.mitv.tvhome": 3
+  },
+  "files": {
+    "config.json": {
+      "matches_expected": true,
+      "sha256": "41b9a7f8d22e9a2f0cd83482129e252c6cc586cb188b5d7699f135b7081e0f37"
+    },
+    "wallpaper.jpg": {
+      "matches_expected": true,
+      "sha256": "972d5e87a8b9108d0d120386d7779e76bb078594ea996af9cb92c6631277cd03"
+    }
+  },
+  "accessibility": "com.xiaomi.voicecontrol/.VoiceAccessibilityService",
+  "farfield_switch": "1",
+  "mic_muted": "0"
+}

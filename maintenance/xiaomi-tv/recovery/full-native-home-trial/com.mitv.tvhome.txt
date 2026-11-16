@@ -1,0 +1,2317 @@
+Activity Resolver Table:
+  Schemes:
+      mitv:
+        1c2faf9 com.mitv.tvhome/.ChannelActivity filter e12ea3e
+          Action: "android.intent.action.VIEW"
+          Category: "android.intent.category.DEFAULT"
+          Category: "android.intent.category.BROWSABLE"
+          Scheme: "mitv"
+          Authority: "video": -1
+          Path: "PatternMatcher{PREFIX: /channel}"
+        1c375ec com.mitv.tvhome/.SingleRedeemListActivity filter eaf4db5
+          Action: "android.intent.action.VIEW"
+          Category: "android.intent.category.DEFAULT"
+          Category: "android.intent.category.BROWSABLE"
+          Scheme: "mitv"
+          Authority: "video": -1
+          Path: "PatternMatcher{PREFIX: /single_redeem}"
+        94f6c4a com.mitv.tvhome/.activity.CelebrityActivity filter 50bd7bb
+          Action: "android.intent.action.VIEW"
+          Category: "android.intent.category.DEFAULT"
+          Category: "android.intent.category.BROWSABLE"
+          Scheme: "mitv"
+          Authority: "video": -1
+          Path: "PatternMatcher{PREFIX: /celebrity}"
+        2429114 com.mitv.tvhome/.AppStoreActivity filter 8040dbd
+          Action: "android.intent.action.VIEW"
+          Category: "android.intent.category.DEFAULT"
+          Category: "android.intent.category.BROWSABLE"
+          Scheme: "mitv"
+          Authority: "appstore": -1
+          Path: "PatternMatcher{PREFIX: /home}"
+        b6581a5 com.mitv.tvhome/.business.kiddesk.enlightenmentcourse.KidsEnlightenmentShortVideoActivity filter 256a97a
+          Action: "android.intent.action.VIEW"
+          Action: "android.intent.action.ENLIGHTENMENT_COURSE"
+          Category: "android.intent.category.DEFAULT"
+          Scheme: "mitv"
+          Authority: "video": -1
+          Path: "PatternMatcher{PREFIX: /enlightenmentcourse}"
+        8d36ea3 com.mitv.tvhome/.activity.WebViewActivity filter 2cdf5a0
+          Action: "android.intent.action.VIEW"
+          Category: "android.intent.category.DEFAULT"
+          Scheme: "mitv"
+          Authority: "patchwall": -1
+          Path: "PatternMatcher{PREFIX: /webview}"
+        a3f5b56 com.mitv.tvhome/.activity.PluginRouterActivity filter 55247d7
+          Action: "android.intent.action.VIEW"
+          Category: "android.intent.category.DEFAULT"
+          Category: "android.intent.category.BROWSABLE"
+          Scheme: "mitv"
+          Authority: "tvhome": -1
+          Path: "PatternMatcher{LITERAL: /plugin}"
+        aedd6e2 com.mitv.tvhome/.DetailsActivity filter 3898a73
+          Action: "android.intent.action.VIEW"
+          Category: "android.intent.category.DEFAULT"
+          Category: "android.intent.category.BROWSABLE"
+          Scheme: "mitv"
+          Authority: "tvhome": -1
+          Path: "PatternMatcher{LITERAL: /detail}"
+        dded4c7 com.mitv.tvhome/.milist.MiListActivity filter 59f6af4
+          Action: "android.intent.action.VIEW"
+          Category: "android.intent.category.DEFAULT"
+          Category: "android.intent.category.BROWSABLE"
+          Scheme: "mitv"
+          Authority: "tvhome": -1
+          Path: "PatternMatcher{LITERAL: /milist}"
+        dded4c7 com.mitv.tvhome/.milist.MiListActivity filter 42f121d
+          Action: "android.intent.action.VIEW"
+          Category: "android.intent.category.DEFAULT"
+          Category: "android.intent.category.BROWSABLE"
+          Scheme: "mitv"
+          Authority: "video": -1
+          Path: "PatternMatcher{PREFIX: /milist}"
+        efdbc92 com.mitv.tvhome/.toplist.TopListActivity filter c69f663
+          Action: "android.intent.action.VIEW"
+          Category: "android.intent.category.DEFAULT"
+          Category: "android.intent.category.BROWSABLE"
+          Scheme: "mitv"
+          Authority: "tvhome": -1
+          Path: "PatternMatcher{LITERAL: /toplist}"
+        efdbc92 com.mitv.tvhome/.toplist.TopListActivity filter 5c24260
+          Action: "android.intent.action.VIEW"
+          Category: "android.intent.category.DEFAULT"
+          Category: "android.intent.category.BROWSABLE"
+          Scheme: "mitv"
+          Authority: "video": -1
+          Path: "PatternMatcher{PREFIX: /leader}"
+        d83e2fd com.mitv.tvhome/com.mitv.videoplayer.VideoPlayerActivity filter 57e70c0
+          Action: "android.intent.action.VIEW"
+          Category: "android.intent.category.DEFAULT"
+          Category: "android.intent.category.BROWSABLE"
+          Scheme: "mitv"
+          Authority: "player": -1
+          Path: "PatternMatcher{LITERAL: /play}"
+        1b0b1f9 com.mitv.tvhome/com.mitv.videoplayer.playlist.PlayListActivity filter e0bd53e
+          Action: "android.intent.action.VIEW"
+          Category: "android.intent.category.DEFAULT"
+          Category: "android.intent.category.BROWSABLE"
+          Scheme: "mitv"
+          Authority: "player": -1
+          Path: "PatternMatcher{LITERAL: /playlist}"
+        1f6df9f com.mitv.tvhome/com.mitv.videoplayer.carousel.CarouselPlayActivity filter 239d8ec
+          Action: "android.intent.action.VIEW"
+          Category: "android.intent.category.DEFAULT"
+          Category: "android.intent.category.BROWSABLE"
+          Scheme: "mitv"
+          Authority: "player": -1
+          Path: "PatternMatcher{LITERAL: /carousel}"
+      mitvs:
+        6e85acf com.mitv.tvhome/.kidsvoicequery.KidsVoiceQueryActivity filter 7b3ec5c
+          Action: "android.intent.action.VIEW"
+          Category: "android.intent.category.DEFAULT"
+          Scheme: "mitvs"
+          Authority: "video": -1
+          Path: "PatternMatcher{PREFIX: /tvhome/voice/query}"
+        30f603a com.mitv.tvhome/.kidsvoicequery.AutoPlayListActivity filter 3b9d4eb
+          Action: "android.intent.action.VIEW"
+          Category: "android.intent.category.DEFAULT"
+          Scheme: "mitvs"
+          Authority: "video": -1
+          Path: "PatternMatcher{PREFIX: /tvhome/auto/play/list}"
+
+  Non-Data Actions:
+      mitv.intent.action.PROXY_SINGLE_TASK_ACTIVITY1:
+        15c81f7 com.mitv.tvhome/com.mitv.plugin.sdk.host.launcher.ProxySingleTaskActivity1 filter 6c864
+          Action: "mitv.intent.action.PROXY_SINGLE_TASK_ACTIVITY1"
+          Category: "android.intent.category.DEFAULT"
+      mitv.intent.action.PROXY_SINGLE_TASK_ACTIVITY2:
+        549facd com.mitv.tvhome/com.mitv.plugin.sdk.host.launcher.ProxySingleTaskActivity2 filter 2786f82
+          Action: "mitv.intent.action.PROXY_SINGLE_TASK_ACTIVITY2"
+          Category: "android.intent.category.DEFAULT"
+      mitv.intent.action.NOTICE_PAGE:
+        fbd5dc6 com.mitv.tvhome/.business.user.NoticeActivity filter 3577187
+          Action: "mitv.intent.action.NOTICE_PAGE"
+          Category: "android.intent.category.DEFAULT"
+      com.mitv.tvhome.action.AUTO_RENEWAL_HISTORY_ACTIVITY:
+        a7bb8ef com.mitv.tvhome/.business.autorenewal.AutoRenewalHistoryActivity filter e0bffc
+          Action: "com.mitv.tvhome.action.AUTO_RENEWAL_HISTORY_ACTIVITY"
+          Category: "android.intent.category.DEFAULT"
+      com.mitv.tvhome.action.AUTO_RENEWAL_MANAGER_ACTIVITY:
+        a8876c9 com.mitv.tvhome/.business.autorenewal.AutoRenewalManagerActivity filter 8c201ce
+          Action: "com.mitv.tvhome.action.AUTO_RENEWAL_MANAGER_ACTIVITY"
+          Category: "android.intent.category.DEFAULT"
+      android.intent.action.HOME_DOWNLOAD_TIPS:
+        911a9ae com.mitv.tvhome/.DownloadTipsActivity filter 8cc734f
+          Action: "android.intent.action.HOME_DOWNLOAD_TIPS"
+          Category: "android.intent.category.DEFAULT"
+      android.intent.action.HOME_USER_CENTER:
+        a9a4998 com.mitv.tvhome/.activity.DispatcherActivity filter 9add5f1
+          Action: "android.intent.action.HOME_USER_CENTER"
+          Action: "android.intent.action.HOME_OPEN"
+          Category: "android.intent.category.DEFAULT"
+      mitv.intent.action.MITV_AFTER_SALES:
+        965c52f com.mitv.tvhome/.AfterSalesActivity filter 3c3773c
+          Action: "mitv.intent.action.MITV_AFTER_SALES"
+          Category: "android.intent.category.DEFAULT"
+      android.intent.action.LOAD_IMAGE_PAGE:
+        ad8cfe9 com.mitv.tvhome/.LoadImageActivity filter 4dfb46e
+          Action: "android.intent.action.LOAD_IMAGE_PAGE"
+          Category: "android.intent.category.DEFAULT"
+      mitv.intent.action.PAY_SUCCESS:
+        dff67d5 com.mitv.tvhome/.payment.PaySuccessActivity filter b204bea
+          Action: "mitv.intent.action.PAY_SUCCESS"
+          Category: "android.intent.category.DEFAULT"
+      mitv.intent.action.MITV_VIP_CENTER:
+        1913aa2 com.mitv.tvhome/.business.user.VipCenterActivity filter 5ff8333
+          Action: "mitv.intent.action.MITV_VIP_CENTER"
+          Category: "android.intent.category.DEFAULT"
+      mitv.intent.action.MITV_VIP_DETAIL:
+        bc49684 com.mitv.tvhome/.business.user.VipDetailActivity filter 6a87e6d
+          Action: "mitv.intent.action.MITV_VIP_DETAIL"
+          Category: "android.intent.category.DEFAULT"
+      mitv.intent.action.MITV_MULTI_SCREEN_PLAYER:
+        61c313d com.mitv.tvhome/.msp.MultiScreenPlayerActivity filter da4fa83
+          Action: "mitv.intent.action.MITV_MULTI_SCREEN_PLAYER"
+          Category: "android.intent.category.DEFAULT"
+      com.mitv.tvhome.action.MODE_SWITCH:
+        3519321 com.mitv.tvhome/.ModeSwitchActivity filter 115e346
+          Action: "com.mitv.tvhome.action.MODE_SWITCH"
+          Category: "android.intent.category.DEFAULT"
+      android.intent.action.HOME_USER_CENTER_SUBPAGE:
+        7245f9e com.mitv.tvhome/.business.user.UserCenterSubPageActivity filter 1d30a7f
+          Action: "android.intent.action.HOME_USER_CENTER_SUBPAGE"
+          Category: "android.intent.category.DEFAULT"
+      mitv.intent.action.PROXY_ACTIVITY:
+        d760f1b com.mitv.tvhome/com.mitv.plugin.sdk.host.launcher.ProxyActivity filter dc0d8b8
+          Action: "mitv.intent.action.PROXY_ACTIVITY"
+          Category: "android.intent.category.DEFAULT"
+      android.intent.action.MITV_HOME_EXCHANGE:
+        4ddcedb com.mitv.tvhome/.ExchangeActivity filter fd9fd78
+          Action: "android.intent.action.MITV_HOME_EXCHANGE"
+          Category: "android.intent.category.DEFAULT"
+      android.intent.action.NETWORK_STATUS_VIEW:
+        75a4637 com.mitv.tvhome/.StatusViewActivity filter 85ed7a4
+          Action: "android.intent.action.NETWORK_STATUS_VIEW"
+          Category: "android.intent.category.DEFAULT"
+      mitv.intent.action.MITV_VIP_RIGHTS:
+        45dbc8d com.mitv.tvhome/.business.rights.VipRightsActivity filter d6a6e42
+          Action: "mitv.intent.action.MITV_VIP_RIGHTS"
+          Category: "android.intent.category.DEFAULT"
+      mitv.intent.action.Honor_USER_ACTIVITY:
+        d5c04fe com.mitv.tvhome/.HonorUserActivity filter 427b45f
+          Action: "mitv.intent.action.Honor_USER_ACTIVITY"
+          Category: "android.intent.category.DEFAULT"
+      com.mitv.tvhome.HOME_PAGE:
+        d5d358d com.mitv.tvhome/.MainActivityUserMode filter e87df53
+          Action: "com.mitv.tvhome.HOME_PAGE"
+          Category: "android.intent.category.DEFAULT"
+      android.intent.action.QRCODE_LOGIN:
+        ae1a731 com.mitv.tvhome/com.xiaomi.mitv.passport.ui.login.LoginAccountActivity filter 3eb4e16
+          Action: "android.intent.action.QRCODE_LOGIN"
+          Category: "android.intent.category.DEFAULT"
+      com.mitv.tvhome.action.LOGIN_DEVICE_MANAGER:
+        fb54907 com.mitv.tvhome/.loginmanager.LoginManagerActivity filter eda6a34
+          Action: "com.mitv.tvhome.action.LOGIN_DEVICE_MANAGER"
+          Category: "android.intent.category.DEFAULT"
+      com.mitv.intent.action.HODEL_MODE_PAGE:
+        7e4c400 com.mitv.tvhome/.activity.EnableHotelModeActivity filter 81fa439
+          Action: "com.mitv.intent.action.HODEL_MODE_PAGE"
+          Category: "android.intent.category.DEFAULT"
+      android.intent.action.HOME_UPDATE_DIALOG:
+        8495adc com.mitv.tvhome/.UpdateDialogActivity filter 312e7e5
+          Action: "android.intent.action.HOME_UPDATE_DIALOG"
+          Category: "android.intent.category.DEFAULT"
+      android.intent.action.MAIN:
+        d5d358d com.mitv.tvhome/.MainActivityUserMode filter f0ef342
+          Action: "android.intent.action.MAIN"
+          Category: "android.intent.category.DEFAULT"
+          Category: "android.intent.category.LAUNCHER"
+          Category: "android.intent.category.HOME"
+        b271daf com.mitv.tvhome/.MainActivity filter f0d25bc
+          Action: "android.intent.action.MAIN"
+          Category: "android.intent.category.DEFAULT"
+        4bcee7c com.mitv.tvhome/.SearchActivity filter 5038305
+          Action: "android.intent.action.MAIN"
+        287668 com.mitv.tvhome/.ErrorActivity filter 1be4a81
+          Action: "android.intent.action.MAIN"
+          Category: "android.intent.category.DEFAULT"
+        d83e2fd com.mitv.tvhome/com.mitv.videoplayer.VideoPlayerActivity filter cfeebf2
+          Action: "android.intent.action.MAIN"
+          Category: "android.intent.category.DEFAULT"
+      android.intent.action.VIEW:
+        61c313d com.mitv.tvhome/.msp.MultiScreenPlayerActivity filter 32fbd32
+          Action: "android.intent.action.VIEW"
+          Category: "android.intent.category.DEFAULT"
+        1b12d30 com.mitv.tvhome/.FullScreenDetailsActivity filter 7550da9
+          Action: "android.intent.action.VIEW"
+          Category: "android.intent.category.DEFAULT"
+      com.mitv.tvhome.action.PAYMENT_RECORD_ACTIVITY:
+        f4f50b com.mitv.tvhome/.business.paymentrecord.PaymentRecordActivity filter c77dfe8
+          Action: "com.mitv.tvhome.action.PAYMENT_RECORD_ACTIVITY"
+          Category: "android.intent.category.DEFAULT"
+      com.mitv.tvhome.action.NETWORK_DIAGNOSE:
+        d2af045 com.mitv.tvhome/.net.diag.WifiDiagnoseActivity filter adb839a
+          Action: "com.mitv.tvhome.action.NETWORK_DIAGNOSE"
+          Category: "android.intent.category.DEFAULT"
+      com.xiaomi.ACTION_MODE_CHANGE:
+        d5d358d com.mitv.tvhome/.MainActivityUserMode filter 9d018e
+          Action: "com.xiaomi.ACTION_MODE_CHANGE"
+          Category: "android.intent.category.DEFAULT"
+      android.intent.action.vip.grow:
+        cf63cc5 com.mitv.tvhome/.business.vipgrade.mvvm.VIPGrowUpActivity filter ba161a
+          Action: "android.intent.action.vip.grow"
+          Category: "android.intent.category.vip.grow"
+          Category: "android.intent.category.DEFAULT"
+      com.mitv.action.wallpaper:
+        3974343 com.mitv.tvhome/.wallpaper.ThemesActivity filter 6b83dc0
+          Action: "com.mitv.action.wallpaper"
+          Category: "android.intent.category.DEFAULT"
+      mitv.intent.action.PUZZLE_AD_ACTIVITY:
+        e56eeac com.mitv.tvhome/.PuzzleAdActivity filter cc43775
+          Action: "mitv.intent.action.PUZZLE_AD_ACTIVITY"
+          Category: "android.intent.category.DEFAULT"
+      android.intent.action.HOME_HISTORY_PAGE:
+        1485a4c com.mitv.tvhome/.business.user.HomeHistoryActivity filter a19ca95
+          Action: "android.intent.action.HOME_HISTORY_PAGE"
+          Category: "android.intent.category.DEFAULT"
+      mitv.intent.action.PROXY_SINGLE_TOP_ACTIVITY:
+        fcd4693 com.mitv.tvhome/com.mitv.plugin.sdk.host.launcher.ProxySingleTopActivity filter e9a06d0
+          Action: "mitv.intent.action.PROXY_SINGLE_TOP_ACTIVITY"
+          Category: "android.intent.category.DEFAULT"
+      mitv.intent.action.MITV_VIDEO_TVHOME_KIDS_VOICE_QUERY:
+        6e85acf com.mitv.tvhome/.kidsvoicequery.KidsVoiceQueryActivity filter 4c7db65
+          Action: "mitv.intent.action.MITV_VIDEO_TVHOME_KIDS_VOICE_QUERY"
+          Category: "android.intent.category.DEFAULT"
+      com.mitv.tvhome.intent.action.ALERT_CENTER:
+        2d642a7 com.mitv.tvhome/.disasteralert.AlertCenterActivity filter 1b37354
+          Action: "com.mitv.tvhome.intent.action.ALERT_CENTER"
+          Category: "android.intent.category.DEFAULT"
+      com.mitv.tvhome.action.plugin_auto_test_page:
+        ab33601 com.mitv.tvhome/.activity.PluginAutoTestActivity filter e887ca6
+          Action: "com.mitv.tvhome.action.plugin_auto_test_page"
+          Category: "android.intent.category.DEFAULT"
+      com.xiaomi.mitv.feedback_network:
+        a78856d com.mitv.tvhome/com.xiaomi.mitv.benchmarkcn.BenchMarkActivity filter d4635a2
+          Action: "com.xiaomi.mitv.feedback_network"
+          Category: "android.intent.category.DEFAULT"
+      com.mitv.action.KidsSecondaryPage:
+        11713a7 com.mitv.tvhome/.KidsSecondaryPlayerActivity filter 8fa7054
+          Action: "com.mitv.action.KidsSecondaryPage"
+          Category: "android.intent.category.DEFAULT"
+      com.mitv.tvhome.action.MITV_TV_HELPER:
+        d3648c4 com.mitv.tvhome/.activity.tvhelper.TVHelperActivity filter 5e0e3ad
+          Action: "com.mitv.tvhome.action.MITV_TV_HELPER"
+          Category: "android.intent.category.DEFAULT"
+      android.intent.action.PwXtermSwitch:
+        eb66744 com.mitv.tvhome/.activity.PwXtermSwitchActivity filter 9b8e02d
+          Action: "android.intent.action.PwXtermSwitch"
+          Category: "android.intent.category.DEFAULT"
+      mitv.intent.action.ACCOUNT_AUTH_MANAGER:
+        43696f0 com.mitv.tvhome/.business.account.AuthManageActivity filter adb9469
+          Action: "mitv.intent.action.ACCOUNT_AUTH_MANAGER"
+          Category: "android.intent.category.DEFAULT"
+      mitv.intent.action.MITV_STRATEGIC_LAYER_PAGE:
+        4932b27 com.mitv.tvhome/.activity.StrategicLayerActivity filter f971d4
+          Action: "mitv.intent.action.MITV_STRATEGIC_LAYER_PAGE"
+          Category: "android.intent.category.DEFAULT"
+      mitv.intent.action.MITV_EDUCATION_PAGE:
+        3179fb2 com.mitv.tvhome/.EducationActivity filter 9636b03
+          Action: "mitv.intent.action.MITV_EDUCATION_PAGE"
+          Category: "android.intent.category.DEFAULT"
+      android.intent.action.OPERATE_LIST:
+        eb8e135 com.mitv.tvhome/.activity.OperateListActivity filter d5439ca
+          Action: "android.intent.action.OPERATE_LIST"
+          Category: "android.intent.category.DEFAULT"
+      com.mitv.tvhome.action.LOCK_SCREEN:
+        d5d358d com.mitv.tvhome/.MainActivityUserMode filter 3179090
+          Action: "com.mitv.tvhome.action.LOCK_SCREEN"
+          Category: "android.intent.category.DEFAULT"
+      android.intent.action.HOME_PAY_RECORD:
+        cf2d7aa com.mitv.tvhome/.business.user.PayRecordActivity filter 897cf9b
+          Action: "android.intent.action.HOME_PAY_RECORD"
+          Category: "android.intent.category.DEFAULT"
+      mitv.intent.action.MITV_MY_EDUCATION:
+        456ce3f com.mitv.tvhome/.business.kiddesk.KidUserSingleBoughtActivity filter f87330c
+          Action: "mitv.intent.action.MITV_MY_EDUCATION"
+          Category: "android.intent.category.DEFAULT"
+      android.intent.action.HOME_USER_CENTER_OLD:
+        4559c20 com.mitv.tvhome/.business.user.UserCenterActivity filter ec569d9
+          Action: "android.intent.action.HOME_USER_CENTER_OLD"
+          Category: "android.intent.category.DEFAULT"
+      mitv.intent.action.MITV_VIDEO_TVHOME_AUTO_PLAY_LIST:
+        30f603a com.mitv.tvhome/.kidsvoicequery.AutoPlayListActivity filter dc17248
+          Action: "mitv.intent.action.MITV_VIDEO_TVHOME_AUTO_PLAY_LIST"
+          Category: "android.intent.category.DEFAULT"
+      mitv.intent.action.BONUS_CHAPTER_GIFT_HINT:
+        7dfc8e1 com.mitv.tvhome/.gift.BonusChapterGiftHintActivity filter 8834606
+          Action: "mitv.intent.action.BONUS_CHAPTER_GIFT_HINT"
+          Category: "android.intent.category.DEFAULT"
+      com.mitv.action.BiliHistoryPlayer:
+        5d39bfd com.mitv.tvhome/.BiliHistoryPlayerActivity filter 74eb0f2
+          Action: "com.mitv.action.BiliHistoryPlayer"
+          Category: "android.intent.category.DEFAULT"
+      com.mitv.action.NewsSecondaryPage:
+        5a574c1 com.mitv.tvhome/.NewsSecondaryActivity filter f4bb466
+          Action: "com.mitv.action.NewsSecondaryPage"
+          Category: "android.intent.category.DEFAULT"
+      mitv.intent.action.SPORT_PLAN:
+        c86321c com.mitv.tvhome/.SportPlanActivity filter 6100e25
+          Action: "mitv.intent.action.SPORT_PLAN"
+          Category: "android.intent.category.DEFAULT"
+      android.intent.action.TRANSLUCENT_LOGIN:
+        4ac24cb com.mitv.tvhome/.passport.activity.TranslucentLoginAccountActivity filter 83b4a8
+          Action: "android.intent.action.TRANSLUCENT_LOGIN"
+          Category: "android.intent.category.DEFAULT"
+      android.intent.action.MANAGEMENT_SYSTEM_SERVICES:
+        6987a7e com.mitv.tvhome/.business.feedback.UserManagementSystemServicesActivity filter fb2bbdf
+          Action: "android.intent.action.MANAGEMENT_SYSTEM_SERVICES"
+          Category: "android.intent.category.DEFAULT"
+      android.intent.action.ENTER_KIDS_MODE:
+        3725679 com.mitv.tvhome/.business.kiddesk.KidsHomeActivity filter 89ddfbe
+          Action: "android.intent.action.ENTER_KIDS_MODE"
+          Category: "android.intent.category.DEFAULT"
+      android.intent.action.ENTER_KIDS_MODE_RESERVE:
+        8dc3f7d com.mitv.tvhome/.business.kiddesk.KidModeSplashActivity filter 8cd4e72
+          Action: "android.intent.action.ENTER_KIDS_MODE_RESERVE"
+          Category: "android.intent.category.DEFAULT"
+      mitv.intent.action.MITV_USER_SINGLE_BOUGHT:
+        5669455 com.mitv.tvhome/.business.user.UserSingleBoughtActivity filter c9d3e6a
+          Action: "mitv.intent.action.MITV_USER_SINGLE_BOUGHT"
+          Category: "android.intent.category.DEFAULT"
+      mitv.intent.action.KTV_TEMP:
+        63ca8b4 com.mitv.tvhome/.business.user.KtvTempActivity filter 272dcdd
+          Action: "mitv.intent.action.KTV_TEMP"
+          Category: "android.intent.category.DEFAULT"
+      android.intent.action.MITV_HOME_KIDS_VIP:
+        6984d50 com.mitv.tvhome/.business.user.KidsVIPActivity filter 2477b49
+          Action: "android.intent.action.MITV_HOME_KIDS_VIP"
+          Category: "android.intent.category.DEFAULT"
+      mitv.intent.action.MITV_FILTER_PAGE:
+        d82e041 com.mitv.tvhome/.filter.NewFilterActivity filter 45379e6
+          Action: "mitv.intent.action.MITV_FILTER_PAGE"
+          Category: "android.intent.category.DEFAULT"
+      android.intent.action.mivideoplayer.PLAY_SETTINGS:
+        54174b5 com.mitv.tvhome/com.mitv.videoplayer.menu.PlaySettingsActivity filter 76c074a
+          Action: "android.intent.action.mivideoplayer.PLAY_SETTINGS"
+          Category: "android.intent.category.DEFAULT"
+      mitv.intent.action.GROWTH_REPORT:
+        30e1909 com.mitv.tvhome/.business.kiddesk.GrowthReportActivity filter e97970e
+          Action: "mitv.intent.action.GROWTH_REPORT"
+          Category: "android.intent.category.DEFAULT"
+      mitv.intent.action.MITV_TELE_HELPER_GUIDE:
+        f2aa6e3 com.mitv.tvhome/.TeleHelperActivity filter a9468e0
+          Action: "mitv.intent.action.MITV_TELE_HELPER_GUIDE"
+          Category: "android.intent.category.DEFAULT"
+      android.intent.action.PARENTS_CONTROLS_CENTER:
+        5a35bb1 com.mitv.tvhome/.business.kidcontrols.ParentsControlsActivity filter 8642896
+          Action: "android.intent.action.PARENTS_CONTROLS_CENTER"
+          Category: "android.intent.category.DEFAULT"
+      mitv.intent.action.SEARCH_RESULT:
+        f487f5a com.mitv.tvhome/.SearchResultActivity filter 247d58b
+          Action: "mitv.intent.action.SEARCH_RESULT"
+          Category: "android.intent.category.DEFAULT"
+      android.intent.action.ENTER_KIDS_MULTIPLE_TABS:
+        58581f com.mitv.tvhome/.business.kiddesk.KidsMultipleTabsActivity filter 771276c
+          Action: "android.intent.action.ENTER_KIDS_MULTIPLE_TABS"
+          Category: "android.intent.category.DEFAULT"
+      com.mitv.intent.action.VOUCHER_PAGE:
+        76804d8 com.mitv.tvhome/.activity.VoucherActivity filter fd41031
+          Action: "com.mitv.intent.action.VOUCHER_PAGE"
+          Category: "android.intent.category.DEFAULT"
+      android.intent.action.MITV_HOME_USER_EDUCATE_CENTER:
+        8694086 com.mitv.tvhome/.activity.UserCourseActivity filter 8a42974
+          Action: "android.intent.action.MITV_HOME_USER_EDUCATE_CENTER"
+          Category: "android.intent.category.DEFAULT"
+      android.intent.action.CpBindListSrc:
+        7d35962 com.mitv.tvhome/.activity.CpBindListSrcActivity filter e051af3
+          Action: "android.intent.action.CpBindListSrc"
+          Category: "android.intent.category.DEFAULT"
+      android.intent.action.PARENTS_CUSTOMIZED_LIST:
+        14872b3 com.mitv.tvhome/.business.kids.customizedlist.view.ParentsCustomizedListActivity filter 83d9070
+          Action: "android.intent.action.PARENTS_CUSTOMIZED_LIST"
+          Category: "android.intent.category.DEFAULT"
+      com.tvb.plugintest:
+        b0f4bc1 com.mitv.tvhome/com.tvb.plugintest.PluginTestActivity filter 6de3f66
+          Action: "com.tvb.plugintest"
+      com.mitv.tvhome.action.ENTER_KIDS_MODE:
+        d5d358d com.mitv.tvhome/.MainActivityUserMode filter e749d89
+          Action: "com.mitv.tvhome.action.ENTER_KIDS_MODE"
+          Category: "android.intent.category.DEFAULT"
+      mitv.intent.action.PW_CUSTOMIZATION:
+        8ec5eee com.mitv.tvhome/.business.vipplay.CustomizationActivity filter ba51f8f
+          Action: "mitv.intent.action.PW_CUSTOMIZATION"
+          Category: "android.intent.category.DEFAULT"
+      android.intent.action.MITV_HOME_VIDEO_PLAY_RECORD_KIDS_TAB:
+        60ab202 com.mitv.tvhome/.business.user.KidsHistoryTabActivity filter 4569713
+          Action: "android.intent.action.MITV_HOME_VIDEO_PLAY_RECORD_KIDS_TAB"
+          Category: "android.intent.category.DEFAULT"
+      com.mitv.tvhome.intent.action.TAB_SORT:
+        5808945 com.mitv.tvhome/.app.tabsort.TabSortActivity filter 1eba89a
+          Action: "com.mitv.tvhome.intent.action.TAB_SORT"
+          Category: "android.intent.category.DEFAULT"
+      mitv.intent.action.MITV_FILTER_COMBINE:
+        413854b com.mitv.tvhome/.filter.third.CombinedFilterActivity filter 1eecb28
+          Action: "mitv.intent.action.MITV_FILTER_COMBINE"
+          Category: "android.intent.category.DEFAULT"
+      mitv.intent.action.MITV_HOME_USER_AUTO_RENEW:
+        5c920d1 com.mitv.tvhome/.business.user.AutoRenewActivity filter 148d736
+          Action: "mitv.intent.action.MITV_HOME_USER_AUTO_RENEW"
+          Category: "android.intent.category.DEFAULT"
+      android.intent.action.Translucent:
+        f99b5d6 com.mitv.tvhome/.activity.TranslucentActivity filter 35dd057
+          Action: "android.intent.action.Translucent"
+          Category: "android.intent.category.DEFAULT"
+      mitv.intent.action.match.MATCH_SCHEDULE:
+        2d25408 com.mitv.tvhome/.business.match.MatchScheduleActivity filter f5867a1
+          Action: "mitv.intent.action.match.MATCH_SCHEDULE"
+          Category: "android.intent.category.DEFAULT"
+      android.intent.action.HOME_OPEN:
+        a9a4998 com.mitv.tvhome/.activity.DispatcherActivity filter 9add5f1
+          Action: "android.intent.action.HOME_USER_CENTER"
+          Action: "android.intent.action.HOME_OPEN"
+          Category: "android.intent.category.DEFAULT"
+      mitv.intent.action.PROXY_SINGLE_TASK_ACTIVITY:
+        3748691 com.mitv.tvhome/com.mitv.plugin.sdk.host.launcher.ProxySingleTaskActivity filter ec3a9f6
+          Action: "mitv.intent.action.PROXY_SINGLE_TASK_ACTIVITY"
+          Category: "android.intent.category.DEFAULT"
+      android.intent.action.MITV_HOME_USER_FEEDBACK:
+        1d2b2ba com.mitv.tvhome/.UserFeedbackActivity filter f06f56b
+          Action: "android.intent.action.MITV_HOME_USER_FEEDBACK"
+          Category: "android.intent.category.DEFAULT"
+      com.mitv.tvhome.TestActivity.BATCH_SETTING_FROM_OUT_SIDE_ACTION:
+        154b3b0 com.mitv.tvhome/.TestActivity filter 9f05229
+          Action: "com.mitv.tvhome.TestActivity.BATCH_SETTING_FROM_OUT_SIDE_ACTION"
+          Category: "android.intent.category.DEFAULT"
+      android.intent.action.HOME_MY_APP:
+        97f3726 com.mitv.tvhome/.NewMyAppActivity filter b5c3f67
+          Action: "android.intent.action.HOME_MY_APP"
+          Category: "android.intent.category.DEFAULT"
+      com.mitv.tvhome.action.MUSIC_RHYTHM:
+        c571318 com.mitv.tvhome/.business.screenSaver.MusicRhythmActivity filter 574a171
+          Action: "com.mitv.tvhome.action.MUSIC_RHYTHM"
+          Category: "android.intent.category.DEFAULT"
+      android.intent.action.USER_FEEDBACK_QUESTION_KIND:
+        1d2202c com.mitv.tvhome/.business.feedback.UserFeedBackQuestionKindActivity filter a4d4af5
+          Action: "android.intent.action.USER_FEEDBACK_QUESTION_KIND"
+          Category: "android.intent.category.DEFAULT"
+      mitv.intent.action.PREDETAIL_AD_ACTIVITY:
+        1ef730a com.mitv.tvhome/.PreDetailsActivity filter bbd377b
+          Action: "mitv.intent.action.PREDETAIL_AD_ACTIVITY"
+          Category: "android.intent.category.DEFAULT"
+      com.mitv.tvhome.action.AUTO_RENEWAL_CANCEL_ACTIVITY:
+        318b685 com.mitv.tvhome/.business.autorenewal.AutoRenewalCancelActivity filter 9006cda
+          Action: "com.mitv.tvhome.action.AUTO_RENEWAL_CANCEL_ACTIVITY"
+          Category: "android.intent.category.DEFAULT"
+      android.intent.action.activity.seckill:
+        c8b6caf com.mitv.tvhome/.snapup.ui.SnapUpActivity filter d4c8bc
+          Action: "android.intent.action.activity.seckill"
+          Category: "android.intent.category.activity.seckill"
+          Category: "android.intent.category.DEFAULT"
+      android.intent.action.BLACK_INFO:
+        4e101ed com.mitv.tvhome/.business.kidcontrols.BlackInfoActivity filter cb23822
+          Action: "android.intent.action.BLACK_INFO"
+          Category: "android.intent.category.DEFAULT"
+      mitv.intent.action.SINGLE_PAYMENT:
+        a2fb319 com.mitv.tvhome/.payment.SinglePaymentActivity filter d370fde
+          Action: "mitv.intent.action.SINGLE_PAYMENT"
+          Category: "android.intent.category.DEFAULT"
+      android.intent.action.MITV_HOME_USER_COURSE_CENTER:
+        8694086 com.mitv.tvhome/.activity.UserCourseActivity filter 41d7d47
+          Action: "android.intent.action.MITV_HOME_USER_COURSE_CENTER"
+          Category: "android.intent.category.DEFAULT"
+      mitv.intent.action.MITV_VOUCHER_FETCH:
+        ddbac51 com.mitv.tvhome/.business.voucher.VoucherFetchActivity filter caf3cb6
+          Action: "mitv.intent.action.MITV_VOUCHER_FETCH"
+          Category: "android.intent.category.DEFAULT"
+      android.intent.action.MITV_HOME_EDUCATE_LEVEL:
+        7f48c8 com.mitv.tvhome/.activity.edu.EducateLevelActivity filter 10f1d61
+          Action: "android.intent.action.MITV_HOME_EDUCATE_LEVEL"
+          Category: "android.intent.category.DEFAULT"
+      android.intent.action.MITV_HOME_VIDEO_PLAY_RECORD_KIDS:
+        5b5a6e4 com.mitv.tvhome/.business.user.KidsUserCenterActivity filter f89b74d
+          Action: "android.intent.action.MITV_HOME_VIDEO_PLAY_RECORD_KIDS"
+          Category: "android.intent.category.DEFAULT"
+      android.intent.action.KIDS_BIRTH_SELECT:
+        3830ed3 com.mitv.tvhome/.business.kids.KidsBirthActivity filter 783ca10
+          Action: "android.intent.action.KIDS_BIRTH_SELECT"
+          Category: "android.intent.category.DEFAULT"
+      android.intent.action.HOME_WORLD_CUP:
+        1200316 com.mitv.tvhome/.business.worldcup.WorldCupActivity filter 4963497
+          Action: "android.intent.action.HOME_WORLD_CUP"
+          Category: "android.intent.category.DEFAULT"
+      mitv.intent.action.MITV_MY_EDUCATION_HISTORY:
+        7f40f5b com.mitv.tvhome/.activity.edu.MyEducationHistoryActivity filter afa73f8
+          Action: "mitv.intent.action.MITV_MY_EDUCATION_HISTORY"
+          Category: "android.intent.category.DEFAULT"
+      android.intent.action.THIRD_APP_INSTALLER:
+        2edf90d com.mitv.tvhome/.ThirdAppInstallerActivity filter e4330c2
+          Action: "android.intent.action.THIRD_APP_INSTALLER"
+          Category: "android.intent.category.DEFAULT"
+      android.intent.action.RADAR_DISTANCE_DETECTION:
+        1072c17 com.mitv.tvhome/.business.kidcontrols.RadarDistanceDetectionActivity filter 46f804
+          Action: "android.intent.action.RADAR_DISTANCE_DETECTION"
+          Category: "android.intent.category.DEFAULT"
+      android.intent.action.OPERATION_HELP:
+        375ec4e com.mitv.tvhome/.business.user.OperationHelpActivity filter 989916f
+          Action: "android.intent.action.OPERATION_HELP"
+          Category: "android.intent.category.DEFAULT"
+      android.intent.action.SMSINPUT_LOGIN:
+        73d6bb com.mitv.tvhome/com.xiaomi.mitv.passport.ui.login.sms.input.SMSInputActivity filter c6197d8
+          Action: "android.intent.action.SMSINPUT_LOGIN"
+          Category: "android.intent.category.DEFAULT"
+      mitv.intent.action.MITV_VIDEO_DETAILS_FULL_SCREEN:
+        1b12d30 com.mitv.tvhome/.FullScreenDetailsActivity filter 3167f2e
+          Action: "mitv.intent.action.MITV_VIDEO_DETAILS_FULL_SCREEN"
+          Category: "android.intent.category.DEFAULT"
+      android.intent.action.BENEFIT_LIMIT_INTRO:
+        4e5852b com.mitv.tvhome/.BenefitLimeIntroActivity filter e8efd88
+          Action: "android.intent.action.BENEFIT_LIMIT_INTRO"
+          Category: "android.intent.category.DEFAULT"
+      android.intent.action.MITV_HOME_VIDEO_FAVOR_RECORD:
+        57ec476 com.mitv.tvhome/.business.user.FavorStoreActivity filter 19ca77
+          Action: "android.intent.action.MITV_HOME_VIDEO_FAVOR_RECORD"
+          Category: "android.intent.category.DEFAULT"
+      android.intent.action.HOME_MY_APPV2:
+        fd1e5cb com.mitv.tvhome/.activity.MyAppStoreStandaloneActivity filter 664e1a8
+          Action: "android.intent.action.HOME_MY_APPV2"
+          Category: "android.intent.category.DEFAULT"
+      android.intent.action.MITV_HOME_VIDEO_PLAY_RECORD:
+        6c6cf38 com.mitv.tvhome/.business.user.HistoryStoreActivity filter 3197b11
+          Action: "android.intent.action.MITV_HOME_VIDEO_PLAY_RECORD"
+          Category: "android.intent.category.DEFAULT"
+      android.intent.action.BLACK_ACCOUNT:
+        793405d com.mitv.tvhome/.business.blackAccount.BlackAccountActivity filter c3cedd2
+          Action: "android.intent.action.BLACK_ACCOUNT"
+          Category: "android.intent.category.DEFAULT"
+      android.intent.action.KID_LOCK_CONTROLS:
+        2b4573b com.mitv.tvhome/.business.kidcontrols.LockControlsActivity filter bff4e58
+          Action: "android.intent.action.KID_LOCK_CONTROLS"
+          Category: "android.intent.category.DEFAULT"
+      com.mitv.tvhome.cbfeed:
+        e3dc08a com.mitv.tvhome/.business.changba.activity.CBFeedActivity filter 5b136fb
+          Action: "com.mitv.tvhome.cbfeed"
+          Category: "android.intent.category.DEFAULT"
+      tv.intent.action.external.mitv.videoplayer.world.play:
+        d83e2fd com.mitv.tvhome/com.mitv.videoplayer.VideoPlayerActivity filter 39a6243
+          Action: "tv.intent.action.external.mitv.videoplayer.world.play"
+          Category: "android.intent.category.DEFAULT"
+      mitv.intent.action.MITV_LIU_ZI_AD_PAGE:
+        63f2e9d com.mitv.tvhome/.LiuZiAdActivity filter 388df12
+          Action: "mitv.intent.action.MITV_LIU_ZI_AD_PAGE"
+          Category: "android.intent.category.DEFAULT"
+      mitv.intent.action.SPORT_TARGET:
+        ec37bfa com.mitv.tvhome/.business.sport.SportTargetActivity filter 65e25ab
+          Action: "mitv.intent.action.SPORT_TARGET"
+          Category: "android.intent.category.DEFAULT"
+      com.mitv.tvhome.plugin.load:
+        c488559 com.mitv.tvhome/.activity.PluginLoadActivity filter f58151e
+          Action: "com.mitv.tvhome.plugin.load"
+          Category: "android.intent.category.DEFAULT"
+      mitv.intent.action.IQIYI_RECEIVE_HISTORY:
+        2769489 com.mitv.tvhome/.payment.IqiyiReceiveHistoryActivity filter 8b52c8e
+          Action: "mitv.intent.action.IQIYI_RECEIVE_HISTORY"
+          Category: "android.intent.category.DEFAULT"
+      mitv.intent.action.IQIYI_RECEIVE:
+        cf53e53 com.mitv.tvhome/.payment.IqiyiReceiveActivity filter 49b0390
+          Action: "mitv.intent.action.IQIYI_RECEIVE"
+          Category: "android.intent.category.DEFAULT"
+      tv.intent.action.external.mitv.mivideoplayer.diagnose:
+        7ff2397 com.mitv.tvhome/com.mitv.oneplayer.diagnose.DiagnoseActivity filter 2445984
+          Action: "tv.intent.action.external.mitv.mivideoplayer.diagnose"
+          Category: "android.intent.category.DEFAULT"
+      mitv.intent.action.MITV_VIDEO_CHANNEL:
+        1c2faf9 com.mitv.tvhome/.ChannelActivity filter b60d09f
+          Action: "mitv.intent.action.MITV_VIDEO_CHANNEL"
+          Category: "android.intent.category.DEFAULT"
+      com.mitv.tvhome.action.KIDS_MULTI_TERMINAL_BIND_ACTIVITY:
+        47bd6e7 com.mitv.tvhome/.business.kidcontrols.KidsMultiTerminalBindActivity filter 1df1294
+          Action: "com.mitv.tvhome.action.KIDS_MULTI_TERMINAL_BIND_ACTIVITY"
+          Category: "android.intent.category.DEFAULT"
+      android.intent.action.GET_VIP:
+        b7d52c3 com.mitv.tvhome/.business.receiveVip.ReceiveVipActivity filter 965d740
+          Action: "android.intent.action.GET_VIP"
+          Category: "android.intent.category.DEFAULT"
+      mitv.intent.action.QQ_MUSIC_TEMP:
+        a219052 com.mitv.tvhome/.business.user.QQMusicTempActivity filter baf9f23
+          Action: "mitv.intent.action.QQ_MUSIC_TEMP"
+          Category: "android.intent.category.DEFAULT"
+      android.intent.action.REVOKE_PRIACY:
+        74d870f com.mitv.tvhome/.RevokePrivacyActivity filter fc3439c
+          Action: "android.intent.action.REVOKE_PRIACY"
+          Category: "android.intent.category.DEFAULT"
+      android.intent.action.MITV_HOME_VIDEO_BUY:
+        afb95bf com.mitv.tvhome/.payment.PricePageActivity filter 579248c
+          Action: "android.intent.action.MITV_HOME_VIDEO_BUY"
+          Category: "android.intent.category.DEFAULT"
+      mitv.intent.action.MITV_RIGHTS_RECEIVE:
+        5e07db7 com.mitv.tvhome/.business.rights.RightsReceiveActivity filter 96d7924
+          Action: "mitv.intent.action.MITV_RIGHTS_RECEIVE"
+          Category: "android.intent.category.DEFAULT"
+      android.intent.action.HOME_APP:
+        141aa80 com.mitv.tvhome/.LocalAppActivity filter 9e8c8b9
+          Action: "android.intent.action.HOME_APP"
+          Category: "android.intent.category.DEFAULT"
+      mitv.intent.action.MITV_COURSE_COMBINATION_DETAIL:
+        6651799 com.mitv.tvhome/.business.combine.CourseCombinePackageActivity filter f91da5e
+          Action: "mitv.intent.action.MITV_COURSE_COMBINATION_DETAIL"
+          Category: "android.intent.category.DEFAULT"
+      com.mitv.tvhome.action.TRANSPARENT_ACTIVITY:
+        f731e15 com.mitv.tvhome/.business.kiddesk.TransparentActivity filter 6c652a
+          Action: "com.mitv.tvhome.action.TRANSPARENT_ACTIVITY"
+          Category: "android.intent.category.DEFAULT"
+      com.mitv.tvhome.action.STATUS_BAR_ENTER_KIDS_MODE:
+        22451ff com.mitv.tvhome/.statusbar.EnterKidsModeLoadingActivity filter 4accbcc
+          Action: "com.mitv.tvhome.action.STATUS_BAR_ENTER_KIDS_MODE"
+          Category: "android.intent.category.DEFAULT"
+
+Receiver Resolver Table:
+  Non-Data Actions:
+      mitv.goto.xiaoai_mode:
+        f78f2aa com.mitv.tvhome/.receiver.AodReceiver filter 9eb4e9b
+          Action: "mitv.goto.xiaoai_mode"
+          Action: "com.mitv.tvhome.aod.pattern.music.show"
+          Action: "com.xiaomi.mitv.aod.screensaver.pattern.show"
+      android.intent.action.ACTION_FAVOR_SWITCH:
+        11d8a03 com.mitv.tvhome/.receiver.FavorHandleReceiver filter af2dd80
+          Action: "android.intent.action.ACTION_FAVOR_SWITCH"
+          Category: "android.intent.category.DEFAULT"
+      mitv.intent.action.music.launch:
+        86b424f com.mitv.tvhome/com.mitv.videoplayer.receiver.MusicLaunchReceiver filter bf97ddc
+          Action: "mitv.intent.action.music.launch"
+        6045e3 com.mitv.tvhome/com.mitv.oneplayer.receiver.MusicLaunchReceiver filter edb1be0
+          Action: "mitv.intent.action.music.launch"
+      android.intent.action.BATTERY_OKAY:
+        4d8a236 com.mitv.tvhome/androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryNotLowProxy filter d6db537
+          Action: "android.intent.action.BATTERY_OKAY"
+          Action: "android.intent.action.BATTERY_LOW"
+      com.mitv.tvhome.WECHAT_LOGIN_SUCCESS:
+        e72c47 com.mitv.tvhome/com.xiaomi.mitv.passport.ui.login.qrcode.WechatLoginReceiver filter 7d5ac74
+          Action: "com.mitv.tvhome.WECHAT_LOGIN_SUCCESS"
+      com.xiaomi.mipush.MESSAGE_ARRIVED:
+        743e4ab com.mitv.tvhome/.receiver.MitvPushReceiver filter 79bea1
+          Action: "com.xiaomi.mipush.MESSAGE_ARRIVED"
+      android.intent.action.ACTION_POWER_DISCONNECTED:
+        50486f8 com.mitv.tvhome/androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryChargingProxy filter fdd37d1
+          Action: "android.intent.action.ACTION_POWER_DISCONNECTED"
+          Action: "android.intent.action.ACTION_POWER_CONNECTED"
+      com.xiaomi.mipush.ERROR:
+        743e4ab com.mitv.tvhome/.receiver.MitvPushReceiver filter d7168c6
+          Action: "com.xiaomi.mipush.ERROR"
+      com.mitv.tvhome.aod.pattern.music.show:
+        f78f2aa com.mitv.tvhome/.receiver.AodReceiver filter 9eb4e9b
+          Action: "mitv.goto.xiaoai_mode"
+          Action: "com.mitv.tvhome.aod.pattern.music.show"
+          Action: "com.xiaomi.mitv.aod.screensaver.pattern.show"
+      com.mitv.tvhome.action.DEBUG_PLAY_FROM_SEARCH:
+        de93e4d com.mitv.tvhome/.receiver.PlayerInfoTestReceiver filter ebaf613
+          Action: "com.mitv.tvhome.action.DEBUG_PLAY_FROM_SEARCH"
+          Category: "android.intent.category.DEFAULT"
+      com.xiaomi.mitv.player.control:
+        67e72d com.mitv.tvhome/.business.music.MusicMainBroadCastReceiver filter e7b5462
+          Action: "com.xiaomi.mitv.player.control"
+          Action: "mitv.goto.str_mode"
+          Action: "com.mitv.tvhome.action.USER_OPERATE_PAUSE"
+          Action: "com.mitv.tvhome.action.DB_MUSIC_INIT"
+      android.intent.action.DEVICE_STORAGE_LOW:
+        4771aa4 com.mitv.tvhome/androidx.work.impl.background.systemalarm.ConstraintProxy$StorageNotLowProxy filter fac800d
+          Action: "android.intent.action.DEVICE_STORAGE_LOW"
+          Action: "android.intent.action.DEVICE_STORAGE_OK"
+      android.net.conn.CONNECTIVITY_CHANGE:
+        9daa0d9 com.mitv.tvhome/.receiver.PrivacyRiskDetectorReceiver filter feeca9e
+          Action: "android.net.conn.CONNECTIVITY_CHANGE"
+          Action: "android.accounts.LOGIN_ACCOUNTS_CHANGED"
+          Action: "android.intent.action.BOOT_COMPLETED"
+        b43b46b com.mitv.tvhome/com.xiaomi.ad.internal.server.AdReceiver filter 28e9bc8
+          Action: "android.net.conn.CONNECTIVITY_CHANGE"
+        284abc2 com.mitv.tvhome/androidx.work.impl.background.systemalarm.ConstraintProxy$NetworkStateProxy filter 8de6dd3
+          Action: "android.net.conn.CONNECTIVITY_CHANGE"
+      mitv.goto.str_mode:
+        67e72d com.mitv.tvhome/.business.music.MusicMainBroadCastReceiver filter e7b5462
+          Action: "com.xiaomi.mitv.player.control"
+          Action: "mitv.goto.str_mode"
+          Action: "com.mitv.tvhome.action.USER_OPERATE_PAUSE"
+          Action: "com.mitv.tvhome.action.DB_MUSIC_INIT"
+      com.xiaomi.ad.cancel_ad_frequency:
+        6e4c35f com.mitv.tvhome/.receiver.AdFrequencyControlReceiver filter d6851ac
+          Action: "com.xiaomi.ad.cancel_ad_frequency"
+      android.intent.action.ACTION_RESUME_MIPUSH:
+        f54e06f com.mitv.tvhome/.receiver.PushDialogReceiver filter 90b5a5a
+          Action: "android.intent.action.ACTION_RESUME_MIPUSH"
+          Category: "android.intent.category.DEFAULT"
+      android.accounts.LOGIN_ACCOUNTS_CHANGED:
+        9daa0d9 com.mitv.tvhome/.receiver.PrivacyRiskDetectorReceiver filter feeca9e
+          Action: "android.net.conn.CONNECTIVITY_CHANGE"
+          Action: "android.accounts.LOGIN_ACCOUNTS_CHANGED"
+          Action: "android.intent.action.BOOT_COMPLETED"
+        ed24968 com.mitv.tvhome/.receiver.AccountChangeReceiver filter 572181
+          Action: "android.accounts.LOGIN_ACCOUNTS_CHANGED"
+        a08c929 com.mitv.tvhome/com.mitv.videoplayer.AccountChangeReceiver filter 1be54ae
+          Action: "android.accounts.LOGIN_ACCOUNTS_CHANGED"
+        63df59d com.mitv.tvhome/com.mitv.oneplayer.AccountChangeReceiver filter da59a12
+          Action: "android.accounts.LOGIN_ACCOUNTS_CHANGED"
+      com.mitv.tvhome.action.USER_OPERATE_PAUSE:
+        67e72d com.mitv.tvhome/.business.music.MusicMainBroadCastReceiver filter e7b5462
+          Action: "com.xiaomi.mitv.player.control"
+          Action: "mitv.goto.str_mode"
+          Action: "com.mitv.tvhome.action.USER_OPERATE_PAUSE"
+          Action: "com.mitv.tvhome.action.DB_MUSIC_INIT"
+      com.mitv.tvhome.refresh.blacklist:
+        65a2087 com.mitv.tvhome/.business.kidcontrols.BlackListBroadCastReceiver filter 9b32bb4
+          Action: "com.mitv.tvhome.refresh.blacklist"
+      android.intent.action.ACTION_FAVOR_QUERY:
+        11d8a03 com.mitv.tvhome/.receiver.FavorHandleReceiver filter 9e57fb9
+          Action: "android.intent.action.ACTION_FAVOR_QUERY"
+          Category: "android.intent.category.DEFAULT"
+      android.intent.action.DEVICE_STORAGE_OK:
+        4771aa4 com.mitv.tvhome/androidx.work.impl.background.systemalarm.ConstraintProxy$StorageNotLowProxy filter fac800d
+          Action: "android.intent.action.DEVICE_STORAGE_LOW"
+          Action: "android.intent.action.DEVICE_STORAGE_OK"
+      android.intent.action.ACTION_PAUSE_MIPUSH:
+        f54e06f com.mitv.tvhome/.receiver.PushDialogReceiver filter ecea05
+          Action: "android.intent.action.ACTION_PAUSE_MIPUSH"
+          Category: "android.intent.category.DEFAULT"
+      mitv.action.CEC_SUB_DEVICE_LIST_CHANGED:
+        5555e75 com.mitv.tvhome/.receiver.CecDeviceReceiver filter b9f0e0a
+          Action: "mitv.action.CEC_SUB_DEVICE_LIST_CHANGED"
+      com.mitv.home.kugou:
+        9d2a3dd com.mitv.tvhome/.receiver.MusicControlBroadCastReceiver filter 68b4b52
+          Action: "com.mitv.home.kugou"
+          Action: "com.mitv.home.ktv.history.action.add"
+          Action: "com.mitv.home.ktv.history.action.del"
+          Action: "com.mitv.home.ktv.history.action.clear"
+      com.xiaomi.mitv.login.relogin:
+        9250b69 com.mitv.tvhome/.content.AccountReloginReceiver filter a7609ee
+          Action: "com.xiaomi.mitv.login.relogin"
+      action.player.refresh.bind.status:
+        c14c226 com.mitv.tvhome/.receiver.RefreshBuyStatusReceiver filter d369414
+          Action: "action.player.refresh.bind.status"
+        c14c226 com.mitv.tvhome/.receiver.RefreshBuyStatusReceiver filter fadab2
+          Action: "action.player.refresh.bind.status"
+      com.mitv.care.action.TRACK:
+        cdbf57 com.mitv.tvhome/.ads.utils.AdEventTracker filter c312a44
+          Action: "com.mitv.care.action.TRACK"
+      com.mitv.tvhome.action.START_KIDS_TIMING:
+        4f9f525 com.mitv.tvhome/.business.usermode.kidsmode.KidsTimerStartReceiver filter 6bcd6fa
+          Action: "com.mitv.tvhome.action.START_KIDS_TIMING"
+      com.xiaomi.mitv.aod.screensaver.pattern.show:
+        f78f2aa com.mitv.tvhome/.receiver.AodReceiver filter 9eb4e9b
+          Action: "mitv.goto.xiaoai_mode"
+          Action: "com.mitv.tvhome.aod.pattern.music.show"
+          Action: "com.xiaomi.mitv.aod.screensaver.pattern.show"
+      com.mitv.tvhome.action.DEBUG_PLAYER_INFO:
+        de93e4d com.mitv.tvhome/.receiver.PlayerInfoTestReceiver filter 9d92d02
+          Action: "com.mitv.tvhome.action.DEBUG_PLAYER_INFO"
+          Category: "android.intent.category.DEFAULT"
+      com.mitv.tvhome.action.DEBUG_READ_HISTORY:
+        de93e4d com.mitv.tvhome/.receiver.PlayerInfoTestReceiver filter 4987249
+          Action: "com.mitv.tvhome.action.DEBUG_READ_HISTORY"
+          Category: "android.intent.category.DEFAULT"
+      android.intent.action.ACTION_FAVOR_SWITCH_MEDIA:
+        11d8a03 com.mitv.tvhome/.receiver.FavorHandleReceiver filter 5b7effe
+          Action: "android.intent.action.ACTION_FAVOR_SWITCH_MEDIA"
+          Category: "android.intent.category.DEFAULT"
+      com.mitv.action.QUERY_DEVICE_INFO:
+        cc75d3f com.mitv.tvhome/com.mitv.deviceinfo.DeviceInfoQueryReceiver filter d06160c
+          Action: "com.mitv.action.QUERY_DEVICE_INFO"
+      com.mitv.care.pushad.action.IMAGE_ONLY:
+        7aa6cf1 com.mitv.tvhome/.ads.pushad.PushAdReceiver filter 42800d6
+          Action: "com.mitv.care.pushad.action.IMAGE_ONLY"
+          Action: "com.mitv.care.pushad.action.SHOW_BOOT"
+          Action: "com.mitv.care.pushad.action.SHOW"
+      com.mitv.tvhome.action.DB_MUSIC_INIT:
+        67e72d com.mitv.tvhome/.business.music.MusicMainBroadCastReceiver filter e7b5462
+          Action: "com.xiaomi.mitv.player.control"
+          Action: "mitv.goto.str_mode"
+          Action: "com.mitv.tvhome.action.USER_OPERATE_PAUSE"
+          Action: "com.mitv.tvhome.action.DB_MUSIC_INIT"
+      com.androidtv.action.QUERY_DEVICE_INFO:
+        cc75d3f com.mitv.tvhome/com.mitv.deviceinfo.DeviceInfoQueryReceiver filter f973b55
+          Action: "com.androidtv.action.QUERY_DEVICE_INFO"
+      com.mitv.home.ktv.history.action.add:
+        9d2a3dd com.mitv.tvhome/.receiver.MusicControlBroadCastReceiver filter 68b4b52
+          Action: "com.mitv.home.kugou"
+          Action: "com.mitv.home.ktv.history.action.add"
+          Action: "com.mitv.home.ktv.history.action.del"
+          Action: "com.mitv.home.ktv.history.action.clear"
+      com.mitv.home.ktv.history.action.del:
+        9d2a3dd com.mitv.tvhome/.receiver.MusicControlBroadCastReceiver filter 68b4b52
+          Action: "com.mitv.home.kugou"
+          Action: "com.mitv.home.ktv.history.action.add"
+          Action: "com.mitv.home.ktv.history.action.del"
+          Action: "com.mitv.home.ktv.history.action.clear"
+      com.mitv.aplus.LOG_TIMER:
+        8886233 com.mitv.tvhome/com.mitv.aplus.AReceiver filter 66f89f0
+          Action: "com.mitv.aplus.LOG_TIMER"
+      android.intent.action.BATTERY_LOW:
+        4d8a236 com.mitv.tvhome/androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryNotLowProxy filter d6db537
+          Action: "android.intent.action.BATTERY_OKAY"
+          Action: "android.intent.action.BATTERY_LOW"
+      android.intent.action.TIMEZONE_CHANGED:
+        5d3d10 com.mitv.tvhome/androidx.work.impl.background.systemalarm.RescheduleReceiver filter aae1009
+          Action: "android.intent.action.TIMEZONE_CHANGED"
+          Action: "android.intent.action.TIME_SET"
+          Action: "android.intent.action.BOOT_COMPLETED"
+      android.intent.action.TIME_SET:
+        5d3d10 com.mitv.tvhome/androidx.work.impl.background.systemalarm.RescheduleReceiver filter aae1009
+          Action: "android.intent.action.TIMEZONE_CHANGED"
+          Action: "android.intent.action.TIME_SET"
+          Action: "android.intent.action.BOOT_COMPLETED"
+      com.mitv.tvhome.action.PLUGIN_TEST_RECEIVER:
+        205e238 com.mitv.tvhome/.receiver.PluginTestReceiver filter 6be9211
+          Action: "com.mitv.tvhome.action.PLUGIN_TEST_RECEIVER"
+          Category: "android.intent.category.DEFAULT"
+      com.mitv.tvhome.action.DEBUG_BACKFILL:
+        de93e4d com.mitv.tvhome/.receiver.PlayerInfoTestReceiver filter 246c050
+          Action: "com.mitv.tvhome.action.DEBUG_BACKFILL"
+          Category: "android.intent.category.DEFAULT"
+      action.pw.refresh.preferences:
+        e9c997f com.mitv.tvhome/.receiver.RefreshPreferencesReceiver filter 6ac3d4c
+          Action: "action.pw.refresh.preferences"
+      com.mitv.tvhome.action.DEBUG_PLAY_CONTROL:
+        9cb8f76 com.mitv.tvhome/.receiver.PlayControlTestReceiver filter ca63977
+          Action: "com.mitv.tvhome.action.DEBUG_PLAY_CONTROL"
+          Category: "android.intent.category.DEFAULT"
+        9cb8f76 com.mitv.tvhome/.receiver.PlayControlTestReceiver filter 152e9e4
+          Action: "com.mitv.tvhome.action.DEBUG_PLAY_CONTROL"
+      android.intent.action.BOOT_COMPLETED:
+        9daa0d9 com.mitv.tvhome/.receiver.PrivacyRiskDetectorReceiver filter feeca9e
+          Action: "android.net.conn.CONNECTIVITY_CHANGE"
+          Action: "android.accounts.LOGIN_ACCOUNTS_CHANGED"
+          Action: "android.intent.action.BOOT_COMPLETED"
+        5d3d10 com.mitv.tvhome/androidx.work.impl.background.systemalarm.RescheduleReceiver filter aae1009
+          Action: "android.intent.action.TIMEZONE_CHANGED"
+          Action: "android.intent.action.TIME_SET"
+          Action: "android.intent.action.BOOT_COMPLETED"
+      com.mitv.tvhome.action.DEBUG_CLEAR_HISTORY:
+        de93e4d com.mitv.tvhome/.receiver.PlayerInfoTestReceiver filter 531174e
+          Action: "com.mitv.tvhome.action.DEBUG_CLEAR_HISTORY"
+          Category: "android.intent.category.DEFAULT"
+      android.intent.action.ACTION_POWER_CONNECTED:
+        50486f8 com.mitv.tvhome/androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryChargingProxy filter fdd37d1
+          Action: "android.intent.action.ACTION_POWER_DISCONNECTED"
+          Action: "android.intent.action.ACTION_POWER_CONNECTED"
+      com.mitv.care.pushad.action.SHOW_BOOT:
+        7aa6cf1 com.mitv.tvhome/.ads.pushad.PushAdReceiver filter 42800d6
+          Action: "com.mitv.care.pushad.action.IMAGE_ONLY"
+          Action: "com.mitv.care.pushad.action.SHOW_BOOT"
+          Action: "com.mitv.care.pushad.action.SHOW"
+      android.intent.action.ACTION_SHOW_PUSH_REFRESH_PAGE:
+        f54e06f com.mitv.tvhome/.receiver.PushDialogReceiver filter af9148b
+          Action: "android.intent.action.ACTION_SHOW_PUSH_REFRESH_PAGE"
+          Category: "android.intent.category.DEFAULT"
+      com.xiaomi.mitv.action.uploadPlaylog:
+        1bbcee5 com.mitv.tvhome/com.mitv.videoplayer.receiver.LogUploadReceiver filter 1f0dba
+          Action: "com.xiaomi.mitv.action.uploadPlaylog"
+        5094e99 com.mitv.tvhome/com.mitv.oneplayer.receiver.LogUploadReceiver filter e3f455e
+          Action: "com.xiaomi.mitv.action.uploadPlaylog"
+      com.android.packageinstaller.ACTION_INSTALL_COMMIT.APPSTORE:
+        36596a com.mitv.tvhome/com.xiaomi.mitv.pie.InstallEventReceiver filter 85e8e5b
+          Action: "com.android.packageinstaller.ACTION_INSTALL_COMMIT.APPSTORE"
+      action.player.refresh.buy.status:
+        c14c226 com.mitv.tvhome/.receiver.RefreshBuyStatusReceiver filter 7626e67
+          Action: "action.player.refresh.buy.status"
+      com.xiaomi.push.PING_TIMER:
+        dae3e23 com.mitv.tvhome/com.xiaomi.push.service.receivers.PingReceiver filter c314f20
+          Action: "com.xiaomi.push.PING_TIMER"
+      com.xiaomi.mipush.RECEIVE_MESSAGE:
+        743e4ab com.mitv.tvhome/.receiver.MitvPushReceiver filter ed6a708
+          Action: "com.xiaomi.mipush.RECEIVE_MESSAGE"
+      com.mitv.care.pushad.action.SHOW:
+        7aa6cf1 com.mitv.tvhome/.ads.pushad.PushAdReceiver filter 42800d6
+          Action: "com.mitv.care.pushad.action.IMAGE_ONLY"
+          Action: "com.mitv.care.pushad.action.SHOW_BOOT"
+          Action: "com.mitv.care.pushad.action.SHOW"
+      com.xiaomi.mitv.debug.action.REQUEST_BIND_DEBUG_SERVICE:
+        edf7461 com.mitv.tvhome/com.mitv.debug_control.DebugControlManager$DebugControlRemoteReceiver filter ea04b86
+          Action: "com.xiaomi.mitv.debug.action.REQUEST_BIND_DEBUG_SERVICE"
+      android.intent.action.SHOW_PUSH_DIALOG:
+        f54e06f com.mitv.tvhome/.receiver.PushDialogReceiver filter 85f917c
+          Action: "android.intent.action.SHOW_PUSH_DIALOG"
+          Category: "android.intent.category.DEFAULT"
+      androidx.work.diagnostics.REQUEST_DIAGNOSTICS:
+        c411a3c com.mitv.tvhome/androidx.work.impl.diagnostics.DiagnosticsReceiver filter 41ea3c5
+          Action: "androidx.work.diagnostics.REQUEST_DIAGNOSTICS"
+      action.exit.floatpage.refresh.buy.status:
+        c14c226 com.mitv.tvhome/.receiver.RefreshBuyStatusReceiver filter cd354bd
+          Action: "action.exit.floatpage.refresh.buy.status"
+      com.mitv.home.ktv.history.action.clear:
+        9d2a3dd com.mitv.tvhome/.receiver.MusicControlBroadCastReceiver filter 68b4b52
+          Action: "com.mitv.home.kugou"
+          Action: "com.mitv.home.ktv.history.action.add"
+          Action: "com.mitv.home.ktv.history.action.del"
+          Action: "com.mitv.home.ktv.history.action.clear"
+      androidx.work.impl.background.systemalarm.UpdateProxies:
+        4f5c20e com.mitv.tvhome/androidx.work.impl.background.systemalarm.ConstraintProxyUpdateReceiver filter 298142f
+          Action: "androidx.work.impl.background.systemalarm.UpdateProxies"
+      com.mitv.tvhome.kids_lock_screen_alarm:
+        75cee8f com.mitv.tvhome/.business.usermode.kidsmode.KidsReceiver filter 4db551c
+          Action: "com.mitv.tvhome.kids_lock_screen_alarm"
+      com.mitv.tvhome.ACTION_RECEIVE_THIRD_PARTY_DATA:
+        404f9f3 com.mitv.tvhome/.content.ThirdPartyDataReceiver filter f38a6b0
+          Action: "com.mitv.tvhome.ACTION_RECEIVE_THIRD_PARTY_DATA"
+      com.mitv.care.HourShow:
+        ebc367b com.mitv.tvhome/.ads.alarmcare.AlarmCareReceiver filter cdedc98
+          Action: "com.mitv.care.HourShow"
+
+Service Resolver Table:
+  Non-Data Actions:
+      com.xiaomi.push.UPLOAD_LOG_SDK_SERVICE:
+        94d3322 com.mitv.tvhome/com.xiaomi.push.service.UploadLogSDKService filter 9bf51b3 permission miui.permission.USE_INTERNAL_GENERAL_API
+          Action: "com.xiaomi.push.UPLOAD_LOG_SDK_SERVICE"
+          Category: "android.intent.category.DEFAULT"
+      com.mitv.home.video_ACTION:
+        9e38972 com.mitv.tvhome/.service.PlayService filter 9ee71c3
+          Action: "com.mitv.home.video_ACTION"
+      com.mitv.keyaccessibilityService:
+        9b57396 com.mitv.tvhome/.themis.KeyAccessibilityService filter 77e1b17 permission android.permission.BIND_ACCESSIBILITY_SERVICE
+          Action: "com.mitv.keyaccessibilityService"
+          Action: "android.accessibilityservice.AccessibilityService"
+      com.mitv.mivideoplayer.VideoPlayerService:
+        4cc8370 com.mitv.tvhome/com.mitv.videoplayer.service.VideoPlayerService filter 3c046e9
+          Action: "com.mitv.mivideoplayer.VideoPlayerService"
+      android.intent.action.TVHOME_QUICK_LAUNCH_SERVICE:
+        8239e28 com.mitv.tvhome/.service.QuickLaunchService filter c4ab741
+          Action: "android.intent.action.TVHOME_QUICK_LAUNCH_SERVICE"
+      com.mitv.tvhome.performance.action.tracescroll:
+        d96d4ca com.mitv.tvhome/.app.PerformanceService filter c4a563b
+          Action: "com.mitv.tvhome.performance.action.tracescroll"
+      com.mitv.mivideoplayer.PULLUP_SERVICE:
+        1ce669c com.mitv.tvhome/com.mitv.videoplayer.service.PullProcessUpService filter cd68a5
+          Action: "com.mitv.mivideoplayer.PULLUP_SERVICE"
+      com.mitv.oneplayer.VideoPlayerService:
+        1f6047a com.mitv.tvhome/com.mitv.oneplayer.service.VideoPlayerService filter b79442b
+          Action: "com.mitv.oneplayer.VideoPlayerService"
+      android.intent.action.KIDS_APP_AIDL_SERVICE:
+        e8ee158 com.mitv.tvhome/.business.kids.KidsAppAidlService filter d8ef2b1
+          Action: "android.intent.action.KIDS_APP_AIDL_SERVICE"
+      com.mitv.home.kugou_play:
+        1020a40 com.mitv.tvhome/.service.KugouService filter a7e0d79
+          Action: "com.mitv.home.kugou_play"
+      com.mitv.action.DEVICE_UUID_MANAGER:
+        acfee46 com.mitv.tvhome/com.mitv.deviceinfo.service.MiTVUuidInfoService filter 545f807
+          Action: "com.mitv.action.DEVICE_UUID_MANAGER"
+      com.mitv.action.DEVICE_INFO_MANAGER:
+        9a95088 com.mitv.tvhome/com.mitv.deviceinfo.service.MiTVDeviceInfoService filter 4d0ea21
+          Action: "com.mitv.action.DEVICE_INFO_MANAGER"
+      android.accessibilityservice.AccessibilityService:
+        9b57396 com.mitv.tvhome/.themis.KeyAccessibilityService filter 77e1b17 permission android.permission.BIND_ACCESSIBILITY_SERVICE
+          Action: "com.mitv.keyaccessibilityService"
+          Action: "android.accessibilityservice.AccessibilityService"
+      com.mitv.tvhome.music.service.MusicService:
+        81d8a6c com.mitv.tvhome/.music.service.MusicService filter 490835 permission com.mitv.tvhome.PERMISSION_MUSIC_SERVICE
+          Action: "com.mitv.tvhome.music.service.MusicService"
+      com.mitv.home.RN_SERVICE:
+        12874d4 com.mitv.tvhome/com.mitv.rn.binder.RnService filter 1ca867d
+          Action: "com.mitv.home.RN_SERVICE"
+      com.mitv.mivideoplayer.MENU_SERVICE:
+        faf5f6e com.mitv.tvhome/com.mitv.videoplayer.service.MenuService filter 9d3560f
+          Action: "com.mitv.mivideoplayer.MENU_SERVICE"
+      com.mitv.home.CONTEXT_SERVICE:
+        45ccabe com.mitv.tvhome/com.mitv.video.binder.ContextService filter e3c671f
+          Action: "com.mitv.home.CONTEXT_SERVICE"
+      com.mitv.home.STATUSBAR_STATUS_CHANGED:
+        7bcbb04 com.mitv.tvhome/.statusbar.StatusbarService filter 56f08ed
+          Action: "com.mitv.home.STATUSBAR_STATUS_CHANGED"
+      com.mitv.home.MEDIA_SERVICE:
+        cec04e6 com.mitv.tvhome/com.mitv.video.binder.MediaService filter 9e05a27
+          Action: "com.mitv.home.MEDIA_SERVICE"
+
+Provider Resolver Table:
+  Non-Data Actions:
+      hyperos.action.AIACTION_PROVIDER:
+        64ff11a com.mitv.tvhome/.aiaction.provider.AIActionProvider filter f9bc44b
+          Action: "hyperos.action.AIACTION_PROVIDER"
+          Category: "android.intent.category.DEFAULT"
+
+Preferred Activities User 0:
+  Non-Data Actions:
+      android.intent.action.MAIN:
+        8e9e846 com.mitv.tvhome/.MainActivityUserMode
+         mMatch=0x100000 mAlways=true
+          Selected from:
+            com.mitv.tvhome/.MainActivityUserMode
+            com.gathin.tvhome/.MainActivity
+            com.xiaomi.mitv.settings/.entry.FallbackHome
+          Action: "android.intent.action.MAIN"
+          Category: "android.intent.category.HOME"
+          Category: "android.intent.category.DEFAULT"
+
+Domain verification status:
+
+Permissions:
+  Permission [com.mitv.tvhome.permission.GET_LBS] (1f9bb4f):
+    sourcePackage=com.mitv.tvhome
+    uid=1000 gids=[] type=0 prot=normal
+    perm=PermissionInfo{809ce6d com.mitv.tvhome.permission.GET_LBS}
+    flags=0x0
+
+Permissions:
+  Permission [com.mitv.tvhome.permission.VIDEO_DATA] (c8102dc):
+    sourcePackage=com.mitv.tvhome
+    uid=1000 gids=[] type=0 prot=normal
+    perm=PermissionInfo{1095333 com.mitv.tvhome.permission.VIDEO_DATA}
+    flags=0x0
+
+Permissions:
+  Permission [com.mitv.tvhome.PERMISSION_MUSIC_SERVICE] (3f56fe5):
+    sourcePackage=com.mitv.tvhome
+    uid=1000 gids=[] type=0 prot=signature
+    perm=PermissionInfo{901e469 com.mitv.tvhome.PERMISSION_MUSIC_SERVICE}
+    flags=0x0
+
+Permissions:
+  Permission [com.mitv.permission.QUERY_DEVICE_INFO] (7b69aba):
+    sourcePackage=com.mitv.tvhome
+    uid=1000 gids=[] type=0 prot=normal
+    perm=PermissionInfo{57bef8f com.mitv.permission.QUERY_DEVICE_INFO}
+    flags=0x0
+
+Permissions:
+  Permission [com.mitv.tvhome.permission.MITV_BROADCAST] (1c0bd6b):
+    sourcePackage=com.mitv.tvhome
+    uid=1000 gids=[] type=0 prot=signature
+    perm=PermissionInfo{84b5e25 com.mitv.tvhome.permission.MITV_BROADCAST}
+    flags=0x0
+
+Permissions:
+  Permission [com.mitv.tvhome.permission.READ_USERGROUP] (48970c8):
+    sourcePackage=com.mitv.tvhome
+    uid=1000 gids=[] type=0 prot=normal
+    perm=PermissionInfo{ed1f5ab com.mitv.tvhome.permission.READ_USERGROUP}
+    flags=0x0
+
+Permissions:
+  Permission [com.mitv.tvhome.permission.MIPUSH_RECEIVE] (1922561):
+    sourcePackage=com.mitv.tvhome
+    uid=1000 gids=[] type=0 prot=signature
+    perm=PermissionInfo{1f8b7a1 com.mitv.tvhome.permission.MIPUSH_RECEIVE}
+    flags=0x0
+
+Permissions:
+  Permission [com.xiaomi.mitv.player.permission] (ca3a886):
+    sourcePackage=com.mitv.tvhome
+    uid=1000 gids=[] type=0 prot=normal
+    perm=PermissionInfo{7384187 com.xiaomi.mitv.player.permission}
+    flags=0x0
+
+Permissions:
+  Permission [com.mitv.tvhome.permission.HOME_STATE] (cabc547):
+    sourcePackage=com.mitv.tvhome
+    uid=1000 gids=[] type=0 prot=signature
+    perm=PermissionInfo{6c82cdd com.mitv.tvhome.permission.HOME_STATE}
+    flags=0x0
+
+Permissions:
+  Permission [com.mitv.tvhome.permission.CHANGE_MI_HOME_MENU_STATE] (728d174):
+    sourcePackage=com.mitv.tvhome
+    uid=1000 gids=[] type=0 prot=normal
+    perm=PermissionInfo{4cd6f23 com.mitv.tvhome.permission.CHANGE_MI_HOME_MENU_STATE}
+    flags=0x0
+
+Registered ContentProviders:
+  com.mitv.tvhome/.provider.MusicProvider:
+    Provider{b672c20 com.mitv.tvhome/.provider.MusicProvider}
+  com.mitv.tvhome/androidx.lifecycle.ProcessLifecycleOwnerInitializer:
+    Provider{b1fb9d9 com.mitv.tvhome/androidx.lifecycle.ProcessLifecycleOwnerInitializer}
+  com.mitv.tvhome/.boss.VipQueryProvider:
+    Provider{df86f9e com.mitv.tvhome/.boss.VipQueryProvider}
+  com.mitv.tvhome/.datastore.DataProvider:
+    Provider{6fdda7f com.mitv.tvhome/.datastore.DataProvider}
+  com.mitv.tvhome/.datastore.MiTVProvider:
+    Provider{fe2ea4c com.mitv.tvhome/.datastore.MiTVProvider}
+  com.mitv.tvhome/androidx.core.content.FileProvider:
+    Provider{9c91a95 com.mitv.tvhome/androidx.core.content.FileProvider}
+  com.mitv.tvhome/com.lutongnet.tv.lib.plugin.contentprovider.PluginService:
+    Provider{4f7e7aa com.mitv.tvhome/com.lutongnet.tv.lib.plugin.contentprovider.PluginService}
+  com.mitv.tvhome/.provider.UserGroupProvider:
+    Provider{d9f9f9b com.mitv.tvhome/.provider.UserGroupProvider}
+  com.mitv.tvhome/com.lutongnet.tv.lib.plugin.stub.StubContentProvider$P01$Stub00:
+    Provider{c7a5f38 com.mitv.tvhome/com.lutongnet.tv.lib.plugin.stub.StubContentProvider$P01$Stub00}
+  com.mitv.tvhome/com.mitv.videoplayer.provider.PlayStatusProvider:
+    Provider{66dcb11 com.mitv.tvhome/com.mitv.videoplayer.provider.PlayStatusProvider}
+  com.mitv.tvhome/.business.kidcontrols.blacklist.BlackInfoContentProvider:
+    Provider{c4d476 com.mitv.tvhome/.business.kidcontrols.blacklist.BlackInfoContentProvider}
+  com.mitv.tvhome/.hiddenaccount.HiddenAccountInitProvider:
+    Provider{5ce9a77 com.mitv.tvhome/.hiddenaccount.HiddenAccountInitProvider}
+  com.mitv.tvhome/androidx.startup.InitializationProvider:
+    Provider{b1236e4 com.mitv.tvhome/androidx.startup.InitializationProvider}
+  com.mitv.tvhome/com.mitv.plugin.sdk.dynamic.component.ProxyContentProvider:
+    Provider{bd3074d com.mitv.tvhome/com.mitv.plugin.sdk.dynamic.component.ProxyContentProvider}
+  com.mitv.tvhome/.aiaction.provider.AIActionProvider:
+    Provider{64ff11a com.mitv.tvhome/.aiaction.provider.AIActionProvider}
+  com.mitv.tvhome/com.xiaomi.ad.internal.provider.PreviewProvider:
+    Provider{7a1c202 com.mitv.tvhome/com.xiaomi.ad.internal.provider.PreviewProvider}
+  com.mitv.tvhome/com.xiaomi.push.service.logupload.LogUploadFileProvider:
+    Provider{8886713 com.mitv.tvhome/com.xiaomi.push.service.logupload.LogUploadFileProvider}
+  com.mitv.tvhome/.business.kiddesk.naolidamaoxian.provider.NLDMXContentProvider:
+    Provider{d2ddd50 com.mitv.tvhome/.business.kiddesk.naolidamaoxian.provider.NLDMXContentProvider}
+  com.mitv.tvhome/com.newtech.common.filetransfer.db.MiFileTransferProvider:
+    Provider{1d5cb49 com.mitv.tvhome/com.newtech.common.filetransfer.db.MiFileTransferProvider}
+  com.mitv.tvhome/com.xiaomi.ad.internal.provider.LBSProvider:
+    Provider{f6dfc4e com.mitv.tvhome/com.xiaomi.ad.internal.provider.LBSProvider}
+  com.mitv.tvhome/com.lutongnet.tv.lib.plugin.stub.StubContentProvider$P00$Stub00:
+    Provider{708616f com.mitv.tvhome/com.lutongnet.tv.lib.plugin.stub.StubContentProvider$P00$Stub00}
+
+ContentProvider Authorities:
+  [com.mitv.tvhome.xiaoai]:
+    Provider{c4d476 com.mitv.tvhome/.business.kidcontrols.blacklist.BlackInfoContentProvider}
+      applicationInfo=ApplicationInfo{feab69d com.mitv.tvhome}
+  [com.mitv.tvhome]:
+    Provider{6fdda7f com.mitv.tvhome/.datastore.DataProvider}
+      applicationInfo=ApplicationInfo{501c712 com.mitv.tvhome}
+  [com.mitv.tvhome.aiprovider]:
+    Provider{64ff11a com.mitv.tvhome/.aiaction.provider.AIActionProvider}
+      applicationInfo=ApplicationInfo{6556ee3 com.mitv.tvhome}
+  [com.mitv.tvhome.fileprovider]:
+    Provider{9c91a95 com.mitv.tvhome/androidx.core.content.FileProvider}
+      applicationInfo=ApplicationInfo{bb90e0 com.mitv.tvhome}
+  [com.mitv.tvhome.nldmx]:
+    Provider{d2ddd50 com.mitv.tvhome/.business.kiddesk.naolidamaoxian.provider.NLDMXContentProvider}
+      applicationInfo=ApplicationInfo{3411f99 com.mitv.tvhome}
+  [com.mitv.tvhome.boss.userinfo.provider]:
+    Provider{df86f9e com.mitv.tvhome/.boss.VipQueryProvider}
+      applicationInfo=ApplicationInfo{3b1425e com.mitv.tvhome}
+  [com.mitv.tvhome.lbs]:
+    Provider{f6dfc4e com.mitv.tvhome/com.xiaomi.ad.internal.provider.LBSProvider}
+      applicationInfo=ApplicationInfo{766163f com.mitv.tvhome}
+  [com.mitv.home.video]:
+    Provider{fe2ea4c com.mitv.tvhome/.datastore.MiTVProvider}
+      applicationInfo=ApplicationInfo{4f8db0c com.mitv.tvhome}
+  [com.mitv.tvhome.music.provider]:
+    Provider{b672c20 com.mitv.tvhome/.provider.MusicProvider}
+      applicationInfo=ApplicationInfo{7fb1c55 com.mitv.tvhome}
+  [com.mitv.tvhome.lifecycle-process]:
+    Provider{b1fb9d9 com.mitv.tvhome/androidx.lifecycle.ProcessLifecycleOwnerInitializer}
+      applicationInfo=ApplicationInfo{74b266a com.mitv.tvhome}
+  [com.mitv.tvhome.preview]:
+    Provider{7a1c202 com.mitv.tvhome/com.xiaomi.ad.internal.provider.PreviewProvider}
+      applicationInfo=ApplicationInfo{afd75b com.mitv.tvhome}
+  [com.mitv.tvhome.androidx-startup]:
+    Provider{b1236e4 com.mitv.tvhome/androidx.startup.InitializationProvider}
+      applicationInfo=ApplicationInfo{9de9bf8 com.mitv.tvhome}
+  [com.mitv.tvhome.contentprovider.authority.dynamic]:
+    Provider{bd3074d com.mitv.tvhome/com.mitv.plugin.sdk.dynamic.component.ProxyContentProvider}
+      applicationInfo=ApplicationInfo{11e28d1 com.mitv.tvhome}
+  [com.mitv.tvhome.lutong.pls]:
+    Provider{4f7e7aa com.mitv.tvhome/com.lutongnet.tv.lib.plugin.contentprovider.PluginService}
+      applicationInfo=ApplicationInfo{ced3f36 com.mitv.tvhome}
+  [com.mitv.tvhome.receptionist00]:
+    Provider{708616f com.mitv.tvhome/com.lutongnet.tv.lib.plugin.stub.StubContentProvider$P00$Stub00}
+      applicationInfo=ApplicationInfo{40a8e37 com.mitv.tvhome}
+  [com.mitv.tvhome.receptionist01]:
+    Provider{c7a5f38 com.mitv.tvhome/com.lutongnet.tv.lib.plugin.stub.StubContentProvider$P01$Stub00}
+      applicationInfo=ApplicationInfo{55d7fa4 com.mitv.tvhome}
+  [com.mitv.tvhome.push.fileprovider]:
+    Provider{8886713 com.mitv.tvhome/com.xiaomi.push.service.logupload.LogUploadFileProvider}
+      applicationInfo=ApplicationInfo{28b810d com.mitv.tvhome}
+  [com.mitv.tvhome.usergroup.provider]:
+    Provider{d9f9f9b com.mitv.tvhome/.provider.UserGroupProvider}
+      applicationInfo=ApplicationInfo{3c618c2 com.mitv.tvhome}
+  [com.mitv.tvhome.hiddenaccount.init]:
+    Provider{5ce9a77 com.mitv.tvhome/.hiddenaccount.HiddenAccountInitProvider}
+      applicationInfo=ApplicationInfo{eefd6d3 com.mitv.tvhome}
+  [com.mitv.tvhome.mi_filetransfer]:
+    Provider{1d5cb49 com.mitv.tvhome/com.newtech.common.filetransfer.db.MiFileTransferProvider}
+      applicationInfo=ApplicationInfo{9c4f210 com.mitv.tvhome}
+  [com.mitv.tvhome.PlayStatusProvider]:
+    Provider{66dcb11 com.mitv.tvhome/com.mitv.videoplayer.provider.PlayStatusProvider}
+      applicationInfo=ApplicationInfo{2fc2109 com.mitv.tvhome}
+
+Key Set Manager:
+  [com.mitv.tvhome]
+      Signing KeySets: 1
+
+Packages:
+  Package [com.mitv.tvhome] (bdcf4f4):
+    appId=1000
+    sharedUser=SharedUserSetting{d60ff0e android.uid.system/1000}
+    pkg=Package{727c5d6 com.mitv.tvhome}
+    codePath=/data/app/~~3jhrSx2ue3D_TTjbR0Zjjw==/com.mitv.tvhome-Gx9OY9UEF4MlH2Hrskg9cw==
+    resourcePath=/data/app/~~3jhrSx2ue3D_TTjbR0Zjjw==/com.mitv.tvhome-Gx9OY9UEF4MlH2Hrskg9cw==
+    legacyNativeLibraryDir=/data/app/~~3jhrSx2ue3D_TTjbR0Zjjw==/com.mitv.tvhome-Gx9OY9UEF4MlH2Hrskg9cw==/lib
+    extractNativeLibs=true
+    primaryCpuAbi=armeabi
+    secondaryCpuAbi=null
+    cpuAbiOverride=null
+    versionCode=100413 minSdk=18 targetSdk=23
+    minExtensionVersions=[]
+    versionName=4.8.413
+    usesNonSdkApi=false
+    splits=[base]
+    apkSigningVersion=2
+    flags=[ SYSTEM HAS_CODE ALLOW_CLEAR_USER_DATA UPDATED_SYSTEM_APP LARGE_HEAP ]
+    privateFlags=[ PRIVATE_FLAG_REQUEST_LEGACY_EXTERNAL_STORAGE PARTIALLY_DIRECT_BOOT_AWARE VENDOR PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING ]
+    forceQueryable=false
+    queriesPackages=[com.mitv.tvhome]
+    dataDir=/data/user/0/com.mitv.tvhome
+    supportsScreens=[small, medium, large, xlarge, resizeable, anyDensity]
+    usesLibraries:
+      android.test.base
+      android.hidl.manager-V1.0-java
+      android.hidl.base-V1.0-java
+      com.xiaomi.mitv.api
+    usesOptionalLibraries:
+      mitvmiddlewareimpl
+      droidlogic.tv.software.core
+      droidlogic.software.core
+      org.apache.http.legacy
+    usesLibraryFiles:
+      /system/framework/android.test.base.jar
+      /system/framework/android.hidl.manager-V1.0-java.jar
+      /system/framework/android.hidl.base-V1.0-java.jar
+      /system/framework/MitvAPIImpl.jar
+      /system/framework/mitvmiddlewareimpl.jar
+      /system/framework/org.apache.http.legacy.jar
+    timeStamp=2026-09-08 06:22:38
+    lastUpdateTime=2026-09-08 06:22:39
+    installerPackageName=com.xiaomi.mitv.appstore
+    installerPackageUid=1000
+    initiatingPackageName=com.xiaomi.mitv.appstore
+    originatingPackageName=null
+    packageSource=0
+    appMetadataFilePath=null
+    signatures=PackageSignatures{3baa057 version:2, signatures:[3f47b269], past signatures:[]}
+    installPermissionsFixed=true
+    pkgFlags=[ SYSTEM HAS_CODE ALLOW_CLEAR_USER_DATA UPDATED_SYSTEM_APP LARGE_HEAP ]
+    privatePkgFlags=[ PRIVATE_FLAG_REQUEST_LEGACY_EXTERNAL_STORAGE PARTIALLY_DIRECT_BOOT_AWARE VENDOR PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING ]
+    apexModuleName=null
+    declared permissions:
+      com.mitv.tvhome.permission.MITV_BROADCAST: prot=signature
+      com.xiaomi.mitv.player.permission: prot=normal
+      com.mitv.tvhome.permission.READ_USERGROUP: prot=normal
+      com.mitv.tvhome.permission.CHANGE_MI_HOME_MENU_STATE: prot=normal
+      com.mitv.tvhome.permission.HOME_STATE: prot=signature
+      com.mitv.tvhome.permission.VIDEO_DATA: prot=normal
+      com.mitv.tvhome.permission.MIPUSH_RECEIVE: prot=signature
+      com.mitv.tvhome.PERMISSION_MUSIC_SERVICE: prot=signature
+      com.mitv.tvhome.permission.GET_LBS: prot=normal
+      com.mitv.permission.QUERY_DEVICE_INFO: prot=normal
+      com.android.certinstaller.INSTALL_AS_USER: prot=signature
+    requested permissions:
+      com.mitv.tvhome.permission.MITV_PLAYER_BROADCAST
+      android.permission.KILL_BACKGROUND_PROCESSES
+      android.permission.INTERNET
+      android.permission.ACCESS_WIFI_STATE
+      android.permission.READ_EXTERNAL_STORAGE
+      android.permission.HDMI_CEC
+      android.permission.ACCESS_NETWORK_STATE
+      android.permission.READ_PHONE_STATE
+      android.permission.SYSTEM_ALERT_WINDOW
+      android.permission.INSTALL_PACKAGES
+      com.xiaomi.mitv.commentservice.SERVICE_PERMISSION
+      com.xiaomi.mitv.appstore.permission.ONLINEVIDEO_APP_TASK
+      com.xiaomi.permission.AUTH_SERVICE
+      android.permission.RECEIVE_BOOT_COMPLETED
+      com.mitv.tvhome.permission.VIDEO_DATA
+      android.permission.MEDIA_CONTENT_CONTROL
+      android.permission.VIBRATE
+      mitv.permission.NOTIFICATION
+      android.permission.CHANGE_WIFI_MULTICAST_STATE
+      android.permission.RECEIVE_USER_PRESENT
+      android.permission.FOREGROUND_SERVICE
+      android.permission.GET_TASKS
+      android.permission.RECORD_AUDIO
+      android.permission.BROADCAST_STICKY
+      com.mitv.tvhome.permission.MIPUSH_RECEIVE
+      com.xiaomi.mitv.appstore.permission.LAUNCH_FROM_PW
+      com.mitv.tvhome.permission.READ_MUSIC
+      android.permission.INJECT_EVENTS
+      android.permission.POST_NOTIFICATIONS
+      android.permission.CHANGE_NETWORK_STATE
+      android.permission.CHANGE_WIFI_STATE
+      android.permission.SYSTEM_OVERLAY_WINDOW
+      android.permission.ACCESS_DOWNLOAD_MANAGER
+      com.xiaomi.permission.CLOUD_MANAGER
+      com.xiaomi.permission.AUTH_THIRDPAY
+      android.permission.WAKE_LOCK
+      com.android.vending.BILLING
+      android.permission.MOUNT_UNMOUNT_FILESYSTEMS
+      android.permission.MANAGE_EXTERNAL_STORAGE
+      android.permission.MANAGE_ALL_FILES_ACCESS_PERMISSION
+      android.permission.CAMERA
+      android.permission.FLASHLIGHT
+      android.permission.QUERY_ALL_PACKAGES
+      android.permission.REORDER_TASKS
+      android.permission.READ_LOGS
+      hyperos.permission.READ_AIACTION
+      android.permission.MODIFY_AUDIO_SETTINGS
+      com.mitv.tvhome.permission.READ_USERGROUP
+      com.mitv.tvhome.permission.HOME_STATE
+      android.permission.READ_SETTINGS
+      android.permission.BLUETOOTH
+      miui.permission.USE_INTERNAL_GENERAL_API
+      android.permission.READ_PRIVILEGED_PHONE_STATE
+      android.permission.REAL_GET_TASKS
+      android.permission.STATUS_BAR_SERVICE
+      android.permission.INTERNAL_SYSTEM_WINDOW
+      android.permission.PACKAGE_USAGE_STATS
+      android.permission.WRITE_SECURE_SETTINGS
+      android.permission.WRITE_SETTINGS
+      android.permission.DOWNLOAD_WITHOUT_NOTIFICATION
+      android.permission.BROADCAST_PACKAGE_REMOVED
+      android.permission.INTERACT_ACROSS_USERS
+      android.permission.INTERACT_ACROSS_USERS_FULL
+      com.mitv.tvhome.permission.GET_LBS
+      com.xiaomi.ad.ottpreview.demo.permission.PREVIEW_INFO
+      com.xiaomi.mitv.debug.permission.communication
+      com.xiaomi.mitv.appstore.receiver.AppEscapeTaskReceiver.ESCAPE_TASK
+      android.permission.CONTROL_REMOTE_APP_TRANSITION_ANIMATIONS
+      android.permission.ACCESS_FINE_LOCATION
+      android.permission.ACCESS_COARSE_LOCATION
+      android.permission.NETWORK_SETTINGS
+      android.permission.CONNECTIVITY_INTERNAL
+      MAINLINE_NETWORK_STACK
+      android.permission.NETWORK_STACK
+      com.android.certinstaller.INSTALL_AS_USER
+      android.permission.INSTALL_CERTIFICATE
+      android.permission.MANAGE_USERS
+      android.permission.ACCESS_KEYCHAIN_AS_USER
+      android.permission.CREDENTIALS
+      android.permission.ACCESS_BACKGROUND_LOCATION
+      android.permission.ACCESS_MEDIA_LOCATION
+      android.permission.BLUETOOTH_SCAN
+      android.permission.BLUETOOTH_CONNECT
+      android.permission.BLUETOOTH_ADVERTISE
+      android.permission.READ_MEDIA_AUDIO
+      android.permission.READ_MEDIA_VIDEO
+      android.permission.READ_MEDIA_IMAGES
+      android.permission.READ_MEDIA_VISUAL_USER_SELECTED
+    install permissions:
+      android.permission.REAL_GET_TASKS: granted=true
+      android.permission.DOWNLOAD_WITHOUT_NOTIFICATION: granted=true
+      android.permission.WRITE_SETTINGS: granted=true
+      com.xiaomi.mitv.appstore.receiver.AppEscapeTaskReceiver.ESCAPE_TASK: granted=true
+      com.mitv.shoplugin.permission.TBEVENTTRACK: granted=true
+      android.permission.CONFIGURE_WIFI_DISPLAY: granted=true
+      android.permission.SET_PROCESS_LIMIT: granted=true
+      mtk.intent.EAS.message.permission: granted=true
+      com.android.keychain.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: granted=true
+      androidx.leanback.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: granted=true
+      android.permission.BIND_ATTENTION_SERVICE: granted=true
+      android.permission.USE_CREDENTIALS: granted=true
+      com.mitv.tvhome.permission.GET_LBS: granted=true
+      com.android.settingslib.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: granted=true
+      android.permission.MODIFY_AUDIO_SETTINGS: granted=true
+      android.permission.MANAGE_EXTERNAL_STORAGE: granted=true
+      android.permission.MODIFY_AUDIO_ROUTING: granted=true
+      com.xiaomi.mitv.tvplayer.searchprovider.READ: granted=true
+      com.mitv.tvhome.permission.VIDEO_DATA: granted=true
+      com.android.tv.settings.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: granted=true
+      android.permission.INSTALL_LOCATION_PROVIDER: granted=true
+      android.permission.USE_RESERVED_DISK: granted=true
+      androidx.coordinatorlayout.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: granted=true
+      android.permission.MANAGE_ACCOUNTS: granted=true
+      androidx.appcompat.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: granted=true
+      com.miui.gallery.permission.SCAN: granted=true
+      android.permission.SYSTEM_ALERT_WINDOW: granted=true
+      com.mitv.tvhome.PERMISSION_MUSIC_SERVICE: granted=true
+      com.xiaomi.mitv.hyper.screensaver.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: granted=true
+      android.permission.GET_TOP_ACTIVITY_INFO: granted=true
+      android.permission.CLEAR_APP_USER_DATA: granted=true
+      android.permission.INSTALL_PACKAGES: granted=true
+      com.xiaomi.mitv.smartshare.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: granted=true
+      android.permission.SHUTDOWN: granted=true
+      androidx.legacy.preference.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: granted=true
+      android.permission.NFC: granted=true
+      android.permission.MODIFY_PARENTAL_CONTROLS: granted=true
+      android.permission.INTERNAL_SYSTEM_WINDOW: granted=true
+      android.permission.BIND_ROTATION_RESOLVER_SERVICE: granted=true
+      android.permission.NETWORK_SETTINGS: granted=true
+      com.xiaomi.smarthome.tv.permission.READ: granted=true
+      android.permission.START_ANY_ACTIVITY: granted=true
+      androidx.core.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: granted=true
+      com.xiaomi.permission.BIND_CONTINUITY_LISTENER_SERVICE: granted=true
+      android.permission.CALL_PRIVILEGED: granted=true
+      android.permission.CHANGE_NETWORK_STATE: granted=true
+      android.permission.MASTER_CLEAR: granted=true
+      android.permission.FOREGROUND_SERVICE: granted=true
+      android.permission.WRITE_SYNC_SETTINGS: granted=true
+      com.xiaomi.mi_connect_service.permission.MIPUSH_RECEIVE: granted=true
+      android.permission.READ_INSTALLED_SESSION_PATHS: granted=true
+      com.xiaomi.mitv.appstore.permission.LAUNCH_FROM_PW: granted=true
+      android.permission.MANAGE_DYNAMIC_SYSTEM: granted=true
+      com.android.tv.twopanelsettings.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: granted=true
+      android.permission.RECEIVE_BOOT_COMPLETED: granted=true
+      android.permission.PEERS_MAC_ADDRESS: granted=true
+      android.permission.DEVICE_POWER: granted=true
+      android.permission.ENFORCE_UPDATE_OWNERSHIP: granted=true
+      android.permission.SET_TIME_ZONE: granted=true
+      android.permission.REMOVE_TASKS: granted=true
+      android.permission.MANAGE_PROFILE_AND_DEVICE_OWNERS: granted=true
+      com.android.providers.tv.permission.READ_EPG_DATA: granted=true
+      android.permission.READ_PROFILE: granted=true
+      android.permission.BLUETOOTH: granted=true
+      android.permission.CHANGE_WIFI_MULTICAST_STATE: granted=true
+      com.android.alarm.permission.SET_ALARM: granted=true
+      android.permission.WRITE_MEDIA_STORAGE: granted=true
+      com.xiaomi.permission.BIND_CONTINUITY_SERVICE: granted=true
+      android.permission.GET_TASKS: granted=true
+      android.permission.AUTHENTICATE_ACCOUNTS: granted=true
+      android.permission.INTERNET: granted=true
+      android.permission.TV_INPUT_HARDWARE: granted=true
+      com.xiaomi.permission.BIND_CONTINUITY_SERVICE_INTERNAL: granted=true
+      android.permission.REORDER_TASKS: granted=true
+      com.xiaomi.mitv.tvpush.tvpushservice.permission.MIPUSH_RECEIVE: granted=true
+      android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION: granted=true
+      android.permission.BLUETOOTH_ADMIN: granted=true
+      android.permission.CONTROL_VPN: granted=true
+      android.permission.UPDATE_DEVICE_STATS: granted=true
+      androidx.tvprovider.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: granted=true
+      com.android.providers.tv.permission.WRITE_EPG_DATA: granted=true
+      com.xiaomi.mi_connect_service.permission.MI_WEAR_CORE: granted=true
+      android.permission.ACCESS_INSTANT_APPS: granted=true
+      androidx.preference.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: granted=true
+      android.permission.CONTROL_REMOTE_APP_TRANSITION_ANIMATIONS: granted=true
+      android.permission.GET_PACKAGE_SIZE: granted=true
+      android.permission.ACCESS_CONTEXT_HUB: granted=true
+      android.permission.MANAGE_USB: granted=true
+      android.permission.INTERACT_ACROSS_USERS_FULL: granted=true
+      android.permission.STOP_APP_SWITCHES: granted=true
+      android.permission.PACKAGE_USAGE_STATS: granted=true
+      android.permission.MOUNT_UNMOUNT_FILESYSTEMS: granted=true
+      android.permission.GET_ACCOUNTS_PRIVILEGED: granted=true
+      android.permission.TETHER_PRIVILEGED: granted=true
+      android.permission.WRITE_SECURE_SETTINGS: granted=true
+      android.permission.FOREGROUND_SERVICE_SYSTEM_EXEMPTED: granted=true
+      android.permission.CAPTURE_AUDIO_OUTPUT: granted=true
+      android.permission.MANAGE_DEBUGGING: granted=true
+      androidx.recyclerview.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: granted=true
+      android.permission.SET_ACTIVITY_WATCHER: granted=true
+      android.permission.STATUS_BAR_SERVICE: granted=true
+      com.xiaomi.permission.STATIC_BIND_SERVICE_BASED_ON_IDM: granted=true
+      android.permission.USE_FULL_SCREEN_INTENT: granted=true
+      android.permission.RADIO_SCAN_WITHOUT_LOCATION: granted=true
+      android.permission.READ_PRIVILEGED_PHONE_STATE: granted=true
+      android.permission.ACCESS_DOWNLOAD_MANAGER: granted=true
+      android.permission.BROADCAST_STICKY: granted=true
+      android.permission.BLUETOOTH_PRIVILEGED: granted=true
+      android.permission.NETWORK_STACK: granted=true
+      com.xiaomi.permission.CLOUD_MANAGER: granted=true
+      android.permission.OBSERVE_SENSOR_PRIVACY: granted=false
+      com.xiaomi.mitv.pip.connect: granted=true
+      android.intent.category.MASTER_CLEAR.permission.C2D_MESSAGE: granted=true
+      android.permission.BIND_JOB_SERVICE: granted=true
+      com.mitv.tvhome.permission.READ_USERGROUP: granted=true
+      android.permission.CONFIRM_FULL_BACKUP: granted=true
+      android.permission.SET_TIME: granted=true
+      android.permission.CHANGE_WIFI_STATE: granted=true
+      com.xiaomi.permission.AUTH_SERVICE: granted=true
+      android.permission.REVOKE_RUNTIME_PERMISSIONS: granted=true
+      com.android.providers.tv.permission.ACCESS_ALL_EPG_DATA: granted=true
+      android.permission.MANAGE_USERS: granted=true
+      android.permission.SET_PREFERRED_APPLICATIONS: granted=true
+      android.permission.FLASHLIGHT: granted=true
+      android.permission.DELETE_CACHE_FILES: granted=true
+      android.permission.ACCESS_NETWORK_STATE: granted=true
+      android.permission.DISABLE_KEYGUARD: granted=true
+      android.permission.BACKUP: granted=true
+      android.permission.CHANGE_CONFIGURATION: granted=true
+      com.xiaomi.mitv.remotecontroller.service.permission.MIPUSH_RECEIVE: granted=true
+      android.permission.LOCAL_MAC_ADDRESS: granted=true
+      android.permission.READ_LOGS: granted=true
+      com.xiaomi.mitv.systemui.MiTVSystemUIService.SEND_COMMAND: granted=true
+      android.permission.INTERACT_ACROSS_USERS: granted=true
+      android.permission.SET_WALLPAPER: granted=true
+      android.permission.BROADCAST_CLOSE_SYSTEM_DIALOGS: granted=true
+      android.permission.READ_DREAM_STATE: granted=true
+      android.permission.HANDLE_QUERY_PACKAGE_RESTART: granted=true
+      mitv.permission.ACCESS_INNER_APPLICATION: granted=true
+      android.permission.KILL_BACKGROUND_PROCESSES: granted=true
+      android.permission.MAINLINE_NETWORK_STACK: granted=true
+      com.xiaomi.mitv.tvmanager.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: granted=true
+      android.permission.MANAGE_SENSOR_PRIVACY: granted=false
+      android.permission.CONNECTIVITY_USE_RESTRICTED_NETWORKS: granted=true
+      android.permission.CHANGE_HDMI_CEC_ACTIVE_SOURCE: granted=true
+      androidx.loader.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: granted=true
+      androidx.leanback.preference.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: granted=true
+      com.mitv.tvhome.permission.MIPUSH_RECEIVE: granted=true
+      android.permission.READ_SYNC_STATS: granted=true
+      android.permission.WRITE_DREAM_STATE: granted=true
+      android.permission.REBOOT: granted=true
+      android.permission.FOREGROUND_SERVICE_MICROPHONE: granted=true
+      com.xiaomi.mi_connect_service.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: granted=true
+      androidx.fragment.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: granted=true
+      com.xiaomi.mitv.code.SMARTSHARE_CODE: granted=true
+      android.permission.REQUEST_DELETE_PACKAGES: granted=true
+      com.xiaomi.voicecontrol.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: granted=true
+      android.permission.CLEAR_APP_CACHE: granted=true
+      android.permission.MANAGE_NETWORK_POLICY: granted=true
+      android.permission.GRANT_RUNTIME_PERMISSIONS: granted=true
+      android.permission.MANAGE_NOTIFICATION_LISTENERS: granted=true
+      android.permission.SEND_SHOW_SUSPENDED_APP_DETAILS: granted=true
+      android.permission.CONNECTIVITY_INTERNAL: granted=true
+      android.permission.MANAGE_MEDIA_PROJECTION: granted=true
+      android.permission.READ_SYNC_SETTINGS: granted=true
+      android.permission.START_ACTIVITIES_FROM_BACKGROUND: granted=true
+      android.permission.BROADCAST_PACKAGE_REMOVED: granted=true
+      com.xiaomi.gallery.permission.CLOUD: granted=true
+      android.permission.LOADER_USAGE_STATS: granted=true
+      android.permission.OVERRIDE_WIFI_CONFIG: granted=true
+      android.permission.FORCE_STOP_PACKAGES: granted=true
+      android.permission.SUGGEST_MANUAL_TIME_AND_ZONE: granted=true
+      android.permission.HIDE_NON_SYSTEM_OVERLAY_WINDOWS: granted=true
+      com.xiaomi.mitv.player.permission: granted=true
+      android.permission.MEDIA_RESOURCE_OVERRIDE_PID: granted=true
+      android.permission.VIBRATE: granted=true
+      com.android.certinstaller.INSTALL_AS_USER: granted=true
+      android.permission.BIND_ACCESSIBILITY_SERVICE: granted=true
+      android.permission.START_FOREGROUND_SERVICES_FROM_BACKGROUND: granted=true
+      android.permission.HDMI_CEC: granted=true
+      android.permission.MANAGE_SLICE_PERMISSIONS: granted=true
+      android.permission.MANAGE_SCOPED_ACCESS_DIRECTORY_PERMISSIONS: granted=true
+      com.xiaomi.voicecontrol.permission.XIAO_AI_BROADCAST: granted=true
+      android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE: granted=true
+      android.permission.GET_DETAILED_TASKS: granted=true
+      com.duokan.permission.AIRKAN_SERVICE: granted=true
+      android.permission.ACCESS_WIFI_STATE: granted=true
+      android.permission.MANAGE_APP_OPS_MODES: granted=true
+      android.permission.REQUEST_INSTALL_PACKAGES: granted=true
+      android.permission.MODIFY_PHONE_STATE: granted=true
+      com.xiaomi.iot.permission.ACCESS_TOKEN: granted=true
+      com.android.launcher.permission.INSTALL_SHORTCUT: granted=true
+      android.permission.STATUS_BAR: granted=true
+      android.permission.READ_FRAME_BUFFER: granted=true
+      android.permission.QUERY_ALL_PACKAGES: granted=true
+      com.mitv.gallery.permission.MIPUSH_RECEIVE: granted=true
+      com.duokan.permission.START_STOP_SERVICE: granted=true
+      android.permission.DUMP: granted=true
+      android.permission.LOCATION_HARDWARE: granted=true
+      android.permission.UNLIMITED_TOASTS: granted=true
+      android.permission.WAKE_LOCK: granted=true
+      android.permission.SET_UNRESTRICTED_KEEP_CLEAR_AREAS: granted=true
+      android.permission.INJECT_EVENTS: granted=true
+      android.permission.BIND_NETWORK_RECOMMENDATION_SERVICE: granted=true
+      com.mitv.tvhome.permission.HOME_STATE: granted=true
+      android.permission.UPDATE_APP_OPS_STATS: granted=true
+      com.xiaomi.mi_connect_service.permission.RECEIVE_ENDPOINT: granted=true
+      android.permission.READ_OEM_UNLOCK_STATE: granted=true
+      android.permission.SET_SCREEN_COMPATIBILITY: granted=true
+      android.permission.MEDIA_CONTENT_CONTROL: granted=true
+      android.permission.DELETE_PACKAGES: granted=true
+    User 0: ceDataInode=663 installed=true hidden=false suspended=false distractionFlags=0 stopped=false notLaunched=false enabled=1 instant=false virtual=false
+      installReason=0
+      firstInstallTime=2009-01-01 08:00:00
+      uninstallReason=0
+      lastDisabledCaller: shell:1000
+      enabledComponents:
+        com.xiaomi.push.service.XMPushService
+        androidx.work.impl.background.systemalarm.RescheduleReceiver
+        androidx.work.impl.background.systemjob.SystemJobService
+
+Hidden system packages:
+  Package [com.mitv.tvhome] (5f3ac4c):
+    appId=1000
+    sharedUser=SharedUserSetting{d60ff0e android.uid.system/1000}
+    pkg=Package{d9af744 com.mitv.tvhome}
+    codePath=/vendor/app/tvhome
+    resourcePath=/vendor/app/tvhome
+    legacyNativeLibraryDir=/vendor/app/tvhome/lib
+    extractNativeLibs=true
+    primaryCpuAbi=armeabi
+    secondaryCpuAbi=null
+    cpuAbiOverride=null
+    versionCode=100042 minSdk=18 targetSdk=23
+    minExtensionVersions=[]
+    versionName=4.1.46
+    usesNonSdkApi=false
+    splits=[base]
+    apkSigningVersion=0
+    flags=[ SYSTEM HAS_CODE ALLOW_CLEAR_USER_DATA LARGE_HEAP ]
+    privateFlags=[ PRIVATE_FLAG_REQUEST_LEGACY_EXTERNAL_STORAGE PARTIALLY_DIRECT_BOOT_AWARE VENDOR PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING ]
+    forceQueryable=false
+    queriesPackages=[com.mitv.tvhome, com.hihonor.id]
+    queriesIntents=[Intent { act=com.hihonor.id.HnOaIdService }]
+    dataDir=/data/user/0/com.mitv.tvhome
+    supportsScreens=[small, medium, large, xlarge, resizeable, anyDensity]
+    usesLibraries:
+      android.test.base
+      android.hidl.manager-V1.0-java
+      android.hidl.base-V1.0-java
+      com.xiaomi.mitv.api
+    usesOptionalLibraries:
+      mitvmiddlewareimpl
+      droidlogic.tv.software.core
+      droidlogic.software.core
+      org.apache.http.legacy
+    timeStamp=2009-01-01 08:00:00
+    lastUpdateTime=1970-01-01 07:59:59
+    installerPackageName=null
+    installerPackageUid=-1
+    initiatingPackageName=null
+    originatingPackageName=null
+    packageSource=0
+    appMetadataFilePath=null
+    signatures=PackageSignatures{4ea302d version:0, signatures:[], past signatures:[]}
+    installPermissionsFixed=false
+    pkgFlags=[ SYSTEM HAS_CODE ALLOW_CLEAR_USER_DATA LARGE_HEAP ]
+    privatePkgFlags=[ PRIVATE_FLAG_REQUEST_LEGACY_EXTERNAL_STORAGE PARTIALLY_DIRECT_BOOT_AWARE VENDOR PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING ]
+    apexModuleName=null
+    declared permissions:
+      com.mitv.tvhome.permission.MITV_BROADCAST: prot=signature
+      com.xiaomi.mitv.player.permission: prot=normal
+      com.mitv.tvhome.permission.READ_USERGROUP: prot=normal
+      com.mitv.tvhome.permission.CHANGE_MI_HOME_MENU_STATE: prot=normal
+      com.mitv.tvhome.permission.HOME_STATE: prot=signature
+      com.mitv.tvhome.permission.VIDEO_DATA: prot=normal
+      com.mitv.tvhome.permission.MIPUSH_RECEIVE: prot=signature
+      com.mitv.tvhome.PERMISSION_MUSIC_SERVICE: prot=signature
+      com.mitv.permission.QUERY_DEVICE_INFO: prot=normal
+    requested permissions:
+      com.mitv.tvhome.permission.MITV_PLAYER_BROADCAST
+      android.permission.KILL_BACKGROUND_PROCESSES
+      android.permission.INTERNET
+      android.permission.ACCESS_WIFI_STATE
+      android.permission.READ_EXTERNAL_STORAGE
+      android.permission.HDMI_CEC
+      android.permission.ACCESS_NETWORK_STATE
+      android.permission.READ_PHONE_STATE
+      android.permission.SYSTEM_ALERT_WINDOW
+      android.permission.INSTALL_PACKAGES
+      com.xiaomi.mitv.commentservice.SERVICE_PERMISSION
+      com.xiaomi.mitv.appstore.permission.ONLINEVIDEO_APP_TASK
+      com.xiaomi.permission.AUTH_SERVICE
+      android.permission.RECEIVE_BOOT_COMPLETED
+      com.mitv.tvhome.permission.VIDEO_DATA
+      android.permission.MEDIA_CONTENT_CONTROL
+      android.permission.VIBRATE
+      mitv.permission.NOTIFICATION
+      android.permission.CHANGE_WIFI_MULTICAST_STATE
+      android.permission.RECEIVE_USER_PRESENT
+      android.permission.FOREGROUND_SERVICE
+      android.permission.GET_TASKS
+      android.permission.RECORD_AUDIO
+      android.permission.BROADCAST_STICKY
+      com.mitv.tvhome.permission.MIPUSH_RECEIVE
+      com.mitv.tvhome.permission.READ_MUSIC
+      android.permission.CHANGE_NETWORK_STATE
+      android.permission.CHANGE_WIFI_STATE
+      android.permission.SYSTEM_OVERLAY_WINDOW
+      android.permission.ACCESS_DOWNLOAD_MANAGER
+      com.xiaomi.permission.CLOUD_MANAGER
+      com.xiaomi.permission.AUTH_THIRDPAY
+      android.permission.WAKE_LOCK
+      com.android.vending.BILLING
+      android.permission.MOUNT_UNMOUNT_FILESYSTEMS
+      android.permission.MANAGE_EXTERNAL_STORAGE
+      android.permission.MANAGE_ALL_FILES_ACCESS_PERMISSION
+      android.permission.CAMERA
+      android.permission.FLASHLIGHT
+      android.permission.READ_LOGS
+      hyperos.permission.READ_AIACTION
+      android.permission.POST_NOTIFICATIONS
+      android.permission.BLUETOOTH
+      android.permission.ACCESS_FINE_LOCATION
+      android.permission.MODIFY_AUDIO_SETTINGS
+      com.mitv.tvhome.permission.READ_USERGROUP
+      com.mitv.tvhome.permission.HOME_STATE
+      android.permission.READ_SETTINGS
+      miui.permission.USE_INTERNAL_GENERAL_API
+      android.permission.READ_PRIVILEGED_PHONE_STATE
+      android.permission.REAL_GET_TASKS
+      android.permission.STATUS_BAR_SERVICE
+      android.permission.INTERNAL_SYSTEM_WINDOW
+      android.permission.PACKAGE_USAGE_STATS
+      android.permission.WRITE_SECURE_SETTINGS
+      android.permission.WRITE_SETTINGS
+      android.permission.DOWNLOAD_WITHOUT_NOTIFICATION
+      android.permission.BROADCAST_PACKAGE_REMOVED
+      android.permission.INTERACT_ACROSS_USERS
+      android.permission.INTERACT_ACROSS_USERS_FULL
+      android.permission.REQUEST_INSTALL_PACKAGES
+      com.xiaomi.mitv.appstore.receiver.AppEscapeTaskReceiver.ESCAPE_TASK
+      android.permission.ACCESS_COARSE_LOCATION
+      android.permission.ACCESS_BACKGROUND_LOCATION
+      android.permission.ACCESS_MEDIA_LOCATION
+      android.permission.BLUETOOTH_SCAN
+      android.permission.BLUETOOTH_CONNECT
+      android.permission.BLUETOOTH_ADVERTISE
+      android.permission.READ_MEDIA_AUDIO
+      android.permission.READ_MEDIA_VIDEO
+      android.permission.READ_MEDIA_IMAGES
+      android.permission.READ_MEDIA_VISUAL_USER_SELECTED
+    install permissions:
+      android.permission.REAL_GET_TASKS: granted=true
+      android.permission.DOWNLOAD_WITHOUT_NOTIFICATION: granted=true
+      android.permission.WRITE_SETTINGS: granted=true
+      com.xiaomi.mitv.appstore.receiver.AppEscapeTaskReceiver.ESCAPE_TASK: granted=true
+      com.mitv.shoplugin.permission.TBEVENTTRACK: granted=true
+      android.permission.CONFIGURE_WIFI_DISPLAY: granted=true
+      android.permission.SET_PROCESS_LIMIT: granted=true
+      mtk.intent.EAS.message.permission: granted=true
+      com.android.keychain.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: granted=true
+      androidx.leanback.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: granted=true
+      android.permission.BIND_ATTENTION_SERVICE: granted=true
+      android.permission.USE_CREDENTIALS: granted=true
+      com.mitv.tvhome.permission.GET_LBS: granted=true
+      com.android.settingslib.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: granted=true
+      android.permission.MODIFY_AUDIO_SETTINGS: granted=true
+      android.permission.MANAGE_EXTERNAL_STORAGE: granted=true
+      android.permission.MODIFY_AUDIO_ROUTING: granted=true
+      com.xiaomi.mitv.tvplayer.searchprovider.READ: granted=true
+      com.mitv.tvhome.permission.VIDEO_DATA: granted=true
+      com.android.tv.settings.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: granted=true
+      android.permission.INSTALL_LOCATION_PROVIDER: granted=true
+      android.permission.USE_RESERVED_DISK: granted=true
+      androidx.coordinatorlayout.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: granted=true
+      android.permission.MANAGE_ACCOUNTS: granted=true
+      androidx.appcompat.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: granted=true
+      com.miui.gallery.permission.SCAN: granted=true
+      android.permission.SYSTEM_ALERT_WINDOW: granted=true
+      com.mitv.tvhome.PERMISSION_MUSIC_SERVICE: granted=true
+      com.xiaomi.mitv.hyper.screensaver.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: granted=true
+      android.permission.GET_TOP_ACTIVITY_INFO: granted=true
+      android.permission.CLEAR_APP_USER_DATA: granted=true
+      android.permission.INSTALL_PACKAGES: granted=true
+      com.xiaomi.mitv.smartshare.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: granted=true
+      android.permission.SHUTDOWN: granted=true
+      androidx.legacy.preference.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: granted=true
+      android.permission.NFC: granted=true
+      android.permission.MODIFY_PARENTAL_CONTROLS: granted=true
+      android.permission.INTERNAL_SYSTEM_WINDOW: granted=true
+      android.permission.BIND_ROTATION_RESOLVER_SERVICE: granted=true
+      android.permission.NETWORK_SETTINGS: granted=true
+      com.xiaomi.smarthome.tv.permission.READ: granted=true
+      android.permission.START_ANY_ACTIVITY: granted=true
+      androidx.core.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: granted=true
+      com.xiaomi.permission.BIND_CONTINUITY_LISTENER_SERVICE: granted=true
+      android.permission.CALL_PRIVILEGED: granted=true
+      android.permission.CHANGE_NETWORK_STATE: granted=true
+      android.permission.MASTER_CLEAR: granted=true
+      android.permission.FOREGROUND_SERVICE: granted=true
+      android.permission.WRITE_SYNC_SETTINGS: granted=true
+      com.xiaomi.mi_connect_service.permission.MIPUSH_RECEIVE: granted=true
+      android.permission.READ_INSTALLED_SESSION_PATHS: granted=true
+      com.xiaomi.mitv.appstore.permission.LAUNCH_FROM_PW: granted=true
+      android.permission.MANAGE_DYNAMIC_SYSTEM: granted=true
+      com.android.tv.twopanelsettings.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: granted=true
+      android.permission.RECEIVE_BOOT_COMPLETED: granted=true
+      android.permission.PEERS_MAC_ADDRESS: granted=true
+      android.permission.DEVICE_POWER: granted=true
+      android.permission.ENFORCE_UPDATE_OWNERSHIP: granted=true
+      android.permission.SET_TIME_ZONE: granted=true
+      android.permission.REMOVE_TASKS: granted=true
+      android.permission.MANAGE_PROFILE_AND_DEVICE_OWNERS: granted=true
+      com.android.providers.tv.permission.READ_EPG_DATA: granted=true
+      android.permission.READ_PROFILE: granted=true
+      android.permission.BLUETOOTH: granted=true
+      android.permission.CHANGE_WIFI_MULTICAST_STATE: granted=true
+      com.android.alarm.permission.SET_ALARM: granted=true
+      android.permission.WRITE_MEDIA_STORAGE: granted=true
+      com.xiaomi.permission.BIND_CONTINUITY_SERVICE: granted=true
+      android.permission.GET_TASKS: granted=true
+      android.permission.AUTHENTICATE_ACCOUNTS: granted=true
+      android.permission.INTERNET: granted=true
+      android.permission.TV_INPUT_HARDWARE: granted=true
+      com.xiaomi.permission.BIND_CONTINUITY_SERVICE_INTERNAL: granted=true
+      android.permission.REORDER_TASKS: granted=true
+      com.xiaomi.mitv.tvpush.tvpushservice.permission.MIPUSH_RECEIVE: granted=true
+      android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION: granted=true
+      android.permission.BLUETOOTH_ADMIN: granted=true
+      android.permission.CONTROL_VPN: granted=true
+      android.permission.UPDATE_DEVICE_STATS: granted=true
+      androidx.tvprovider.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: granted=true
+      com.android.providers.tv.permission.WRITE_EPG_DATA: granted=true
+      com.xiaomi.mi_connect_service.permission.MI_WEAR_CORE: granted=true
+      android.permission.ACCESS_INSTANT_APPS: granted=true
+      androidx.preference.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: granted=true
+      android.permission.CONTROL_REMOTE_APP_TRANSITION_ANIMATIONS: granted=true
+      android.permission.GET_PACKAGE_SIZE: granted=true
+      android.permission.ACCESS_CONTEXT_HUB: granted=true
+      android.permission.MANAGE_USB: granted=true
+      android.permission.INTERACT_ACROSS_USERS_FULL: granted=true
+      android.permission.STOP_APP_SWITCHES: granted=true
+      android.permission.PACKAGE_USAGE_STATS: granted=true
+      android.permission.MOUNT_UNMOUNT_FILESYSTEMS: granted=true
+      android.permission.GET_ACCOUNTS_PRIVILEGED: granted=true
+      android.permission.TETHER_PRIVILEGED: granted=true
+      android.permission.WRITE_SECURE_SETTINGS: granted=true
+      android.permission.FOREGROUND_SERVICE_SYSTEM_EXEMPTED: granted=true
+      android.permission.CAPTURE_AUDIO_OUTPUT: granted=true
+      android.permission.MANAGE_DEBUGGING: granted=true
+      androidx.recyclerview.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: granted=true
+      android.permission.SET_ACTIVITY_WATCHER: granted=true
+      android.permission.STATUS_BAR_SERVICE: granted=true
+      com.xiaomi.permission.STATIC_BIND_SERVICE_BASED_ON_IDM: granted=true
+      android.permission.USE_FULL_SCREEN_INTENT: granted=true
+      android.permission.RADIO_SCAN_WITHOUT_LOCATION: granted=true
+      android.permission.READ_PRIVILEGED_PHONE_STATE: granted=true
+      android.permission.ACCESS_DOWNLOAD_MANAGER: granted=true
+      android.permission.BROADCAST_STICKY: granted=true
+      android.permission.BLUETOOTH_PRIVILEGED: granted=true
+      android.permission.NETWORK_STACK: granted=true
+      com.xiaomi.permission.CLOUD_MANAGER: granted=true
+      android.permission.OBSERVE_SENSOR_PRIVACY: granted=false
+      com.xiaomi.mitv.pip.connect: granted=true
+      android.intent.category.MASTER_CLEAR.permission.C2D_MESSAGE: granted=true
+      android.permission.BIND_JOB_SERVICE: granted=true
+      com.mitv.tvhome.permission.READ_USERGROUP: granted=true
+      android.permission.CONFIRM_FULL_BACKUP: granted=true
+      android.permission.SET_TIME: granted=true
+      android.permission.CHANGE_WIFI_STATE: granted=true
+      com.xiaomi.permission.AUTH_SERVICE: granted=true
+      android.permission.REVOKE_RUNTIME_PERMISSIONS: granted=true
+      com.android.providers.tv.permission.ACCESS_ALL_EPG_DATA: granted=true
+      android.permission.MANAGE_USERS: granted=true
+      android.permission.SET_PREFERRED_APPLICATIONS: granted=true
+      android.permission.FLASHLIGHT: granted=true
+      android.permission.DELETE_CACHE_FILES: granted=true
+      android.permission.ACCESS_NETWORK_STATE: granted=true
+      android.permission.DISABLE_KEYGUARD: granted=true
+      android.permission.BACKUP: granted=true
+      android.permission.CHANGE_CONFIGURATION: granted=true
+      com.xiaomi.mitv.remotecontroller.service.permission.MIPUSH_RECEIVE: granted=true
+      android.permission.LOCAL_MAC_ADDRESS: granted=true
+      android.permission.READ_LOGS: granted=true
+      com.xiaomi.mitv.systemui.MiTVSystemUIService.SEND_COMMAND: granted=true
+      android.permission.INTERACT_ACROSS_USERS: granted=true
+      android.permission.SET_WALLPAPER: granted=true
+      android.permission.BROADCAST_CLOSE_SYSTEM_DIALOGS: granted=true
+      android.permission.READ_DREAM_STATE: granted=true
+      android.permission.HANDLE_QUERY_PACKAGE_RESTART: granted=true
+      mitv.permission.ACCESS_INNER_APPLICATION: granted=true
+      android.permission.KILL_BACKGROUND_PROCESSES: granted=true
+      android.permission.MAINLINE_NETWORK_STACK: granted=true
+      com.xiaomi.mitv.tvmanager.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: granted=true
+      android.permission.MANAGE_SENSOR_PRIVACY: granted=false
+      android.permission.CONNECTIVITY_USE_RESTRICTED_NETWORKS: granted=true
+      android.permission.CHANGE_HDMI_CEC_ACTIVE_SOURCE: granted=true
+      androidx.loader.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: granted=true
+      androidx.leanback.preference.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: granted=true
+      com.mitv.tvhome.permission.MIPUSH_RECEIVE: granted=true
+      android.permission.READ_SYNC_STATS: granted=true
+      android.permission.WRITE_DREAM_STATE: granted=true
+      android.permission.REBOOT: granted=true
+      android.permission.FOREGROUND_SERVICE_MICROPHONE: granted=true
+      com.xiaomi.mi_connect_service.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: granted=true
+      androidx.fragment.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: granted=true
+      com.xiaomi.mitv.code.SMARTSHARE_CODE: granted=true
+      android.permission.REQUEST_DELETE_PACKAGES: granted=true
+      com.xiaomi.voicecontrol.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: granted=true
+      android.permission.CLEAR_APP_CACHE: granted=true
+      android.permission.MANAGE_NETWORK_POLICY: granted=true
+      android.permission.GRANT_RUNTIME_PERMISSIONS: granted=true
+      android.permission.MANAGE_NOTIFICATION_LISTENERS: granted=true
+      android.permission.SEND_SHOW_SUSPENDED_APP_DETAILS: granted=true
+      android.permission.CONNECTIVITY_INTERNAL: granted=true
+      android.permission.MANAGE_MEDIA_PROJECTION: granted=true
+      android.permission.READ_SYNC_SETTINGS: granted=true
+      android.permission.START_ACTIVITIES_FROM_BACKGROUND: granted=true
+      android.permission.BROADCAST_PACKAGE_REMOVED: granted=true
+      com.xiaomi.gallery.permission.CLOUD: granted=true
+      android.permission.LOADER_USAGE_STATS: granted=true
+      android.permission.OVERRIDE_WIFI_CONFIG: granted=true
+      android.permission.FORCE_STOP_PACKAGES: granted=true
+      android.permission.SUGGEST_MANUAL_TIME_AND_ZONE: granted=true
+      android.permission.HIDE_NON_SYSTEM_OVERLAY_WINDOWS: granted=true
+      com.xiaomi.mitv.player.permission: granted=true
+      android.permission.MEDIA_RESOURCE_OVERRIDE_PID: granted=true
+      android.permission.VIBRATE: granted=true
+      com.android.certinstaller.INSTALL_AS_USER: granted=true
+      android.permission.BIND_ACCESSIBILITY_SERVICE: granted=true
+      android.permission.START_FOREGROUND_SERVICES_FROM_BACKGROUND: granted=true
+      android.permission.HDMI_CEC: granted=true
+      android.permission.MANAGE_SLICE_PERMISSIONS: granted=true
+      android.permission.MANAGE_SCOPED_ACCESS_DIRECTORY_PERMISSIONS: granted=true
+      com.xiaomi.voicecontrol.permission.XIAO_AI_BROADCAST: granted=true
+      android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE: granted=true
+      android.permission.GET_DETAILED_TASKS: granted=true
+      com.duokan.permission.AIRKAN_SERVICE: granted=true
+      android.permission.ACCESS_WIFI_STATE: granted=true
+      android.permission.MANAGE_APP_OPS_MODES: granted=true
+      android.permission.REQUEST_INSTALL_PACKAGES: granted=true
+      android.permission.MODIFY_PHONE_STATE: granted=true
+      com.xiaomi.iot.permission.ACCESS_TOKEN: granted=true
+      com.android.launcher.permission.INSTALL_SHORTCUT: granted=true
+      android.permission.STATUS_BAR: granted=true
+      android.permission.READ_FRAME_BUFFER: granted=true
+      android.permission.QUERY_ALL_PACKAGES: granted=true
+      com.mitv.gallery.permission.MIPUSH_RECEIVE: granted=true
+      com.duokan.permission.START_STOP_SERVICE: granted=true
+      android.permission.DUMP: granted=true
+      android.permission.LOCATION_HARDWARE: granted=true
+      android.permission.UNLIMITED_TOASTS: granted=true
+      android.permission.WAKE_LOCK: granted=true
+      android.permission.SET_UNRESTRICTED_KEEP_CLEAR_AREAS: granted=true
+      android.permission.INJECT_EVENTS: granted=true
+      android.permission.BIND_NETWORK_RECOMMENDATION_SERVICE: granted=true
+      com.mitv.tvhome.permission.HOME_STATE: granted=true
+      android.permission.UPDATE_APP_OPS_STATS: granted=true
+      com.xiaomi.mi_connect_service.permission.RECEIVE_ENDPOINT: granted=true
+      android.permission.READ_OEM_UNLOCK_STATE: granted=true
+      android.permission.SET_SCREEN_COMPATIBILITY: granted=true
+      android.permission.MEDIA_CONTENT_CONTROL: granted=true
+      android.permission.DELETE_PACKAGES: granted=true
+    User 0: ceDataInode=0 installed=true hidden=false suspended=false distractionFlags=0 stopped=false notLaunched=false enabled=0 instant=false virtual=false
+      installReason=0
+      firstInstallTime=1970-01-01 07:59:59
+      uninstallReason=0
+
+Queries:
+  system apps queryable: false
+  queries via forceQueryable:
+  forceQueryable:
+    [com.xiaomi.mitv.mediaexplorer,com.mi.bluetooth,com.xiaomi.mitv.calendar,com.android.providers.settings,com.android.wallpaperbackup,com.mitv.overseaservice,com.xiaomi.setupwizard,com.xiaomi.hyper_connect.tv,com.mitv.codec.update,com.xiaomi.tvqs,mediatek.factorymenu.ui,com.android.tv.settings,com.mediatek.tv.service,com.android.dynsystem,com.xiaomi.mitv.tvpush.tvpushservice,com.xiaomi.mi_connect_service,com.xiaomi.mitv.tvplayer,com.android.localtransport,com.android.keychain,com.xiaomi.voicecontrol,com.xiaomi.gamecenter.sdk.service.mibox,com.mitv.toolhouse,com.mitv.cloudcontrol,com.xiaomi.mitv.healthdiagnosis,android,mitv.service,com.android.location.fused,com.xiaomi.mitv.upgrade,com.xiaomi.wfdsinkhelperservice,com.xiaomi.mitv.tvmanager,com.xiaomi.mitv.smartpanel,com.xiaomi.mitv.karaoke.service,com.mitv.gallery,com.xiaomi.mitv.settings,com.xiaomi.mitv.appstore,com.android.inputdevices,com.mitv.tvhome,com.xiaomi.wakeupservice,com.xiaomi.account,com.mediatek.tvinput,com.xiaomi.mitv.smartshare,com.xiaomi.mitv.hyper.screensaver,com.xiaomi.miplay]
+  queries via package name:
+  queries via component:
+    [com.xiaomi.mitv.mediaexplorer,com.mi.bluetooth,com.xiaomi.mitv.calendar,com.android.providers.settings,com.android.wallpaperbackup,com.mitv.overseaservice,com.xiaomi.setupwizard,com.xiaomi.hyper_connect.tv,com.mitv.codec.update,com.xiaomi.tvqs,mediatek.factorymenu.ui,com.android.tv.settings,com.mediatek.tv.service,com.android.dynsystem,com.xiaomi.mitv.tvpush.tvpushservice,com.xiaomi.mi_connect_service,com.xiaomi.mitv.tvplayer,com.android.localtransport,com.android.keychain,com.xiaomi.voicecontrol,com.xiaomi.gamecenter.sdk.service.mibox,com.mitv.toolhouse,com.mitv.cloudcontrol,com.xiaomi.mitv.healthdiagnosis,android,mitv.service,com.android.location.fused,com.xiaomi.mitv.upgrade,com.xiaomi.wfdsinkhelperservice,com.xiaomi.mitv.tvmanager,com.xiaomi.mitv.smartpanel,com.xiaomi.mitv.karaoke.service,com.mitv.gallery,com.xiaomi.mitv.settings,com.xiaomi.mitv.appstore,com.android.inputdevices,com.mitv.tvhome,com.xiaomi.wakeupservice,com.xiaomi.account,com.mediatek.tvinput,com.xiaomi.mitv.smartshare,com.xiaomi.mitv.hyper.screensaver,com.xiaomi.miplay]:
+      com.android.bluetooth
+      com.xiaodianshi.tv.yst
+      com.quark.yun.tv
+  queryable via interaction:
+    User 0:
+      [com.xiaomi.mitv.mediaexplorer,com.mi.bluetooth,com.xiaomi.mitv.calendar,com.android.providers.settings,com.android.wallpaperbackup,com.mitv.overseaservice,com.xiaomi.setupwizard,com.xiaomi.hyper_connect.tv,com.mitv.codec.update,com.xiaomi.tvqs,mediatek.factorymenu.ui,com.android.tv.settings,com.mediatek.tv.service,com.android.dynsystem,com.xiaomi.mitv.tvpush.tvpushservice,com.xiaomi.mi_connect_service,com.xiaomi.mitv.tvplayer,com.android.localtransport,com.android.keychain,com.xiaomi.voicecontrol,com.xiaomi.gamecenter.sdk.service.mibox,com.mitv.toolhouse,com.mitv.cloudcontrol,com.xiaomi.mitv.healthdiagnosis,android,mitv.service,com.android.location.fused,com.xiaomi.mitv.upgrade,com.xiaomi.wfdsinkhelperservice,com.xiaomi.mitv.tvmanager,com.xiaomi.mitv.smartpanel,com.xiaomi.mitv.karaoke.service,com.mitv.gallery,com.xiaomi.mitv.settings,com.xiaomi.mitv.appstore,com.android.inputdevices,com.mitv.tvhome,com.xiaomi.wakeupservice,com.xiaomi.account,com.mediatek.tvinput,com.xiaomi.mitv.smartshare,com.xiaomi.mitv.hyper.screensaver,com.xiaomi.miplay]:
+        com.android.bluetooth
+        [com.android.networkstack,com.android.networkstack.tethering]
+        [com.android.providers.media,com.android.soundpicker,com.android.providers.downloads]
+        com.android.externalstorage
+        com.android.providers.tv
+        com.android.statementservice
+        com.miui.tv.analytics
+        com.miui.hybrid.tv
+        com.xiaomi.smarthome.tv
+        com.sohu.inputmethod.sogou.tv
+        com.android.webview
+        com.android.systemui
+        android.ext.services
+        com.android.permissioncontroller
+        com.android.providers.media.module
+        com.xiaodianshi.tv.yst
+        com.quark.yun.tv
+        com.gathin.tvhome
+      com.android.bluetooth:
+        [com.xiaomi.mitv.mediaexplorer,com.mi.bluetooth,com.xiaomi.mitv.calendar,com.android.providers.settings,com.android.wallpaperbackup,com.mitv.overseaservice,com.xiaomi.setupwizard,com.xiaomi.hyper_connect.tv,com.mitv.codec.update,com.xiaomi.tvqs,mediatek.factorymenu.ui,com.android.tv.settings,com.mediatek.tv.service,com.android.dynsystem,com.xiaomi.mitv.tvpush.tvpushservice,com.xiaomi.mi_connect_service,com.xiaomi.mitv.tvplayer,com.android.localtransport,com.android.keychain,com.xiaomi.voicecontrol,com.xiaomi.gamecenter.sdk.service.mibox,com.mitv.toolhouse,com.mitv.cloudcontrol,com.xiaomi.mitv.healthdiagnosis,android,mitv.service,com.android.location.fused,com.xiaomi.mitv.upgrade,com.xiaomi.wfdsinkhelperservice,com.xiaomi.mitv.tvmanager,com.xiaomi.mitv.smartpanel,com.xiaomi.mitv.karaoke.service,com.mitv.gallery,com.xiaomi.mitv.settings,com.xiaomi.mitv.appstore,com.android.inputdevices,com.mitv.tvhome,com.xiaomi.wakeupservice,com.xiaomi.account,com.mediatek.tvinput,com.xiaomi.mitv.smartshare,com.xiaomi.mitv.hyper.screensaver,com.xiaomi.miplay]
+      [com.android.networkstack,com.android.networkstack.tethering]:
+        [com.xiaomi.mitv.mediaexplorer,com.mi.bluetooth,com.xiaomi.mitv.calendar,com.android.providers.settings,com.android.wallpaperbackup,com.mitv.overseaservice,com.xiaomi.setupwizard,com.xiaomi.hyper_connect.tv,com.mitv.codec.update,com.xiaomi.tvqs,mediatek.factorymenu.ui,com.android.tv.settings,com.mediatek.tv.service,com.android.dynsystem,com.xiaomi.mitv.tvpush.tvpushservice,com.xiaomi.mi_connect_service,com.xiaomi.mitv.tvplayer,com.android.localtransport,com.android.keychain,com.xiaomi.voicecontrol,com.xiaomi.gamecenter.sdk.service.mibox,com.mitv.toolhouse,com.mitv.cloudcontrol,com.xiaomi.mitv.healthdiagnosis,android,mitv.service,com.android.location.fused,com.xiaomi.mitv.upgrade,com.xiaomi.wfdsinkhelperservice,com.xiaomi.mitv.tvmanager,com.xiaomi.mitv.smartpanel,com.xiaomi.mitv.karaoke.service,com.mitv.gallery,com.xiaomi.mitv.settings,com.xiaomi.mitv.appstore,com.android.inputdevices,com.mitv.tvhome,com.xiaomi.wakeupservice,com.xiaomi.account,com.mediatek.tvinput,com.xiaomi.mitv.smartshare,com.xiaomi.mitv.hyper.screensaver,com.xiaomi.miplay]
+      [com.android.providers.media,com.android.soundpicker,com.android.providers.downloads]:
+        [com.xiaomi.mitv.mediaexplorer,com.mi.bluetooth,com.xiaomi.mitv.calendar,com.android.providers.settings,com.android.wallpaperbackup,com.mitv.overseaservice,com.xiaomi.setupwizard,com.xiaomi.hyper_connect.tv,com.mitv.codec.update,com.xiaomi.tvqs,mediatek.factorymenu.ui,com.android.tv.settings,com.mediatek.tv.service,com.android.dynsystem,com.xiaomi.mitv.tvpush.tvpushservice,com.xiaomi.mi_connect_service,com.xiaomi.mitv.tvplayer,com.android.localtransport,com.android.keychain,com.xiaomi.voicecontrol,com.xiaomi.gamecenter.sdk.service.mibox,com.mitv.toolhouse,com.mitv.cloudcontrol,com.xiaomi.mitv.healthdiagnosis,android,mitv.service,com.android.location.fused,com.xiaomi.mitv.upgrade,com.xiaomi.wfdsinkhelperservice,com.xiaomi.mitv.tvmanager,com.xiaomi.mitv.smartpanel,com.xiaomi.mitv.karaoke.service,com.mitv.gallery,com.xiaomi.mitv.settings,com.xiaomi.mitv.appstore,com.android.inputdevices,com.mitv.tvhome,com.xiaomi.wakeupservice,com.xiaomi.account,com.mediatek.tvinput,com.xiaomi.mitv.smartshare,com.xiaomi.mitv.hyper.screensaver,com.xiaomi.miplay]
+      com.android.providers.tv:
+        [com.xiaomi.mitv.mediaexplorer,com.mi.bluetooth,com.xiaomi.mitv.calendar,com.android.providers.settings,com.android.wallpaperbackup,com.mitv.overseaservice,com.xiaomi.setupwizard,com.xiaomi.hyper_connect.tv,com.mitv.codec.update,com.xiaomi.tvqs,mediatek.factorymenu.ui,com.android.tv.settings,com.mediatek.tv.service,com.android.dynsystem,com.xiaomi.mitv.tvpush.tvpushservice,com.xiaomi.mi_connect_service,com.xiaomi.mitv.tvplayer,com.android.localtransport,com.android.keychain,com.xiaomi.voicecontrol,com.xiaomi.gamecenter.sdk.service.mibox,com.mitv.toolhouse,com.mitv.cloudcontrol,com.xiaomi.mitv.healthdiagnosis,android,mitv.service,com.android.location.fused,com.xiaomi.mitv.upgrade,com.xiaomi.wfdsinkhelperservice,com.xiaomi.mitv.tvmanager,com.xiaomi.mitv.smartpanel,com.xiaomi.mitv.karaoke.service,com.mitv.gallery,com.xiaomi.mitv.settings,com.xiaomi.mitv.appstore,com.android.inputdevices,com.mitv.tvhome,com.xiaomi.wakeupservice,com.xiaomi.account,com.mediatek.tvinput,com.xiaomi.mitv.smartshare,com.xiaomi.mitv.hyper.screensaver,com.xiaomi.miplay]
+      com.android.statementservice:
+        [com.xiaomi.mitv.mediaexplorer,com.mi.bluetooth,com.xiaomi.mitv.calendar,com.android.providers.settings,com.android.wallpaperbackup,com.mitv.overseaservice,com.xiaomi.setupwizard,com.xiaomi.hyper_connect.tv,com.mitv.codec.update,com.xiaomi.tvqs,mediatek.factorymenu.ui,com.android.tv.settings,com.mediatek.tv.service,com.android.dynsystem,com.xiaomi.mitv.tvpush.tvpushservice,com.xiaomi.mi_connect_service,com.xiaomi.mitv.tvplayer,com.android.localtransport,com.android.keychain,com.xiaomi.voicecontrol,com.xiaomi.gamecenter.sdk.service.mibox,com.mitv.toolhouse,com.mitv.cloudcontrol,com.xiaomi.mitv.healthdiagnosis,android,mitv.service,com.android.location.fused,com.xiaomi.mitv.upgrade,com.xiaomi.wfdsinkhelperservice,com.xiaomi.mitv.tvmanager,com.xiaomi.mitv.smartpanel,com.xiaomi.mitv.karaoke.service,com.mitv.gallery,com.xiaomi.mitv.settings,com.xiaomi.mitv.appstore,com.android.inputdevices,com.mitv.tvhome,com.xiaomi.wakeupservice,com.xiaomi.account,com.mediatek.tvinput,com.xiaomi.mitv.smartshare,com.xiaomi.mitv.hyper.screensaver,com.xiaomi.miplay]
+      com.miui.tv.analytics:
+        [com.xiaomi.mitv.mediaexplorer,com.mi.bluetooth,com.xiaomi.mitv.calendar,com.android.providers.settings,com.android.wallpaperbackup,com.mitv.overseaservice,com.xiaomi.setupwizard,com.xiaomi.hyper_connect.tv,com.mitv.codec.update,com.xiaomi.tvqs,mediatek.factorymenu.ui,com.android.tv.settings,com.mediatek.tv.service,com.android.dynsystem,com.xiaomi.mitv.tvpush.tvpushservice,com.xiaomi.mi_connect_service,com.xiaomi.mitv.tvplayer,com.android.localtransport,com.android.keychain,com.xiaomi.voicecontrol,com.xiaomi.gamecenter.sdk.service.mibox,com.mitv.toolhouse,com.mitv.cloudcontrol,com.xiaomi.mitv.healthdiagnosis,android,mitv.service,com.android.location.fused,com.xiaomi.mitv.upgrade,com.xiaomi.wfdsinkhelperservice,com.xiaomi.mitv.tvmanager,com.xiaomi.mitv.smartpanel,com.xiaomi.mitv.karaoke.service,com.mitv.gallery,com.xiaomi.mitv.settings,com.xiaomi.mitv.appstore,com.android.inputdevices,com.mitv.tvhome,com.xiaomi.wakeupservice,com.xiaomi.account,com.mediatek.tvinput,com.xiaomi.mitv.smartshare,com.xiaomi.mitv.hyper.screensaver,com.xiaomi.miplay]
+      com.xiaomi.smarthome.tv:
+        [com.xiaomi.mitv.mediaexplorer,com.mi.bluetooth,com.xiaomi.mitv.calendar,com.android.providers.settings,com.android.wallpaperbackup,com.mitv.overseaservice,com.xiaomi.setupwizard,com.xiaomi.hyper_connect.tv,com.mitv.codec.update,com.xiaomi.tvqs,mediatek.factorymenu.ui,com.android.tv.settings,com.mediatek.tv.service,com.android.dynsystem,com.xiaomi.mitv.tvpush.tvpushservice,com.xiaomi.mi_connect_service,com.xiaomi.mitv.tvplayer,com.android.localtransport,com.android.keychain,com.xiaomi.voicecontrol,com.xiaomi.gamecenter.sdk.service.mibox,com.mitv.toolhouse,com.mitv.cloudcontrol,com.xiaomi.mitv.healthdiagnosis,android,mitv.service,com.android.location.fused,com.xiaomi.mitv.upgrade,com.xiaomi.wfdsinkhelperservice,com.xiaomi.mitv.tvmanager,com.xiaomi.mitv.smartpanel,com.xiaomi.mitv.karaoke.service,com.mitv.gallery,com.xiaomi.mitv.settings,com.xiaomi.mitv.appstore,com.android.inputdevices,com.mitv.tvhome,com.xiaomi.wakeupservice,com.xiaomi.account,com.mediatek.tvinput,com.xiaomi.mitv.smartshare,com.xiaomi.mitv.hyper.screensaver,com.xiaomi.miplay]
+      com.sohu.inputmethod.sogou.tv:
+        [com.xiaomi.mitv.mediaexplorer,com.mi.bluetooth,com.xiaomi.mitv.calendar,com.android.providers.settings,com.android.wallpaperbackup,com.mitv.overseaservice,com.xiaomi.setupwizard,com.xiaomi.hyper_connect.tv,com.mitv.codec.update,com.xiaomi.tvqs,mediatek.factorymenu.ui,com.android.tv.settings,com.mediatek.tv.service,com.android.dynsystem,com.xiaomi.mitv.tvpush.tvpushservice,com.xiaomi.mi_connect_service,com.xiaomi.mitv.tvplayer,com.android.localtransport,com.android.keychain,com.xiaomi.voicecontrol,com.xiaomi.gamecenter.sdk.service.mibox,com.mitv.toolhouse,com.mitv.cloudcontrol,com.xiaomi.mitv.healthdiagnosis,android,mitv.service,com.android.location.fused,com.xiaomi.mitv.upgrade,com.xiaomi.wfdsinkhelperservice,com.xiaomi.mitv.tvmanager,com.xiaomi.mitv.smartpanel,com.xiaomi.mitv.karaoke.service,com.mitv.gallery,com.xiaomi.mitv.settings,com.xiaomi.mitv.appstore,com.android.inputdevices,com.mitv.tvhome,com.xiaomi.wakeupservice,com.xiaomi.account,com.mediatek.tvinput,com.xiaomi.mitv.smartshare,com.xiaomi.mitv.hyper.screensaver,com.xiaomi.miplay]
+      com.android.systemui:
+        [com.xiaomi.mitv.mediaexplorer,com.mi.bluetooth,com.xiaomi.mitv.calendar,com.android.providers.settings,com.android.wallpaperbackup,com.mitv.overseaservice,com.xiaomi.setupwizard,com.xiaomi.hyper_connect.tv,com.mitv.codec.update,com.xiaomi.tvqs,mediatek.factorymenu.ui,com.android.tv.settings,com.mediatek.tv.service,com.android.dynsystem,com.xiaomi.mitv.tvpush.tvpushservice,com.xiaomi.mi_connect_service,com.xiaomi.mitv.tvplayer,com.android.localtransport,com.android.keychain,com.xiaomi.voicecontrol,com.xiaomi.gamecenter.sdk.service.mibox,com.mitv.toolhouse,com.mitv.cloudcontrol,com.xiaomi.mitv.healthdiagnosis,android,mitv.service,com.android.location.fused,com.xiaomi.mitv.upgrade,com.xiaomi.wfdsinkhelperservice,com.xiaomi.mitv.tvmanager,com.xiaomi.mitv.smartpanel,com.xiaomi.mitv.karaoke.service,com.mitv.gallery,com.xiaomi.mitv.settings,com.xiaomi.mitv.appstore,com.android.inputdevices,com.mitv.tvhome,com.xiaomi.wakeupservice,com.xiaomi.account,com.mediatek.tvinput,com.xiaomi.mitv.smartshare,com.xiaomi.mitv.hyper.screensaver,com.xiaomi.miplay]
+      android.ext.services:
+        [com.xiaomi.mitv.mediaexplorer,com.mi.bluetooth,com.xiaomi.mitv.calendar,com.android.providers.settings,com.android.wallpaperbackup,com.mitv.overseaservice,com.xiaomi.setupwizard,com.xiaomi.hyper_connect.tv,com.mitv.codec.update,com.xiaomi.tvqs,mediatek.factorymenu.ui,com.android.tv.settings,com.mediatek.tv.service,com.android.dynsystem,com.xiaomi.mitv.tvpush.tvpushservice,com.xiaomi.mi_connect_service,com.xiaomi.mitv.tvplayer,com.android.localtransport,com.android.keychain,com.xiaomi.voicecontrol,com.xiaomi.gamecenter.sdk.service.mibox,com.mitv.toolhouse,com.mitv.cloudcontrol,com.xiaomi.mitv.healthdiagnosis,android,mitv.service,com.android.location.fused,com.xiaomi.mitv.upgrade,com.xiaomi.wfdsinkhelperservice,com.xiaomi.mitv.tvmanager,com.xiaomi.mitv.smartpanel,com.xiaomi.mitv.karaoke.service,com.mitv.gallery,com.xiaomi.mitv.settings,com.xiaomi.mitv.appstore,com.android.inputdevices,com.mitv.tvhome,com.xiaomi.wakeupservice,com.xiaomi.account,com.mediatek.tvinput,com.xiaomi.mitv.smartshare,com.xiaomi.mitv.hyper.screensaver,com.xiaomi.miplay]
+      com.android.permissioncontroller:
+        [com.xiaomi.mitv.mediaexplorer,com.mi.bluetooth,com.xiaomi.mitv.calendar,com.android.providers.settings,com.android.wallpaperbackup,com.mitv.overseaservice,com.xiaomi.setupwizard,com.xiaomi.hyper_connect.tv,com.mitv.codec.update,com.xiaomi.tvqs,mediatek.factorymenu.ui,com.android.tv.settings,com.mediatek.tv.service,com.android.dynsystem,com.xiaomi.mitv.tvpush.tvpushservice,com.xiaomi.mi_connect_service,com.xiaomi.mitv.tvplayer,com.android.localtransport,com.android.keychain,com.xiaomi.voicecontrol,com.xiaomi.gamecenter.sdk.service.mibox,com.mitv.toolhouse,com.mitv.cloudcontrol,com.xiaomi.mitv.healthdiagnosis,android,mitv.service,com.android.location.fused,com.xiaomi.mitv.upgrade,com.xiaomi.wfdsinkhelperservice,com.xiaomi.mitv.tvmanager,com.xiaomi.mitv.smartpanel,com.xiaomi.mitv.karaoke.service,com.mitv.gallery,com.xiaomi.mitv.settings,com.xiaomi.mitv.appstore,com.android.inputdevices,com.mitv.tvhome,com.xiaomi.wakeupservice,com.xiaomi.account,com.mediatek.tvinput,com.xiaomi.mitv.smartshare,com.xiaomi.mitv.hyper.screensaver,com.xiaomi.miplay]
+      com.android.providers.media.module:
+        [com.xiaomi.mitv.mediaexplorer,com.mi.bluetooth,com.xiaomi.mitv.calendar,com.android.providers.settings,com.android.wallpaperbackup,com.mitv.overseaservice,com.xiaomi.setupwizard,com.xiaomi.hyper_connect.tv,com.mitv.codec.update,com.xiaomi.tvqs,mediatek.factorymenu.ui,com.android.tv.settings,com.mediatek.tv.service,com.android.dynsystem,com.xiaomi.mitv.tvpush.tvpushservice,com.xiaomi.mi_connect_service,com.xiaomi.mitv.tvplayer,com.android.localtransport,com.android.keychain,com.xiaomi.voicecontrol,com.xiaomi.gamecenter.sdk.service.mibox,com.mitv.toolhouse,com.mitv.cloudcontrol,com.xiaomi.mitv.healthdiagnosis,android,mitv.service,com.android.location.fused,com.xiaomi.mitv.upgrade,com.xiaomi.wfdsinkhelperservice,com.xiaomi.mitv.tvmanager,com.xiaomi.mitv.smartpanel,com.xiaomi.mitv.karaoke.service,com.mitv.gallery,com.xiaomi.mitv.settings,com.xiaomi.mitv.appstore,com.android.inputdevices,com.mitv.tvhome,com.xiaomi.wakeupservice,com.xiaomi.account,com.mediatek.tvinput,com.xiaomi.mitv.smartshare,com.xiaomi.mitv.hyper.screensaver,com.xiaomi.miplay]
+      com.gathin.tvhome:
+        [com.xiaomi.mitv.mediaexplorer,com.mi.bluetooth,com.xiaomi.mitv.calendar,com.android.providers.settings,com.android.wallpaperbackup,com.mitv.overseaservice,com.xiaomi.setupwizard,com.xiaomi.hyper_connect.tv,com.mitv.codec.update,com.xiaomi.tvqs,mediatek.factorymenu.ui,com.android.tv.settings,com.mediatek.tv.service,com.android.dynsystem,com.xiaomi.mitv.tvpush.tvpushservice,com.xiaomi.mi_connect_service,com.xiaomi.mitv.tvplayer,com.android.localtransport,com.android.keychain,com.xiaomi.voicecontrol,com.xiaomi.gamecenter.sdk.service.mibox,com.mitv.toolhouse,com.mitv.cloudcontrol,com.xiaomi.mitv.healthdiagnosis,android,mitv.service,com.android.location.fused,com.xiaomi.mitv.upgrade,com.xiaomi.wfdsinkhelperservice,com.xiaomi.mitv.tvmanager,com.xiaomi.mitv.smartpanel,com.xiaomi.mitv.karaoke.service,com.mitv.gallery,com.xiaomi.mitv.settings,com.xiaomi.mitv.appstore,com.android.inputdevices,com.mitv.tvhome,com.xiaomi.wakeupservice,com.xiaomi.account,com.mediatek.tvinput,com.xiaomi.mitv.smartshare,com.xiaomi.mitv.hyper.screensaver,com.xiaomi.miplay]
+  queryable via uses-library:
+
+Shared users:
+  SharedUser [android.uid.system] (d60ff0e):
+    appId=1000
+    Packages
+      PackageSetting{562f34 com.xiaomi.mitv.mediaexplorer/1000}
+      PackageSetting{610207 com.mi.bluetooth/1000}
+      PackageSetting{be85af com.xiaomi.mitv.calendar/1000}
+      PackageSetting{c10aa0 com.android.providers.settings/1000}
+      PackageSetting{162038e com.xiaomi.mitv.shop/1000}
+      PackageSetting{217f98f com.xiaomi.mitv.health/1000}
+      PackageSetting{2346dbc com.android.wallpaperbackup/1000}
+      PackageSetting{2529c65 com.mitv.overseaservice/1000}
+      PackageSetting{29fcf93 com.xiaomi.setupwizard/1000}
+      PackageSetting{3687288 com.xiaomi.hyper_connect.tv/1000}
+      PackageSetting{36a6c40 com.mitv.codec.update/1000}
+      PackageSetting{3780fe7 com.xiaomi.tvqs/1000}
+      PackageSetting{38e6421 mediatek.factorymenu.ui/1000}
+      PackageSetting{47aab6a com.android.tv.settings/1000}
+      PackageSetting{47f689c com.mediatek.tv.service/1000}
+      PackageSetting{49fa73f com.android.dynsystem/1000}
+      PackageSetting{52a3145 com.xiaomi.mitv.tvpush.tvpushservice/1000}
+      PackageSetting{53d2e4b com.xiaomi.mi_connect_service/1000}
+      PackageSetting{5618358 com.xiaomi.mitv.tvplayer/1000}
+      PackageSetting{78aad8a com.android.localtransport/1000}
+      PackageSetting{7ac8701 com.android.keychain/1000}
+      PackageSetting{7e26c6e com.xiaomi.voicecontrol/1000}
+      PackageSetting{829c028 com.xiaomi.gamecenter.sdk.service.mibox/1000}
+      PackageSetting{835cbf5 com.mitv.toolhouse/1000}
+      PackageSetting{86f9e0b com.mitv.cloudcontrol/1000}
+      PackageSetting{875898c com.xiaomi.mitv.healthdiagnosis/1000}
+      PackageSetting{8a8e046 android/1000}
+      PackageSetting{8af0f9d mitv.service/1000}
+      PackageSetting{9d1098e com.android.location.fused/1000}
+      PackageSetting{9d599e1 com.xiaomi.mitv.upgrade/1000}
+      PackageSetting{9f8c753 com.xiaomi.wfdsinkhelperservice/1000}
+      PackageSetting{a419cc1 com.xiaomi.mitv.tvmanager/1000}
+      PackageSetting{aa67555 com.xiaomi.mitv.smartpanel/1000}
+      PackageSetting{ac53f37 com.xiaomi.mitv.karaoke.service/1000}
+      PackageSetting{ae82ff4 com.mitv.gallery/1000}
+      PackageSetting{b01b7a3 com.xiaomi.mitv.settings/1000}
+      PackageSetting{b116570 com.xiaomi.mitv.appstore/1000}
+      PackageSetting{b4ca7c9 com.android.inputdevices/1000}
+      PackageSetting{bdcf4f4 com.mitv.tvhome/1000}
+      PackageSetting{c05bea9 com.xiaomi.wakeupservice/1000}
+      PackageSetting{cb94a09 com.xiaomi.account/1000}
+      PackageSetting{d689b72 com.mediatek.tvinput/1000}
+      PackageSetting{dfc5bd0 com.xiaomi.mitv.smartshare/1000}
+      PackageSetting{eddc7ec com.xiaomi.screenrecorder/1000}
+      PackageSetting{f927b42 com.xiaomi.mitv.hyper.screensaver/1000}
+      PackageSetting{fdaf3cf com.xiaomi.miplay/1000}
+    install permissions:
+      android.permission.REAL_GET_TASKS: granted=true
+      android.permission.DOWNLOAD_WITHOUT_NOTIFICATION: granted=true
+      android.permission.WRITE_SETTINGS: granted=true
+      com.xiaomi.mitv.appstore.receiver.AppEscapeTaskReceiver.ESCAPE_TASK: granted=true
+      com.mitv.shoplugin.permission.TBEVENTTRACK: granted=true
+      android.permission.CONFIGURE_WIFI_DISPLAY: granted=true
+      android.permission.SET_PROCESS_LIMIT: granted=true
+      mtk.intent.EAS.message.permission: granted=true
+      com.android.keychain.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: granted=true
+      androidx.leanback.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: granted=true
+      android.permission.BIND_ATTENTION_SERVICE: granted=true
+      android.permission.USE_CREDENTIALS: granted=true
+      com.mitv.tvhome.permission.GET_LBS: granted=true
+      com.android.settingslib.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: granted=true
+      android.permission.MODIFY_AUDIO_SETTINGS: granted=true
+      android.permission.MANAGE_EXTERNAL_STORAGE: granted=true
+      android.permission.MODIFY_AUDIO_ROUTING: granted=true
+      com.xiaomi.mitv.tvplayer.searchprovider.READ: granted=true
+      com.mitv.tvhome.permission.VIDEO_DATA: granted=true
+      com.android.tv.settings.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: granted=true
+      android.permission.INSTALL_LOCATION_PROVIDER: granted=true
+      android.permission.USE_RESERVED_DISK: granted=true
+      androidx.coordinatorlayout.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: granted=true
+      android.permission.MANAGE_ACCOUNTS: granted=true
+      androidx.appcompat.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: granted=true
+      com.miui.gallery.permission.SCAN: granted=true
+      android.permission.SYSTEM_ALERT_WINDOW: granted=true
+      com.mitv.tvhome.PERMISSION_MUSIC_SERVICE: granted=true
+      com.xiaomi.mitv.hyper.screensaver.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: granted=true
+      android.permission.GET_TOP_ACTIVITY_INFO: granted=true
+      android.permission.CLEAR_APP_USER_DATA: granted=true
+      android.permission.INSTALL_PACKAGES: granted=true
+      com.xiaomi.mitv.smartshare.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: granted=true
+      android.permission.SHUTDOWN: granted=true
+      androidx.legacy.preference.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: granted=true
+      android.permission.NFC: granted=true
+      android.permission.MODIFY_PARENTAL_CONTROLS: granted=true
+      android.permission.INTERNAL_SYSTEM_WINDOW: granted=true
+      android.permission.BIND_ROTATION_RESOLVER_SERVICE: granted=true
+      android.permission.NETWORK_SETTINGS: granted=true
+      com.xiaomi.smarthome.tv.permission.READ: granted=true
+      android.permission.START_ANY_ACTIVITY: granted=true
+      androidx.core.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: granted=true
+      com.xiaomi.permission.BIND_CONTINUITY_LISTENER_SERVICE: granted=true
+      android.permission.CALL_PRIVILEGED: granted=true
+      android.permission.CHANGE_NETWORK_STATE: granted=true
+      android.permission.MASTER_CLEAR: granted=true
+      android.permission.FOREGROUND_SERVICE: granted=true
+      android.permission.WRITE_SYNC_SETTINGS: granted=true
+      com.xiaomi.mi_connect_service.permission.MIPUSH_RECEIVE: granted=true
+      android.permission.READ_INSTALLED_SESSION_PATHS: granted=true
+      com.xiaomi.mitv.appstore.permission.LAUNCH_FROM_PW: granted=true
+      android.permission.MANAGE_DYNAMIC_SYSTEM: granted=true
+      com.android.tv.twopanelsettings.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: granted=true
+      android.permission.RECEIVE_BOOT_COMPLETED: granted=true
+      android.permission.PEERS_MAC_ADDRESS: granted=true
+      android.permission.DEVICE_POWER: granted=true
+      android.permission.ENFORCE_UPDATE_OWNERSHIP: granted=true
+      android.permission.SET_TIME_ZONE: granted=true
+      android.permission.REMOVE_TASKS: granted=true
+      android.permission.MANAGE_PROFILE_AND_DEVICE_OWNERS: granted=true
+      com.android.providers.tv.permission.READ_EPG_DATA: granted=true
+      android.permission.READ_PROFILE: granted=true
+      android.permission.BLUETOOTH: granted=true
+      android.permission.CHANGE_WIFI_MULTICAST_STATE: granted=true
+      com.android.alarm.permission.SET_ALARM: granted=true
+      android.permission.WRITE_MEDIA_STORAGE: granted=true
+      com.xiaomi.permission.BIND_CONTINUITY_SERVICE: granted=true
+      android.permission.GET_TASKS: granted=true
+      android.permission.AUTHENTICATE_ACCOUNTS: granted=true
+      android.permission.INTERNET: granted=true
+      android.permission.TV_INPUT_HARDWARE: granted=true
+      com.xiaomi.permission.BIND_CONTINUITY_SERVICE_INTERNAL: granted=true
+      android.permission.REORDER_TASKS: granted=true
+      com.xiaomi.mitv.tvpush.tvpushservice.permission.MIPUSH_RECEIVE: granted=true
+      android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION: granted=true
+      android.permission.BLUETOOTH_ADMIN: granted=true
+      android.permission.CONTROL_VPN: granted=true
+      android.permission.UPDATE_DEVICE_STATS: granted=true
+      androidx.tvprovider.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: granted=true
+      com.android.providers.tv.permission.WRITE_EPG_DATA: granted=true
+      com.xiaomi.mi_connect_service.permission.MI_WEAR_CORE: granted=true
+      android.permission.ACCESS_INSTANT_APPS: granted=true
+      androidx.preference.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: granted=true
+      android.permission.CONTROL_REMOTE_APP_TRANSITION_ANIMATIONS: granted=true
+      android.permission.GET_PACKAGE_SIZE: granted=true
+      android.permission.ACCESS_CONTEXT_HUB: granted=true
+      android.permission.MANAGE_USB: granted=true
+      android.permission.INTERACT_ACROSS_USERS_FULL: granted=true
+      android.permission.STOP_APP_SWITCHES: granted=true
+      android.permission.PACKAGE_USAGE_STATS: granted=true
+      android.permission.MOUNT_UNMOUNT_FILESYSTEMS: granted=true
+      android.permission.GET_ACCOUNTS_PRIVILEGED: granted=true
+      android.permission.TETHER_PRIVILEGED: granted=true
+      android.permission.WRITE_SECURE_SETTINGS: granted=true
+      android.permission.FOREGROUND_SERVICE_SYSTEM_EXEMPTED: granted=true
+      android.permission.CAPTURE_AUDIO_OUTPUT: granted=true
+      android.permission.MANAGE_DEBUGGING: granted=true
+      androidx.recyclerview.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: granted=true
+      android.permission.SET_ACTIVITY_WATCHER: granted=true
+      android.permission.STATUS_BAR_SERVICE: granted=true
+      com.xiaomi.permission.STATIC_BIND_SERVICE_BASED_ON_IDM: granted=true
+      android.permission.USE_FULL_SCREEN_INTENT: granted=true
+      android.permission.RADIO_SCAN_WITHOUT_LOCATION: granted=true
+      android.permission.READ_PRIVILEGED_PHONE_STATE: granted=true
+      android.permission.ACCESS_DOWNLOAD_MANAGER: granted=true
+      android.permission.BROADCAST_STICKY: granted=true
+      android.permission.BLUETOOTH_PRIVILEGED: granted=true
+      android.permission.NETWORK_STACK: granted=true
+      com.xiaomi.permission.CLOUD_MANAGER: granted=true
+      android.permission.OBSERVE_SENSOR_PRIVACY: granted=false
+      com.xiaomi.mitv.pip.connect: granted=true
+      android.intent.category.MASTER_CLEAR.permission.C2D_MESSAGE: granted=true
+      android.permission.BIND_JOB_SERVICE: granted=true
+      com.mitv.tvhome.permission.READ_USERGROUP: granted=true
+      android.permission.CONFIRM_FULL_BACKUP: granted=true
+      android.permission.SET_TIME: granted=true
+      android.permission.CHANGE_WIFI_STATE: granted=true
+      com.xiaomi.permission.AUTH_SERVICE: granted=true
+      android.permission.REVOKE_RUNTIME_PERMISSIONS: granted=true
+      com.android.providers.tv.permission.ACCESS_ALL_EPG_DATA: granted=true
+      android.permission.MANAGE_USERS: granted=true
+      android.permission.SET_PREFERRED_APPLICATIONS: granted=true
+      android.permission.FLASHLIGHT: granted=true
+      android.permission.DELETE_CACHE_FILES: granted=true
+      android.permission.ACCESS_NETWORK_STATE: granted=true
+      android.permission.DISABLE_KEYGUARD: granted=true
+      android.permission.BACKUP: granted=true
+      android.permission.CHANGE_CONFIGURATION: granted=true
+      com.xiaomi.mitv.remotecontroller.service.permission.MIPUSH_RECEIVE: granted=true
+      android.permission.LOCAL_MAC_ADDRESS: granted=true
+      android.permission.READ_LOGS: granted=true
+      com.xiaomi.mitv.systemui.MiTVSystemUIService.SEND_COMMAND: granted=true
+      android.permission.INTERACT_ACROSS_USERS: granted=true
+      android.permission.SET_WALLPAPER: granted=true
+      android.permission.BROADCAST_CLOSE_SYSTEM_DIALOGS: granted=true
+      android.permission.READ_DREAM_STATE: granted=true
+      android.permission.HANDLE_QUERY_PACKAGE_RESTART: granted=true
+      mitv.permission.ACCESS_INNER_APPLICATION: granted=true
+      android.permission.KILL_BACKGROUND_PROCESSES: granted=true
+      android.permission.MAINLINE_NETWORK_STACK: granted=true
+      com.xiaomi.mitv.tvmanager.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: granted=true
+      android.permission.MANAGE_SENSOR_PRIVACY: granted=false
+      android.permission.CONNECTIVITY_USE_RESTRICTED_NETWORKS: granted=true
+      android.permission.CHANGE_HDMI_CEC_ACTIVE_SOURCE: granted=true
+      androidx.loader.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: granted=true
+      androidx.leanback.preference.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: granted=true
+      com.mitv.tvhome.permission.MIPUSH_RECEIVE: granted=true
+      android.permission.READ_SYNC_STATS: granted=true
+      android.permission.WRITE_DREAM_STATE: granted=true
+      android.permission.REBOOT: granted=true
+      android.permission.FOREGROUND_SERVICE_MICROPHONE: granted=true
+      com.xiaomi.mi_connect_service.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: granted=true
+      androidx.fragment.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: granted=true
+      com.xiaomi.mitv.code.SMARTSHARE_CODE: granted=true
+      android.permission.REQUEST_DELETE_PACKAGES: granted=true
+      com.xiaomi.voicecontrol.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: granted=true
+      android.permission.CLEAR_APP_CACHE: granted=true
+      android.permission.MANAGE_NETWORK_POLICY: granted=true
+      android.permission.GRANT_RUNTIME_PERMISSIONS: granted=true
+      android.permission.MANAGE_NOTIFICATION_LISTENERS: granted=true
+      android.permission.SEND_SHOW_SUSPENDED_APP_DETAILS: granted=true
+      android.permission.CONNECTIVITY_INTERNAL: granted=true
+      android.permission.MANAGE_MEDIA_PROJECTION: granted=true
+      android.permission.READ_SYNC_SETTINGS: granted=true
+      android.permission.START_ACTIVITIES_FROM_BACKGROUND: granted=true
+      android.permission.BROADCAST_PACKAGE_REMOVED: granted=true
+      com.xiaomi.gallery.permission.CLOUD: granted=true
+      android.permission.LOADER_USAGE_STATS: granted=true
+      android.permission.OVERRIDE_WIFI_CONFIG: granted=true
+      android.permission.FORCE_STOP_PACKAGES: granted=true
+      android.permission.SUGGEST_MANUAL_TIME_AND_ZONE: granted=true
+      android.permission.HIDE_NON_SYSTEM_OVERLAY_WINDOWS: granted=true
+      com.xiaomi.mitv.player.permission: granted=true
+      android.permission.MEDIA_RESOURCE_OVERRIDE_PID: granted=true
+      android.permission.VIBRATE: granted=true
+      com.android.certinstaller.INSTALL_AS_USER: granted=true
+      android.permission.BIND_ACCESSIBILITY_SERVICE: granted=true
+      android.permission.START_FOREGROUND_SERVICES_FROM_BACKGROUND: granted=true
+      android.permission.HDMI_CEC: granted=true
+      android.permission.MANAGE_SLICE_PERMISSIONS: granted=true
+      android.permission.MANAGE_SCOPED_ACCESS_DIRECTORY_PERMISSIONS: granted=true
+      com.xiaomi.voicecontrol.permission.XIAO_AI_BROADCAST: granted=true
+      android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE: granted=true
+      android.permission.GET_DETAILED_TASKS: granted=true
+      com.duokan.permission.AIRKAN_SERVICE: granted=true
+      android.permission.ACCESS_WIFI_STATE: granted=true
+      android.permission.MANAGE_APP_OPS_MODES: granted=true
+      android.permission.REQUEST_INSTALL_PACKAGES: granted=true
+      android.permission.MODIFY_PHONE_STATE: granted=true
+      com.xiaomi.iot.permission.ACCESS_TOKEN: granted=true
+      com.android.launcher.permission.INSTALL_SHORTCUT: granted=true
+      android.permission.STATUS_BAR: granted=true
+      android.permission.READ_FRAME_BUFFER: granted=true
+      android.permission.QUERY_ALL_PACKAGES: granted=true
+      com.mitv.gallery.permission.MIPUSH_RECEIVE: granted=true
+      com.duokan.permission.START_STOP_SERVICE: granted=true
+      android.permission.DUMP: granted=true
+      android.permission.LOCATION_HARDWARE: granted=true
+      android.permission.UNLIMITED_TOASTS: granted=true
+      android.permission.WAKE_LOCK: granted=true
+      android.permission.SET_UNRESTRICTED_KEEP_CLEAR_AREAS: granted=true
+      android.permission.INJECT_EVENTS: granted=true
+      android.permission.BIND_NETWORK_RECOMMENDATION_SERVICE: granted=true
+      com.mitv.tvhome.permission.HOME_STATE: granted=true
+      android.permission.UPDATE_APP_OPS_STATS: granted=true
+      com.xiaomi.mi_connect_service.permission.RECEIVE_ENDPOINT: granted=true
+      android.permission.READ_OEM_UNLOCK_STATE: granted=true
+      android.permission.SET_SCREEN_COMPATIBILITY: granted=true
+      android.permission.MEDIA_CONTENT_CONTROL: granted=true
+      android.permission.DELETE_PACKAGES: granted=true
+    User 0: 
+      gids=[1065, 3002, 3003, 3001, 3007, 1007, 3005, 3004]
+      runtime permissions:
+        android.permission.READ_CALENDAR: granted=true, flags=[ SYSTEM_FIXED|GRANTED_BY_DEFAULT|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED|RESTRICTION_INSTALLER_EXEMPT|RESTRICTION_SYSTEM_EXEMPT|RESTRICTION_UPGRADE_EXEMPT]
+        android.permission.POST_NOTIFICATIONS: granted=true, flags=[ SYSTEM_FIXED|GRANTED_BY_DEFAULT|RESTRICTION_INSTALLER_EXEMPT|RESTRICTION_SYSTEM_EXEMPT|RESTRICTION_UPGRADE_EXEMPT]
+        android.permission.ACCESS_FINE_LOCATION: granted=true, flags=[ SYSTEM_FIXED|GRANTED_BY_DEFAULT|RESTRICTION_INSTALLER_EXEMPT|RESTRICTION_SYSTEM_EXEMPT|RESTRICTION_UPGRADE_EXEMPT]
+        android.permission.READ_MEDIA_VISUAL_USER_SELECTED: granted=true, flags=[ SYSTEM_FIXED|GRANTED_BY_DEFAULT|RESTRICTION_INSTALLER_EXEMPT|RESTRICTION_SYSTEM_EXEMPT|RESTRICTION_UPGRADE_EXEMPT]
+        android.permission.NEARBY_WIFI_DEVICES: granted=true, flags=[ SYSTEM_FIXED|GRANTED_BY_DEFAULT|RESTRICTION_INSTALLER_EXEMPT|RESTRICTION_SYSTEM_EXEMPT|RESTRICTION_UPGRADE_EXEMPT]
+        android.permission.BLUETOOTH_CONNECT: granted=true, flags=[ SYSTEM_FIXED|GRANTED_BY_DEFAULT|REVOKE_WHEN_REQUESTED|RESTRICTION_INSTALLER_EXEMPT|RESTRICTION_SYSTEM_EXEMPT|RESTRICTION_UPGRADE_EXEMPT]
+        android.permission.READ_TV_LISTINGS: granted=true, flags=[ SYSTEM_FIXED|GRANTED_BY_DEFAULT|RESTRICTION_INSTALLER_EXEMPT|RESTRICTION_SYSTEM_EXEMPT|RESTRICTION_UPGRADE_EXEMPT]
+        android.permission.READ_EXTERNAL_STORAGE: granted=true, flags=[ SYSTEM_FIXED|GRANTED_BY_DEFAULT|RESTRICTION_INSTALLER_EXEMPT|RESTRICTION_SYSTEM_EXEMPT|RESTRICTION_UPGRADE_EXEMPT]
+        android.permission.ACCESS_COARSE_LOCATION: granted=true, flags=[ SYSTEM_FIXED|GRANTED_BY_DEFAULT|RESTRICTION_INSTALLER_EXEMPT|RESTRICTION_SYSTEM_EXEMPT|RESTRICTION_UPGRADE_EXEMPT]
+        android.permission.READ_PHONE_STATE: granted=true, flags=[ SYSTEM_FIXED|GRANTED_BY_DEFAULT|RESTRICTION_INSTALLER_EXEMPT|RESTRICTION_SYSTEM_EXEMPT|RESTRICTION_UPGRADE_EXEMPT]
+        android.permission.SEND_SMS: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED|RESTRICTION_INSTALLER_EXEMPT]
+        android.permission.CALL_PHONE: granted=true, flags=[ REVOKED_COMPAT|REVIEW_REQUIRED|USER_SENSITIVE_WHEN_GRANTED]
+        android.permission.READ_MEDIA_IMAGES: granted=true, flags=[ SYSTEM_FIXED|GRANTED_BY_DEFAULT|RESTRICTION_INSTALLER_EXEMPT|RESTRICTION_SYSTEM_EXEMPT|RESTRICTION_UPGRADE_EXEMPT]
+        android.permission.CAMERA: granted=true, flags=[ SYSTEM_FIXED|GRANTED_BY_DEFAULT|RESTRICTION_INSTALLER_EXEMPT|RESTRICTION_SYSTEM_EXEMPT|RESTRICTION_UPGRADE_EXEMPT]
+        android.permission.WRITE_CALENDAR: granted=true, flags=[ SYSTEM_FIXED|GRANTED_BY_DEFAULT|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED|RESTRICTION_INSTALLER_EXEMPT|RESTRICTION_SYSTEM_EXEMPT|RESTRICTION_UPGRADE_EXEMPT]
+        android.permission.READ_MEDIA_AUDIO: granted=true, flags=[ SYSTEM_FIXED|GRANTED_BY_DEFAULT|RESTRICTION_INSTALLER_EXEMPT|RESTRICTION_SYSTEM_EXEMPT|RESTRICTION_UPGRADE_EXEMPT]
+        android.permission.READ_MEDIA_VIDEO: granted=true, flags=[ SYSTEM_FIXED|GRANTED_BY_DEFAULT|RESTRICTION_INSTALLER_EXEMPT|RESTRICTION_SYSTEM_EXEMPT|RESTRICTION_UPGRADE_EXEMPT]
+        android.permission.BLUETOOTH_ADVERTISE: granted=true, flags=[ SYSTEM_FIXED|GRANTED_BY_DEFAULT|REVOKE_WHEN_REQUESTED|RESTRICTION_INSTALLER_EXEMPT|RESTRICTION_SYSTEM_EXEMPT|RESTRICTION_UPGRADE_EXEMPT]
+        android.permission.GET_ACCOUNTS: granted=true, flags=[ SYSTEM_FIXED|GRANTED_BY_DEFAULT|RESTRICTION_INSTALLER_EXEMPT|RESTRICTION_SYSTEM_EXEMPT|RESTRICTION_UPGRADE_EXEMPT]
+        android.permission.WRITE_EXTERNAL_STORAGE: granted=true, flags=[ SYSTEM_FIXED|GRANTED_BY_DEFAULT|RESTRICTION_INSTALLER_EXEMPT|RESTRICTION_SYSTEM_EXEMPT|RESTRICTION_UPGRADE_EXEMPT]
+        android.permission.RECORD_AUDIO: granted=true, flags=[ SYSTEM_FIXED|GRANTED_BY_DEFAULT|RESTRICTION_INSTALLER_EXEMPT|RESTRICTION_SYSTEM_EXEMPT|RESTRICTION_UPGRADE_EXEMPT]
+        android.permission.READ_CONTACTS: granted=true, flags=[ SYSTEM_FIXED|GRANTED_BY_DEFAULT]
+        android.permission.ACCESS_BACKGROUND_LOCATION: granted=true, flags=[ SYSTEM_FIXED|GRANTED_BY_DEFAULT|RESTRICTION_INSTALLER_EXEMPT|RESTRICTION_SYSTEM_EXEMPT|RESTRICTION_UPGRADE_EXEMPT]
+        android.permission.BLUETOOTH_SCAN: granted=true, flags=[ SYSTEM_FIXED|GRANTED_BY_DEFAULT|REVOKE_WHEN_REQUESTED|RESTRICTION_INSTALLER_EXEMPT|RESTRICTION_SYSTEM_EXEMPT|RESTRICTION_UPGRADE_EXEMPT]
+        android.permission.ACCESS_MEDIA_LOCATION: granted=true, flags=[ SYSTEM_FIXED|GRANTED_BY_DEFAULT|RESTRICTION_INSTALLER_EXEMPT|RESTRICTION_SYSTEM_EXEMPT|RESTRICTION_UPGRADE_EXEMPT]
+
+Dexopt state:
+  [com.mitv.tvhome]
+    path: /data/app/~~3jhrSx2ue3D_TTjbR0Zjjw==/com.mitv.tvhome-Gx9OY9UEF4MlH2Hrskg9cw==/base.apk
+      arm: [status=speed-profile] [reason=tvhome-speed] [primary-abi]
+        [location is /data/app/~~3jhrSx2ue3D_TTjbR0Zjjw==/com.mitv.tvhome-Gx9OY9UEF4MlH2Hrskg9cw==/oat/arm/base.odex]
+    known secondary dex files:
+      /data/user/0/com.mitv.tvhome/app_apk_dir/com.mitv.plugin.sdk.host-79/com.mitv.plugin.sdk.host.apk
+        arm: [status=run-from-apk] [reason=unknown] [primary-abi]
+          [location is error]
+        class loader context: =UnsupportedClassLoaderContext=
+      /data/user/0/com.mitv.tvhome/files/pluginsdkplayer/2.1508.1.260609/1.1508.1.06804/pluginsdkplayer-release-1.1508.1.06804.apk
+        arm: [status=run-from-apk] [reason=unknown] [primary-abi]
+          [location is error]
+        class loader context: PCL[];PCL[/data/app/~~3jhrSx2ue3D_TTjbR0Zjjw==/com.mitv.tvhome-Gx9OY9UEF4MlH2Hrskg9cw==/base.apk]{PCL[/system/framework/android.test.base.jar]#PCL[/system/framework/android.hidl.manager-V1.0-java.jar]#PCL[/system/framework/android.hidl.base-V1.0-java.jar]#PCL[/system/framework/MitvAPIImpl.jar]{PCL[/system/framework/mitvmiddlewareimpl.jar]}#PCL[/system/framework/mitvmiddlewareimpl.jar]#PCL[/system/framework/org.apache.http.legacy.jar]}
+
+Compiler stats:
+  [com.mitv.tvhome]
+    (No recorded stats)

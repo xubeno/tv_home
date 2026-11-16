@@ -1,0 +1,1088 @@
+{
+  "time": "2026-11-17T00:38:41+08:00",
+  "old_root": "/Users/beno/Documents/GitHub/Raft_Test/tv-launcher-backup",
+  "new_root": "/Users/beno/Documents/GitHub/Raft_Test/maintenance/xiaomi-tv",
+  "files": [
+    {
+      "old": "tv-launcher-backup/living-private/README.md",
+      "new": "maintenance/xiaomi-tv/recovery/README.md",
+      "before_sha256": "7a2b3def14aa98b2286205e67bdcbb8b3176eed05bcfa81bdd8da743fe8e9f0e",
+      "before_bytes": 6998,
+      "after_sha256": "1e66fe0ae93c140b61888f36418657ca3ac0391bfd955cf1d08f24409756c8d7",
+      "after_bytes": 7078,
+      "content_changed": true
+    },
+    {
+      "old": "tv-launcher-backup/living-private/SESSION-OPERATIONS-2026-11-16_17.log",
+      "new": "maintenance/xiaomi-tv/SESSION-OPERATIONS-2026-11-16_17.log",
+      "before_sha256": "368475352265a65fe52fa36ccd3791454f3f6063b232a490e6be94600d2427df",
+      "before_bytes": 4380675,
+      "after_sha256": "1b94a15941010599c41541f82f041304a6ff8cfbc0465229f516cc4ac9d411c2",
+      "after_bytes": 4607588,
+      "content_changed": true,
+      "change_reason": "Appended subsequent operations and permanent-directory migration record; sensitive value redacted."
+    },
+    {
+      "old": "tv-launcher-backup/living-private/TV-MAINTENANCE.md",
+      "new": "maintenance/xiaomi-tv/TV-MAINTENANCE.md",
+      "before_sha256": "a4b62b15f0d931d37d5832f392fff2acf0135aa2cc3672edb29139861886e7ac",
+      "before_bytes": 14193,
+      "after_sha256": "15fb9ffedfcd38958f98defe96ec5279dbbc1ba459719b088d2dc4567bc889b6",
+      "after_bytes": 15405,
+      "content_changed": true
+    },
+    {
+      "old": "tv-launcher-backup/living-private/app-return-events-before.txt",
+      "new": "maintenance/xiaomi-tv/recovery/app-return-events-before.txt",
+      "before_sha256": "b7bbfda150a4a97f84c20f15f4808f5b42de3f09587ca8b9c6f971e3a771449b",
+      "before_bytes": 238043,
+      "after_sha256": "b7bbfda150a4a97f84c20f15f4808f5b42de3f09587ca8b9c6f971e3a771449b",
+      "after_bytes": 238043,
+      "content_changed": false
+    },
+    {
+      "old": "tv-launcher-backup/living-private/backups/fb6a4723a9473c15e859/.lock",
+      "new": "maintenance/xiaomi-tv/recovery/backups/fb6a4723a9473c15e859/.lock",
+      "before_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "before_bytes": 1,
+      "after_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "after_bytes": 1,
+      "content_changed": false
+    },
+    {
+      "old": "tv-launcher-backup/living-private/backups/fb6a4723a9473c15e859/installation-1794840998.json",
+      "new": "maintenance/xiaomi-tv/recovery/backups/fb6a4723a9473c15e859/installation-1794840998.json",
+      "before_sha256": "92f64235734a14fa32de4a4c6e5fc6033a6853adf09b62d35b36d196f552b5cf",
+      "before_bytes": 3847,
+      "after_sha256": "92f64235734a14fa32de4a4c6e5fc6033a6853adf09b62d35b36d196f552b5cf",
+      "after_bytes": 3847,
+      "content_changed": false
+    },
+    {
+      "old": "tv-launcher-backup/living-private/backups/fb6a4723a9473c15e859/installation.json",
+      "new": "maintenance/xiaomi-tv/recovery/backups/fb6a4723a9473c15e859/installation.json",
+      "before_sha256": "328836ec3a5cfe62cbe214a48ed1ac9b2fe26a880a110d849b912343b63fba21",
+      "before_bytes": 2292,
+      "after_sha256": "328836ec3a5cfe62cbe214a48ed1ac9b2fe26a880a110d849b912343b63fba21",
+      "after_bytes": 2292,
+      "content_changed": false
+    },
+    {
+      "old": "tv-launcher-backup/living-private/banner-update/after.png",
+      "new": "maintenance/xiaomi-tv/recovery/banner-update/after.png",
+      "before_sha256": "28197f42e872205df10a42d12d039969b015fe0030f682717722dc73136b5fc2",
+      "before_bytes": 2702169,
+      "after_sha256": "28197f42e872205df10a42d12d039969b015fe0030f682717722dc73136b5fc2",
+      "after_bytes": 2702169,
+      "content_changed": false
+    },
+    {
+      "old": "tv-launcher-backup/living-private/banner-update/config-before.json",
+      "new": "maintenance/xiaomi-tv/recovery/banner-update/config-before.json",
+      "before_sha256": "61e37feec9fbc70b7440c21d898ef19815c5e17df2df0685a2d793204209d6fc",
+      "before_bytes": 1376,
+      "after_sha256": "61e37feec9fbc70b7440c21d898ef19815c5e17df2df0685a2d793204209d6fc",
+      "after_bytes": 1376,
+      "content_changed": false
+    },
+    {
+      "old": "tv-launcher-backup/living-private/banner-update/launcher-before.apk",
+      "new": "maintenance/xiaomi-tv/recovery/banner-update/launcher-before.apk",
+      "before_sha256": "55a4693ac7049c1520a9361f15d9c03263da6f08ff6dd399df19dea21e3b3a95",
+      "before_bytes": 609517,
+      "after_sha256": "55a4693ac7049c1520a9361f15d9c03263da6f08ff6dd399df19dea21e3b3a95",
+      "after_bytes": 609517,
+      "content_changed": false
+    },
+    {
+      "old": "tv-launcher-backup/living-private/banner-update/native-banners.png",
+      "new": "maintenance/xiaomi-tv/recovery/banner-update/native-banners.png",
+      "before_sha256": "523a856e5c1314b05081dda9726d272efb2aaa5dcb838c69abbddc69878747e2",
+      "before_bytes": 2684032,
+      "after_sha256": "523a856e5c1314b05081dda9726d272efb2aaa5dcb838c69abbddc69878747e2",
+      "after_bytes": 2684032,
+      "content_changed": false
+    },
+    {
+      "old": "tv-launcher-backup/living-private/banner-update/navigation-gfx.txt",
+      "new": "maintenance/xiaomi-tv/recovery/banner-update/navigation-gfx.txt",
+      "before_sha256": "66e98f3c469fe9348553e2a93511fd66397071e7797a1da1dbb2b97acb8eab7a",
+      "before_bytes": 3122,
+      "after_sha256": "66e98f3c469fe9348553e2a93511fd66397071e7797a1da1dbb2b97acb8eab7a",
+      "after_bytes": 3122,
+      "content_changed": false
+    },
+    {
+      "old": "tv-launcher-backup/living-private/banner-update/scope.json",
+      "new": "maintenance/xiaomi-tv/recovery/banner-update/scope.json",
+      "before_sha256": "5d9ecb1d22cd7cfd96b604703ffe5139d42b125b5d316f052c663c35178a6f09",
+      "before_bytes": 286,
+      "after_sha256": "5d9ecb1d22cd7cfd96b604703ffe5139d42b125b5d316f052c663c35178a6f09",
+      "after_bytes": 286,
+      "content_changed": false
+    },
+    {
+      "old": "tv-launcher-backup/living-private/banner-update/validation.json",
+      "new": "maintenance/xiaomi-tv/recovery/banner-update/validation.json",
+      "before_sha256": "cd83124662264100ae062b5453010eb6a06284abb54b0abb38add92a91160f73",
+      "before_bytes": 237,
+      "after_sha256": "cd83124662264100ae062b5453010eb6a06284abb54b0abb38add92a91160f73",
+      "after_bytes": 237,
+      "content_changed": false
+    },
+    {
+      "old": "tv-launcher-backup/living-private/banners-before.png",
+      "new": "maintenance/xiaomi-tv/recovery/banners-before.png",
+      "before_sha256": "c1b22e6db0ff34080755f26a5d8c66603b7afa1f8e0c4e811d9501e1125e4a2a",
+      "before_bytes": 2194443,
+      "after_sha256": "c1b22e6db0ff34080755f26a5d8c66603b7afa1f8e0c4e811d9501e1125e4a2a",
+      "after_bytes": 2194443,
+      "content_changed": false
+    },
+    {
+      "old": "tv-launcher-backup/living-private/before-install.png",
+      "new": "maintenance/xiaomi-tv/recovery/before-install.png",
+      "before_sha256": "a62826462ac88e127a8a1cb5bb4dedf98abd8ed7286b34f2b629ea0e0e8055e6",
+      "before_bytes": 786419,
+      "after_sha256": "a62826462ac88e127a8a1cb5bb4dedf98abd8ed7286b34f2b629ea0e0e8055e6",
+      "after_bytes": 786419,
+      "content_changed": false
+    },
+    {
+      "old": "tv-launcher-backup/living-private/before-install.txt",
+      "new": "maintenance/xiaomi-tv/recovery/before-install.txt",
+      "before_sha256": "fcbb0d468ba6e465bafe048529f056f24e832e7bd9b62e9dbfb6848f07cd6dcd",
+      "before_bytes": 174298,
+      "after_sha256": "fcbb0d468ba6e465bafe048529f056f24e832e7bd9b62e9dbfb6848f07cd6dcd",
+      "after_bytes": 174298,
+      "content_changed": false
+    },
+    {
+      "old": "tv-launcher-backup/living-private/cleanyourtv-living-trial.apk",
+      "new": "maintenance/xiaomi-tv/recovery/cleanyourtv-living-trial.apk",
+      "before_sha256": "fe1b843dc9803b2bb22cd4437f6499953506b23678d6e75d5973bba57384b055",
+      "before_bytes": 610925,
+      "after_sha256": "fe1b843dc9803b2bb22cd4437f6499953506b23678d6e75d5973bba57384b055",
+      "after_bytes": 610925,
+      "content_changed": false
+    },
+    {
+      "old": "tv-launcher-backup/living-private/current-desktop.png",
+      "new": "maintenance/xiaomi-tv/recovery/current-desktop.png",
+      "before_sha256": "b8973ed5c9a72e75d8a3b21888537e3a03990f87cdc9e77a4270ebf7b351d985",
+      "before_bytes": 2624429,
+      "after_sha256": "b8973ed5c9a72e75d8a3b21888537e3a03990f87cdc9e77a4270ebf7b351d985",
+      "after_bytes": 2624429,
+      "content_changed": false
+    },
+    {
+      "old": "tv-launcher-backup/living-private/direct-home-trial/AndroidManifest.xml",
+      "new": "maintenance/xiaomi-tv/recovery/direct-home-trial/AndroidManifest.xml",
+      "before_sha256": "fdfbc9ad0d96dfd651d68c4beb7ddc3b8e877d7bce00b633414d37dd9d652943",
+      "before_bytes": 955,
+      "after_sha256": "fdfbc9ad0d96dfd651d68c4beb7ddc3b8e877d7bce00b633414d37dd9d652943",
+      "after_bytes": 955,
+      "content_changed": false
+    },
+    {
+      "old": "tv-launcher-backup/living-private/direct-home-trial/README.md",
+      "new": "maintenance/xiaomi-tv/recovery/direct-home-trial/README.md",
+      "before_sha256": "5ef831798c5002ec7b6f4e37d150e9a5766ba428d2a915fd5b3f4a108f6b6ea5",
+      "before_bytes": 3121,
+      "after_sha256": "5ef831798c5002ec7b6f4e37d150e9a5766ba428d2a915fd5b3f4a108f6b6ea5",
+      "after_bytes": 3121,
+      "content_changed": false
+    },
+    {
+      "old": "tv-launcher-backup/living-private/direct-home-trial/after-activities.txt",
+      "new": "maintenance/xiaomi-tv/recovery/direct-home-trial/after-activities.txt",
+      "before_sha256": "364ca7ef4e5e42515706a34c4057ace6f85b06f60b1401d61e345cc1a8519740",
+      "before_bytes": 25793,
+      "after_sha256": "364ca7ef4e5e42515706a34c4057ace6f85b06f60b1401d61e345cc1a8519740",
+      "after_bytes": 25793,
+      "content_changed": false
+    },
+    {
+      "old": "tv-launcher-backup/living-private/direct-home-trial/before.json",
+      "new": "maintenance/xiaomi-tv/recovery/direct-home-trial/before.json",
+      "before_sha256": "8b2bd75f85004ee36fc5b91d4450632c978ced4b3824663c6cb9c6ca278419f8",
+      "before_bytes": 1047,
+      "after_sha256": "8b2bd75f85004ee36fc5b91d4450632c978ced4b3824663c6cb9c6ca278419f8",
+      "after_bytes": 1047,
+      "content_changed": false
+    },
+    {
+      "old": "tv-launcher-backup/living-private/direct-home-trial/bridge-aligned.apk",
+      "new": "maintenance/xiaomi-tv/recovery/direct-home-trial/bridge-aligned.apk",
+      "before_sha256": "7c4b4275f560eafe719124d3728636001675877a39cc4b4fd3f2eba43e791e5f",
+      "before_bytes": 2388,
+      "after_sha256": "7c4b4275f560eafe719124d3728636001675877a39cc4b4fd3f2eba43e791e5f",
+      "after_bytes": 2388,
+      "content_changed": false
+    },
+    {
+      "old": "tv-launcher-backup/living-private/direct-home-trial/bridge-unsigned.apk",
+      "new": "maintenance/xiaomi-tv/recovery/direct-home-trial/bridge-unsigned.apk",
+      "before_sha256": "7c4b4275f560eafe719124d3728636001675877a39cc4b4fd3f2eba43e791e5f",
+      "before_bytes": 2388,
+      "after_sha256": "7c4b4275f560eafe719124d3728636001675877a39cc4b4fd3f2eba43e791e5f",
+      "after_bytes": 2388,
+      "content_changed": false
+    },
+    {
+      "old": "tv-launcher-backup/living-private/direct-home-trial/build-helper.py",
+      "new": "maintenance/xiaomi-tv/recovery/direct-home-trial/build-helper.py",
+      "before_sha256": "4120dfb74a66dfd01b2cbb3db14dbd5c9014b3b0bca35df663926b75a6ff3e10",
+      "before_bytes": 1572,
+      "after_sha256": "4120dfb74a66dfd01b2cbb3db14dbd5c9014b3b0bca35df663926b75a6ff3e10",
+      "after_bytes": 1572,
+      "content_changed": false
+    },
+    {
+      "old": "tv-launcher-backup/living-private/direct-home-trial/classes/com/ts/launcher/HomeActivity.class",
+      "new": "maintenance/xiaomi-tv/recovery/direct-home-trial/classes/com/ts/launcher/HomeActivity.class",
+      "before_sha256": "d79712bc72f7b6d56469203631a0f85120496a78eb008fa539e5ea6263e38955",
+      "before_bytes": 1562,
+      "after_sha256": "d79712bc72f7b6d56469203631a0f85120496a78eb008fa539e5ea6263e38955",
+      "after_bytes": 1562,
+      "content_changed": false
+    },
+    {
+      "old": "tv-launcher-backup/living-private/direct-home-trial/com.gathin.tvhome.txt",
+      "new": "maintenance/xiaomi-tv/recovery/direct-home-trial/com.gathin.tvhome.txt",
+      "before_sha256": "96a0b65ecae67e8545fb694bb2c20fc7d8a9491cc3deed95c4f93239664a9c49",
+      "before_bytes": 10054,
+      "after_sha256": "96a0b65ecae67e8545fb694bb2c20fc7d8a9491cc3deed95c4f93239664a9c49",
+      "after_bytes": 10054,
+      "content_changed": false
+    },
+    {
+      "old": "tv-launcher-backup/living-private/direct-home-trial/com.mitv.tvhome.txt",
+      "new": "maintenance/xiaomi-tv/recovery/direct-home-trial/com.mitv.tvhome.txt",
+      "before_sha256": "055f52da36de8170449a1191a16da8d76b36e6bb2c49d936889133c5e69a3272",
+      "before_bytes": 153217,
+      "after_sha256": "055f52da36de8170449a1191a16da8d76b36e6bb2c49d936889133c5e69a3272",
+      "after_bytes": 153217,
+      "content_changed": false
+    },
+    {
+      "old": "tv-launcher-backup/living-private/direct-home-trial/config-before.json",
+      "new": "maintenance/xiaomi-tv/recovery/direct-home-trial/config-before.json",
+      "before_sha256": "be4f59b14fe83f598d3f57fda50bc203db98f4969e05898cc8724f9e54f9705b",
+      "before_bytes": 1498,
+      "after_sha256": "be4f59b14fe83f598d3f57fda50bc203db98f4969e05898cc8724f9e54f9705b",
+      "after_bytes": 1498,
+      "content_changed": false
+    },
+    {
+      "old": "tv-launcher-backup/living-private/direct-home-trial/dex/classes.dex",
+      "new": "maintenance/xiaomi-tv/recovery/direct-home-trial/dex/classes.dex",
+      "before_sha256": "cb6b964d1c7706e2a9a4a229b6fff88518ab5b10dac77657efd23e8ae1fe6dc5",
+      "before_bytes": 2104,
+      "after_sha256": "cb6b964d1c7706e2a9a4a229b6fff88518ab5b10dac77657efd23e8ae1fe6dc5",
+      "after_bytes": 2104,
+      "content_changed": false
+    },
+    {
+      "old": "tv-launcher-backup/living-private/direct-home-trial/enable-living.sh",
+      "new": "maintenance/xiaomi-tv/recovery/direct-home-trial/enable-living.sh",
+      "before_sha256": "e89b37bc4770adb47a473f274de423f44fea28154728dc49e5fe3c5696efd6bc",
+      "before_bytes": 536,
+      "after_sha256": "e89b37bc4770adb47a473f274de423f44fea28154728dc49e5fe3c5696efd6bc",
+      "after_bytes": 536,
+      "content_changed": false
+    },
+    {
+      "old": "tv-launcher-backup/living-private/direct-home-trial/home-bridge.apk",
+      "new": "maintenance/xiaomi-tv/recovery/direct-home-trial/home-bridge.apk",
+      "before_sha256": "9eb89490c390470630cceb8a4ffd911aad05d8041d6575f235efa9252f7ca775",
+      "before_bytes": 8531,
+      "after_sha256": "9eb89490c390470630cceb8a4ffd911aad05d8041d6575f235efa9252f7ca775",
+      "after_bytes": 8531,
+      "content_changed": false
+    },
+    {
+      "old": "tv-launcher-backup/living-private/direct-home-trial/home-bridge.apk.idsig",
+      "new": "maintenance/xiaomi-tv/recovery/direct-home-trial/home-bridge.apk.idsig",
+      "before_sha256": "0909deddff18eab7048d4b8a3932077bc23894a2939ff157e258b68ce07e406e",
+      "before_bytes": 5504,
+      "after_sha256": "0909deddff18eab7048d4b8a3932077bc23894a2939ff157e258b68ce07e406e",
+      "after_bytes": 5504,
+      "content_changed": false
+    },
+    {
+      "old": "tv-launcher-backup/living-private/direct-home-trial/launcher-before.apk",
+      "new": "maintenance/xiaomi-tv/recovery/direct-home-trial/launcher-before.apk",
+      "before_sha256": "fe1b843dc9803b2bb22cd4437f6499953506b23678d6e75d5973bba57384b055",
+      "before_bytes": 610925,
+      "after_sha256": "fe1b843dc9803b2bb22cd4437f6499953506b23678d6e75d5973bba57384b055",
+      "after_bytes": 610925,
+      "content_changed": false
+    },
+    {
+      "old": "tv-launcher-backup/living-private/direct-home-trial/physical-events.txt",
+      "new": "maintenance/xiaomi-tv/recovery/direct-home-trial/physical-events.txt",
+      "before_sha256": "41a2a790f24ba6616a23203407244a5d3e58210621b14ce4ca27ba10d0a1b7ff",
+      "before_bytes": 251875,
+      "after_sha256": "41a2a790f24ba6616a23203407244a5d3e58210621b14ce4ca27ba10d0a1b7ff",
+      "after_bytes": 251875,
+      "content_changed": false
+    },
+    {
+      "old": "tv-launcher-backup/living-private/direct-home-trial/reboot-rollback-verification.json",
+      "new": "maintenance/xiaomi-tv/recovery/direct-home-trial/reboot-rollback-verification.json",
+      "before_sha256": "889de7b6f77f2e8c5278fe8e66752a5380c8b12ddb3a77e0e3c7e12fc32de9d2",
+      "before_bytes": 866,
+      "after_sha256": "889de7b6f77f2e8c5278fe8e66752a5380c8b12ddb3a77e0e3c7e12fc32de9d2",
+      "after_bytes": 866,
+      "content_changed": false
+    },
+    {
+      "old": "tv-launcher-backup/living-private/direct-home-trial/reboot-start-diagnostic.txt",
+      "new": "maintenance/xiaomi-tv/recovery/direct-home-trial/reboot-start-diagnostic.txt",
+      "before_sha256": "81e5878781b01155692cebcce74b25c23c5de45c3fb0948fc1e28212427d1a3e",
+      "before_bytes": 138015,
+      "after_sha256": "81e5878781b01155692cebcce74b25c23c5de45c3fb0948fc1e28212427d1a3e",
+      "after_bytes": 138015,
+      "content_changed": false
+    },
+    {
+      "old": "tv-launcher-backup/living-private/direct-home-trial/restore-current.py",
+      "new": "maintenance/xiaomi-tv/recovery/direct-home-trial/restore-current.py",
+      "before_sha256": "bf3b8f348038740fa961cac54058d6d6eed69c8272625511f52ae4b4ea7d8b16",
+      "before_bytes": 2574,
+      "after_sha256": "bf3b8f348038740fa961cac54058d6d6eed69c8272625511f52ae4b4ea7d8b16",
+      "after_bytes": 2574,
+      "content_changed": false
+    },
+    {
+      "old": "tv-launcher-backup/living-private/direct-home-trial/restore-verification.json",
+      "new": "maintenance/xiaomi-tv/recovery/direct-home-trial/restore-verification.json",
+      "before_sha256": "4ac6e7108945eca2cb366e29c7e31028d4cf8a1aaeb5958e7a68fe43f4bc28ff",
+      "before_bytes": 300,
+      "after_sha256": "4ac6e7108945eca2cb366e29c7e31028d4cf8a1aaeb5958e7a68fe43f4bc28ff",
+      "after_bytes": 300,
+      "content_changed": false
+    },
+    {
+      "old": "tv-launcher-backup/living-private/direct-home-trial/restore-xiaomi.sh",
+      "new": "maintenance/xiaomi-tv/recovery/direct-home-trial/restore-xiaomi.sh",
+      "before_sha256": "ac126b80fdeaa567ee0c9a79eef720f931d0aaf8e8c80eed6ba8f599ed425484",
+      "before_bytes": 562,
+      "after_sha256": "ac126b80fdeaa567ee0c9a79eef720f931d0aaf8e8c80eed6ba8f599ed425484",
+      "after_bytes": 562,
+      "content_changed": false
+    },
+    {
+      "old": "tv-launcher-backup/living-private/direct-home-trial/restored-after-reboot.png",
+      "new": "maintenance/xiaomi-tv/recovery/direct-home-trial/restored-after-reboot.png",
+      "before_sha256": "98b0ee9253aad867c18b8e0ec238114ead1e70e85ddbc652527895d25869ce78",
+      "before_bytes": 2719726,
+      "after_sha256": "98b0ee9253aad867c18b8e0ec238114ead1e70e85ddbc652527895d25869ce78",
+      "after_bytes": 2719726,
+      "content_changed": false
+    },
+    {
+      "old": "tv-launcher-backup/living-private/direct-home-trial/src/com/ts/launcher/HomeActivity.java",
+      "new": "maintenance/xiaomi-tv/recovery/direct-home-trial/src/com/ts/launcher/HomeActivity.java",
+      "before_sha256": "432edbdff8594c03e7d16020bce8cada31837d66c797cf137b8f46c566b91d00",
+      "before_bytes": 1321,
+      "after_sha256": "432edbdff8594c03e7d16020bce8cada31837d66c797cf137b8f46c566b91d00",
+      "after_bytes": 1321,
+      "content_changed": false
+    },
+    {
+      "old": "tv-launcher-backup/living-private/direct-home-trial/trial.json",
+      "new": "maintenance/xiaomi-tv/recovery/direct-home-trial/trial.json",
+      "before_sha256": "d915bc793f545051a1a04ebb3f1c678a9e25e75de9df60e7a4685100778429bd",
+      "before_bytes": 2491,
+      "after_sha256": "d915bc793f545051a1a04ebb3f1c678a9e25e75de9df60e7a4685100778429bd",
+      "after_bytes": 2491,
+      "content_changed": false
+    },
+    {
+      "old": "tv-launcher-backup/living-private/direct-home-trial/try-direct.py",
+      "new": "maintenance/xiaomi-tv/recovery/direct-home-trial/try-direct.py",
+      "before_sha256": "048919eb030b6e73235978c7afc58170287e80d1b9a0e897206c2004f899eacf",
+      "before_bytes": 3592,
+      "after_sha256": "048919eb030b6e73235978c7afc58170287e80d1b9a0e897206c2004f899eacf",
+      "after_bytes": 3592,
+      "content_changed": false
+    },
+    {
+      "old": "tv-launcher-backup/living-private/direct-home-trial/use-direct-home-failed-trial.sh",
+      "new": "maintenance/xiaomi-tv/recovery/direct-home-trial/use-direct-home-failed-trial.sh",
+      "before_sha256": "0676c3aa70cbb23a764a50d6c90d8d6c0074061d3c52745f5c737aa1aa9bb928",
+      "before_bytes": 224,
+      "after_sha256": "0676c3aa70cbb23a764a50d6c90d8d6c0074061d3c52745f5c737aa1aa9bb928",
+      "after_bytes": 224,
+      "content_changed": false
+    },
+    {
+      "old": "tv-launcher-backup/living-private/direct-home-trial/wake-events.txt",
+      "new": "maintenance/xiaomi-tv/recovery/direct-home-trial/wake-events.txt",
+      "before_sha256": "8bc6315dd54641c702c18f491af6ba19360f87065f68472c49501c15e0042042",
+      "before_bytes": 950201,
+      "after_sha256": "8bc6315dd54641c702c18f491af6ba19360f87065f68472c49501c15e0042042",
+      "after_bytes": 950201,
+      "content_changed": false
+    },
+    {
+      "old": "tv-launcher-backup/living-private/direct-home-trial/wallpaper-before.jpg",
+      "new": "maintenance/xiaomi-tv/recovery/direct-home-trial/wallpaper-before.jpg",
+      "before_sha256": "972d5e87a8b9108d0d120386d7779e76bb078594ea996af9cb92c6631277cd03",
+      "before_bytes": 482268,
+      "after_sha256": "972d5e87a8b9108d0d120386d7779e76bb078594ea996af9cb92c6631277cd03",
+      "after_bytes": 482268,
+      "content_changed": false
+    },
+    {
+      "old": "tv-launcher-backup/living-private/enable-living.sh",
+      "new": "maintenance/xiaomi-tv/recovery/enable-living.sh",
+      "before_sha256": "a2141f459666d3a936a29433f2eddaa1d9ec5d3c580ac4e6da69f56f603994ae",
+      "before_bytes": 604,
+      "after_sha256": "0557ddaa6f28f7b65bbec1f47ecef88003b90cce8da5ca694ad46ea9d426a974",
+      "after_bytes": 607,
+      "content_changed": true
+    },
+    {
+      "old": "tv-launcher-backup/living-private/first-launch-state.txt",
+      "new": "maintenance/xiaomi-tv/recovery/first-launch-state.txt",
+      "before_sha256": "e91b75cd3aa918397e4a5105b9334420b455edb5e70cb8492c1270fd80d9855f",
+      "before_bytes": 3215,
+      "after_sha256": "e91b75cd3aa918397e4a5105b9334420b455edb5e70cb8492c1270fd80d9855f",
+      "after_bytes": 3215,
+      "content_changed": false
+    },
+    {
+      "old": "tv-launcher-backup/living-private/first-launch.png",
+      "new": "maintenance/xiaomi-tv/recovery/first-launch.png",
+      "before_sha256": "592383e5094c37f2c0c9608d972f22867bc515922ed2b86c2b03afe400d980c1",
+      "before_bytes": 2624145,
+      "after_sha256": "592383e5094c37f2c0c9608d972f22867bc515922ed2b86c2b03afe400d980c1",
+      "after_bytes": 2624145,
+      "content_changed": false
+    },
+    {
+      "old": "tv-launcher-backup/living-private/full-native-home-trial/README.md",
+      "new": "maintenance/xiaomi-tv/recovery/full-native-home-trial/README.md",
+      "before_sha256": "ed0a87b127af060dfeb7f2492ffac82c9b44230ec78b83e1d5015eddc9ae0e9e",
+      "before_bytes": 3110,
+      "after_sha256": "ed0a87b127af060dfeb7f2492ffac82c9b44230ec78b83e1d5015eddc9ae0e9e",
+      "after_bytes": 3110,
+      "content_changed": false
+    },
+    {
+      "old": "tv-launcher-backup/living-private/full-native-home-trial/activate.py",
+      "new": "maintenance/xiaomi-tv/recovery/full-native-home-trial/activate.py",
+      "before_sha256": "7cc380f440b2aa4deeee45e188916a176ccab90d06069c264ac58036fc6e72d9",
+      "before_bytes": 3015,
+      "after_sha256": "0d21ba46db55293e05e960e792dd8c2a986bc1fbdc7b3c2a091bd1d5cf01c04e",
+      "after_bytes": 3015,
+      "content_changed": true
+    },
+    {
+      "old": "tv-launcher-backup/living-private/full-native-home-trial/activation.json",
+      "new": "maintenance/xiaomi-tv/recovery/full-native-home-trial/activation.json",
+      "before_sha256": "6ab52ff35ca8546dde2c618057ac4b8d1f65dc5d35f67b127355a4b960b6040a",
+      "before_bytes": 1810,
+      "after_sha256": "6ab52ff35ca8546dde2c618057ac4b8d1f65dc5d35f67b127355a4b960b6040a",
+      "after_bytes": 1810,
+      "content_changed": false
+    },
+    {
+      "old": "tv-launcher-backup/living-private/full-native-home-trial/before.json",
+      "new": "maintenance/xiaomi-tv/recovery/full-native-home-trial/before.json",
+      "before_sha256": "17c0f053af250daa75ec14ff518c5c3b3b0fa06c5e7ca7b854d7c1379bbb8468",
+      "before_bytes": 1081,
+      "after_sha256": "17c0f053af250daa75ec14ff518c5c3b3b0fa06c5e7ca7b854d7c1379bbb8468",
+      "after_bytes": 1081,
+      "content_changed": false
+    },
+    {
+      "old": "tv-launcher-backup/living-private/full-native-home-trial/before.png",
+      "new": "maintenance/xiaomi-tv/recovery/full-native-home-trial/before.png",
+      "before_sha256": "d8234f7f75852c26b27c43dfe350a1a30adc7d32bdbf074a0e653d98636a39a0",
+      "before_bytes": 2958420,
+      "after_sha256": "d8234f7f75852c26b27c43dfe350a1a30adc7d32bdbf074a0e653d98636a39a0",
+      "after_bytes": 2958420,
+      "content_changed": false
+    },
+    {
+      "old": "tv-launcher-backup/living-private/full-native-home-trial/boot-cache-fix.png",
+      "new": "maintenance/xiaomi-tv/recovery/full-native-home-trial/boot-cache-fix.png",
+      "before_sha256": "a7d04f27065a7b4aff4b6c8cdd288eaf5b0ee2874681310b82464d59fff80754",
+      "before_bytes": 2701990,
+      "after_sha256": "a7d04f27065a7b4aff4b6c8cdd288eaf5b0ee2874681310b82464d59fff80754",
+      "after_bytes": 2701990,
+      "content_changed": false
+    },
+    {
+      "old": "tv-launcher-backup/living-private/full-native-home-trial/built-manifest.txt",
+      "new": "maintenance/xiaomi-tv/recovery/full-native-home-trial/built-manifest.txt",
+      "before_sha256": "c8c060d95002181d09fb547b0a9c527e0ba48bd83568c6ebe08157744ab80fc6",
+      "before_bytes": 17119,
+      "after_sha256": "c8c060d95002181d09fb547b0a9c527e0ba48bd83568c6ebe08157744ab80fc6",
+      "after_bytes": 17119,
+      "content_changed": false
+    },
+    {
+      "old": "tv-launcher-backup/living-private/full-native-home-trial/com.gathin.tvhome.txt",
+      "new": "maintenance/xiaomi-tv/recovery/full-native-home-trial/com.gathin.tvhome.txt",
+      "before_sha256": "24faac6145036894dce7ed4e4eb27737339a70f72963385e71cd1c1f1389eaa3",
+      "before_bytes": 10234,
+      "after_sha256": "24faac6145036894dce7ed4e4eb27737339a70f72963385e71cd1c1f1389eaa3",
+      "after_bytes": 10234,
+      "content_changed": false
+    },
+    {
+      "old": "tv-launcher-backup/living-private/full-native-home-trial/com.mitv.tvhome.txt",
+      "new": "maintenance/xiaomi-tv/recovery/full-native-home-trial/com.mitv.tvhome.txt",
+      "before_sha256": "d0b7e53a745dd42c91811b610b3273a3506ed8db3536925849e119a0e5b63df6",
+      "before_bytes": 152060,
+      "after_sha256": "d0b7e53a745dd42c91811b610b3273a3506ed8db3536925849e119a0e5b63df6",
+      "after_bytes": 152060,
+      "content_changed": false
+    },
+    {
+      "old": "tv-launcher-backup/living-private/full-native-home-trial/config-with-boot-cache.json",
+      "new": "maintenance/xiaomi-tv/recovery/full-native-home-trial/config-with-boot-cache.json",
+      "before_sha256": "41b9a7f8d22e9a2f0cd83482129e252c6cc586cb188b5d7699f135b7081e0f37",
+      "before_bytes": 1533,
+      "after_sha256": "41b9a7f8d22e9a2f0cd83482129e252c6cc586cb188b5d7699f135b7081e0f37",
+      "after_bytes": 1533,
+      "content_changed": false
+    },
+    {
+      "old": "tv-launcher-backup/living-private/full-native-home-trial/config.json",
+      "new": "maintenance/xiaomi-tv/recovery/full-native-home-trial/config.json",
+      "before_sha256": "be4f59b14fe83f598d3f57fda50bc203db98f4969e05898cc8724f9e54f9705b",
+      "before_bytes": 1498,
+      "after_sha256": "be4f59b14fe83f598d3f57fda50bc203db98f4969e05898cc8724f9e54f9705b",
+      "after_bytes": 1498,
+      "content_changed": false
+    },
+    {
+      "old": "tv-launcher-backup/living-private/full-native-home-trial/enable-living.sh",
+      "new": "maintenance/xiaomi-tv/recovery/full-native-home-trial/enable-living.sh",
+      "before_sha256": "07766c796d81980a2a1ee23227e5f3ef10e14a4e382569e6af80b02473e0b7f0",
+      "before_bytes": 607,
+      "after_sha256": "07766c796d81980a2a1ee23227e5f3ef10e14a4e382569e6af80b02473e0b7f0",
+      "after_bytes": 607,
+      "content_changed": false
+    },
+    {
+      "old": "tv-launcher-backup/living-private/full-native-home-trial/farfield-1536.txt",
+      "new": "maintenance/xiaomi-tv/recovery/full-native-home-trial/farfield-1536.txt",
+      "before_sha256": "4ba6adef2dde6e76c671c6a73949dbfc34ed523d50c0f2a943b7109bd7104a1a",
+      "before_bytes": 188290,
+      "after_sha256": "4ba6adef2dde6e76c671c6a73949dbfc34ed523d50c0f2a943b7109bd7104a1a",
+      "after_bytes": 188290,
+      "content_changed": false
+    },
+    {
+      "old": "tv-launcher-backup/living-private/full-native-home-trial/final-after-reboot.png",
+      "new": "maintenance/xiaomi-tv/recovery/full-native-home-trial/final-after-reboot.png",
+      "before_sha256": "d8c227054a61c1466cf92704d6d1ce8c9f8d8fc28368549a00f46fa8cca96be3",
+      "before_bytes": 2702485,
+      "after_sha256": "d8c227054a61c1466cf92704d6d1ce8c9f8d8fc28368549a00f46fa8cca96be3",
+      "after_bytes": 2702485,
+      "content_changed": false
+    },
+    {
+      "old": "tv-launcher-backup/living-private/full-native-home-trial/final-boot-inspection.txt",
+      "new": "maintenance/xiaomi-tv/recovery/full-native-home-trial/final-boot-inspection.txt",
+      "before_sha256": "64fbf07487a9cdc5e570db68444b64cd45b341b89b87586bd2420c7fb3504fe3",
+      "before_bytes": 122820,
+      "after_sha256": "64fbf07487a9cdc5e570db68444b64cd45b341b89b87586bd2420c7fb3504fe3",
+      "after_bytes": 122820,
+      "content_changed": false
+    },
+    {
+      "old": "tv-launcher-backup/living-private/full-native-home-trial/final-verification.json",
+      "new": "maintenance/xiaomi-tv/recovery/full-native-home-trial/final-verification.json",
+      "before_sha256": "5136f919c9c1a69517b4c32cd6ceaf13f6cc138f0b74fadbe349793ae65d4727",
+      "before_bytes": 744,
+      "after_sha256": "5136f919c9c1a69517b4c32cd6ceaf13f6cc138f0b74fadbe349793ae65d4727",
+      "after_bytes": 744,
+      "content_changed": false
+    },
+    {
+      "old": "tv-launcher-backup/living-private/full-native-home-trial/full-native-boot-theme-fix.apk",
+      "new": "maintenance/xiaomi-tv/recovery/full-native-home-trial/full-native-boot-theme-fix.apk",
+      "before_sha256": "270699165bcb4ca37606f5b8634c89ebecad4f6be9d9c44e931006af4de7b0c3",
+      "before_bytes": 611433,
+      "after_sha256": "270699165bcb4ca37606f5b8634c89ebecad4f6be9d9c44e931006af4de7b0c3",
+      "after_bytes": 611433,
+      "content_changed": false
+    },
+    {
+      "old": "tv-launcher-backup/living-private/full-native-home-trial/full-native-launcher.apk",
+      "new": "maintenance/xiaomi-tv/recovery/full-native-home-trial/full-native-launcher.apk",
+      "before_sha256": "b718da1bb4f1e9a61d1b5dfd6aa451a5a5e4abb8996c741254caff1b5e862263",
+      "before_bytes": 610933,
+      "after_sha256": "b718da1bb4f1e9a61d1b5dfd6aa451a5a5e4abb8996c741254caff1b5e862263",
+      "after_bytes": 610933,
+      "content_changed": false
+    },
+    {
+      "old": "tv-launcher-backup/living-private/full-native-home-trial/launcher-before.apk",
+      "new": "maintenance/xiaomi-tv/recovery/full-native-home-trial/launcher-before.apk",
+      "before_sha256": "fe1b843dc9803b2bb22cd4437f6499953506b23678d6e75d5973bba57384b055",
+      "before_bytes": 610925,
+      "after_sha256": "fe1b843dc9803b2bb22cd4437f6499953506b23678d6e75d5973bba57384b055",
+      "after_bytes": 610925,
+      "content_changed": false
+    },
+    {
+      "old": "tv-launcher-backup/living-private/full-native-home-trial/native-activities.txt",
+      "new": "maintenance/xiaomi-tv/recovery/full-native-home-trial/native-activities.txt",
+      "before_sha256": "6a8fa82ae1da53008ad5d94befceb66d3180b116a18799488f3c9370f51963d3",
+      "before_bytes": 14969,
+      "after_sha256": "6a8fa82ae1da53008ad5d94befceb66d3180b116a18799488f3c9370f51963d3",
+      "after_bytes": 14969,
+      "content_changed": false
+    },
+    {
+      "old": "tv-launcher-backup/living-private/full-native-home-trial/ordinary-launch.png",
+      "new": "maintenance/xiaomi-tv/recovery/full-native-home-trial/ordinary-launch.png",
+      "before_sha256": "c95227232f10cd6cc98971cba01ac7473c8befe644c9710d59ab9ef2e544e2a2",
+      "before_bytes": 2696113,
+      "after_sha256": "c95227232f10cd6cc98971cba01ac7473c8befe644c9710d59ab9ef2e544e2a2",
+      "after_bytes": 2696113,
+      "content_changed": false
+    },
+    {
+      "old": "tv-launcher-backup/living-private/full-native-home-trial/physical-events.txt",
+      "new": "maintenance/xiaomi-tv/recovery/full-native-home-trial/physical-events.txt",
+      "before_sha256": "bea6207bfe118a75f25e06aa5cd9d36938660c2f6ecf3880d1387d1f361cad44",
+      "before_bytes": 274666,
+      "after_sha256": "bea6207bfe118a75f25e06aa5cd9d36938660c2f6ecf3880d1387d1f361cad44",
+      "after_bytes": 274666,
+      "content_changed": false
+    },
+    {
+      "old": "tv-launcher-backup/living-private/full-native-home-trial/post-reboot-before-refresh.png",
+      "new": "maintenance/xiaomi-tv/recovery/full-native-home-trial/post-reboot-before-refresh.png",
+      "before_sha256": "591833d4c3599604d38d3f44084ae9316132ad836cbbc409b8c72a293de0324e",
+      "before_bytes": 148957,
+      "after_sha256": "591833d4c3599604d38d3f44084ae9316132ad836cbbc409b8c72a293de0324e",
+      "after_bytes": 148957,
+      "content_changed": false
+    },
+    {
+      "old": "tv-launcher-backup/living-private/full-native-home-trial/post-reboot-config-log.txt",
+      "new": "maintenance/xiaomi-tv/recovery/full-native-home-trial/post-reboot-config-log.txt",
+      "before_sha256": "6646e9e3e8b42cf765109bbf37b2145a15d9a7638e0e7f37c06681a7e392e7a3",
+      "before_bytes": 118847,
+      "after_sha256": "6646e9e3e8b42cf765109bbf37b2145a15d9a7638e0e7f37c06681a7e392e7a3",
+      "after_bytes": 118847,
+      "content_changed": false
+    },
+    {
+      "old": "tv-launcher-backup/living-private/full-native-home-trial/post-reboot-config.json",
+      "new": "maintenance/xiaomi-tv/recovery/full-native-home-trial/post-reboot-config.json",
+      "before_sha256": "be4f59b14fe83f598d3f57fda50bc203db98f4969e05898cc8724f9e54f9705b",
+      "before_bytes": 1498,
+      "after_sha256": "be4f59b14fe83f598d3f57fda50bc203db98f4969e05898cc8724f9e54f9705b",
+      "after_bytes": 1498,
+      "content_changed": false
+    },
+    {
+      "old": "tv-launcher-backup/living-private/full-native-home-trial/post-reboot-diagnostic.json",
+      "new": "maintenance/xiaomi-tv/recovery/full-native-home-trial/post-reboot-diagnostic.json",
+      "before_sha256": "7bb06fea3d6664fb6cd6e612f38d75cd42e7e1f6c8bac53111ef7b3b3e3a7dfa",
+      "before_bytes": 547,
+      "after_sha256": "7bb06fea3d6664fb6cd6e612f38d75cd42e7e1f6c8bac53111ef7b3b3e3a7dfa",
+      "after_bytes": 547,
+      "content_changed": false
+    },
+    {
+      "old": "tv-launcher-backup/living-private/full-native-home-trial/post-reboot-voice-log.txt",
+      "new": "maintenance/xiaomi-tv/recovery/full-native-home-trial/post-reboot-voice-log.txt",
+      "before_sha256": "73f174cbd6f569cf7ac8e6c5a9f6879bbd167efd0dd9cda28afbcee5f25a687b",
+      "before_bytes": 87254,
+      "after_sha256": "73f174cbd6f569cf7ac8e6c5a9f6879bbd167efd0dd9cda28afbcee5f25a687b",
+      "after_bytes": 87254,
+      "content_changed": false
+    },
+    {
+      "old": "tv-launcher-backup/living-private/full-native-home-trial/post-reboot-wallpaper.jpg",
+      "new": "maintenance/xiaomi-tv/recovery/full-native-home-trial/post-reboot-wallpaper.jpg",
+      "before_sha256": "972d5e87a8b9108d0d120386d7779e76bb078594ea996af9cb92c6631277cd03",
+      "before_bytes": 482268,
+      "after_sha256": "972d5e87a8b9108d0d120386d7779e76bb078594ea996af9cb92c6631277cd03",
+      "after_bytes": 482268,
+      "content_changed": false
+    },
+    {
+      "old": "tv-launcher-backup/living-private/full-native-home-trial/pre-final-reboot.png",
+      "new": "maintenance/xiaomi-tv/recovery/full-native-home-trial/pre-final-reboot.png",
+      "before_sha256": "2d0f87a402ca6d9760c1369d54014a08b55e0bdcb66a9a64347bf3115466d52f",
+      "before_bytes": 2708209,
+      "after_sha256": "2d0f87a402ca6d9760c1369d54014a08b55e0bdcb66a9a64347bf3115466d52f",
+      "after_bytes": 2708209,
+      "content_changed": false
+    },
+    {
+      "old": "tv-launcher-backup/living-private/full-native-home-trial/restore-previous-desktop.sh",
+      "new": "maintenance/xiaomi-tv/recovery/full-native-home-trial/restore-previous-desktop.sh",
+      "before_sha256": "ef9ce1cc79f6b155c9811015a5b51900b9aec2f226677f01e138c4169b72ab42",
+      "before_bytes": 261,
+      "after_sha256": "ef9ce1cc79f6b155c9811015a5b51900b9aec2f226677f01e138c4169b72ab42",
+      "after_bytes": 261,
+      "content_changed": false
+    },
+    {
+      "old": "tv-launcher-backup/living-private/full-native-home-trial/restore-verification.json",
+      "new": "maintenance/xiaomi-tv/recovery/full-native-home-trial/restore-verification.json",
+      "before_sha256": "429584ab860990523fca9b0af4181d1efe2b4ee6619066c558dae905ae8fe9a2",
+      "before_bytes": 431,
+      "after_sha256": "429584ab860990523fca9b0af4181d1efe2b4ee6619066c558dae905ae8fe9a2",
+      "after_bytes": 431,
+      "content_changed": false
+    },
+    {
+      "old": "tv-launcher-backup/living-private/full-native-home-trial/restore-xiaomi.sh",
+      "new": "maintenance/xiaomi-tv/recovery/full-native-home-trial/restore-xiaomi.sh",
+      "before_sha256": "4946d2c016d7ad128d275a49e2cb60c3f55c1d3415445e15c5698d719544126e",
+      "before_bytes": 699,
+      "after_sha256": "4946d2c016d7ad128d275a49e2cb60c3f55c1d3415445e15c5698d719544126e",
+      "after_bytes": 699,
+      "content_changed": false
+    },
+    {
+      "old": "tv-launcher-backup/living-private/full-native-home-trial/restore.py",
+      "new": "maintenance/xiaomi-tv/recovery/full-native-home-trial/restore.py",
+      "before_sha256": "661f802036e12483aeef225085e501501d3c1495ba4a46470a9a6727d5e61de2",
+      "before_bytes": 3144,
+      "after_sha256": "0720aee0a7d1f79e413ac5b5c4f0e897a9581b07c246514838e716537b2c983e",
+      "after_bytes": 3144,
+      "content_changed": true
+    },
+    {
+      "old": "tv-launcher-backup/living-private/full-native-home-trial/stock-services-compatibility.json",
+      "new": "maintenance/xiaomi-tv/recovery/full-native-home-trial/stock-services-compatibility.json",
+      "before_sha256": "d3f1a78577c7cb7479777cfac57be577509fec23b212a8cdd269ab7e72a7877e",
+      "before_bytes": 274,
+      "after_sha256": "d3f1a78577c7cb7479777cfac57be577509fec23b212a8cdd269ab7e72a7877e",
+      "after_bytes": 274,
+      "content_changed": false
+    },
+    {
+      "old": "tv-launcher-backup/living-private/full-native-home-trial/validation.json",
+      "new": "maintenance/xiaomi-tv/recovery/full-native-home-trial/validation.json",
+      "before_sha256": "fd101623ab29dfff7d9f7110bf00f96d08a31c6fe2460b9434a090c0e0828680",
+      "before_bytes": 2558,
+      "after_sha256": "fd101623ab29dfff7d9f7110bf00f96d08a31c6fe2460b9434a090c0e0828680",
+      "after_bytes": 2558,
+      "content_changed": false
+    },
+    {
+      "old": "tv-launcher-backup/living-private/full-native-home-trial/voice-binding.txt",
+      "new": "maintenance/xiaomi-tv/recovery/full-native-home-trial/voice-binding.txt",
+      "before_sha256": "be559e7ddee6b7f0ef23975e94ac39e92ce6bac998d881761e011d36e876c087",
+      "before_bytes": 16428,
+      "after_sha256": "be559e7ddee6b7f0ef23975e94ac39e92ce6bac998d881761e011d36e876c087",
+      "after_bytes": 16428,
+      "content_changed": false
+    },
+    {
+      "old": "tv-launcher-backup/living-private/full-native-home-trial/voice-package.txt",
+      "new": "maintenance/xiaomi-tv/recovery/full-native-home-trial/voice-package.txt",
+      "before_sha256": "491eb3daf63c29ff947626f85d8e1a2cbacee7f74a3049ecda59518b3a249ce9",
+      "before_bytes": 122005,
+      "after_sha256": "491eb3daf63c29ff947626f85d8e1a2cbacee7f74a3049ecda59518b3a249ce9",
+      "after_bytes": 122005,
+      "content_changed": false
+    },
+    {
+      "old": "tv-launcher-backup/living-private/full-native-home-trial/voice-setting-state.json",
+      "new": "maintenance/xiaomi-tv/recovery/full-native-home-trial/voice-setting-state.json",
+      "before_sha256": "3821861b8af5ed8a03c27b53be218318ff488050f0f68699c03f2374ef80d25b",
+      "before_bytes": 1022,
+      "after_sha256": "3821861b8af5ed8a03c27b53be218318ff488050f0f68699c03f2374ef80d25b",
+      "after_bytes": 1022,
+      "content_changed": false
+    },
+    {
+      "old": "tv-launcher-backup/living-private/full-native-home-trial/wallpaper.jpg",
+      "new": "maintenance/xiaomi-tv/recovery/full-native-home-trial/wallpaper.jpg",
+      "before_sha256": "972d5e87a8b9108d0d120386d7779e76bb078594ea996af9cb92c6631277cd03",
+      "before_bytes": 482268,
+      "after_sha256": "972d5e87a8b9108d0d120386d7779e76bb078594ea996af9cb92c6631277cd03",
+      "after_bytes": 482268,
+      "content_changed": false
+    },
+    {
+      "old": "tv-launcher-backup/living-private/full-native-home-trial/xiaoai-settings.png",
+      "new": "maintenance/xiaomi-tv/recovery/full-native-home-trial/xiaoai-settings.png",
+      "before_sha256": "f2a82b5ed3d4779916b050754961fc4440a4172501ec0477527f5aa28fe22bff",
+      "before_bytes": 118246,
+      "after_sha256": "f2a82b5ed3d4779916b050754961fc4440a4172501ec0477527f5aa28fe22bff",
+      "after_bytes": 118246,
+      "content_changed": false
+    },
+    {
+      "old": "tv-launcher-backup/living-private/full-native-home-trial/xiaoai-toggle.png",
+      "new": "maintenance/xiaomi-tv/recovery/full-native-home-trial/xiaoai-toggle.png",
+      "before_sha256": "d2a0a14316c277f0c43c73804fdd36afeb29f159a31c3b01db8b15560b4b1768",
+      "before_bytes": 117649,
+      "after_sha256": "d2a0a14316c277f0c43c73804fdd36afeb29f159a31c3b01db8b15560b4b1768",
+      "after_bytes": 117649,
+      "content_changed": false
+    },
+    {
+      "old": "tv-launcher-backup/living-private/home-return-fix/accessibility-after.txt",
+      "new": "maintenance/xiaomi-tv/recovery/home-return-fix/accessibility-after.txt",
+      "before_sha256": "5f8dcf2b893d7ce1fce0fdc477d689a671ad546357e8370bb7a66bd2418c1f43",
+      "before_bytes": 9304,
+      "after_sha256": "5f8dcf2b893d7ce1fce0fdc477d689a671ad546357e8370bb7a66bd2418c1f43",
+      "after_bytes": 9304,
+      "content_changed": false
+    },
+    {
+      "old": "tv-launcher-backup/living-private/home-return-fix/accessibility-before.txt",
+      "new": "maintenance/xiaomi-tv/recovery/home-return-fix/accessibility-before.txt",
+      "before_sha256": "3230f4be6432bb3ab4a7ef7fd03a1999afc75ee7c325e953e175a38ae07f20b0",
+      "before_bytes": 9108,
+      "after_sha256": "3230f4be6432bb3ab4a7ef7fd03a1999afc75ee7c325e953e175a38ae07f20b0",
+      "after_bytes": 9108,
+      "content_changed": false
+    },
+    {
+      "old": "tv-launcher-backup/living-private/home-return-fix/config-before.json",
+      "new": "maintenance/xiaomi-tv/recovery/home-return-fix/config-before.json",
+      "before_sha256": "be4f59b14fe83f598d3f57fda50bc203db98f4969e05898cc8724f9e54f9705b",
+      "before_bytes": 1498,
+      "after_sha256": "be4f59b14fe83f598d3f57fda50bc203db98f4969e05898cc8724f9e54f9705b",
+      "after_bytes": 1498,
+      "content_changed": false
+    },
+    {
+      "old": "tv-launcher-backup/living-private/home-return-fix/launcher-before.apk",
+      "new": "maintenance/xiaomi-tv/recovery/home-return-fix/launcher-before.apk",
+      "before_sha256": "de9c8fdb354606200419515f67dd9082317c364908b9b1ef3cbe8af17cde64b7",
+      "before_bytes": 610941,
+      "after_sha256": "de9c8fdb354606200419515f67dd9082317c364908b9b1ef3cbe8af17cde64b7",
+      "after_bytes": 610941,
+      "content_changed": false
+    },
+    {
+      "old": "tv-launcher-backup/living-private/home-return-fix/launcher-fixed.apk",
+      "new": "maintenance/xiaomi-tv/recovery/home-return-fix/launcher-fixed.apk",
+      "before_sha256": "fe1b843dc9803b2bb22cd4437f6499953506b23678d6e75d5973bba57384b055",
+      "before_bytes": 610925,
+      "after_sha256": "fe1b843dc9803b2bb22cd4437f6499953506b23678d6e75d5973bba57384b055",
+      "after_bytes": 610925,
+      "content_changed": false
+    },
+    {
+      "old": "tv-launcher-backup/living-private/home-return-fix/validation.json",
+      "new": "maintenance/xiaomi-tv/recovery/home-return-fix/validation.json",
+      "before_sha256": "97e4f4873cfccdc27fbfad012deffb3c07c1ef57ad9af50dc251c0272fa7d9d5",
+      "before_bytes": 1042,
+      "after_sha256": "97e4f4873cfccdc27fbfad012deffb3c07c1ef57ad9af50dc251c0272fa7d9d5",
+      "after_bytes": 1042,
+      "content_changed": false
+    },
+    {
+      "old": "tv-launcher-backup/living-private/home-return-fix/wake-investigation.txt",
+      "new": "maintenance/xiaomi-tv/recovery/home-return-fix/wake-investigation.txt",
+      "before_sha256": "ea127ae88d31b1664fed4261be08eb1ba9a3621cc759822d43053ce8c26e5dbe",
+      "before_bytes": 489600,
+      "after_sha256": "ea127ae88d31b1664fed4261be08eb1ba9a3621cc759822d43053ce8c26e5dbe",
+      "after_bytes": 489600,
+      "content_changed": false
+    },
+    {
+      "old": "tv-launcher-backup/living-private/home-return-fix/wake-validation.json",
+      "new": "maintenance/xiaomi-tv/recovery/home-return-fix/wake-validation.json",
+      "before_sha256": "371ceb8eaea4a4a6298867571ebc3ca95b642fb5f7fe2b8d14d8b8ef3553b6ae",
+      "before_bytes": 744,
+      "after_sha256": "371ceb8eaea4a4a6298867571ebc3ca95b642fb5f7fe2b8d14d8b8ef3553b6ae",
+      "after_bytes": 744,
+      "content_changed": false
+    },
+    {
+      "old": "tv-launcher-backup/living-private/installed-final.png",
+      "new": "maintenance/xiaomi-tv/recovery/installed-final.png",
+      "before_sha256": "dc27d7b74f6f887a382b0c4dba60f0260923c101dd9895e5d774748245cac6b5",
+      "before_bytes": 2623764,
+      "after_sha256": "dc27d7b74f6f887a382b0c4dba60f0260923c101dd9895e5d774748245cac6b5",
+      "after_bytes": 2623764,
+      "content_changed": false
+    },
+    {
+      "old": "tv-launcher-backup/living-private/launcher-signing.p12",
+      "new": "maintenance/xiaomi-tv/recovery/launcher-signing.p12",
+      "before_sha256": "b68d7a3b2475e3920d7b1f335eb5f04db86b5ed7841539f4282f566616f92ec6",
+      "before_bytes": 2584,
+      "after_sha256": "b68d7a3b2475e3920d7b1f335eb5f04db86b5ed7841539f4282f566616f92ec6",
+      "after_bytes": 2584,
+      "content_changed": false
+    },
+    {
+      "old": "tv-launcher-backup/living-private/memory-with-guard.txt",
+      "new": "maintenance/xiaomi-tv/recovery/memory-with-guard.txt",
+      "before_sha256": "1e533b4b6b906b9061f7b26e09978e5a758e267a1cdb5405e5a093ab2efb1973",
+      "before_bytes": 2999,
+      "after_sha256": "1e533b4b6b906b9061f7b26e09978e5a758e267a1cdb5405e5a093ab2efb1973",
+      "after_bytes": 2999,
+      "content_changed": false
+    },
+    {
+      "old": "tv-launcher-backup/living-private/memory.txt",
+      "new": "maintenance/xiaomi-tv/recovery/memory.txt",
+      "before_sha256": "ffd656197ca4eb7f16346b8d2a5070126f32d0f0d1a3c5b193c8ddf56d8344c7",
+      "before_bytes": 2999,
+      "after_sha256": "ffd656197ca4eb7f16346b8d2a5070126f32d0f0d1a3c5b193c8ddf56d8344c7",
+      "after_bytes": 2999,
+      "content_changed": false
+    },
+    {
+      "old": "tv-launcher-backup/living-private/navigation-gfx.txt",
+      "new": "maintenance/xiaomi-tv/recovery/navigation-gfx.txt",
+      "before_sha256": "099c8120f3516b097a0627985810e6c831c1968277b13884e33ae204847e0a9b",
+      "before_bytes": 3125,
+      "after_sha256": "099c8120f3516b097a0627985810e6c831c1968277b13884e33ae204847e0a9b",
+      "after_bytes": 3125,
+      "content_changed": false
+    },
+    {
+      "old": "tv-launcher-backup/living-private/restore-permission-diagnostic.txt",
+      "new": "maintenance/xiaomi-tv/recovery/restore-permission-diagnostic.txt",
+      "before_sha256": "68f5846bd44675b2e3143c67fa0c0b5693a31e8ffd4f3c805a54fd3701e825bc",
+      "before_bytes": 10093,
+      "after_sha256": "68f5846bd44675b2e3143c67fa0c0b5693a31e8ffd4f3c805a54fd3701e825bc",
+      "after_bytes": 10093,
+      "content_changed": false
+    },
+    {
+      "old": "tv-launcher-backup/living-private/restore-previous-desktop.sh",
+      "new": "maintenance/xiaomi-tv/recovery/restore-previous-desktop.sh",
+      "before_sha256": "09f32b3348424b055c0d4a31a8aaee31681616e83305e8c1a000a86e6eb90407",
+      "before_bytes": 258,
+      "after_sha256": "09f32b3348424b055c0d4a31a8aaee31681616e83305e8c1a000a86e6eb90407",
+      "after_bytes": 258,
+      "content_changed": false
+    },
+    {
+      "old": "tv-launcher-backup/living-private/restore-tested.png",
+      "new": "maintenance/xiaomi-tv/recovery/restore-tested.png",
+      "before_sha256": "7aa6e0fdf54e63bad183c046314cbd5a879aea6ebf87ad4c6595f3a516d643d1",
+      "before_bytes": 856299,
+      "after_sha256": "7aa6e0fdf54e63bad183c046314cbd5a879aea6ebf87ad4c6595f3a516d643d1",
+      "after_bytes": 856299,
+      "content_changed": false
+    },
+    {
+      "old": "tv-launcher-backup/living-private/restore-verification.json",
+      "new": "maintenance/xiaomi-tv/recovery/restore-verification.json",
+      "before_sha256": "92f64235734a14fa32de4a4c6e5fc6033a6853adf09b62d35b36d196f552b5cf",
+      "before_bytes": 3847,
+      "after_sha256": "92f64235734a14fa32de4a4c6e5fc6033a6853adf09b62d35b36d196f552b5cf",
+      "after_bytes": 3847,
+      "content_changed": false
+    },
+    {
+      "old": "tv-launcher-backup/living-private/restore-xiaomi.sh",
+      "new": "maintenance/xiaomi-tv/recovery/restore-xiaomi.sh",
+      "before_sha256": "e1c778ab54071d3ebc1d5537aca2846b84b6c17815a7a148894dd2f0a762b5b4",
+      "before_bytes": 696,
+      "after_sha256": "c567e0ff50c9da3e97c9c00cc44a6af67527092b360cacca56bf996724f67d40",
+      "after_bytes": 699,
+      "content_changed": true
+    },
+    {
+      "old": "tv-launcher-backup/living-private/signing.json",
+      "new": "maintenance/xiaomi-tv/recovery/signing.json",
+      "before_sha256": "0ad480ebd8700c439d02bb457e5d5efb5410da39463aefd7e5974a88f022008c",
+      "before_bytes": 189,
+      "after_sha256": "39a017b6a01a37f5450cbd5c768da40cbb00cd2af67c895bf59b0ea608a21f23",
+      "after_bytes": 187,
+      "content_changed": true
+    },
+    {
+      "old": "tv-launcher-backup/living-private/source-version.json",
+      "new": "maintenance/xiaomi-tv/recovery/source-version.json",
+      "before_sha256": "968689553c07e22ffcac2873ea10b74ddc6f54de5a195c061a63fc7ddc568b1a",
+      "before_bytes": 246,
+      "after_sha256": "968689553c07e22ffcac2873ea10b74ddc6f54de5a195c061a63fc7ddc568b1a",
+      "after_bytes": 246,
+      "content_changed": false
+    },
+    {
+      "old": "tv-launcher-backup/living-private/theme/config.json",
+      "new": "maintenance/xiaomi-tv/recovery/theme/config.json",
+      "before_sha256": "be4f59b14fe83f598d3f57fda50bc203db98f4969e05898cc8724f9e54f9705b",
+      "before_bytes": 1498,
+      "after_sha256": "be4f59b14fe83f598d3f57fda50bc203db98f4969e05898cc8724f9e54f9705b",
+      "after_bytes": 1498,
+      "content_changed": false
+    },
+    {
+      "old": "tv-launcher-backup/living-private/theme/wallpaper-source.txt",
+      "new": "maintenance/xiaomi-tv/recovery/theme/wallpaper-source.txt",
+      "before_sha256": "90de4b61cae16633531299ee9807f1ff72fecae2a70d3d4a079b36c3ed3f49f5",
+      "before_bytes": 155,
+      "after_sha256": "90de4b61cae16633531299ee9807f1ff72fecae2a70d3d4a079b36c3ed3f49f5",
+      "after_bytes": 155,
+      "content_changed": false
+    },
+    {
+      "old": "tv-launcher-backup/living-private/theme/wallpaper.jpg",
+      "new": "maintenance/xiaomi-tv/recovery/theme/wallpaper.jpg",
+      "before_sha256": "972d5e87a8b9108d0d120386d7779e76bb078594ea996af9cb92c6631277cd03",
+      "before_bytes": 482268,
+      "after_sha256": "972d5e87a8b9108d0d120386d7779e76bb078594ea996af9cb92c6631277cd03",
+      "after_bytes": 482268,
+      "content_changed": false
+    },
+    {
+      "old": "tv-launcher-backup/living-private/validation.json",
+      "new": "maintenance/xiaomi-tv/recovery/validation.json",
+      "before_sha256": "7f7b6a7dafd4b1298437a8425309e805e98591462c5060a3bd16c453751296e0",
+      "before_bytes": 1281,
+      "after_sha256": "7f7b6a7dafd4b1298437a8425309e805e98591462c5060a3bd16c453751296e0",
+      "after_bytes": 1281,
+      "content_changed": false
+    },
+    {
+      "old": "tv-launcher-backup/README.md",
+      "new": "maintenance/xiaomi-tv/README.md",
+      "before_sha256": "3b9e83ee382b63d601d1a2f161bf05ebb29eb33275453b83b9bcbdefa63bbee3",
+      "before_bytes": 769,
+      "after_sha256": "133dae614a48715326c3e7d3c49104a78c1e6c442fc09a466b297432ab157899",
+      "after_bytes": 1230,
+      "content_changed": true
+    },
+    {
+      "old": "tv-launcher-backup/living-before-device.txt",
+      "new": "maintenance/xiaomi-tv/recovery/living-before-device.txt",
+      "before_sha256": "bf0a52aad3c9f578fa99a951d23b9b3720f9d5a5448c766189848fbf679373d6",
+      "before_bytes": 14224,
+      "after_sha256": "bf0a52aad3c9f578fa99a951d23b9b3720f9d5a5448c766189848fbf679373d6",
+      "after_bytes": 14224,
+      "content_changed": false
+    }
+  ],
+  "notes": "Historical logs retain original paths. Active scripts, guide, README and signing store path were adjusted. No TV commands were executed.",
+  "verification": {
+    "time": "2026-11-17T00:39:31+08:00",
+    "checks": {
+      "all_migrated_files_verified": 118,
+      "shell_syntax_and_project_root": "passed; only non-device header evaluated",
+      "python_syntax_and_project_root": "passed; recovery code not executed",
+      "signing_store_path_and_file": "passed; credentials not displayed",
+      "document_links_and_private_git_ignore": "passed",
+      "old_directory_removed": true,
+      "tv_configuration_changed": false
+    }
+  },
+  "log_archival": {
+    "time": "2026-11-17T00:40:10+08:00",
+    "appended_events": 90,
+    "secret_value_absent": true
+  }
+}

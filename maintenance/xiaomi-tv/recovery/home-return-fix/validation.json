@@ -1,0 +1,26 @@
+{
+  "symptom": "physical Home inside every app briefly opens stock before custom launcher",
+  "cause": "CleanHomeController.filter removed FLAG_REQUEST_FILTER_KEY_EVENTS outside launcher; stock window fallback redirected only after stock resumed",
+  "change": "keep Home key filtering while guard is enabled and screen is on; pass through all non-Home keys inside apps",
+  "baseline_stock_to_clean_resume_ms": [
+    203,
+    259,
+    264
+  ],
+  "tests": {
+    "java": 290,
+    "failures": 0,
+    "errors": 0,
+    "lint": "passed"
+  },
+  "apk_sha256": "fe1b843dc9803b2bb22cd4437f6499953506b23678d6e75d5973bba57384b055",
+  "guard_after_update": {
+    "mode": "clean",
+    "enabled": true,
+    "bound": true
+  },
+  "physical_home": "passed: user confirmed normal after setting and app Home trials",
+  "physical_triple_home": "passed: user confirmed normal for combined Home and bidirectional triple Home check",
+  "restore": "original launcher retained; existing restore scripts unchanged; prior APK saved",
+  "user_confirmation": "正常了"
+}

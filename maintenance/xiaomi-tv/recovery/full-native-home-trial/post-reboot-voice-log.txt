@@ -1,0 +1,621 @@
+--------- beginning of system
+11-17 00:01:15.872 I/ActivityManager(  501): Memory class: 192
+11-17 00:01:18.132 I/ActivityManager(  501): Connection with lmkd established
+11-17 00:01:18.455 D/ActivityManager(  501): Checking cgroup freezer: /sys/fs/cgroup/uid_0/pid_285/cgroup.freeze
+11-17 00:01:18.456 D/ActivityManager(  501): Checking binder freezer ioctl
+11-17 00:01:18.456 D/ActivityManager(  501): Checking freezer profiles
+11-17 00:01:18.456 D/ActivityManager(  501): Freezer supported: true
+11-17 00:01:18.456 D/ActivityManager(  501): Freezer timeout set to 10000
+11-17 00:01:18.456 D/ActivityManager(  501): Freezer exemption set to true
+11-17 00:01:18.457 D/ActivityManager(  501): Freezer enabled
+11-17 00:01:18.457 D/ActivityManager(  501): freezer override set to false
+11-17 00:01:20.878 E/ActivityManager(  501): Unable to find com.mitv.screensaver/u0
+11-17 00:01:20.879 E/ActivityManager(  501): Unable to find com.duokan.airkan.tvbox/u0
+11-17 00:01:20.879 E/ActivityManager(  501): Unable to find com.android.networkstack.inprocess/u0
+11-17 00:01:20.880 E/ActivityManager(  501): Unable to find com.xiaomi.mitv.systemui/u0
+11-17 00:01:20.882 E/ActivityManager(  501): Unable to find com.android.networkstack.tethering.inprocess/u0
+11-17 00:01:20.882 E/ActivityManager(  501): Unable to find com.android.networkstack.permissionconfig/u0
+11-17 00:01:20.882 E/ActivityManager(  501): Unable to find com.mitv.fastconnect/u0
+11-17 00:01:20.882 E/ActivityManager(  501): Unable to find com.mi.btevent/u0
+11-17 00:01:20.890 I/ActivityManager(  501): System now ready
+11-17 00:01:20.901 I/ActivityManager(  501): mitv.service is exempt from freezer
+11-17 00:01:20.946 I/ActivityManager(  501): Start proc 1542:xiaomi.tvservice/1000 for service {mitv.service/mitv.service.TvServer}
+11-17 00:01:21.002 D/ActivityManager(  501): speedboot-pid is: 1542 procName is: xiaomi.tvservice durationMs is: 1500 mode:1
+11-17 00:01:21.322 I/ActivityManager(  501): Force stopping com.sohu.inputmethod.sogou.tv appid=10026 user=0: from pid 501
+11-17 00:01:21.327 W/ActivityManager(  501): Unable to start service Intent { act=android.intent.action.TVHOME_QUICK_LAUNCH_SERVICE flg=0x100 cmp=com.mitv.tvhome/.service.QuickLaunchService } U=0: not found
+11-17 00:01:21.742 I/ActivityManager(  501): android is exempt from freezer
+11-17 00:01:21.770 I/ActivityManager(  501): Start proc 1624:WebViewLoader-armeabi-v7a/1037 [android.webkit.WebViewLibraryLoader$RelroFileCreator] for 
+11-17 00:01:21.941 I/ActivityManager(  501): Process WebViewLoader-armeabi-v7a (pid 1624) has died: psvc PER 
+11-17 00:01:22.061 I/ActivityManager(  501): com.mediatek.tv.service is exempt from freezer
+11-17 00:01:22.093 I/ActivityManager(  501): Start proc 1682:com.mediatek.tv.service/1000 for service {com.mediatek.tv.service/com.mediatek.tv.agent.TVRemoteServiceAgent}
+11-17 00:01:22.102 I/ActivityManager(  501): Current user:0
+11-17 00:01:22.132 I/ActivityManager(  501): Start proc 1690:com.android.networkstack.process/1073 for service {com.android.networkstack/com.android.server.NetworkStackService}
+11-17 00:01:22.189 I/ActivityManager(  501): com.mi.bluetooth is exempt from freezer
+11-17 00:01:22.202 I/ActivityManager(  501): Start proc 1724:com.android.bluetooth/1002 for service {com.android.bluetooth/com.android.bluetooth.btservice.AdapterService}
+11-17 00:01:22.234 I/ActivityManager(  501): com.mitv.overseaservice is exempt from freezer
+11-17 00:01:22.276 W/ActivityManager(  501): Slow operation: 90ms so far, now at startProcess: returned from zygote!
+11-17 00:01:22.295 W/ActivityManager(  501): Unable to start service Intent { flg=0x100 cmp=com.android.systemui/.keyguard.KeyguardService } U=0: not found
+11-17 00:01:22.300 W/ActivityManager(  501): Slow operation: 113ms so far, now at startProcess: done updating battery stats
+11-17 00:01:22.300 W/ActivityManager(  501): Slow operation: 113ms so far, now at startProcess: building log message
+11-17 00:01:22.300 I/ActivityManager(  501): Start proc 1746:com.mi.bluetooth/1000 for service {com.mi.bluetooth/com.mi.bluetooth.MiBluetoothService}
+11-17 00:01:22.301 W/ActivityManager(  501): Slow operation: 113ms so far, now at startProcess: starting to update pids map
+11-17 00:01:22.301 W/ActivityManager(  501): Slow operation: 115ms so far, now at startProcess: done updating pids map
+11-17 00:01:22.301 W/ActivityManager(  501): Slow operation: 69ms so far, now at startProcess: asking zygote to start proc
+11-17 00:01:22.326 W/ActivityManager(  501): Slow operation: 93ms so far, now at startProcess: returned from zygote!
+11-17 00:01:22.335 W/ActivityManager(  501): Slow operation: 102ms so far, now at startProcess: done updating battery stats
+11-17 00:01:22.335 W/ActivityManager(  501): Slow operation: 102ms so far, now at startProcess: building log message
+11-17 00:01:22.335 I/ActivityManager(  501): Start proc 1769:com.mitv.overseaservice/1000 for added application com.mitv.overseaservice
+11-17 00:01:22.335 W/ActivityManager(  501): Slow operation: 102ms so far, now at startProcess: starting to update pids map
+11-17 00:01:22.335 W/ActivityManager(  501): Slow operation: 103ms so far, now at startProcess: done updating pids map
+11-17 00:01:22.404 W/ActivityManager(  501): Slow operation: 111ms so far, now at startProcess: returned from zygote!
+11-17 00:01:22.404 W/ActivityManager(  501): Slow operation: 112ms so far, now at startProcess: done updating battery stats
+11-17 00:01:22.404 W/ActivityManager(  501): Slow operation: 112ms so far, now at startProcess: building log message
+11-17 00:01:22.404 I/ActivityManager(  501): Start proc 1797:com.android.systemui/u0a31 for service {com.android.systemui/com.android.systemui.SystemUIService}
+11-17 00:01:22.404 W/ActivityManager(  501): Slow operation: 112ms so far, now at startProcess: starting to update pids map
+11-17 00:01:22.405 W/ActivityManager(  501): Slow operation: 113ms so far, now at startProcess: done updating pids map
+11-17 00:01:22.405 W/ActivityManager(  501): Slow operation: 108ms so far, now at startProcess: asking zygote to start proc
+11-17 00:01:22.409 W/ActivityManager(  501): Slow operation: 112ms so far, now at startProcess: returned from zygote!
+11-17 00:01:22.410 W/ActivityManager(  501): Slow operation: 112ms so far, now at startProcess: done updating battery stats
+11-17 00:01:22.410 W/ActivityManager(  501): Slow operation: 112ms so far, now at startProcess: building log message
+11-17 00:01:22.410 I/ActivityManager(  501): Start proc 1534:com.ts.launcher/u0a75 for top-activity {com.ts.launcher/com.gathin.tvhome.MainActivity}
+11-17 00:01:22.410 W/ActivityManager(  501): Slow operation: 112ms so far, now at startProcess: starting to update pids map
+11-17 00:01:22.410 W/ActivityManager(  501): Slow operation: 113ms so far, now at startProcess: done updating pids map
+11-17 00:01:22.733 I/ActivityManager(  501): Start proc 1884:android.ext.services/u0a32 for service {android.ext.services/android.ext.services.autofill.InlineSuggestionRenderServiceImpl}
+11-17 00:01:22.798 W/ActivityManager(  501): startProcessLocked FAILED! packageName = com.sohu.inputmethod.sogou.tv
+11-17 00:01:22.798 W/ActivityManager(  501): Unable to launch app com.sohu.inputmethod.sogou.tv/10026 for service Intent { act=com.sogou.aidl.action.KeyboardStateService cmp=com.sohu.inputmethod.sogou.tv/com.sogou.speech.keyboardstate.KeyboardStateService }: process is bad
+11-17 00:01:23.250 I/ActivityManager(  501): About to commit checkpoint
+11-17 00:01:23.251 I/ActivityManager(  501): Force stopping com.sohu.inputmethod.sogou.tv appid=10026 user=0: from pid 501
+11-17 00:01:23.260 W/ActivityManager(  501): startProcessLocked FAILED! packageName = com.sohu.inputmethod.sogou.tv
+11-17 00:01:23.260 W/ActivityManager(  501): Unable to launch app com.sohu.inputmethod.sogou.tv/10026 for service Intent { act=android.view.InputMethod cmp=com.sohu.inputmethod.sogou.tv/.SogouIME }: process is bad
+11-17 00:01:23.293 I/ActivityManager(  501): preStartProcess: com.xiaomi.voicecontrol
+11-17 00:01:23.298 I/ActivityManager(  501): com.xiaomi.voicecontrol is exempt from freezer
+11-17 00:01:23.299 I/ActivityManager(  501): preStartProcess: com.xiaomi.wakeupservice
+11-17 00:01:23.301 I/ActivityManager(  501): com.xiaomi.wakeupservice is exempt from freezer
+11-17 00:01:23.314 W/ActivityManager(  501): Slow operation: 72ms so far, now at startProcess: returned from zygote!
+11-17 00:01:23.314 W/ActivityManager(  501): Slow operation: 73ms so far, now at startProcess: done updating battery stats
+11-17 00:01:23.314 W/ActivityManager(  501): Slow operation: 73ms so far, now at startProcess: building log message
+11-17 00:01:23.314 I/ActivityManager(  501): Start proc 1985:com.android.se/1068 for added application com.android.se
+11-17 00:01:23.314 W/ActivityManager(  501): Slow operation: 73ms so far, now at startProcess: starting to update pids map
+11-17 00:01:23.316 W/ActivityManager(  501): Slow operation: 74ms so far, now at startProcess: done updating pids map
+11-17 00:01:23.350 W/ActivityManager(  501): Slow operation: 56ms so far, now at startProcess: returned from zygote!
+11-17 00:01:23.350 W/ActivityManager(  501): Slow operation: 57ms so far, now at startProcess: done updating battery stats
+11-17 00:01:23.350 W/ActivityManager(  501): Slow operation: 57ms so far, now at startProcess: building log message
+11-17 00:01:23.350 I/ActivityManager(  501): Start proc 1535:com.xiaomi.voicecontrol/1000 for prestart-top-activity
+11-17 00:01:23.351 W/ActivityManager(  501): Slow operation: 57ms so far, now at startProcess: starting to update pids map
+11-17 00:01:23.354 W/ActivityManager(  501): Slow operation: 60ms so far, now at startProcess: done updating pids map
+11-17 00:01:23.354 W/ActivityManager(  501): Slow operation: 54ms so far, now at startProcess: asking zygote to start proc
+11-17 00:01:23.386 W/ActivityManager(  501): Slow operation: 86ms so far, now at startProcess: returned from zygote!
+11-17 00:01:23.386 W/ActivityManager(  501): Slow operation: 86ms so far, now at startProcess: done updating battery stats
+11-17 00:01:23.386 W/ActivityManager(  501): Slow operation: 87ms so far, now at startProcess: building log message
+11-17 00:01:23.386 I/ActivityManager(  501): Start proc 1536:com.xiaomi.wakeupservice/1000 for prestart-top-activity
+11-17 00:01:23.386 W/ActivityManager(  501): Slow operation: 87ms so far, now at startProcess: starting to update pids map
+11-17 00:01:23.391 W/ActivityManager(  501): Slow operation: 90ms so far, now at startProcess: done updating pids map
+11-17 00:01:23.418 D/ActivityManager(  501): UserController onBootComplete ~~~~~~~~~~~~~
+11-17 00:01:23.423 D/ActivityManager(  501): UserController uss:[UserState: id=0, state=BOOTING, lastState=BOOTING, switching=false]
+11-17 00:01:23.423 D/ActivityManager(  501): UserController finishUserBoot
+11-17 00:01:23.423 I/ActivityManager(  501): User 0 state changed from BOOTING to RUNNING_LOCKED
+11-17 00:01:23.467 D/ActivityManager(  501): Started unlocking user 0
+11-17 00:01:23.467 D/ActivityManager(  501): Unlocking user 0 progress 0
+11-17 00:01:23.468 D/ActivityManager(  501): Unlocking user 0 progress 5
+11-17 00:01:23.473 D/ActivityManager(  501): speedboot-pid is: 1535 procName is: com.xiaomi.voicecontrol durationMs is: 1500 mode:1
+11-17 00:01:23.512 I/ActivityManager(  501): Start proc 2037:com.mediatek.network/u0a30 for broadcast {com.mediatek.network/com.mediatek.network.MtkNetworkMonitorReceiver}
+11-17 00:01:23.805 I/ActivityManager(  501): com.android.tv.settings is exempt from freezer
+11-17 00:01:23.832 W/ActivityManager(  501): Unable to start service Intent { cmp=com.xiaomi.wakeupservice/.WakeUpService } U=0: not found
+11-17 00:01:23.851 I/ActivityManager(  501): com.android.devicelockcontroller is exempt from freezer
+11-17 00:01:23.874 W/ActivityManager(  501): Slow operation: 70ms so far, now at startProcess: returned from zygote!
+11-17 00:01:23.875 W/ActivityManager(  501): Slow operation: 71ms so far, now at startProcess: done updating battery stats
+11-17 00:01:23.875 W/ActivityManager(  501): Slow operation: 71ms so far, now at startProcess: building log message
+11-17 00:01:23.875 I/ActivityManager(  501): Start proc 2129:com.android.tv.settings/1000 for service {com.android.tv.settings/com.android.tv.settings.partnercustomizer.switchofftimer.SwitchOffTimerService}
+11-17 00:01:23.875 W/ActivityManager(  501): Slow operation: 71ms so far, now at startProcess: starting to update pids map
+11-17 00:01:23.876 W/ActivityManager(  501): Slow operation: 72ms so far, now at startProcess: done updating pids map
+11-17 00:01:23.882 I/ActivityManager(  501): Start proc 2074:com.android.devicelockcontroller/u0a70 for broadcast {com.android.devicelockcontroller/com.android.devicelockcontroller.receivers.LockedBootCompletedReceiver}
+11-17 00:01:23.958 E/ActivityManager(  501): SecurityException action=com.xiaomi.onetrack.DEBUG,callingUid=10031,flags=0
+11-17 00:01:24.387 I/ActivityManager(  501): User 0 state changed from RUNNING_LOCKED to RUNNING_UNLOCKING
+11-17 00:01:24.389 D/ActivityManager(  501): Unlocking user 0 progress 20
+11-17 00:01:24.539 W/ActivityManager(  501): Slow operation: 75ms so far, now at startProcess: done creating new process record
+11-17 00:01:24.539 W/ActivityManager(  501): Slow operation: 75ms so far, now at startProcess: stepping in to startProcess
+11-17 00:01:24.540 W/ActivityManager(  501): Slow operation: 76ms so far, now at startProcess: done starting proc!
+11-17 00:01:24.541 I/ActivityManager(  501): Process com.android.devicelockcontroller (pid 2074) has died: fg  CEM 
+11-17 00:01:24.555 I/ActivityManager(  501): com.mediatek.tvinput is exempt from freezer
+11-17 00:01:24.605 W/ActivityManager(  501): Slow operation: 65ms so far, now at startProcess: returned from zygote!
+11-17 00:01:24.613 I/ActivityManager(  501): User 0 state changed from RUNNING_UNLOCKING to RUNNING_UNLOCKED
+11-17 00:01:24.614 I/ActivityManager(  501): MITV finishUserUnlockedDelayBroadcast
+11-17 00:01:24.614 W/ActivityManager(  501): Slow operation: 75ms so far, now at startProcess: done updating battery stats
+11-17 00:01:24.615 W/ActivityManager(  501): Slow operation: 75ms so far, now at startProcess: building log message
+11-17 00:01:24.615 I/ActivityManager(  501): Start proc 2259:com.android.providers.media.module/u0a36 for service {com.android.providers.media.module/com.android.providers.media.fuse.ExternalStorageServiceImpl}
+11-17 00:01:24.615 W/ActivityManager(  501): Slow operation: 75ms so far, now at startProcess: starting to update pids map
+11-17 00:01:24.617 W/ActivityManager(  501): Slow operation: 77ms so far, now at startProcess: done updating pids map
+11-17 00:01:24.617 W/ActivityManager(  501): Slow operation: 64ms so far, now at startProcess: asking zygote to start proc
+11-17 00:01:24.647 I/ActivityManager(  501): Posting BOOT_COMPLETED user #0
+11-17 00:01:24.687 W/ActivityManager(  501): Slow operation: 133ms so far, now at startProcess: returned from zygote!
+11-17 00:01:24.716 W/ActivityManager(  501): Slow operation: 162ms so far, now at startProcess: done updating battery stats
+11-17 00:01:24.716 W/ActivityManager(  501): Slow operation: 162ms so far, now at startProcess: building log message
+11-17 00:01:24.716 I/ActivityManager(  501): Start proc 2290:com.mediatek.tvinput/1000 for service {com.mediatek.tvinput/com.mediatek.tvinput.tuner.TunerInputService}
+11-17 00:01:24.716 W/ActivityManager(  501): Slow operation: 163ms so far, now at startProcess: starting to update pids map
+11-17 00:01:24.717 W/ActivityManager(  501): Slow operation: 163ms so far, now at startProcess: done updating pids map
+11-17 00:01:24.717 W/ActivityManager(  501): Slow operation: 91ms so far, now at startProcess: asking zygote to start proc
+11-17 00:01:24.893 W/ActivityManager(  501): Slow operation: 267ms so far, now at startProcess: returned from zygote!
+11-17 00:01:24.909 W/ActivityManager(  501): Slow operation: 284ms so far, now at startProcess: done updating battery stats
+11-17 00:01:24.909 W/ActivityManager(  501): Slow operation: 284ms so far, now at startProcess: building log message
+11-17 00:01:24.909 I/ActivityManager(  501): Start proc 2319:com.android.providers.tv/u0a5 for added application com.android.providers.tv
+11-17 00:01:24.909 W/ActivityManager(  501): Slow operation: 284ms so far, now at startProcess: starting to update pids map
+11-17 00:01:24.910 W/ActivityManager(  501): Slow operation: 284ms so far, now at startProcess: done updating pids map
+11-17 00:01:25.081 W/ActivityManager(  501): Slow operation: 57ms so far, now at finishAttachApplicationInner: after mServices.attachApplicationLocked
+11-17 00:01:25.083 W/ActivityManager(  501): Slow operation: 59ms so far, now at finishAttachApplicationInner: after dispatching broadcasts
+11-17 00:01:25.127 W/ActivityManager(  501): Slow operation: 100ms so far, now at startProcess: returned from zygote!
+11-17 00:01:25.158 I/ActivityManager(  501): Background started FGS: Allowed [callingPackage: com.xiaomi.wakeupservice; callingUid: 1000; uidState: PER ; uidBFSL: [BFSL]; intent: Intent { cmp=com.xiaomi.wakeupservice/.WakeUpService }; code:PROC_STATE_PERSISTENT; tempAllowListReason:<6cd3e90 android.intent.action.BOOT_COMPLETED/u0,reasonCode:BOOT_COMPLETED,duration:20000,callingUid:1000>; targetSdkVersion:34; callerTargetSdkVersion:34; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+11-17 00:01:25.168 W/ActivityManager(  501): Slow operation: 142ms so far, now at startProcess: done updating battery stats
+11-17 00:01:25.168 W/ActivityManager(  501): Slow operation: 142ms so far, now at startProcess: building log message
+11-17 00:01:25.168 I/ActivityManager(  501): Start proc 2376:android.process.media/u0a2 for content provider {com.android.providers.downloads/com.android.providers.downloads.DownloadProvider}
+11-17 00:01:25.169 W/ActivityManager(  501): Slow operation: 142ms so far, now at startProcess: starting to update pids map
+11-17 00:01:25.169 W/ActivityManager(  501): Slow operation: 142ms so far, now at startProcess: done updating pids map
+11-17 00:01:25.179 I/ActivityManager(  501): com.xiaomi.tvqs is exempt from freezer
+11-17 00:01:25.290 W/ActivityManager(  501): Slow operation: 114ms so far, now at startProcess: returned from zygote!
+11-17 00:01:25.291 W/ActivityManager(  501): Slow operation: 114ms so far, now at startProcess: done updating battery stats
+11-17 00:01:25.291 W/ActivityManager(  501): Slow operation: 114ms so far, now at startProcess: building log message
+11-17 00:01:25.291 I/ActivityManager(  501): Start proc 2415:com.xiaomi.tvqs/1000 for broadcast {com.xiaomi.tvqs/com.xiaomi.tvqs.dropbox.DropBoxReceiver}
+11-17 00:01:25.291 W/ActivityManager(  501): Slow operation: 114ms so far, now at startProcess: starting to update pids map
+11-17 00:01:25.294 W/ActivityManager(  501): Slow operation: 118ms so far, now at startProcess: done updating pids map
+11-17 00:01:25.436 I/ActivityManager(  501): com.android.keychain is exempt from freezer
+11-17 00:01:25.554 W/ActivityManager(  501): Slow operation: 134ms so far, now at startProcess: returned from zygote!
+11-17 00:01:25.554 W/ActivityManager(  501): Slow operation: 134ms so far, now at startProcess: done updating battery stats
+11-17 00:01:25.554 W/ActivityManager(  501): Slow operation: 134ms so far, now at startProcess: building log message
+11-17 00:01:25.554 I/ActivityManager(  501): Start proc 2494:com.android.keychain/1000 for service {com.android.keychain/com.android.keychain.KeyChainService}
+11-17 00:01:25.554 W/ActivityManager(  501): Slow operation: 135ms so far, now at startProcess: starting to update pids map
+11-17 00:01:25.558 W/ActivityManager(  501): Slow operation: 139ms so far, now at startProcess: done updating pids map
+11-17 00:01:25.814 W/ActivityManager(  501): Slow operation: 196ms so far, now at startProcess: returned from zygote!
+11-17 00:01:25.815 W/ActivityManager(  501): Slow operation: 196ms so far, now at startProcess: done updating battery stats
+11-17 00:01:25.815 W/ActivityManager(  501): Slow operation: 197ms so far, now at startProcess: building log message
+11-17 00:01:25.815 I/ActivityManager(  501): Start proc 2564:com.quark.yun.tv/u0a49 for service {com.quark.yun.tv/eskit.sdk.core.mediasession.EsMediaPlayerService}
+11-17 00:01:25.815 W/ActivityManager(  501): Slow operation: 197ms so far, now at startProcess: starting to update pids map
+11-17 00:01:25.817 W/ActivityManager(  501): Slow operation: 198ms so far, now at startProcess: done updating pids map
+11-17 00:01:25.817 W/ActivityManager(  501): Slow operation: 160ms so far, now at startProcess: asking zygote to start proc
+11-17 00:01:25.883 I/ActivityManager(  501): Background started FGS: Allowed [callingPackage: com.xiaomi.voicecontrol; callingUid: 1000; uidState: PER ; uidBFSL: [BFSL]; intent: Intent { act=com.xiaomi.mitv.systemui.MiTVSystemUIService cmp=com.android.systemui/com.xiaomi.mitv.systemui.MiTVSystemUIService (has extras) }; code:PROC_STATE_PERSISTENT; tempAllowListReason:<6cd3e90 android.intent.action.BOOT_COMPLETED/u0,reasonCode:BOOT_COMPLETED,duration:20000,callingUid:1000>; targetSdkVersion:34; callerTargetSdkVersion:24; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+11-17 00:01:26.052 W/ActivityManager(  501): Slow operation: 395ms so far, now at startProcess: returned from zygote!
+11-17 00:01:26.060 W/ActivityManager(  501): Slow operation: 403ms so far, now at startProcess: done updating battery stats
+11-17 00:01:26.060 W/ActivityManager(  501): Slow operation: 403ms so far, now at startProcess: building log message
+11-17 00:01:26.060 I/ActivityManager(  501): Start proc 2631:com.xiaodianshi.tv.yst/u0a40 for service {com.xiaodianshi.tv.yst/com.xiaodianshi.tv.yst.video.service.YstMediaService}
+11-17 00:01:26.060 W/ActivityManager(  501): Slow operation: 403ms so far, now at startProcess: starting to update pids map
+11-17 00:01:26.061 W/ActivityManager(  501): Slow operation: 404ms so far, now at startProcess: done updating pids map
+11-17 00:01:26.113 W/ActivityManager(  501): Unable to start service Intent { act=com.mitv.home.STATUSBAR_STATUS_CHANGED cmp=com.mitv.tvhome/.statusbar.StatusbarService (has extras) } U=0: not found
+11-17 00:01:26.163 W/ActivityManager(  501): Unable to start service Intent { act=com.mitv.home.STATUSBAR_STATUS_CHANGED cmp=com.mitv.tvhome/.statusbar.StatusbarService (has extras) } U=0: not found
+11-17 00:01:26.286 D/ActivityManager(  501): speedboot-pid is: 2631 procName is: com.xiaodianshi.tv.yst durationMs is: 1500 mode:1
+11-17 00:01:26.300 W/ActivityManager(  501): Unable to start service Intent { act=com.mitv.home.STATUSBAR_STATUS_CHANGED cmp=com.mitv.tvhome/.statusbar.StatusbarService (has extras) } U=0: not found
+11-17 00:01:26.388 I/ActivityManager(  501): com.xiaomi.mitv.settings is exempt from freezer
+11-17 00:01:26.475 W/ActivityManager(  501): Unable to start service Intent { act=com.mitv.home.STATUSBAR_STATUS_CHANGED cmp=com.mitv.tvhome/.statusbar.StatusbarService (has extras) } U=0: not found
+11-17 00:01:26.565 W/ActivityManager(  501): Slow operation: 178ms so far, now at startProcess: returned from zygote!
+11-17 00:01:26.573 W/ActivityManager(  501): Slow operation: 186ms so far, now at startProcess: done updating battery stats
+11-17 00:01:26.573 W/ActivityManager(  501): Slow operation: 186ms so far, now at startProcess: building log message
+11-17 00:01:26.573 I/ActivityManager(  501): Start proc 2716:com.xiaomi.mitv.settings/1000 for broadcast {com.xiaomi.mitv.settings/com.xiaomi.mitv.settings.bluetooth.BluetoothReceiver}
+11-17 00:01:26.574 W/ActivityManager(  501): Slow operation: 186ms so far, now at startProcess: starting to update pids map
+11-17 00:01:26.576 W/ActivityManager(  501): Slow operation: 188ms so far, now at startProcess: done updating pids map
+11-17 00:01:26.708 D/ActivityManager(  501): speedboot-pid is: 2716 procName is: com.xiaomi.mitv.settings durationMs is: 1500 mode:1
+11-17 00:01:26.709 W/ActivityManager(  501): Slow operation: 98ms so far, now at attachApplicationLocked: before bindApplication
+11-17 00:01:26.710 W/ActivityManager(  501): Slow operation: 99ms so far, now at attachApplicationLocked: immediately before bindApplication
+11-17 00:01:26.711 W/ActivityManager(  501): Slow operation: 100ms so far, now at attachApplicationLocked: immediately after bindApplication
+11-17 00:01:26.711 W/ActivityManager(  501): Slow operation: 100ms so far, now at attachApplicationLocked: after updateLruProcessLocked
+11-17 00:01:26.711 I/ActivityManager(  501): modifyRawOomAdj processName: com.xiaomi.mitv.settings
+11-17 00:01:26.711 W/ActivityManager(  501): Slow operation: 101ms so far, now at attachApplicationLocked: after updateOomAdjLocked
+11-17 00:01:26.724 W/ActivityManager(  501): Unable to start service Intent { act=com.mitv.home.STATUSBAR_STATUS_CHANGED cmp=com.mitv.tvhome/.statusbar.StatusbarService (has extras) } U=0: not found
+11-17 00:01:26.731 W/ActivityManager(  501): Unable to start service Intent { act=com.mitv.home.STATUSBAR_STATUS_CHANGED cmp=com.mitv.tvhome/.statusbar.StatusbarService (has extras) } U=0: not found
+11-17 00:01:26.757 W/ActivityManager(  501): Unable to start service Intent { act=com.mitv.home.STATUSBAR_STATUS_CHANGED cmp=com.mitv.tvhome/.statusbar.StatusbarService (has extras) } U=0: not found
+11-17 00:01:26.834 W/ActivityManager(  501): Unable to start service Intent { act=com.mitv.home.STATUSBAR_STATUS_CHANGED cmp=com.mitv.tvhome/.statusbar.StatusbarService (has extras) } U=0: not found
+11-17 00:01:27.182 I/ActivityManager(  501): modifyRawOomAdj processName: com.xiaomi.mitv.settings
+11-17 00:01:27.184 W/ActivityManager(  501): Unable to start service Intent { act=com.mitv.home.STATUSBAR_STATUS_CHANGED cmp=com.mitv.tvhome/.statusbar.StatusbarService (has extras) } U=0: not found
+11-17 00:01:27.275 I/ActivityManager(  501): modifyRawOomAdj processName: com.xiaomi.mitv.settings
+11-17 00:01:27.283 I/ActivityManager(  501): com.xiaomi.mitv.upgrade is exempt from freezer
+11-17 00:01:27.303 I/ActivityManager(  501): modifyRawOomAdj processName: com.xiaomi.mitv.settings
+11-17 00:01:27.385 I/ActivityManager(  501): com.xiaomi.mitv.tvmanager is exempt from freezer
+11-17 00:01:27.391 W/ActivityManager(  501): Slow operation: 109ms so far, now at startProcess: returned from zygote!
+11-17 00:01:27.391 W/ActivityManager(  501): Slow operation: 109ms so far, now at startProcess: done updating battery stats
+11-17 00:01:27.391 W/ActivityManager(  501): Slow operation: 110ms so far, now at startProcess: building log message
+11-17 00:01:27.391 I/ActivityManager(  501): Start proc 2890:com.xiaomi.mitv.upgrade/1000 for content provider {com.xiaomi.mitv.upgrade/com.xiaomi.mitv.upgrade.contentprovider.UpgradeContentProvider}
+11-17 00:01:27.391 W/ActivityManager(  501): Slow operation: 110ms so far, now at startProcess: starting to update pids map
+11-17 00:01:27.391 W/ActivityManager(  501): Slow operation: 110ms so far, now at startProcess: done updating pids map
+11-17 00:01:27.439 W/ActivityManager(  501): Unable to start service Intent { act=com.mitv.home.STATUSBAR_STATUS_CHANGED cmp=com.mitv.tvhome/.statusbar.StatusbarService (has extras) } U=0: not found
+11-17 00:01:27.480 I/ActivityManager(  501): modifyRawOomAdj processName: com.xiaomi.mitv.settings
+11-17 00:01:27.519 D/ActivityManager(  501): speedboot-pid is: 1535 procName is: com.xiaomi.voicecontrol durationMs is: 1000
+11-17 00:01:27.533 D/ActivityManager(  501): speedboot-pid is: 1535 procName is: com.xiaomi.voicecontrol durationMs is: 1000
+11-17 00:01:27.561 W/ActivityManager(  501): Slow operation: 177ms so far, now at startProcess: returned from zygote!
+11-17 00:01:27.562 W/ActivityManager(  501): Slow operation: 177ms so far, now at startProcess: done updating battery stats
+11-17 00:01:27.562 W/ActivityManager(  501): Slow operation: 177ms so far, now at startProcess: building log message
+11-17 00:01:27.562 I/ActivityManager(  501): Start proc 2924:com.xiaomi.mitv.tvmanager:centralservice/1000 for content provider {com.xiaomi.mitv.tvmanager/com.xiaomi.aicr.actionprovider.ActionProvider}
+11-17 00:01:27.562 W/ActivityManager(  501): Slow operation: 177ms so far, now at startProcess: starting to update pids map
+11-17 00:01:27.564 W/ActivityManager(  501): Slow operation: 180ms so far, now at startProcess: done updating pids map
+11-17 00:01:27.564 W/ActivityManager(  501): Slow operation: 98ms so far, now at startProcess: asking zygote to start proc
+11-17 00:01:27.686 I/ActivityManager(  501): com.android.localtransport is exempt from freezer
+11-17 00:01:27.688 W/ActivityManager(  501): Unable to start service Intent { act=com.mitv.home.STATUSBAR_STATUS_CHANGED cmp=com.mitv.tvhome/.statusbar.StatusbarService (has extras) } U=0: not found
+11-17 00:01:27.720 I/ActivityManager(  501): modifyRawOomAdj processName: com.xiaomi.mitv.settings
+11-17 00:01:27.792 I/ActivityManager(  501): modifyRawOomAdj processName: com.xiaomi.mitv.settings
+11-17 00:01:27.794 I/ActivityManager(  501): modifyRawOomAdj processName: com.xiaomi.mitv.settings
+11-17 00:01:27.832 W/ActivityManager(  501): Slow operation: 365ms so far, now at startProcess: returned from zygote!
+11-17 00:01:27.832 W/ActivityManager(  501): Slow operation: 366ms so far, now at startProcess: done updating battery stats
+11-17 00:01:27.832 W/ActivityManager(  501): Slow operation: 366ms so far, now at startProcess: building log message
+11-17 00:01:27.832 I/ActivityManager(  501): Start proc 2997:com.android.externalstorage/u0a4 for broadcast {com.android.externalstorage/com.android.externalstorage.MountReceiver}
+11-17 00:01:27.832 W/ActivityManager(  501): Slow operation: 366ms so far, now at startProcess: starting to update pids map
+11-17 00:01:27.833 W/ActivityManager(  501): Slow operation: 367ms so far, now at startProcess: done updating pids map
+11-17 00:01:27.834 W/ActivityManager(  501): Slow operation: 149ms so far, now at startProcess: asking zygote to start proc
+11-17 00:01:27.929 W/ActivityManager(  501): Slow operation: 244ms so far, now at startProcess: returned from zygote!
+11-17 00:01:27.929 W/ActivityManager(  501): Slow operation: 244ms so far, now at startProcess: done updating battery stats
+11-17 00:01:27.929 W/ActivityManager(  501): Slow operation: 244ms so far, now at startProcess: building log message
+11-17 00:01:27.929 I/ActivityManager(  501): Start proc 3029:com.android.localtransport/1000 for service {com.android.localtransport/com.android.localtransport.LocalTransportService}
+11-17 00:01:27.929 W/ActivityManager(  501): Slow operation: 245ms so far, now at startProcess: starting to update pids map
+11-17 00:01:27.930 W/ActivityManager(  501): Slow operation: 245ms so far, now at startProcess: done updating pids map
+11-17 00:01:27.954 W/ActivityManager(  501): Unable to start service Intent { act=com.mitv.home.STATUSBAR_STATUS_CHANGED cmp=com.mitv.tvhome/.statusbar.StatusbarService (has extras) } U=0: not found
+11-17 00:01:28.040 D/ActivityManager(  501): speedboot-pid is: 1535 procName is: com.xiaomi.voicecontrol durationMs is: 1000
+11-17 00:01:28.041 I/ActivityManager(  501): Background started FGS: Allowed [callingPackage: com.xiaomi.voicecontrol; callingUid: 1000; uidState: PER ; uidBFSL: [BFSL]; intent: Intent { cmp=com.xiaomi.voicecontrol/.VoiceControlService }; code:PROC_STATE_PERSISTENT; tempAllowListReason:<7666ea4 android.bluetooth.adapter.action.CONNECTION_STATE_CHANGED/u-1,reasonCode:BLUETOOTH_BROADCAST,duration:20000,callingUid:1002>; targetSdkVersion:24; callerTargetSdkVersion:24; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+11-17 00:01:28.043 D/ActivityManager(  501): speedboot-pid is: 1535 procName is: com.xiaomi.voicecontrol durationMs is: 1000
+11-17 00:01:28.051 I/ActivityManager(  501): Background started FGS: Allowed [callingPackage: android; callingUid: 1000; uidState: PER ; uidBFSL: [BFSL]; intent: Intent { act=android.intent.action.VIEW flg=0x20 cmp=com.xiaomi.miplay/com.xiaomi.iot.MiTVHostService }; code:PROC_STATE_PERSISTENT; tempAllowListReason:<7666ea4 android.bluetooth.adapter.action.CONNECTION_STATE_CHANGED/u-1,reasonCode:BLUETOOTH_BROADCAST,duration:20000,callingUid:1002>; targetSdkVersion:23; callerTargetSdkVersion:34; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+11-17 00:01:28.063 I/ActivityManager(  501): com.xiaomi.miplay is exempt from freezer
+11-17 00:01:28.069 W/ActivityManager(  501): Unable to start service Intent { act=com.mitv.home.CONTEXT_SERVICE cmp=com.mitv.tvhome/com.mitv.video.binder.ContextService } U=0: not found
+11-17 00:01:28.133 W/ActivityManager(  501): Unable to start service Intent { cmp=com.xiaomi.miplay/.sink.MiTVUpnpService } U=0: not found
+11-17 00:01:28.179 W/ActivityManager(  501): Unable to start service Intent { act=com.mitv.home.STATUSBAR_STATUS_CHANGED cmp=com.mitv.tvhome/.statusbar.StatusbarService (has extras) } U=0: not found
+11-17 00:01:28.187 D/ActivityManager(  501): speedboot-pid is: 1535 procName is: com.xiaomi.voicecontrol durationMs is: 1000
+11-17 00:01:28.395 I/ActivityManager(  501): com.xiaomi.hyper_connect.tv is exempt from freezer
+11-17 00:01:28.603 W/ActivityManager(  501): Slow operation: 551ms so far, now at startProcess: returned from zygote!
+11-17 00:01:28.603 W/ActivityManager(  501): Slow operation: 551ms so far, now at startProcess: done updating battery stats
+11-17 00:01:28.604 W/ActivityManager(  501): Slow operation: 551ms so far, now at startProcess: building log message
+11-17 00:01:28.604 I/ActivityManager(  501): Start proc 3158:com.xiaomi.miplay/1000 for service {com.xiaomi.miplay/com.xiaomi.iot.MiTVHostService}
+11-17 00:01:28.604 W/ActivityManager(  501): Slow operation: 551ms so far, now at startProcess: starting to update pids map
+11-17 00:01:28.606 W/ActivityManager(  501): Slow operation: 553ms so far, now at startProcess: done updating pids map
+11-17 00:01:28.606 W/ActivityManager(  501): Slow operation: 381ms so far, now at startProcess: asking zygote to start proc
+11-17 00:01:28.686 W/ActivityManager(  501): Slow operation: 462ms so far, now at startProcess: returned from zygote!
+11-17 00:01:28.687 W/ActivityManager(  501): Slow operation: 462ms so far, now at startProcess: done updating battery stats
+11-17 00:01:28.687 W/ActivityManager(  501): Slow operation: 462ms so far, now at startProcess: building log message
+11-17 00:01:28.687 I/ActivityManager(  501): Start proc 3183:com.xiaodianshi.tv.yst:stats/u0a40 for service {com.xiaodianshi.tv.yst/com.bilibili.lib.neuron.internal.NeuronRemoteService}
+11-17 00:01:28.687 W/ActivityManager(  501): Slow operation: 462ms so far, now at startProcess: starting to update pids map
+11-17 00:01:28.687 W/ActivityManager(  501): Slow operation: 463ms so far, now at startProcess: done updating pids map
+11-17 00:01:28.688 W/ActivityManager(  501): Slow operation: 294ms so far, now at startProcess: asking zygote to start proc
+11-17 00:01:28.694 W/ActivityManager(  501): Slow operation: 301ms so far, now at startProcess: returned from zygote!
+11-17 00:01:28.721 W/ActivityManager(  501): Slow operation: 327ms so far, now at startProcess: done updating battery stats
+11-17 00:01:28.721 W/ActivityManager(  501): Slow operation: 327ms so far, now at startProcess: building log message
+11-17 00:01:28.721 I/ActivityManager(  501): Start proc 2178:com.xiaomi.hyper_connect.tv/1000 for broadcast {com.xiaomi.hyper_connect.tv/com.xiaomi.hyper_connect.tv.broadcast.BootBroadcastReceiver}
+11-17 00:01:28.721 W/ActivityManager(  501): Slow operation: 327ms so far, now at startProcess: starting to update pids map
+11-17 00:01:28.721 W/ActivityManager(  501): Slow operation: 327ms so far, now at startProcess: done updating pids map
+11-17 00:01:29.164 I/ActivityManager(  501): com.xiaomi.mitv.smartshare is exempt from freezer
+11-17 00:01:29.165 W/ActivityManager(  501): Unable to start service Intent { act=com.mitv.home.STATUSBAR_STATUS_CHANGED cmp=com.mitv.tvhome/.statusbar.StatusbarService (has extras) } U=0: not found
+11-17 00:01:29.168 I/ActivityManager(  501): Start proc 2835:com.xiaomi.mitv.smartshare/1000 for broadcast {com.xiaomi.mitv.smartshare/com.xiaomi.mitv.smartshare.broadcast.StaticBootBroadcastManager}
+11-17 00:01:29.233 I/ActivityManager(  501): com.xiaomi.mi_connect_service is exempt from freezer
+11-17 00:01:29.252 D/ActivityManager(  501): speedboot-pid is: 2835 procName is: com.xiaomi.mitv.smartshare durationMs is: 1500 mode:1
+11-17 00:01:29.283 W/ActivityManager(  501): Slow operation: 51ms so far, now at startProcess: returned from zygote!
+11-17 00:01:29.283 W/ActivityManager(  501): Slow operation: 52ms so far, now at startProcess: done updating battery stats
+11-17 00:01:29.283 W/ActivityManager(  501): Slow operation: 52ms so far, now at startProcess: building log message
+11-17 00:01:29.284 I/ActivityManager(  501): Start proc 3302:com.xiaomi.mi_connect_service/1000 for service {com.xiaomi.mi_connect_service/com.xiaomi.continuity.netbus.service.NetBusService}
+11-17 00:01:29.284 W/ActivityManager(  501): Slow operation: 52ms so far, now at startProcess: starting to update pids map
+11-17 00:01:29.284 W/ActivityManager(  501): Slow operation: 52ms so far, now at startProcess: done updating pids map
+11-17 00:01:29.308 I/ActivityManager(  501): Background started FGS: Allowed [callingPackage: com.xiaomi.voicecontrol; callingUid: 1000; uidState: PER ; uidBFSL: [BFSL]; intent: Intent { cmp=com.xiaomi.miplay/com.xiaomi.iot.MiTVHostService }; code:PROC_STATE_PERSISTENT; tempAllowListReason:<7666ea4 android.bluetooth.adapter.action.CONNECTION_STATE_CHANGED/u-1,reasonCode:BLUETOOTH_BROADCAST,duration:20000,callingUid:1002>; targetSdkVersion:23; callerTargetSdkVersion:24; startForegroundCount:0; bindFromPackage:null: isBindService:true]
+11-17 00:01:29.380 I/ActivityManager(  501): com.xiaomi.miplay is exempt from freezer
+11-17 00:01:29.409 I/ActivityManager(  501): Start proc 3348:com.xiaomi.miplay:miot/1000 for service {com.xiaomi.miplay/com.xiaomi.miot.host.service.MiotHostService}
+11-17 00:01:29.513 W/ActivityManager(  501): Slow operation: 82ms so far, now at startProcess: returned from zygote!
+11-17 00:01:29.513 W/ActivityManager(  501): Slow operation: 82ms so far, now at startProcess: done updating battery stats
+11-17 00:01:29.514 W/ActivityManager(  501): Slow operation: 82ms so far, now at startProcess: building log message
+11-17 00:01:29.514 I/ActivityManager(  501): Start proc 3384:com.miui.tv.analytics/u0a13 for broadcast {com.miui.tv.analytics/com.miui.tv.analytics.AnalyticsReceiver}
+11-17 00:01:29.514 W/ActivityManager(  501): Slow operation: 82ms so far, now at startProcess: starting to update pids map
+11-17 00:01:29.514 W/ActivityManager(  501): Slow operation: 83ms so far, now at startProcess: done updating pids map
+11-17 00:01:29.542 I/ActivityManager(  501): Background started FGS: Allowed [callingPackage: com.xiaomi.mitv.tvmanager; callingUid: 1000; uidState: PER ; uidBFSL: [BFSL]; intent: Intent { act=android.intent.action.RUN cmp=com.xiaomi.mitv.tvmanager/.CentralService }; code:PROC_STATE_PERSISTENT; tempAllowListReason:<6cd3e90 android.intent.action.BOOT_COMPLETED/u0,reasonCode:BOOT_COMPLETED,duration:20000,callingUid:1000>; targetSdkVersion:34; callerTargetSdkVersion:34; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+11-17 00:01:29.694 I/ActivityManager(  501): reportOnUserCompletedEvent(0): stored=10, eligible=111
+11-17 00:01:29.948 I/ActivityManager(  501): Background started FGS: Allowed [callingPackage: com.xiaomi.mi_connect_service; callingUid: 1000; uidState: PER ; uidBFSL: [BFSL]; intent: Intent { cmp=com.xiaomi.mi_connect_service/com.xiaomi.continuity.ContinuityServiceManagerService }; code:PROC_STATE_PERSISTENT; tempAllowListReason:<6cd3e90 android.intent.action.BOOT_COMPLETED/u0,reasonCode:BOOT_COMPLETED,duration:20000,callingUid:1000>; targetSdkVersion:29; callerTargetSdkVersion:29; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+11-17 00:01:29.962 I/ActivityManager(  501): Background started FGS: Allowed [callingPackage: com.xiaomi.mi_connect_service; callingUid: 1000; uidState: PER ; uidBFSL: [BFSL]; intent: Intent { cmp=com.xiaomi.mi_connect_service/com.xiaomi.continuity.networking.service.NetworkingService (has extras) }; code:PROC_STATE_PERSISTENT; tempAllowListReason:<fg-service-launch,reasonCode:SERVICE_LAUNCH,duration:30000,callingUid:1000>; targetSdkVersion:29; callerTargetSdkVersion:29; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+11-17 00:01:29.994 I/ActivityManager(  501): com.xiaomi.mitv.smartpanel is exempt from freezer
+11-17 00:01:30.003 W/ActivityManager(  501): Background start not allowed: service Intent { act=com.miui.tv.analytics.launch flg=0x20 cmp=com.miui.tv.analytics/.internal.collection.DataCollectorService } to com.miui.tv.analytics/.internal.collection.DataCollectorService from pid=3384 uid=10013 pkg=com.miui.tv.analytics startFg?=false
+11-17 00:01:30.042 I/ActivityManager(  501): Start proc 3471:com.xiaomi.mitv.smartpanel/1000 for broadcast {com.xiaomi.mitv.smartpanel/com.xiaomi.mitv.smartpanel.tvlock.TVLockReceiver}
+11-17 00:01:30.348 I/ActivityManager(  501): Start proc 3523:com.xiaomi.smarthome.tv/u0a24 for service {com.xiaomi.smarthome.tv/com.xiaomi.smarthome.camera.remote.RemoteCameraService}
+11-17 00:01:30.357 I/ActivityManager(  501): Background started FGS: Allowed [callingPackage: com.xiaomi.mi_connect_service; callingUid: 1000; uidState: PER ; uidBFSL: [BFSL]; intent: Intent { cmp=com.xiaomi.mi_connect_service/com.xiaomi.continuity.netbus.service.NetBusService }; code:PROC_STATE_PERSISTENT; tempAllowListReason:<fg-service-launch,reasonCode:SERVICE_LAUNCH,duration:30000,callingUid:1000>; targetSdkVersion:29; callerTargetSdkVersion:29; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+11-17 00:01:30.360 V/ActivityManager(  501): Attempted to start a foreground service (com.xiaomi.mi_connect_service/com.xiaomi.continuity.netbus.service.NetBusService) with a broken notification (no icon: Notification(channel=hide_foreground shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x40 color=0x00000000 vis=PRIVATE))
+11-17 00:01:30.412 D/ActivityManager(  501): speedboot-pid is: 3523 procName is: com.xiaomi.smarthome.tv durationMs is: 1500 mode:1
+11-17 00:01:30.456 I/ActivityManager(  501): com.xiaomi.mi_connect_service is exempt from freezer
+11-17 00:01:30.495 I/ActivityManager(  501): Start proc 3558:com.xiaomi.mi_connect_service:airkan/1000 for broadcast {com.xiaomi.mi_connect_service/com.duokan.airkan.server.StartBroadcastReceiver}
+11-17 00:01:31.012 W/ActivityManager(  501): Invalid packageName: com.xiaomi.mitv.remotecontroller.service
+11-17 00:01:31.080 W/ActivityManager(  501): Unable to start service Intent { act=com.mitv.home.STATUSBAR_STATUS_CHANGED cmp=com.mitv.tvhome/.statusbar.StatusbarService (has extras) } U=0: not found
+11-17 00:01:31.095 W/ActivityManager(  501): Unable to start service Intent { act=com.mitv.home.STATUSBAR_STATUS_CHANGED cmp=com.mitv.tvhome/.statusbar.StatusbarService (has extras) } U=0: not found
+11-17 00:01:31.099 W/ActivityManager(  501): Unable to start service Intent { act=com.mitv.home.STATUSBAR_STATUS_CHANGED cmp=com.mitv.tvhome/.statusbar.StatusbarService (has extras) } U=0: not found
+11-17 00:01:31.127 I/ActivityManager(  501): com.xiaomi.mi_connect_service is exempt from freezer
+11-17 00:01:31.163 I/ActivityManager(  501): Start proc 3674:com.xiaomi.mi_connect_service:idm/1000 for service {com.xiaomi.mi_connect_service/com.xiaomi.mi_connect_service.MiConnectService}
+11-17 00:01:31.549 I/ActivityManager(  501): com.xiaomi.mitv.tvpush.tvpushservice is exempt from freezer
+11-17 00:01:31.585 I/ActivityManager(  501): Start proc 2838:com.xiaomi.mitv.tvpush.tvpushservice/1000 for broadcast {com.xiaomi.mitv.tvpush.tvpushservice/com.xiaomi.mitv.tvpush.tvpushservice.receiver.StartBroadcastReceiver}
+11-17 00:01:31.614 W/ActivityManager(  501): Unable to start service Intent { act=miui.bluetooth.mible.MiuiNearbyApiService pkg=com.xiaomi.bluetooth } U=0: not found
+11-17 00:01:31.668 W/ActivityManager(  501): Unable to start service Intent { act=com.xiaomi.mitv.action.TVMQTTPushService pkg=com.xiaomi.mitv.tvpush.tvpushservice } U=0: not found
+11-17 00:01:31.797 I/ActivityManager(  501): Background started FGS: Allowed [callingPackage: com.xiaomi.mi_connect_service; callingUid: 1000; uidState: PER ; uidBFSL: [BFSL]; intent: Intent { act=android.intent.action.RUN pkg=com.xiaomi.mi_connect_service cmp=com.xiaomi.mi_connect_service/com.duokan.airkan.server.AirkanDaemon }; code:PROC_STATE_PERSISTENT; tempAllowListReason:<fg-service-launch,reasonCode:SERVICE_LAUNCH,duration:30000,callingUid:1000>; targetSdkVersion:29; callerTargetSdkVersion:29; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+11-17 00:01:31.936 I/ActivityManager(  501): modifyRawOomAdj processName: com.xiaomi.mitv.settings
+11-17 00:01:32.007 I/ActivityManager(  501): modifyRawOomAdj processName: com.xiaomi.mitv.settings
+11-17 00:01:32.015 I/ActivityManager(  501): modifyRawOomAdj processName: com.xiaomi.mitv.settings
+11-17 00:01:32.022 W/ActivityManager(  501): Unable to start service Intent { act=com.xiaomi.tv.DKPlayerService pkg=com.duokan.duokantv } U=0: not found
+11-17 00:01:32.034 I/ActivityManager(  501): com.android.devicelockcontroller is exempt from freezer
+11-17 00:01:32.048 I/ActivityManager(  501): Start proc 3795:com.android.devicelockcontroller/u0a70 for broadcast {com.android.devicelockcontroller/com.android.devicelockcontroller.receivers.CheckInBootCompletedReceiver}
+11-17 00:01:32.053 I/ActivityManager(  501): modifyRawOomAdj processName: com.xiaomi.mitv.settings
+11-17 00:01:32.082 I/ActivityManager(  501): modifyRawOomAdj processName: com.xiaomi.mitv.settings
+11-17 00:01:32.117 I/ActivityManager(  501): modifyRawOomAdj processName: com.xiaomi.mitv.settings
+11-17 00:01:32.195 I/ActivityManager(  501): modifyRawOomAdj processName: com.xiaomi.mitv.settings
+11-17 00:01:32.207 I/ActivityManager(  501): modifyRawOomAdj processName: com.xiaomi.mitv.settings
+11-17 00:01:32.221 I/ActivityManager(  501): modifyRawOomAdj processName: com.xiaomi.mitv.settings
+11-17 00:01:32.225 I/ActivityManager(  501): modifyRawOomAdj processName: com.xiaomi.mitv.settings
+11-17 00:01:32.239 I/ActivityManager(  501): modifyRawOomAdj processName: com.xiaomi.mitv.settings
+11-17 00:01:32.254 I/ActivityManager(  501): Background started FGS: Allowed [callingPackage: com.xiaomi.mi_connect_service; callingUid: 1000; uidState: PER ; uidBFSL: [BFSL]; intent: Intent { act=android.intent.action.RUN pkg=com.xiaomi.mi_connect_service cmp=com.xiaomi.mi_connect_service/com.duokan.remotecontroller.service.RCDaemon }; code:PROC_STATE_PERSISTENT; tempAllowListReason:<fg-service-launch,reasonCode:SERVICE_LAUNCH,duration:30000,callingUid:1000>; targetSdkVersion:29; callerTargetSdkVersion:29; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+11-17 00:01:32.277 W/ActivityManager(  501): Unable to start service Intent { act=mitv.intent.action.CLEAN_APPLICATIONS cmp=cleantools.mitv.com.tvcleantools/.CleanService } U=0: not found
+11-17 00:01:32.323 I/ActivityManager(  501): Process com.android.devicelockcontroller (pid 3795) has died: fg  CEM 
+11-17 00:01:32.325 I/ActivityManager(  501): modifyRawOomAdj processName: com.xiaomi.mitv.settings
+11-17 00:01:32.330 I/ActivityManager(  501): com.android.dynsystem is exempt from freezer
+11-17 00:01:32.363 I/ActivityManager(  501): modifyRawOomAdj processName: com.xiaomi.mitv.settings
+11-17 00:01:32.379 I/ActivityManager(  501): Start proc 3886:com.android.dynsystem/1000 for broadcast {com.android.dynsystem/com.android.dynsystem.BootCompletedReceiver}
+11-17 00:01:32.387 W/ActivityManager(  501): Slow operation: 58ms so far, now at startProcess: done updating pids map
+11-17 00:01:32.424 I/ActivityManager(  501): modifyRawOomAdj processName: com.xiaomi.mitv.settings
+11-17 00:01:32.438 I/ActivityManager(  501): modifyRawOomAdj processName: com.xiaomi.mitv.settings
+11-17 00:01:32.476 I/ActivityManager(  501): modifyRawOomAdj processName: com.xiaomi.mitv.settings
+11-17 00:01:32.483 I/ActivityManager(  501): modifyRawOomAdj processName: com.xiaomi.mitv.settings
+11-17 00:01:32.491 I/ActivityManager(  501): modifyRawOomAdj processName: com.xiaomi.mitv.settings
+11-17 00:01:32.501 I/ActivityManager(  501): modifyRawOomAdj processName: com.xiaomi.mitv.settings
+11-17 00:01:32.504 I/ActivityManager(  501): modifyRawOomAdj processName: com.xiaomi.mitv.settings
+11-17 00:01:32.551 I/ActivityManager(  501): modifyRawOomAdj processName: com.xiaomi.mitv.settings
+11-17 00:01:32.552 I/ActivityManager(  501): modifyRawOomAdj processName: com.xiaomi.mitv.settings
+11-17 00:01:32.571 I/ActivityManager(  501): modifyRawOomAdj processName: com.xiaomi.mitv.settings
+11-17 00:01:32.581 I/ActivityManager(  501): modifyRawOomAdj processName: com.xiaomi.mitv.settings
+11-17 00:01:32.588 I/ActivityManager(  501): modifyRawOomAdj processName: com.xiaomi.mitv.settings
+11-17 00:01:32.591 I/ActivityManager(  501): modifyRawOomAdj processName: com.xiaomi.mitv.settings
+11-17 00:01:32.596 I/ActivityManager(  501): modifyRawOomAdj processName: com.xiaomi.mitv.settings
+11-17 00:01:32.612 I/ActivityManager(  501): modifyRawOomAdj processName: com.xiaomi.mitv.settings
+11-17 00:01:32.621 I/ActivityManager(  501): modifyRawOomAdj processName: com.xiaomi.mitv.settings
+11-17 00:01:32.632 I/ActivityManager(  501): modifyRawOomAdj processName: com.xiaomi.mitv.settings
+11-17 00:01:32.675 I/ActivityManager(  501): modifyRawOomAdj processName: com.xiaomi.mitv.settings
+11-17 00:01:32.707 I/ActivityManager(  501): com.android.managedprovisioning is exempt from freezer
+11-17 00:01:32.726 I/ActivityManager(  501): com.android.dynsystem is exempt from freezer
+11-17 00:01:32.732 I/ActivityManager(  501): Start proc 3955:com.android.managedprovisioning/u0a55 for broadcast {com.android.managedprovisioning/com.android.managedprovisioning.BootReminder}
+11-17 00:01:32.736 I/ActivityManager(  501): modifyRawOomAdj processName: com.xiaomi.mitv.settings
+11-17 00:01:32.835 W/ActivityManager(  501): Slow operation: 120ms so far, now at startProcess: returned from zygote!
+11-17 00:01:32.835 W/ActivityManager(  501): Slow operation: 120ms so far, now at startProcess: done updating battery stats
+11-17 00:01:32.835 W/ActivityManager(  501): Slow operation: 120ms so far, now at startProcess: building log message
+11-17 00:01:32.835 I/ActivityManager(  501): Start proc 4019:com.android.dynsystem:dynsystem/1000 for service {com.android.dynsystem/com.android.dynsystem.DynamicSystemInstallationService}
+11-17 00:01:32.835 W/ActivityManager(  501): Slow operation: 120ms so far, now at startProcess: starting to update pids map
+11-17 00:01:32.836 W/ActivityManager(  501): Slow operation: 121ms so far, now at startProcess: done updating pids map
+11-17 00:01:32.916 I/ActivityManager(  501): modifyRawOomAdj processName: com.xiaomi.mitv.settings
+11-17 00:01:32.933 I/ActivityManager(  501): Start proc 3996:com.android.permissioncontroller/u0a33 for broadcast {com.android.permissioncontroller/com.android.permissioncontroller.permission.service.LocationAccessCheck$SetupPeriodicBackgroundLocationAccessCheck}
+11-17 00:01:32.979 I/ActivityManager(  501): modifyRawOomAdj processName: com.xiaomi.mitv.settings
+11-17 00:01:32.990 I/ActivityManager(  501): modifyRawOomAdj processName: com.xiaomi.mitv.settings
+11-17 00:01:32.997 I/ActivityManager(  501): modifyRawOomAdj processName: com.xiaomi.mitv.settings
+11-17 00:01:33.008 I/ActivityManager(  501): modifyRawOomAdj processName: com.xiaomi.mitv.settings
+11-17 00:01:33.023 I/ActivityManager(  501): modifyRawOomAdj processName: com.xiaomi.mitv.settings
+11-17 00:01:33.028 I/ActivityManager(  501): modifyRawOomAdj processName: com.xiaomi.mitv.settings
+11-17 00:01:33.044 I/ActivityManager(  501): modifyRawOomAdj processName: com.xiaomi.mitv.settings
+11-17 00:01:33.052 I/ActivityManager(  501): modifyRawOomAdj processName: com.xiaomi.mitv.settings
+11-17 00:01:33.061 I/ActivityManager(  501): modifyRawOomAdj processName: com.xiaomi.mitv.settings
+11-17 00:01:33.067 I/ActivityManager(  501): modifyRawOomAdj processName: com.xiaomi.mitv.settings
+11-17 00:01:33.070 I/ActivityManager(  501): modifyRawOomAdj processName: com.xiaomi.mitv.settings
+11-17 00:01:33.078 I/ActivityManager(  501): modifyRawOomAdj processName: com.xiaomi.mitv.settings
+11-17 00:01:33.093 I/ActivityManager(  501): modifyRawOomAdj processName: com.xiaomi.mitv.settings
+11-17 00:01:33.099 I/ActivityManager(  501): modifyRawOomAdj processName: com.xiaomi.mitv.settings
+11-17 00:01:33.103 I/ActivityManager(  501): modifyRawOomAdj processName: com.xiaomi.mitv.settings
+11-17 00:01:33.106 I/ActivityManager(  501): modifyRawOomAdj processName: com.xiaomi.mitv.settings
+11-17 00:01:33.110 I/ActivityManager(  501): modifyRawOomAdj processName: com.xiaomi.mitv.settings
+11-17 00:01:33.115 I/ActivityManager(  501): modifyRawOomAdj processName: com.xiaomi.mitv.settings
+11-17 00:01:33.135 I/ActivityManager(  501): modifyRawOomAdj processName: com.xiaomi.mitv.settings
+11-17 00:01:33.147 I/ActivityManager(  501): modifyRawOomAdj processName: com.xiaomi.mitv.settings
+11-17 00:01:33.196 I/ActivityManager(  501): modifyRawOomAdj processName: com.xiaomi.mitv.settings
+11-17 00:01:33.204 I/ActivityManager(  501): com.android.shell is exempt from freezer
+11-17 00:01:33.212 I/ActivityManager(  501): Start proc 4066:com.android.shell/2000 for broadcast {com.android.shell/com.android.shell.HeapDumpReceiver}
+11-17 00:01:33.357 I/ActivityManager(  501): Background started FGS: Allowed [callingPackage: android; callingUid: 1000; uidState: PER ; uidBFSL: [BFSL]; intent: Intent { act=android.intent.action.VIEW flg=0x20 cmp=com.xiaomi.mitv.mediaexplorer/mitv.media.scanner.DMScannerService }; code:PROC_STATE_PERSISTENT; tempAllowListReason:<fg-service-launch,reasonCode:SERVICE_LAUNCH,duration:30000,callingUid:1000>; targetSdkVersion:23; callerTargetSdkVersion:34; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+11-17 00:01:33.361 I/ActivityManager(  501): com.xiaomi.mitv.mediaexplorer is exempt from freezer
+11-17 00:01:33.393 I/ActivityManager(  501): modifyRawOomAdj processName: com.xiaomi.mitv.settings
+11-17 00:01:33.402 I/ActivityManager(  501): modifyRawOomAdj processName: com.xiaomi.mitv.settings
+11-17 00:01:33.419 I/ActivityManager(  501): modifyRawOomAdj processName: com.xiaomi.mitv.settings
+11-17 00:01:33.420 I/ActivityManager(  501): modifyRawOomAdj processName: com.xiaomi.mitv.settings
+11-17 00:01:33.425 I/ActivityManager(  501): modifyRawOomAdj processName: com.xiaomi.mitv.settings
+11-17 00:01:33.425 I/ActivityManager(  501): modifyRawOomAdj processName: com.xiaomi.mitv.settings
+11-17 00:01:33.427 I/ActivityManager(  501): modifyRawOomAdj processName: com.xiaomi.mitv.settings
+11-17 00:01:33.429 W/ActivityManager(  501): Slow operation: 68ms so far, now at startProcess: returned from zygote!
+11-17 00:01:33.429 W/ActivityManager(  501): Slow operation: 69ms so far, now at startProcess: done updating battery stats
+11-17 00:01:33.429 W/ActivityManager(  501): Slow operation: 69ms so far, now at startProcess: building log message
+11-17 00:01:33.429 I/ActivityManager(  501): Start proc 4115:com.xiaomi.mitv.mediaexplorer:service/1000 for service {com.xiaomi.mitv.mediaexplorer/mitv.media.scanner.DMScannerService}
+11-17 00:01:33.429 W/ActivityManager(  501): Slow operation: 69ms so far, now at startProcess: starting to update pids map
+11-17 00:01:33.430 W/ActivityManager(  501): Slow operation: 69ms so far, now at startProcess: done updating pids map
+11-17 00:01:33.438 I/ActivityManager(  501): Start proc 4099:com.android.statementservice/u0a7 for broadcast {com.android.statementservice/com.android.statementservice.domain.BootCompletedReceiver}
+11-17 00:01:33.547 W/ActivityManager(  501): pid 501 system sent binder code 12 with flags 1 to frozen apps and got error -32
+11-17 00:01:33.554 W/ActivityManager(  501): Exception when unbinding service com.xiaomi.mitv.settings/.JobSchedulerService
+11-17 00:01:33.554 W/ActivityManager(  501): android.os.DeadObjectException
+11-17 00:01:33.554 W/ActivityManager(  501): 	at android.os.BinderProxy.transactNative(Native Method)
+11-17 00:01:33.554 W/ActivityManager(  501): 	at android.os.BinderProxy.transact(BinderProxy.java:584)
+11-17 00:01:33.554 W/ActivityManager(  501): 	at android.app.IApplicationThread$Stub$Proxy.scheduleUnbindService(IApplicationThread.java:1435)
+11-17 00:01:33.554 W/ActivityManager(  501): 	at com.android.server.am.ActiveServices.removeConnectionLocked(ActiveServices.java:5994)
+11-17 00:01:33.554 W/ActivityManager(  501): 	at com.android.server.am.ActiveServices.unbindServiceLocked(ActiveServices.java:4048)
+11-17 00:01:33.554 W/ActivityManager(  501): 	at com.android.server.am.ActivityManagerService.unbindService(ActivityManagerService.java:13939)
+11-17 00:01:33.554 W/ActivityManager(  501): 	at android.app.ContextImpl.unbindService(ContextImpl.java:2174)
+11-17 00:01:33.554 W/ActivityManager(  501): 	at com.android.server.job.JobServiceContext.closeAndCleanupJobLocked(JobServiceContext.java:1608)
+11-17 00:01:33.554 W/ActivityManager(  501): 	at com.android.server.job.JobServiceContext.onServiceDisconnected(JobServiceContext.java:1016)
+11-17 00:01:33.554 W/ActivityManager(  501): 	at android.app.LoadedApk$ServiceDispatcher.doDeath(LoadedApk.java:2281)
+11-17 00:01:33.554 W/ActivityManager(  501): 	at android.app.LoadedApk$ServiceDispatcher$RunConnection.run(LoadedApk.java:2296)
+11-17 00:01:33.554 W/ActivityManager(  501): 	at android.os.Handler.handleCallback(Handler.java:958)
+11-17 00:01:33.554 W/ActivityManager(  501): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+11-17 00:01:33.554 W/ActivityManager(  501): 	at android.os.Looper.loopOnce(Looper.java:205)
+11-17 00:01:33.554 W/ActivityManager(  501): 	at android.os.Looper.loop(Looper.java:294)
+11-17 00:01:33.554 W/ActivityManager(  501): 	at com.android.server.SystemServer.run(SystemServer.java:1064)
+11-17 00:01:33.554 W/ActivityManager(  501): 	at com.android.server.SystemServer.main(SystemServer.java:706)
+11-17 00:01:33.554 W/ActivityManager(  501): 	at java.lang.reflect.Method.invoke(Native Method)
+11-17 00:01:33.554 W/ActivityManager(  501): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:567)
+11-17 00:01:33.554 W/ActivityManager(  501): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1046)
+11-17 00:01:33.555 I/ActivityManager(  501): modifyRawOomAdj processName: com.xiaomi.mitv.settings
+11-17 00:01:33.555 I/ActivityManager(  501): Process com.xiaomi.mitv.settings (pid 2716) has died: vis BFGS
+11-17 00:01:33.594 I/ActivityManager(  501): Background started FGS: Allowed [callingPackage: com.xiaomi.hyper_connect.tv; callingUid: 1000; uidState: PER ; uidBFSL: [BFSL]; intent: Intent { cmp=com.xiaomi.hyper_connect.tv/com.mi.milink.mediacore.MediaCoreService }; code:PROC_STATE_PERSISTENT; tempAllowListReason:<fg-service-launch,reasonCode:SERVICE_LAUNCH,duration:30000,callingUid:1000>; targetSdkVersion:33; callerTargetSdkVersion:33; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+11-17 00:01:33.664 I/ActivityManager(  501): com.xiaomi.mitv.appstore is exempt from freezer
+11-17 00:01:33.693 I/ActivityManager(  501): Start proc 4136:com.xiaomi.mitv.appstore/1000 for broadcast {com.xiaomi.mitv.appstore/com.xiaomi.mitv.appstore.boot.AppBoot$BootComplete}
+11-17 00:01:33.728 D/ActivityManager(  501): speedboot-pid is: 4136 procName is: com.xiaomi.mitv.appstore durationMs is: 1500 mode:1
+11-17 00:01:33.829 E/ActivityManager(  501): FGS logic changed: [WIU changed] OW:ALLOWED (DENIED+PROC_STATE_PERSISTENT) NW:DENIED OS:ALLOWED (DENIED+PROC_STATE_PERSISTENT) NS:ALLOWED (DENIED+PROC_STATE_FGS) cmp: {com.xiaomi.smarthome.tv/com.xiaomi.smarthome.tv.SmartHomeTvService} sdk: 34
+11-17 00:01:33.830 I/ActivityManager(  501): Background started FGS: Allowed [callingPackage: com.xiaomi.smarthome.tv; callingUid: 10024; uidState: FGS ; uidBFSL: [BFSL]; intent: Intent { cmp=com.xiaomi.smarthome.tv/.SmartHomeTvService }; code:PROC_STATE_FGS; tempAllowListReason:<null>; targetSdkVersion:34; callerTargetSdkVersion:34; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+11-17 00:01:33.842 V/ActivityManager(  501): Attempted to start a foreground service (com.xiaomi.smarthome.tv/.SmartHomeTvService) with a broken notification (no icon: Notification(channel=mitv_channel shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x40 color=0x00000000 vis=PRIVATE))
+11-17 00:01:34.110 I/ActivityManager(  501): com.xiaomi.mitv.hyper.screensaver is exempt from freezer
+11-17 00:01:34.117 I/ActivityManager(  501): Start proc 4184:com.xiaomi.mitv.hyper.screensaver/1000 for broadcast {com.xiaomi.mitv.hyper.screensaver/com.xiaomi.mitv.hyper.screensaver.receiver.MainReceiver}
+11-17 00:01:34.176 D/ActivityManager(  501): speedboot-pid is: 4184 procName is: com.xiaomi.mitv.hyper.screensaver durationMs is: 1500 mode:1
+11-17 00:01:34.273 W/ActivityManager(  501): Unable to start service Intent { act=com.duokan.nfcwritetag.NFCPROXY_SERVICE pkg=com.android.bluetooth } U=0: not found
+11-17 00:01:34.275 W/ActivityManager(  501): Unable to start service Intent { act=com.duokan.nfcwritetag.NFCPROXY_SERVICE pkg=com.android.bluetooth } U=0: not found
+11-17 00:01:34.278 W/ActivityManager(  501): Unable to start service Intent { act=com.duokan.nfcwritetag.NFCPROXY_SERVICE pkg=com.android.bluetooth } U=0: not found
+11-17 00:01:34.287 W/ActivityManager(  501): Unable to start service Intent { act=com.duokan.nfcwritetag.NFCPROXY_SERVICE pkg=com.android.bluetooth } U=0: not found
+11-17 00:01:34.414 W/ActivityManager(  501): Unable to start service Intent { cmp=com.xiaomi.statistic/.StatService } U=0: not found
+11-17 00:01:34.415 W/ActivityManager(  501): Unable to start service Intent { cmp=com.xiaomi.statistic/.StatService } U=0: not found
+11-17 00:01:34.448 W/ActivityManager(  501): Unable to start service Intent { act=com.duokan.nfcwritetag.NFCPROXY_SERVICE pkg=com.android.bluetooth } U=0: not found
+11-17 00:01:34.516 W/ActivityManager(  501): Unable to start service Intent { act=com.duokan.nfcwritetag.NFCPROXY_SERVICE pkg=com.android.bluetooth } U=0: not found
+11-17 00:01:34.554 I/ActivityManager(  501): com.android.devicelockcontroller is exempt from freezer
+11-17 00:01:34.570 I/ActivityManager(  501): Start proc 4286:com.android.devicelockcontroller/u0a70 for broadcast {com.android.devicelockcontroller/com.android.devicelockcontroller.receivers.LockTaskBootCompletedReceiver}
+11-17 00:01:34.635 W/ActivityManager(  501): Unable to start service Intent { cmp=com.mitv.tvhome/.music.service.MusicService } U=0: not found
+11-17 00:01:34.658 W/ActivityManager(  501): Unable to start service Intent { cmp=com.mitv.tvhome/.music.service.MusicService } U=0: not found
+11-17 00:01:34.795 I/ActivityManager(  501): Process com.android.devicelockcontroller (pid 4286) has died: fg  CEM 
+11-17 00:01:34.796 I/ActivityManager(  501): Finished processing BOOT_COMPLETED for u0
+11-17 00:01:34.967 W/ActivityManager(  501): Unbind failed: could not find connection for android.os.BinderProxy@9e8e5a3
+11-17 00:01:35.767 W/ActivityManager(  501): startProcessLocked FAILED! packageName = com.sohu.inputmethod.sogou.tv
+11-17 00:01:35.767 W/ActivityManager(  501): Unable to launch app com.sohu.inputmethod.sogou.tv/10026 for service Intent { act=android.view.InputMethod cmp=com.sohu.inputmethod.sogou.tv/.SogouIME }: process is bad
+11-17 00:01:36.461 I/ActivityManager(  501): com.xiaomi.mitv.smartshare is exempt from freezer
+11-17 00:01:36.475 I/ActivityManager(  501): Start proc 4446:com.xiaomi.mitv.smartshare:mediarender/1000 for service {com.xiaomi.mitv.smartshare/com.xiaomi.mitv.smartshare.dlna.dmr.MediaRenderService}
+11-17 00:01:36.662 W/ActivityManager(  501): Unable to start service Intent { cmp=com.mitv.tvhome/.music.service.MusicService } U=0: not found
+11-17 00:01:37.044 I/ActivityManager(  501): com.xiaomi.mitv.tvpush.tvpushservice is exempt from freezer
+11-17 00:01:37.068 I/ActivityManager(  501): Start proc 4478:com.xiaomi.mitv.tvpush.tvpushservice:pushservice/1000 for service {com.xiaomi.mitv.tvpush.tvpushservice/com.xiaomi.push.service.XMPushService}
+11-17 00:01:38.124 I/ActivityManager(  501): com.xiaomi.hyper_connect.tv is exempt from freezer
+11-17 00:01:38.140 I/ActivityManager(  501): Start proc 4542:com.milink.runtime/1000 for service {com.xiaomi.hyper_connect.tv/com.milink.runtime.messenger.MessengerService}
+11-17 00:01:38.431 D/ActivityManager(  501): freezing 2997 com.android.externalstorage
+11-17 00:01:38.519 D/ActivityManager(  501): freezing 2631 com.xiaodianshi.tv.yst
+11-17 00:01:38.577 D/ActivityManager(  501): freezing 2564 com.quark.yun.tv
+11-17 00:01:38.663 W/ActivityManager(  501): Unable to start service Intent { cmp=com.mitv.tvhome/.music.service.MusicService } U=0: not found
+11-17 00:01:39.293 D/ActivityManager(  501): sync unfroze 2631 com.xiaodianshi.tv.yst for 7
+11-17 00:01:40.345 W/ActivityManager(  501): Unable to start service Intent { act=com.mitv.home.STATUSBAR_STATUS_CHANGED cmp=com.mitv.tvhome/.statusbar.StatusbarService (has extras) } U=0: not found
+11-17 00:01:40.461 I/ActivityManager(  501): com.xiaomi.mitv.smartshare is exempt from freezer
+11-17 00:01:40.483 I/ActivityManager(  501): Start proc 4620:com.xiaomi.mitv.smartshare:mairplay/1000 for service {com.xiaomi.mitv.smartshare/com.xiaomi.mitv.smartshare.mairplay.AirPlayService}
+11-17 00:01:40.666 W/ActivityManager(  501): Unable to start service Intent { cmp=com.mitv.tvhome/.music.service.MusicService } U=0: not found
+11-17 00:01:41.821 I/ActivityManager(  501): Skip zero pid ANR, process=WebViewLoader-armeabi-v7a
+11-17 00:01:41.985 W/ActivityManager(  501): startProcessLocked FAILED! packageName = com.sohu.inputmethod.sogou.tv
+11-17 00:01:41.985 W/ActivityManager(  501): Unable to launch app com.sohu.inputmethod.sogou.tv/10026 for service Intent { act=android.view.InputMethod cmp=com.sohu.inputmethod.sogou.tv/.SogouIME }: process is bad
+11-17 00:01:42.668 W/ActivityManager(  501): Unable to start service Intent { cmp=com.mitv.tvhome/.music.service.MusicService } U=0: not found
+11-17 00:01:42.828 W/ActivityManager(  501): startProcessLocked FAILED! packageName = com.sohu.inputmethod.sogou.tv
+11-17 00:01:42.828 W/ActivityManager(  501): Unable to launch app com.sohu.inputmethod.sogou.tv/10026 for service Intent { act=android.view.InputMethod cmp=com.sohu.inputmethod.sogou.tv/.SogouIME }: process is bad
+11-17 00:01:42.885 I/ActivityManager(  501): Force stopping com.sohu.inputmethod.sogou.tv appid=10026 user=0: from pid 501
+11-17 00:01:42.888 D/ActivityManager(  501): sync unfroze 2564 com.quark.yun.tv for 12
+11-17 00:01:42.921 W/ActivityManager(  501): startProcessLocked FAILED! packageName = com.sohu.inputmethod.sogou.tv
+11-17 00:01:42.921 W/ActivityManager(  501): Unable to launch app com.sohu.inputmethod.sogou.tv/10026 for service Intent { act=android.view.InputMethod cmp=com.sohu.inputmethod.sogou.tv/.SogouIME }: process is bad
+11-17 00:01:43.950 I/ActivityManager(  501): Skip zero pid ANR, process=com.android.devicelockcontroller
+11-17 00:01:44.158 I/ActivityManager(  501): Waited long enough for: ServiceRecord{7d52ce2 u0 com.xiaodianshi.tv.yst/com.bilibili.lib.neuron.internal.NeuronRemoteService}
+11-17 00:01:44.529 I/ActivityManager(  501): Force stopping com.sohu.inputmethod.sogou.tv appid=10026 user=0: from pid 501
+11-17 00:01:44.540 W/ActivityManager(  501): startProcessLocked FAILED! packageName = com.sohu.inputmethod.sogou.tv
+11-17 00:01:44.540 W/ActivityManager(  501): Unable to launch app com.sohu.inputmethod.sogou.tv/10026 for service Intent { act=android.view.InputMethod cmp=com.sohu.inputmethod.sogou.tv/.SogouIME }: process is bad
+11-17 00:01:44.567 W/ActivityManager(  501): startProcessLocked FAILED! packageName = com.sohu.inputmethod.sogou.tv
+11-17 00:01:44.567 W/ActivityManager(  501): Unable to launch app com.sohu.inputmethod.sogou.tv/10026 for service Intent { act=android.view.InputMethod cmp=com.sohu.inputmethod.sogou.tv/.SogouIME }: process is bad
+11-17 00:01:44.665 I/ActivityManager(  501): Process com.xiaomi.mitv.hyper.screensaver (pid 4184) has died: svc SVC 
+11-17 00:01:46.718 I/ActivityManager(  501): Waited long enough for: ServiceRecord{dace39 u0 com.xiaomi.mi_connect_service/com.duokan.airkan.service.AirkanVideoService}
+11-17 00:01:46.737 I/ActivityManager(  501): Waited long enough for: ServiceRecord{49114f5 u0 com.xiaomi.mi_connect_service/com.duokan.airkan.service.AirkanPhotoService}
+11-17 00:01:52.111 I/ActivityManager(  501): Skip zero pid ANR, process=com.android.devicelockcontroller
+11-17 00:01:54.616 I/ActivityManager(  501): Skip zero pid ANR, process=com.android.devicelockcontroller
+11-17 00:01:55.117 D/ActivityManager(  501): freezing 2564 com.quark.yun.tv
+11-17 00:02:02.097 D/ActivityManager(  501): freezing 2376 android.process.media
+11-17 00:02:03.340 D/ActivityManager(  501): freezing 3996 com.android.permissioncontroller
+11-17 00:02:03.679 D/ActivityManager(  501): freezing 4099 com.android.statementservice
+11-17 00:02:08.018 I/ActivityManager(  501): Waited long enough for: ServiceRecord{5999e50 u0 com.xiaomi.mitv.smartpanel/.SmartPanelService}
+11-17 00:02:12.743 W/ActivityManager(  501): Unable to start service Intent { act=com.mitv.home.CONTEXT_SERVICE cmp=com.mitv.tvhome/com.mitv.video.binder.ContextService } U=0: not found
+11-17 00:02:20.691 D/ActivityManager(  501): sync unfroze 3996 com.android.permissioncontroller for 6
+11-17 00:02:28.363 W/ActivityManager(  501): Stopping service due to app idle: u0a40 -1m0s140ms com.xiaodianshi.tv.yst/com.bilibili.lib.neuron.internal.NeuronRemoteService
+11-17 00:02:33.026 W/ActivityManager(  501): Unable to start service Intent { cmp=com.android.settings.intelligence/.suggestions.SuggestionService } U=0: not found
+11-17 00:02:33.352 I/ActivityManager(  501): Force stopping com.sohu.inputmethod.sogou.tv appid=10026 user=0: from pid 501
+11-17 00:02:33.367 W/ActivityManager(  501): startProcessLocked FAILED! packageName = com.sohu.inputmethod.sogou.tv
+11-17 00:02:33.367 W/ActivityManager(  501): Unable to launch app com.sohu.inputmethod.sogou.tv/10026 for service Intent { act=android.view.InputMethod cmp=com.sohu.inputmethod.sogou.tv/.SogouIME }: process is bad
+11-17 00:02:34.351 W/ActivityManager(  501): startProcessLocked FAILED! packageName = com.sohu.inputmethod.sogou.tv
+11-17 00:02:34.351 W/ActivityManager(  501): Unable to launch app com.sohu.inputmethod.sogou.tv/10026 for service Intent { act=android.view.InputMethod cmp=com.sohu.inputmethod.sogou.tv/.SogouIME }: process is bad
+11-17 00:02:36.593 I/ActivityManager(  501): Force stopping com.sohu.inputmethod.sogou.tv appid=10026 user=0: from pid 501
+11-17 00:02:36.844 I/ActivityManager(  501): Force stopping com.sohu.inputmethod.sogou.tv appid=10026 user=0: from pid 501
+11-17 00:02:36.867 W/ActivityManager(  501): startProcessLocked FAILED! packageName = com.sohu.inputmethod.sogou.tv
+11-17 00:02:36.867 W/ActivityManager(  501): Unable to launch app com.sohu.inputmethod.sogou.tv/10026 for service Intent { act=android.view.InputMethod cmp=com.sohu.inputmethod.sogou.tv/.SogouIME }: process is bad
+11-17 00:02:36.881 W/ActivityManager(  501): Background start not allowed: service Intent { cmp=com.xiaodianshi.tv.yst/com.bilibili.lib.neuron.internal.NeuronRemoteService (has extras) } to com.xiaodianshi.tv.yst/com.bilibili.lib.neuron.internal.NeuronRemoteService from pid=2631 uid=10040 pkg=com.xiaodianshi.tv.yst startFg?=false
+11-17 00:02:36.883 W/ActivityManager(  501): Background start not allowed: service Intent { cmp=com.xiaodianshi.tv.yst/com.bilibili.lib.neuron.internal.NeuronLocalService (has extras) } to com.xiaodianshi.tv.yst/com.bilibili.lib.neuron.internal.NeuronLocalService from pid=2631 uid=10040 pkg=com.xiaodianshi.tv.yst startFg?=false
+11-17 00:02:38.420 D/ActivityManager(  501): freezing 3183 com.xiaodianshi.tv.yst:stats
+11-17 00:02:40.906 D/ActivityManager(  501): freezing 3996 com.android.permissioncontroller
+11-17 00:02:41.822 W/ActivityManager(  501): startProcessLocked FAILED! packageName = com.sohu.inputmethod.sogou.tv
+11-17 00:02:41.822 W/ActivityManager(  501): Unable to launch app com.sohu.inputmethod.sogou.tv/10026 for service Intent { act=android.view.InputMethod cmp=com.sohu.inputmethod.sogou.tv/.SogouIME }: process is bad
+11-17 00:02:43.361 D/ActivityManager(  501): freezing 2631 com.xiaodianshi.tv.yst
+11-17 00:02:45.605 W/ActivityManager(  501): Unable to start service Intent { cmp=com.android.settings.intelligence/.suggestions.SuggestionService } U=0: not found
+11-17 00:02:45.713 I/ActivityManager(  501): Force stopping com.sohu.inputmethod.sogou.tv appid=10026 user=0: from pid 501
+11-17 00:02:45.726 W/ActivityManager(  501): startProcessLocked FAILED! packageName = com.sohu.inputmethod.sogou.tv
+11-17 00:02:45.726 W/ActivityManager(  501): Unable to launch app com.sohu.inputmethod.sogou.tv/10026 for service Intent { act=android.view.InputMethod cmp=com.sohu.inputmethod.sogou.tv/.SogouIME }: process is bad
+11-17 00:02:46.531 W/ActivityManager(  501): startProcessLocked FAILED! packageName = com.sohu.inputmethod.sogou.tv
+11-17 00:02:46.531 W/ActivityManager(  501): Unable to launch app com.sohu.inputmethod.sogou.tv/10026 for service Intent { act=android.view.InputMethod cmp=com.sohu.inputmethod.sogou.tv/.SogouIME }: process is bad
+11-17 00:03:06.521 W/ActivityManager(  501): Unable to start service Intent { cmp=com.android.settings.intelligence/.suggestions.SuggestionService } U=0: not found
+11-17 00:03:17.409 I/ActivityManager(  501): Background started FGS: Allowed [callingPackage: com.miui.tv.analytics; callingUid: 10013; uidState: IMPF; uidBFSL: n/a; intent: Intent { flg=0x4 cmp=com.miui.tv.analytics/.internal.WakeupService (has extras) }; code:ACTIVITY_STARTER; tempAllowListReason:<null>; targetSdkVersion:29; callerTargetSdkVersion:29; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+11-17 00:03:17.428 I/ActivityManager(  501): Deferring FGS notification in legacy app com.miui.tv.analytics/u0a13 : Notification(channel=com.miui.tv.analytics shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x40 color=0x00000000 vis=PRIVATE)
+11-17 00:03:17.806 I/ActivityManager(  501): Process com.xiaomi.mitv.upgrade (pid 2890) has died: cch+5 CEM 
+11-17 00:03:24.921 W/ActivityManager(  501): Unable to start service Intent { cmp=com.android.settings.intelligence/.suggestions.SuggestionService } U=0: not found
+11-17 00:03:25.948 I/ActivityManager(  501): Force stopping com.sohu.inputmethod.sogou.tv appid=10026 user=0: from pid 501
+11-17 00:03:26.188 I/ActivityManager(  501): Force stopping com.sohu.inputmethod.sogou.tv appid=10026 user=0: from pid 501
+11-17 00:03:26.217 W/ActivityManager(  501): startProcessLocked FAILED! packageName = com.sohu.inputmethod.sogou.tv
+11-17 00:03:26.217 W/ActivityManager(  501): Unable to launch app com.sohu.inputmethod.sogou.tv/10026 for service Intent { act=android.view.InputMethod cmp=com.sohu.inputmethod.sogou.tv/.SogouIME }: process is bad
+11-17 00:03:27.132 W/ActivityManager(  501): startProcessLocked FAILED! packageName = com.sohu.inputmethod.sogou.tv
+11-17 00:03:27.132 W/ActivityManager(  501): Unable to launch app com.sohu.inputmethod.sogou.tv/10026 for service Intent { act=android.view.InputMethod cmp=com.sohu.inputmethod.sogou.tv/.SogouIME }: process is bad
+11-17 00:03:28.599 W/ActivityManager(  501): startProcessLocked FAILED! packageName = com.sohu.inputmethod.sogou.tv
+11-17 00:03:28.599 W/ActivityManager(  501): Unable to launch app com.sohu.inputmethod.sogou.tv/10026 for service Intent { act=android.view.InputMethod cmp=com.sohu.inputmethod.sogou.tv/.SogouIME }: process is bad
+11-17 00:03:29.779 I/ActivityManager(  501): Force stopping com.sohu.inputmethod.sogou.tv appid=10026 user=0: from pid 501
+11-17 00:03:29.792 W/ActivityManager(  501): startProcessLocked FAILED! packageName = com.sohu.inputmethod.sogou.tv
+11-17 00:03:29.792 W/ActivityManager(  501): Unable to launch app com.sohu.inputmethod.sogou.tv/10026 for service Intent { act=android.view.InputMethod cmp=com.sohu.inputmethod.sogou.tv/.SogouIME }: process is bad
+11-17 00:03:30.124 W/ActivityManager(  501): startProcessLocked FAILED! packageName = com.sohu.inputmethod.sogou.tv
+11-17 00:03:30.124 W/ActivityManager(  501): Unable to launch app com.sohu.inputmethod.sogou.tv/10026 for service Intent { act=android.view.InputMethod cmp=com.sohu.inputmethod.sogou.tv/.SogouIME }: process is bad
+11-17 00:03:31.403 I/ActivityManager(  501): Force stopping com.sohu.inputmethod.sogou.tv appid=10026 user=0: from pid 501
+11-17 00:03:31.413 W/ActivityManager(  501): startProcessLocked FAILED! packageName = com.sohu.inputmethod.sogou.tv
+11-17 00:03:31.413 W/ActivityManager(  501): Unable to launch app com.sohu.inputmethod.sogou.tv/10026 for service Intent { act=android.view.InputMethod cmp=com.sohu.inputmethod.sogou.tv/.SogouIME }: process is bad
+11-17 00:03:35.398 I/ActivityManager(  501): Force stopping com.sohu.inputmethod.sogou.tv appid=10026 user=0: from pid 501
+11-17 00:03:35.405 W/ActivityManager(  501): startProcessLocked FAILED! packageName = com.sohu.inputmethod.sogou.tv
+11-17 00:03:35.405 W/ActivityManager(  501): Unable to launch app com.sohu.inputmethod.sogou.tv/10026 for service Intent { act=android.view.InputMethod cmp=com.sohu.inputmethod.sogou.tv/.SogouIME }: process is bad
+11-17 00:03:36.361 W/ActivityManager(  501): startProcessLocked FAILED! packageName = com.sohu.inputmethod.sogou.tv
+11-17 00:03:36.361 W/ActivityManager(  501): Unable to launch app com.sohu.inputmethod.sogou.tv/10026 for service Intent { act=android.view.InputMethod cmp=com.sohu.inputmethod.sogou.tv/.SogouIME }: process is bad
+11-17 00:04:27.402 W/ActivityManager(  501): Unable to start service Intent { cmp=com.android.settings.intelligence/.suggestions.SuggestionService } U=0: not found
+11-17 00:04:27.491 I/ActivityManager(  501): Force stopping com.sohu.inputmethod.sogou.tv appid=10026 user=0: from pid 501
+11-17 00:04:27.507 W/ActivityManager(  501): startProcessLocked FAILED! packageName = com.sohu.inputmethod.sogou.tv
+11-17 00:04:27.507 W/ActivityManager(  501): Unable to launch app com.sohu.inputmethod.sogou.tv/10026 for service Intent { act=android.view.InputMethod cmp=com.sohu.inputmethod.sogou.tv/.SogouIME }: process is bad
+11-17 00:04:28.397 W/ActivityManager(  501): startProcessLocked FAILED! packageName = com.sohu.inputmethod.sogou.tv
+11-17 00:04:28.397 W/ActivityManager(  501): Unable to launch app com.sohu.inputmethod.sogou.tv/10026 for service Intent { act=android.view.InputMethod cmp=com.sohu.inputmethod.sogou.tv/.SogouIME }: process is bad
+11-17 00:04:33.301 W/ActivityManager(  501): Unable to start service Intent { cmp=com.android.settings.intelligence/.suggestions.SuggestionService } U=0: not found
+11-17 00:04:40.070 W/ActivityManager(  501): Unable to start service Intent { cmp=com.android.settings.intelligence/.suggestions.SuggestionService } U=0: not found
+11-17 00:04:49.488 W/ActivityManager(  501): Unable to start service Intent { cmp=com.android.settings.intelligence/.suggestions.SuggestionService } U=0: not found
+11-17 00:05:00.442 W/ActivityManager(  501): Unable to start service Intent { cmp=com.android.settings.intelligence/.suggestions.SuggestionService } U=0: not found
+11-17 00:05:02.937 I/ActivityManager(  501): Force stopping com.sohu.inputmethod.sogou.tv appid=10026 user=0: from pid 501
+11-17 00:05:02.949 W/ActivityManager(  501): startProcessLocked FAILED! packageName = com.sohu.inputmethod.sogou.tv
+11-17 00:05:02.949 W/ActivityManager(  501): Unable to launch app com.sohu.inputmethod.sogou.tv/10026 for service Intent { act=android.view.InputMethod cmp=com.sohu.inputmethod.sogou.tv/.SogouIME }: process is bad
+11-17 00:05:05.026 W/ActivityManager(  501): startProcessLocked FAILED! packageName = com.sohu.inputmethod.sogou.tv
+11-17 00:05:05.026 W/ActivityManager(  501): Unable to launch app com.sohu.inputmethod.sogou.tv/10026 for service Intent { act=android.view.InputMethod cmp=com.sohu.inputmethod.sogou.tv/.SogouIME }: process is bad
+11-17 00:05:06.920 I/ActivityManager(  501): Force stopping com.sohu.inputmethod.sogou.tv appid=10026 user=0: from pid 501
+11-17 00:05:06.929 W/ActivityManager(  501): startProcessLocked FAILED! packageName = com.sohu.inputmethod.sogou.tv
+11-17 00:05:06.929 W/ActivityManager(  501): Unable to launch app com.sohu.inputmethod.sogou.tv/10026 for service Intent { act=android.view.InputMethod cmp=com.sohu.inputmethod.sogou.tv/.SogouIME }: process is bad
+11-17 00:05:13.626 W/ActivityManager(  501): startProcessLocked FAILED! packageName = com.sohu.inputmethod.sogou.tv
+11-17 00:05:13.626 W/ActivityManager(  501): Unable to launch app com.sohu.inputmethod.sogou.tv/10026 for service Intent { act=android.view.InputMethod cmp=com.sohu.inputmethod.sogou.tv/.SogouIME }: process is bad
+11-17 00:05:17.961 W/ActivityManager(  501): Unable to start service Intent { cmp=com.android.settings.intelligence/.suggestions.SuggestionService } U=0: not found
+11-17 00:05:18.057 I/ActivityManager(  501): Force stopping com.sohu.inputmethod.sogou.tv appid=10026 user=0: from pid 501
+11-17 00:05:18.070 W/ActivityManager(  501): startProcessLocked FAILED! packageName = com.sohu.inputmethod.sogou.tv
+11-17 00:05:18.070 W/ActivityManager(  501): Unable to launch app com.sohu.inputmethod.sogou.tv/10026 for service Intent { act=android.view.InputMethod cmp=com.sohu.inputmethod.sogou.tv/.SogouIME }: process is bad
+11-17 00:05:39.966 I/ActivityManager(  501): Force stopping com.sohu.inputmethod.sogou.tv appid=10026 user=0: from pid 501
+11-17 00:05:40.478 I/ActivityManager(  501): Force stopping com.sohu.inputmethod.sogou.tv appid=10026 user=0: from pid 501
+11-17 00:05:40.485 W/ActivityManager(  501): startProcessLocked FAILED! packageName = com.sohu.inputmethod.sogou.tv
+11-17 00:05:40.485 W/ActivityManager(  501): Unable to launch app com.sohu.inputmethod.sogou.tv/10026 for service Intent { act=android.view.InputMethod cmp=com.sohu.inputmethod.sogou.tv/.SogouIME }: process is bad
+11-17 00:05:41.967 I/ActivityManager(  501): Force stopping com.sohu.inputmethod.sogou.tv appid=10026 user=0: from pid 501
+11-17 00:05:41.977 W/ActivityManager(  501): startProcessLocked FAILED! packageName = com.sohu.inputmethod.sogou.tv
+11-17 00:05:41.977 W/ActivityManager(  501): Unable to launch app com.sohu.inputmethod.sogou.tv/10026 for service Intent { act=android.view.InputMethod cmp=com.sohu.inputmethod.sogou.tv/.SogouIME }: process is bad
+11-17 00:05:43.407 W/ActivityManager(  501): startProcessLocked FAILED! packageName = com.sohu.inputmethod.sogou.tv
+11-17 00:05:43.408 W/ActivityManager(  501): Unable to launch app com.sohu.inputmethod.sogou.tv/10026 for service Intent { act=android.view.InputMethod cmp=com.sohu.inputmethod.sogou.tv/.SogouIME }: process is bad
+11-17 00:05:45.833 W/ActivityManager(  501): startProcessLocked FAILED! packageName = com.sohu.inputmethod.sogou.tv
+11-17 00:05:45.833 W/ActivityManager(  501): Unable to launch app com.sohu.inputmethod.sogou.tv/10026 for service Intent { act=android.view.InputMethod cmp=com.sohu.inputmethod.sogou.tv/.SogouIME }: process is bad
+11-17 00:05:47.546 W/ActivityManager(  501): startProcessLocked FAILED! packageName = com.sohu.inputmethod.sogou.tv
+11-17 00:05:47.546 W/ActivityManager(  501): Unable to launch app com.sohu.inputmethod.sogou.tv/10026 for service Intent { act=android.view.InputMethod cmp=com.sohu.inputmethod.sogou.tv/.SogouIME }: process is bad
+11-17 00:05:48.207 I/ActivityManager(  501): com.xiaomi.mitv.settings is exempt from freezer
+11-17 00:05:48.213 I/ActivityManager(  501): Start proc 4395:com.xiaomi.mitv.settings/1000 for next-top-activity {com.xiaomi.mitv.settings/com.xiaomi.mitv.settings.entry.MainActivity}
+11-17 00:05:48.220 I/ActivityManager(  501): Force stopping com.sohu.inputmethod.sogou.tv appid=10026 user=0: from pid 501
+11-17 00:05:48.228 W/ActivityManager(  501): startProcessLocked FAILED! packageName = com.sohu.inputmethod.sogou.tv
+11-17 00:05:48.228 W/ActivityManager(  501): Unable to launch app com.sohu.inputmethod.sogou.tv/10026 for service Intent { act=android.view.InputMethod cmp=com.sohu.inputmethod.sogou.tv/.SogouIME }: process is bad
+11-17 00:05:48.266 D/ActivityManager(  501): speedboot-pid is: 4395 procName is: com.xiaomi.mitv.settings durationMs is: 1500 mode:1
+11-17 00:05:48.268 I/ActivityManager(  501): modifyRawOomAdj processName: com.xiaomi.mitv.settings
+11-17 00:05:48.316 I/ActivityManager(  501): modifyRawOomAdj processName: com.xiaomi.mitv.settings
+11-17 00:05:48.360 I/ActivityManager(  501): modifyRawOomAdj processName: com.xiaomi.mitv.settings
+11-17 00:05:48.361 I/ActivityManager(  501): modifyRawOomAdj processName: com.xiaomi.mitv.settings
+11-17 00:05:48.367 I/ActivityManager(  501): com.xiaomi.mitv.upgrade is exempt from freezer
+11-17 00:05:48.400 I/ActivityManager(  501): Start proc 5442:com.xiaomi.mitv.upgrade/1000 for content provider {com.xiaomi.mitv.upgrade/com.xiaomi.mitv.upgrade.contentprovider.UpgradeContentProvider}
+11-17 00:05:48.434 I/ActivityManager(  501): modifyRawOomAdj processName: com.xiaomi.mitv.settings
+11-17 00:05:48.489 I/ActivityManager(  501): modifyRawOomAdj processName: com.xiaomi.mitv.settings
+11-17 00:05:48.514 I/ActivityManager(  501): modifyRawOomAdj processName: com.xiaomi.mitv.settings
+11-17 00:05:48.929 I/ActivityManager(  501): modifyRawOomAdj processName: com.xiaomi.mitv.settings
+11-17 00:05:48.950 I/ActivityManager(  501): modifyRawOomAdj processName: com.xiaomi.mitv.settings
+11-17 00:05:48.956 I/ActivityManager(  501): modifyRawOomAdj processName: com.xiaomi.mitv.settings
+11-17 00:05:48.961 I/ActivityManager(  501): modifyRawOomAdj processName: com.xiaomi.mitv.settings
+11-17 00:05:48.967 I/ActivityManager(  501): modifyRawOomAdj processName: com.xiaomi.mitv.settings
+11-17 00:05:48.975 I/ActivityManager(  501): modifyRawOomAdj processName: com.xiaomi.mitv.settings
+11-17 00:05:48.977 W/ActivityManager(  501): Slow operation: 51ms so far, now at startProcess: done updating battery stats
+11-17 00:05:48.977 W/ActivityManager(  501): Slow operation: 51ms so far, now at startProcess: building log message
+11-17 00:05:48.977 I/ActivityManager(  501): Start proc 5494:com.sohu.inputmethod.sogou.tv/u0a26 for service {com.sohu.inputmethod.sogou.tv/com.sohu.inputmethod.sogou.tv.SogouIME}
+11-17 00:05:48.977 W/ActivityManager(  501): Slow operation: 51ms so far, now at startProcess: starting to update pids map
+11-17 00:05:48.978 W/ActivityManager(  501): Slow operation: 52ms so far, now at startProcess: done updating pids map
+11-17 00:05:48.995 I/ActivityManager(  501): modifyRawOomAdj processName: com.xiaomi.mitv.settings
+11-17 00:05:49.023 D/ActivityManager(  501): speedboot-pid is: 5494 procName is: com.sohu.inputmethod.sogou.tv durationMs is: 1500 mode:1

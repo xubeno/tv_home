@@ -1,0 +1,166 @@
+1
+ACCESSIBILITY MANAGER (dumpsys accessibility)
+
+currentUserId=0
+hasWindowMagnificationConnection=false
+Magnifier on display#0
+    MagnificationConfig[mode: 1, activated: false, scale: 1.0, centerX: 0.0, centerY: 0.0] 
+    Magnification region=SkRegion((4,4,1916,1076))
+    IdOfLastServiceToMagnify=-1
+    SupportWindowMagnification=false
+    WindowMagnificationConnectionState=DISCONNECTED
+User state[
+     attributes:{id=0, touchExplorationEnabled=false, serviceHandlesDoubleTap=false, requestMultiFingerGestures=false, requestTwoFingerPassthrough=false, sendMotionEventsEnabledfalse, displayMagnificationEnabled=false, autoclickEnabled=false, nonInteractiveUiTimeout=0, interactiveUiTimeout=0, installedServiceCount=6, magnificationModes={0=1}, magnificationCapabilities=3, audioDescriptionByDefaultEnabled=false, magnificationFollowTypingEnabled=true, alwaysOnMagnificationEnabled=true}
+     shortcut key:{}
+     button:{}
+     button target:{null}
+     Bound services:{Service[label=小爱同学, feedbackType[FEEDBACK_SPOKEN, FEEDBACK_HAPTIC, FEEDBACK_AUDIBLE, FEEDBACK_VISUAL, FEEDBACK_GENERIC, FEEDBACK_BRAILLE], capabilities=67, eventTypes=[TYPE_VIEW_SELECTED, TYPE_VIEW_FOCUSED, TYPE_WINDOW_STATE_CHANGED, TYPE_NOTIFICATION_STATE_CHANGED, TYPE_VIEW_SCROLLED, TYPE_WINDOWS_CHANGED], notificationTimeout=100, requestA11yBtn=false]}
+     Enabled services:{{com.xiaomi.voicecontrol/com.xiaomi.voicecontrol.VoiceAccessibilityService}}
+     Binding services:{}
+     Crashed services:{}
+     Client list info:{
+          Client list callbacks: 2
+          Client list killed: false
+          Client list broadcasts count: -1
+          Registered clients:{
+[com.sohu.inputmethod.sogou.tv][com.ts.launcher]}]
+Global Info [ Top focused display Id = 0
+     Active Window Id = 16
+     Top Focused Window Id = -1
+     Accessibility Focused Window Id = -1 ]
+
+
+
+Window attributes:[{1=AccessibilityWindowAttributes{mAccessibilityWindowTitle=nullmLocales=[zh_CN]}, 2=AccessibilityWindowAttributes{mAccessibilityWindowTitle=nullmLocales=[zh_CN]}, 3=AccessibilityWindowAttributes{mAccessibilityWindowTitle=nullmLocales=[zh_CN]}, 13=AccessibilityWindowAttributes{mAccessibilityWindowTitle=电视设置mLocales=[zh_CN]}, 14=AccessibilityWindowAttributes{mAccessibilityWindowTitle=nullmLocales=[zh_CN]}, 16=AccessibilityWindowAttributes{mAccessibilityWindowTitle=主屏幕mLocales=[zh_CN]}, 18=AccessibilityWindowAttributes{mAccessibilityWindowTitle=主屏幕mLocales=[zh_CN]}}]
+Global client list info:{
+    Client list callbacks: 7
+    Client list killed: false
+    Client list broadcasts count: -1
+    Registered clients:{
+[com.android.inputdevices, com.mitv.tvhome, com.xiaomi.mitv.hyper.screensaver, com.xiaomi.voicecontrol, com.xiaomi.mitv.smartshare, com.xiaomi.mi_connect_service, com.xiaomi.account, mediatek.factorymenu.ui, com.xiaomi.mitv.healthdiagnosis, com.android.localtransport, mitv.service, com.xiaomi.mitv.tvmanager, com.xiaomi.mitv.appstore, com.xiaomi.mitv.tvplayer, com.mi.bluetooth, com.xiaomi.miplay, com.android.providers.settings, com.mitv.overseaservice, com.xiaomi.mitv.karaoke.service, com.xiaomi.mitv.mediaexplorer, com.xiaomi.mitv.calendar, com.mitv.gallery, com.android.dynsystem, com.xiaomi.wfdsinkhelperservice, com.xiaomi.tvqs, com.xiaomi.mitv.upgrade, com.xiaomi.setupwizard, com.mediatek.tv.service, com.mitv.cloudcontrol, com.xiaomi.gamecenter.sdk.service.mibox, com.xiaomi.mitv.smartpanel, com.mitv.toolhouse, com.android.keychain, com.android.location.fused, android, com.android.wallpaperbackup, com.android.tv.settings, com.xiaomi.wakeupservice, com.xiaomi.mitv.settings, com.xiaomi.hyper_connect.tv, com.xiaomi.mitv.tvpush.tvpushservice, com.mediatek.tvinput, com.mitv.codec.update][com.android.inputdevices, com.mitv.tvhome, com.xiaomi.mitv.hyper.screensaver, com.xiaomi.mitv.smartshare, com.xiaomi.mi_connect_service, com.xiaomi.account, mediatek.factorymenu.ui, com.xiaomi.mitv.healthdiagnosis, com.android.localtransport, mitv.service, com.xiaomi.mitv.tvmanager, com.xiaomi.mitv.appstore, com.xiaomi.mitv.tvplayer, com.mi.bluetooth, com.xiaomi.miplay, com.android.providers.settings, com.mitv.overseaservice, com.xiaomi.mitv.karaoke.service, com.xiaomi.mitv.mediaexplorer, com.xiaomi.mitv.calendar, com.mitv.gallery, com.android.dynsystem, com.xiaomi.wfdsinkhelperservice, com.xiaomi.tvqs, com.xiaomi.mitv.upgrade, com.xiaomi.setupwizard, com.mediatek.tv.service, com.mitv.cloudcontrol, com.xiaomi.gamecenter.sdk.service.mibox, com.xiaomi.mitv.smartpanel, com.mitv.toolhouse, com.xiaomi.voicecontrol, com.android.keychain, com.android.location.fused, android, com.android.wallpaperbackup, com.android.tv.settings, com.xiaomi.wakeupservice, com.xiaomi.mitv.settings, com.xiaomi.hyper_connect.tv, com.xiaomi.mitv.tvpush.tvpushservice, com.mediatek.tvinput, com.mitv.codec.update][com.android.permissioncontroller][com.android.systemui][com.xiaomi.mitv.tvplayer, com.xiaomi.mitv.smartshare, com.mi.bluetooth, com.xiaomi.mi_connect_service, com.xiaomi.mitv.settings, com.android.providers.settings, com.mediatek.tv.service, com.xiaomi.mitv.healthdiagnosis, com.xiaomi.mitv.hyper.screensaver, com.mitv.overseaservice, com.mitv.codec.update, com.xiaomi.setupwizard, com.android.wallpaperbackup, com.xiaomi.wfdsinkhelperservice, com.xiaomi.tvqs, com.mitv.toolhouse, com.xiaomi.mitv.karaoke.service, com.xiaomi.voicecontrol, com.mediatek.tvinput, com.xiaomi.account, com.xiaomi.wakeupservice, com.android.tv.settings, com.android.keychain, com.mitv.tvhome, mitv.service, com.android.location.fused, com.xiaomi.hyper_connect.tv, com.xiaomi.mitv.tvmanager, com.xiaomi.gamecenter.sdk.service.mibox, com.xiaomi.mitv.smartpanel, android, com.mitv.gallery, com.xiaomi.mitv.appstore, com.android.dynsystem, com.xiaomi.mitv.mediaexplorer, mediatek.factorymenu.ui, com.xiaomi.miplay, com.xiaomi.mitv.tvpush.tvpushservice, com.mitv.cloudcontrol, com.xiaomi.mitv.calendar, com.android.localtransport, com.xiaomi.mitv.upgrade, com.android.inputdevices][com.android.inputdevices, com.mitv.tvhome, com.xiaomi.mitv.hyper.screensaver, com.xiaomi.voicecontrol, com.xiaomi.mitv.smartshare, com.xiaomi.mi_connect_service, com.xiaomi.account, mediatek.factorymenu.ui, com.xiaomi.mitv.healthdiagnosis, com.android.localtransport, mitv.service, com.xiaomi.mitv.tvmanager, com.xiaomi.mitv.appstore, com.xiaomi.mitv.tvplayer, com.mi.bluetooth, com.xiaomi.miplay, com.android.providers.settings, com.mitv.overseaservice, com.xiaomi.mitv.karaoke.service, com.xiaomi.mitv.mediaexplorer, com.xiaomi.mitv.calendar, com.mitv.gallery, com.android.dynsystem, com.xiaomi.wfdsinkhelperservice, com.xiaomi.tvqs, com.xiaomi.mitv.upgrade, com.xiaomi.setupwizard, com.mediatek.tv.service, com.mitv.cloudcontrol, com.xiaomi.gamecenter.sdk.service.mibox, com.xiaomi.mitv.smartpanel, com.mitv.toolhouse, com.android.keychain, com.android.location.fused, android, com.android.wallpaperbackup, com.android.tv.settings, com.xiaomi.wakeupservice, com.xiaomi.mitv.settings, com.xiaomi.hyper_connect.tv, com.xiaomi.mitv.tvpush.tvpushservice, com.mediatek.tvinput, com.mitv.codec.update][com.android.inputdevices, com.mitv.tvhome, com.xiaomi.mitv.hyper.screensaver, com.xiaomi.mitv.smartshare, com.xiaomi.mi_connect_service, com.xiaomi.account, mediatek.factorymenu.ui, com.xiaomi.mitv.healthdiagnosis, com.android.localtransport, mitv.service, com.xiaomi.mitv.tvmanager, com.xiaomi.mitv.appstore, com.xiaomi.mitv.tvplayer, com.mi.bluetooth, com.xiaomi.miplay, com.android.providers.settings, com.mitv.overseaservice, com.xiaomi.mitv.karaoke.service, com.xiaomi.mitv.mediaexplorer, com.xiaomi.mitv.calendar, com.mitv.gallery, com.android.dynsystem, com.xiaomi.wfdsinkhelperservice, com.xiaomi.tvqs, com.xiaomi.mitv.upgrade, com.xiaomi.setupwizard, com.mediatek.tv.service, com.mitv.cloudcontrol, com.xiaomi.gamecenter.sdk.service.mibox, com.xiaomi.mitv.smartpanel, com.mitv.toolhouse, com.xiaomi.voicecontrol, com.android.keychain, com.android.location.fused, android, com.android.wallpaperbackup, com.android.tv.settings, com.xiaomi.wakeupservice, com.xiaomi.mitv.settings, com.xiaomi.hyper_connect.tv, com.xiaomi.mitv.tvpush.tvpushservice, com.mediatek.tvinput, com.mitv.codec.update]
+
+Proxy manager state:
+    Number of proxy connections: 0
+    Registered proxy connections:
+Accessibility Display Listener:
+    SystemUI uid: 10031
+    1 valid display: 0
+ACTIVITY MANAGER SERVICES (dumpsys activity services)
+  User 0 active services:
+  * ServiceRecord{88cd1d8 u0 com.xiaomi.voicecontrol/.VoiceAccessibilityService}
+    intent={cmp=com.xiaomi.voicecontrol/.VoiceAccessibilityService}
+    packageName=com.xiaomi.voicecontrol
+    processName=com.xiaomi.voicecontrol
+    permission=android.permission.BIND_ACCESSIBILITY_SERVICE
+    baseDir=/data/app/~~WxklHgrOA0p3R_RTFocSmg==/com.xiaomi.voicecontrol-8v9GWFl3TzW1tJ8BpLBe2Q==/base.apk
+    dataDir=/data/user/0/com.xiaomi.voicecontrol
+    app=ProcessRecord{93d115 1535:com.xiaomi.voicecontrol/1000}
+    mIsAllowedBgActivityStartsByBinding=true
+    mAllowWhileInUsePermissionInFgsReason=DENIED
+    mAllowWIUInBindService=PROC_STATE_PERSISTENT
+    mAllowWIUByBindings=DENIED
+    allowUiJobScheduling=false
+    recentCallingPackage=android
+    recentCallingUid=1000
+    allowStartForeground=DENIED
+    mAllowStartInBindService=PROC_STATE_PERSISTENT
+    mAllowStartByBindings=DENIED
+    startForegroundCount=0
+    infoAllowStartForeground=[callingPackage: android; callingUid: 1000; uidState: PER ; uidBFSL: [BFSL]; intent: Intent { cmp=com.xiaomi.voicecontrol/.VoiceAccessibilityService }; code:PROC_STATE_PERSISTENT; tempAllowListReason:<6cd3e90 android.intent.action.BOOT_COMPLETED/u0,reasonCode:BOOT_COMPLETED,duration:20000,callingUid:1000>; targetSdkVersion:24; callerTargetSdkVersion:34; startForegroundCount:0; bindFromPackage:null: isBindService:true]
+    createTime=-6m30s532ms startingBgTimeout=--
+    lastActivity=-6m27s781ms restartTime=-6m27s781ms createdFromFg=true
+    Bindings:
+    * IntentBindRecord{de7b90a CREATE}:
+      intent={cmp=com.xiaomi.voicecontrol/.VoiceAccessibilityService}
+      binder=android.os.BinderProxy@dc7057b
+      requested=true received=true hasBound=true doRebind=false
+      * Client AppBindRecord{98aff98 ProcessRecord{be854f3 501:system/1000}}
+        Per-process Connections:
+          ConnectionRecord{ebaff45 u0 CR FGSA CAPS com.xiaomi.voicecontrol/.VoiceAccessibilityService:@36fb3bc flags=0x2101001}
+    All Connections:
+      ConnectionRecord{ebaff45 u0 CR FGSA CAPS com.xiaomi.voicecontrol/.VoiceAccessibilityService:@36fb3bc flags=0x2101001}
+
+  * ServiceRecord{f55931 u0 com.xiaomi.voicecontrol/.VoiceControlService}
+    intent={cmp=com.xiaomi.voicecontrol/.VoiceControlService}
+    packageName=com.xiaomi.voicecontrol
+    processName=com.xiaomi.voicecontrol
+    baseDir=/data/app/~~WxklHgrOA0p3R_RTFocSmg==/com.xiaomi.voicecontrol-8v9GWFl3TzW1tJ8BpLBe2Q==/base.apk
+    dataDir=/data/user/0/com.xiaomi.voicecontrol
+    app=ProcessRecord{93d115 1535:com.xiaomi.voicecontrol/1000}
+    mAllowWhileInUsePermissionInFgsReason=PROC_STATE_PERSISTENT
+    mAllowWIUInBindService=DENIED
+    mAllowWIUByBindings=DENIED
+    allowUiJobScheduling=false
+    recentCallingPackage=com.xiaomi.voicecontrol
+    recentCallingUid=1000
+    allowStartForeground=PROC_STATE_PERSISTENT
+    mAllowStartInBindService=DENIED
+    mAllowStartByBindings=DENIED
+    startForegroundCount=0
+    infoAllowStartForeground=[callingPackage: com.xiaomi.voicecontrol; callingUid: 1000; uidState: PER ; uidBFSL: [BFSL]; intent: Intent { cmp=com.xiaomi.voicecontrol/.VoiceControlService }; code:PROC_STATE_PERSISTENT; tempAllowListReason:<7666ea4 android.bluetooth.adapter.action.CONNECTION_STATE_CHANGED/u-1,reasonCode:BLUETOOTH_BROADCAST,duration:20000,callingUid:1002>; targetSdkVersion:24; callerTargetSdkVersion:24; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+    createTime=-6m28s469ms startingBgTimeout=--
+    lastActivity=-6m27s112ms restartTime=-6m27s778ms createdFromFg=true
+    startRequested=true delayedStop=false stopIfKilled=false callStart=true lastStartId=4
+ startCommandResult=1
+
+  * ServiceRecord{68a1816 u0 com.xiaomi.voicecontrol/com.xiaomi.aivse.internal.conn.VoiceService}
+    intent={cmp=com.xiaomi.voicecontrol/com.xiaomi.aivse.internal.conn.VoiceService}
+    packageName=com.xiaomi.voicecontrol
+    processName=com.xiaomi.voicecontrol
+    baseDir=/data/app/~~WxklHgrOA0p3R_RTFocSmg==/com.xiaomi.voicecontrol-8v9GWFl3TzW1tJ8BpLBe2Q==/base.apk
+    dataDir=/data/user/0/com.xiaomi.voicecontrol
+    app=ProcessRecord{93d115 1535:com.xiaomi.voicecontrol/1000}
+    mAllowWhileInUsePermissionInFgsReason=DENIED
+    mAllowWIUInBindService=PROC_STATE_PERSISTENT
+    mAllowWIUByBindings=DENIED
+    allowUiJobScheduling=false
+    recentCallingPackage=com.xiaomi.wakeupservice
+    recentCallingUid=1000
+    allowStartForeground=DENIED
+    mAllowStartInBindService=PROC_STATE_PERSISTENT
+    mAllowStartByBindings=DENIED
+    startForegroundCount=0
+    infoAllowStartForeground=[callingPackage: com.xiaomi.wakeupservice; callingUid: 1000; uidState: PER ; uidBFSL: [BFSL]; intent: Intent { cmp=com.xiaomi.voicecontrol/com.xiaomi.aivse.internal.conn.VoiceService }; code:PROC_STATE_PERSISTENT; tempAllowListReason:<7666ea4 android.bluetooth.adapter.action.CONNECTION_STATE_CHANGED/u-1,reasonCode:BLUETOOTH_BROADCAST,duration:20000,callingUid:1002>; targetSdkVersion:24; callerTargetSdkVersion:34; startForegroundCount:0; bindFromPackage:null: isBindService:true]
+    createTime=-6m28s108ms startingBgTimeout=--
+    lastActivity=-6m27s775ms restartTime=-6m27s775ms createdFromFg=true
+    Bindings:
+    * IntentBindRecord{19f53f1 CREATE}:
+      intent={cmp=com.xiaomi.voicecontrol/com.xiaomi.aivse.internal.conn.VoiceService}
+      binder=android.os.BinderProxy@9d05bd6
+      requested=true received=true hasBound=true doRebind=false
+      * Client AppBindRecord{7367e57 ProcessRecord{aff9cf7 1536:com.xiaomi.wakeupservice/1000}}
+        Per-process Connections:
+          ConnectionRecord{e9c393b u0 CR com.xiaomi.voicecontrol/com.xiaomi.aivse.internal.conn.VoiceService:@e4663ca flags=0x1}
+    All Connections:
+      ConnectionRecord{e9c393b u0 CR com.xiaomi.voicecontrol/com.xiaomi.aivse.internal.conn.VoiceService:@e4663ca flags=0x1}
+
+  * ServiceRecord{b1313b0 u0 com.xiaomi.voicecontrol/.services.UiService}
+    intent={act=tryBindWakeupservice cmp=com.xiaomi.voicecontrol/.services.UiService}
+    packageName=com.xiaomi.voicecontrol
+    processName=com.xiaomi.voicecontrol
+    baseDir=/data/app/~~WxklHgrOA0p3R_RTFocSmg==/com.xiaomi.voicecontrol-8v9GWFl3TzW1tJ8BpLBe2Q==/base.apk
+    dataDir=/data/user/0/com.xiaomi.voicecontrol
+    app=ProcessRecord{93d115 1535:com.xiaomi.voicecontrol/1000}
+    mAllowWhileInUsePermissionInFgsReason=PROC_STATE_PERSISTENT
+    mAllowWIUInBindService=DENIED
+    mAllowWIUByBindings=DENIED
+    allowUiJobScheduling=false
+    recentCallingPackage=com.xiaomi.voicecontrol
+    recentCallingUid=1000
+    allowStartForeground=PROC_STATE_PERSISTENT
+    mAllowStartInBindService=DENIED
+    mAllowStartByBindings=DENIED
+    startForegroundCount=0
+    infoAllowStartForeground=[callingPackage: com.xiaomi.voicecontrol; callingUid: 1000; uidState: PER ; uidBFSL: [BFSL]; intent: Intent { act=tryBindWakeupservice cmp=com.xiaomi.voicecontrol/.services.UiService }; code:PROC_STATE_PERSISTENT; tempAllowListReason:<7666ea4 android.bluetooth.adapter.action.CONNECTION_STATE_CHANGED/u-1,reasonCode:BLUETOOTH_BROADCAST,duration:20000,callingUid:1002>; targetSdkVersion:24; callerTargetSdkVersion:24; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+    createTime=-6m27s265ms startingBgTimeout=--
+    lastActivity=-6m27s260ms restartTime=-6m27s260ms createdFromFg=true
+    startRequested=true delayedStop=false stopIfKilled=false callStart=true lastStartId=1
+ startCommandResult=1
+
+  Connection bindings to services:
+  * ConnectionRecord{ebaff45 u0 CR FGSA CAPS com.xiaomi.voicecontrol/.VoiceAccessibilityService:@36fb3bc flags=0x2101001}
+    binding=AppBindRecord{98aff98 com.xiaomi.voicecontrol/.VoiceAccessibilityService:system}
+    conn=android.app.LoadedApk$ServiceDispatcher$InnerConnection@36fb3bc flags=0x2101001
+  * ConnectionRecord{e9c393b u0 CR com.xiaomi.voicecontrol/com.xiaomi.aivse.internal.conn.VoiceService:@e4663ca flags=0x1}
+    binding=AppBindRecord{7367e57 com.xiaomi.voicecontrol/com.xiaomi.aivse.internal.conn.VoiceService:com.xiaomi.wakeupservice}
+    conn=android.os.BinderProxy@e4663ca flags=0x1

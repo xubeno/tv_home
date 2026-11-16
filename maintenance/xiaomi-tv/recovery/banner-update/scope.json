@@ -1,0 +1,15 @@
+{
+  "layout_changed": false,
+  "native_banners_first": true,
+  "custom_cover_overrides": [
+    "com.netease.filmlytv",
+    "com.quark.yun.tv"
+  ],
+  "static_fallback_resolution": [
+    480,
+    270
+  ],
+  "animations": false,
+  "advanced_effects": false,
+  "home_guard_changed": false
+}

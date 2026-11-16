@@ -1,0 +1,19 @@
+{
+  "home": "priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=true\ncom.ts.launcher/com.gathin.tvhome.MainActivity",
+  "files": {
+    "config.json": {
+      "returncode": 0,
+      "bytes": 1498,
+      "matches_before": true,
+      "error": ""
+    },
+    "wallpaper.jpg": {
+      "returncode": 0,
+      "bytes": 482268,
+      "matches_before": true,
+      "error": ""
+    }
+  },
+  "accessibility": "com.xiaomi.voicecontrol/.VoiceAccessibilityService",
+  "voice_packages": "package:com.mitv.tvhome\npackage:com.gathin.tvhome"
+}

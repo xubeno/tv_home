@@ -1,0 +1,53 @@
+{
+  "steps": [
+    {
+      "step": "enable complete native launcher",
+      "output": "Package com.ts.launcher new state: enabled"
+    },
+    {
+      "step": "open complete native launcher",
+      "output": "Starting: Intent { cmp=com.ts.launcher/com.gathin.tvhome.MainActivity }\nStatus: ok\nLaunchState: COLD\nActivity: com.ts.launcher/com.gathin.tvhome.MainActivity\nTotalTime: 740\nWaitTime: 765\nComplete"
+    },
+    {
+      "step": "disable previous local launcher, data retained",
+      "output": "Package com.gathin.tvhome new state: disabled-user"
+    },
+    {
+      "step": "prefer full native Home",
+      "output": "Success"
+    },
+    {
+      "step": "disable stock Home, data retained",
+      "output": "Package com.mitv.tvhome new state: disabled-user"
+    },
+    {
+      "step": "prefer full native Home after stock disabled",
+      "output": "Success"
+    },
+    {
+      "step": "resolve native Home",
+      "output": "priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=true\ncom.ts.launcher/com.gathin.tvhome.MainActivity"
+    },
+    {
+      "step": "open settings",
+      "output": "Starting: Intent { act=android.settings.SETTINGS }\nStatus: ok\nLaunchState: WARM\nActivity: com.android.tv.settings/.MainSettings\nTotalTime: 575\nWaitTime: 595\nComplete"
+    },
+    {
+      "step": "send system Home",
+      "output": ""
+    },
+    {
+      "step": "persist package changes",
+      "output": ""
+    }
+  ],
+  "home": "priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=true\ncom.ts.launcher/com.gathin.tvhome.MainActivity",
+  "foreground": [
+    "com.ts.launcher/com.gathin.tvhome.MainActivity",
+    "com.ts.launcher/com.gathin.tvhome.MainActivity"
+  ],
+  "result": "passed",
+  "physical_home": "pending",
+  "standby": "pending",
+  "reboot": "pending"
+}

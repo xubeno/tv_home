@@ -1,0 +1,16 @@
+{
+  "test": "remote power off/on without disconnecting mains",
+  "kind": "standby wake; not full reboot or cold boot",
+  "user_result": "stock launcher visible, then custom launcher returns",
+  "observed": {
+    "screen_on": "23:29:18.094",
+    "stock_resumed": "23:29:18.130",
+    "custom_resumed": "23:29:20.674",
+    "custom_drawn": "23:29:21.308",
+    "launcher_process_restarted_during_standby": true,
+    "revival_process_start": "23:29:14.856"
+  },
+  "result": "automatic return passed; first visible screen custom failed",
+  "source_observation": "CleanHomeController schedules a 1500 ms recovery probe on screen-on; process revival and activity redraw also occur",
+  "changes": "diagnosis only; no wake/power policy or code changed"
+}

@@ -1,0 +1,183 @@
+# 小米电视桌面维护与恢复
+
+更新日期：2026-11-17（北京时间）。供本人和后续会话使用；本文件优先于各目录中早期试验的 README。用户要求删除的最早桌面方案及其试用材料不再纳入维护范围。
+
+## 固定保存位置
+
+说明与操作日志固定保存在 `maintenance/xiaomi-tv/`；恢复工具及全部配套资料固定保存在其下 `recovery/`。原 `tv-launcher-backup/` 已迁出并移除，不能再使用历史日志中的旧路径。
+
+```text
+maintenance/xiaomi-tv/
+├── README.md
+├── TV-MAINTENANCE.md
+├── SESSION-OPERATIONS-2026-11-16_17.log
+├── MIGRATION-2026-11-17.json
+└── recovery/
+    ├── restore-previous-desktop.sh
+    ├── restore-xiaomi.sh
+    ├── enable-living.sh
+    ├── backups/
+    ├── full-native-home-trial/
+    ├── signing.json
+    └── launcher-signing.p12
+```
+
+恢复脚本的项目根目录推导，以及签名配置里的密钥文件路径，均已随迁移调整。迁移只操作电脑文件，没有执行电视恢复。历史日志保留当时的旧路径，迁移记录追加在日志末尾；今后以本说明中的新命令为准。
+
+## 后续会话先读这里
+
+可以把下面这段发给新会话：
+
+> 请先读取 `/Users/beno/Documents/GitHub/Raft_Test/maintenance/xiaomi-tv/TV-MAINTENANCE.md`。完整操作记录是同目录 `SESSION-OPERATIONS-2026-11-16_17.log`。电视当前采用完整桌面原生接管 Home，包名 `com.ts.launcher`；不要安装失败的桥接 APK，不要运行历史目录里的恢复脚本。先确认我这次要恢复小米桌面、恢复旧守护和三连 Home，还是继续诊断启动图标延迟，再执行对应的根目录入口。
+
+本次文档整理没有执行恢复、安装、重启或修改电视。整理时再次尝试 ADB 连接，端口拒绝连接，故下表是最后成功实机核验的状态，不是假定当前已重新读取。
+
+## 设备与当前方案
+
+| 项目 | 最后核验状态 |
+| --- | --- |
+| 设备型号 / 固件 | MiTV-MFTR0 / OS3.0.28.0.UFTMATV |
+| 系统 | Android 14 / API 34，ARMv7，界面 1920×1080 |
+| ADB 地址 | `192.168.2.120:5555`；网络变化时以电视实际地址为准 |
+| 当前桌面本体 | `com.ts.launcher`，完整桌面自己绘制界面 |
+| 完整 Home 组件 | `com.ts.launcher/com.gathin.tvhome.MainActivity` |
+| 系统 HOME 角色 | `com.ts.launcher` |
+| 小米原桌面 | `com.mitv.tvhome`，停用但保留安装及数据，enabled=3 |
+| 旧山景桌面 | `com.gathin.tvhome`，停用但保留安装及数据，enabled=3 |
+| 新桌面启用状态 | enabled=0，即清单默认启用；不要误认成停用 |
+| 自定义 Home 守护 | 当前不参与，无桥接入口，无自定义 Home 无障碍接管 |
+| 三连 Home | 当前原生方案不启用；恢复旧守护方案后可用 |
+| 原厂小爱无障碍 | `com.xiaomi.voicecontrol/.VoiceAccessibilityService` 保留 |
+
+普通 App 内按 Home、实体遥控器 Home、待机唤醒，以及一次完整系统重启后的原生 Home 已通过。最后启动核验 boot_count=578，读取启动时长约 174 秒时确认已重启；稍后的状态文件记录约 232 秒。山景壁纸及横幅保留，主题文件哈希一致。
+
+仍有一个待处理问题：用户反馈**完整重启后先只有酷喵，约三四秒后其他应用才齐全**。尚未修复，不要把“主题保留通过”理解为“启动首屏完整通过”。断电冷启动、真实 HDMI 播放、长期稳定性未完成验收。
+
+## 打开 ADB
+
+在当前山景桌面，用遥控器选中右上角设置，**长按 OK**，选“原生设置” → “账号与安全” → “ADB 调试”。此路径已经用户确认可用，不依赖小爱。单按 OK 打开的是桌面自身设置。
+
+电脑和电视需在同一可互通网络；电视调试已开启并完成授权，电脑有 `adb`、`python3`：
+
+```sh
+adb connect 192.168.2.120:5555
+adb -s 192.168.2.120:5555 get-state
+```
+
+本固件完整系统重启后可能自行关闭 ADB，需要重新打开。用户已明确选择维护期间保持 ADB 开启；不要反复要求关闭，也不要为了连接失败删除电脑 ADB 密钥。日常桌面运行不依赖电脑或 ADB。
+
+## 恢复操作：只使用 recovery 根目录入口
+
+### 1. 当前原生接管 → 旧山景桌面及三连 Home
+
+```sh
+sh '/Users/beno/Documents/GitHub/Raft_Test/maintenance/xiaomi-tv/recovery/restore-previous-desktop.sh' '192.168.2.120:5555'
+```
+
+这个入口先启用小米原桌面，再停用当前 `com.ts.launcher`，启用旧 `com.gathin.tvhome`，将系统 Home 恢复为小米，恢复旧守护与自身无障碍成员，并核验守护 enabled/bound。保留应用数据及后来添加的小爱等其他服务。
+
+旧方案中约两秒内连按三下实体 Home，可在小米与山景桌面双向切换；切换方向之间等待两秒。恢复流程在原生接管前实际执行通过；此前失败试验回退后，用户也确认三连双向切换正常。旧方案仍有待机唤醒先显示小米桌面的限制。
+
+### 2. 完全恢复小米原桌面
+
+```sh
+sh '/Users/beno/Documents/GitHub/Raft_Test/maintenance/xiaomi-tv/recovery/restore-xiaomi.sh' '192.168.2.120:5555'
+```
+
+先撤销当前原生接管，再按最初安装快照撤销旧守护、通知监听、权限及 AppOps 增量，最后停用旧山景桌面并按 Home。两套本地桌面均保留应用与数据，不卸载其他应用。存在固件、设备或后来设置冲突时脚本会停止，应读取具体错误，不要绕过校验。
+
+原始完整恢复曾实际执行并核验成功；当前根入口已串接原生接管回退。**没有为本次编写文档再次执行恢复。**
+
+### 3. 已完全恢复小米后，再启用旧山景桌面及三连 Home
+
+```sh
+sh '/Users/beno/Documents/GitHub/Raft_Test/maintenance/xiaomi-tv/recovery/enable-living.sh' '192.168.2.120:5555'
+```
+
+该入口会重新执行 `setup-home --profile xiaomi-mftr0-os3.0.28-local`，配置旧方案所需权限、AppOps、通知监听与守护。**完全恢复小米后要用这个入口重新启用旧方案**；上一节的 `restore-previous-desktop.sh` 面向撤销原生试验，不负责重建被完整恢复撤销的全部 AppOps。
+
+三个脚本的第一个参数均可替换为新 ADB 地址。它们依赖当前源码、原始快照和原包仍在；不要只复制一个 `.sh` 到另一目录后运行。
+
+### 恢复后怎样验收
+
+先检查脚本是否成功结束和 Home/守护核验结果，再用实体遥控器从设置及一个 App 按 Home。恢复旧方案后另测三连 Home 双向切换；完全恢复小米后应回原桌面。ADB 注入 Home 不能替代旧无障碍方案的实体按键验证。
+
+## 只读状态检查
+
+这些命令不会改变配置：
+
+```sh
+adb -s 192.168.2.120:5555 shell cmd package resolve-activity --brief -a android.intent.action.MAIN -c android.intent.category.HOME
+adb -s 192.168.2.120:5555 shell cmd role get-role-holders --user 0 android.app.role.HOME
+adb -s 192.168.2.120:5555 shell settings get secure enabled_accessibility_services
+adb -s 192.168.2.120:5555 shell settings get global boot_count
+adb -s 192.168.2.120:5555 shell cat /proc/uptime
+```
+
+当前原生模式期望 Home 为完整组件 `com.ts.launcher/com.gathin.tvhome.MainActivity`。旧守护模式则期望系统 Home 为 `com.mitv.tvhome/.MainActivityUserMode`，再另核验旧守护。不要只看画面就判断系统接管方式。
+
+## 关键文件与依赖
+
+下表日志位于本文件同目录；其余相对路径均相对于固定恢复目录 `/Users/beno/Documents/GitHub/Raft_Test/maintenance/xiaomi-tv/recovery`：
+
+| 路径 | 用途 |
+| --- | --- |
+| `SESSION-OPERATIONS-2026-11-16_17.log` | 按时间记录会话内工具输入、返回结果、用户反馈；依用户要求排除最早弃用方案 |
+| `restore-previous-desktop.sh` / `restore-xiaomi.sh` / `enable-living.sh` | 当前应使用的三个根入口 |
+| `full-native-home-trial/restore.py` | 撤销原生接管，恢复旧方案；校验设备及固件 |
+| `full-native-home-trial/before.json` | 原生接管前精确快照，恢复脚本依赖 |
+| `backups/*/installation.json` | 最初旧守护安装快照，完整恢复依赖 |
+| `full-native-home-trial/final-verification.json` | 最后成功实机核验的 Home、角色、包状态、主题哈希、小爱开关 |
+| `full-native-home-trial/validation.json` | 普通启动、Home、待机、重启、主题修复与语音的证据状态 |
+| `full-native-home-trial/final-after-reboot.png` | 修复后重启截图，证明稍后主题和横幅保留；不能证明开机第一帧完整 |
+| `full-native-home-trial/restore-verification.json` | 原生接管前旧方案回退验证 |
+| `full-native-home-trial/full-native-boot-theme-fix.apk` | 当前安装的完整原生桌面，包含启动主题修复 |
+| `full-native-home-trial/config-with-boot-cache.json` | 当前主题副本，包含 `early_boot_theme_cache=true` |
+| `full-native-home-trial/wallpaper.jpg` | 实际山景壁纸备份 |
+| `cleanyourtv-living-trial.apk` | 旧包 `com.gathin.tvhome`，不要与新原生包混淆 |
+| `home-return-fix/` | 旧守护从 App 按 Home 闪小米的修复与待机诊断 |
+| `banner-update/` | 静态封面更新前后记录 |
+| `theme/` | 初始静态主题、壁纸及来源 |
+| `signing.json` / `launcher-signing.p12` | 同签名升级必需，只在本地私有目录使用，不将密码写入交接日志 |
+
+源码目录：`/Users/beno/Documents/GitHub/Raft_Test/cleanyourtv-living`。恢复脚本导入其中 `custom-tools/clean_tv.py`，完整恢复及再启用还用到 `custom-tools/clean_install.py`。固定目录 `maintenance/xiaomi-tv/` 内含说明、日志、恢复工具、快照、APK、主题与签名；不要当临时目录清理。恢复还依赖上述固定源码目录。临时构建目录 `/private/tmp/cyt-build` 可单独重建，不是恢复工具的依赖。本维护目录已被 Git 忽略。
+
+当前 APK SHA-256：`270699165bcb4ca37606f5b8634c89ebecad4f6be9d9c44e931006af4de7b0c3`。
+
+当前主题 SHA-256：`41b9a7f8d22e9a2f0cd83482129e252c6cc586cb188b5d7699f135b7081e0f37`。
+
+壁纸 SHA-256：`972d5e87a8b9108d0d120386d7779e76bb078594ea996af9cb92c6631277cd03`。
+
+## 不应再使用的历史入口
+
+- `direct-home-trial/` 是失败的桥接试验档案。其 `home-bridge.apk` 曾与当前完整桌面使用相同包名，不能安装覆盖；`try-direct.py`、`restore-current.py`、`use-direct-home-failed-trial.sh` 不适用于当前状态。
+- `full-native-home-trial/` 内复制的三个 `.sh` 是旧文件，保留不适用的相对路径，**不要使用**。只使用固定维护目录 `recovery/` 根部的同名入口。
+- `full-native-home-trial/full-native-launcher.apk` 是启动主题修复前版本，当前应使用 `full-native-boot-theme-fix.apk`。
+- 不能将当前组件写成 `com.ts.launcher/.MainActivity` 或 `.HomeActivity`；当前完整类名仍在 `com.gathin.tvhome` 命名空间。
+- 不要 force-stop 启动器来刷新主题，不要删除原小米桌面、输入法、蓝牙、遥控器、安装或权限组件，也不要批量清理应用。
+
+## 当前主题与已完成修复
+
+静态深色山景；优先应用原生电视横幅，Filmly/夸克使用统一静态封面。动画、高级效果、弹跳、应用及背景光晕关闭。当前原生主题为五列、无额外模块，常用入口为哔哩哔哩、腾讯视频、Filmly、夸克和 YouTube。用户随后明确不要求迁移私有界面数据；实际主题和壁纸仍有备份，旧包数据也未清除。
+
+1. 旧守护在外部 App 内关闭 Home 过滤，导致先回小米。已修改 `CleanHomeController.java`，亮屏且守护启用时持续接 Home；其他按键透传。用户确认单次 Home 和三连正常。该路径仅供恢复旧方案使用。
+2. 后来按同型号、同固件的网上实测方案，以项目已有 `-PlauncherApplicationId=com.ts.launcher` 构建**完整桌面本体**。先测试普通启动及回退，再停用旧守护和原 Home，启用原生 Home。没有重新编写桥接入口。
+3. 首次原生重启后主题恢复默认。实际文件没有丢失：系统报告存储 mounted 时，应用外置目录仍可能为 null，旧逻辑把它当成主动清空主题。沿上游缓存机制补齐目录就绪判断，增加默认关闭、由当前主题启用的静态壁纸缓存；横幅也读取已有主题缓存。相关文件是 `BootTheme.java`、`Config.java`、`StaticAppBanners.java`、`BootThemeTest.java`。293 项 Java 测试及 lint 通过，随后重启截图与哈希核验主题保留。
+4. 远场小爱曾反馈无响应；遥控器语音正常。原厂唤醒开启、麦克风未静音、服务已绑定，原厂设置中关闭再开启后用户表示“应该是可以，刚刚应该是电视没听到我的声音”。保留这一限定，未独立证明所有喊话均识别正常。曾短暂重新启用小米桌面探测兼容性，导致 Home 出现选择器，已立即撤回，最后保持原生模式。
+
+## 待解决：重启时应用晚三四秒出现
+
+目前只读源码检查发现：初次 `onResume → reloadApps` 同步枚举应用，`AppAdapter` 整批准备并替换图标列表，没有逐个异步加载图标或固定三秒延时。现象更像第一次查询或主题添加列表尚不完整，随后包广播或生命周期触发重查。这是推测，尚无首屏枚举日志确认。
+
+下一步应记录首次枚举与后续重查的启动时长、触发原因、`UserManager.isUserUnlocked()`、外置目录状态、Leanback/LAUNCHER 数量、主题应用列表数量及最终图标数量，区分解锁、应用存储就绪、厂商包状态与主题加载问题。当前未增加服务、缓存目录、轮询、延迟或新的 Home 入口。
+
+若以后证实缺少解锁/应用卷就绪通知，可评估复用 `TileRefresh`，单独注册 `USER_UNLOCKED` / `EXTERNAL_APPLICATIONS_AVAILABLE` 的 filter；现有 package filter 带 `package:` scheme，不能直接混加这些无该 URI 的事件。这只能帮助及时重查，不能未经验证承诺消除首屏稀疏。不要先改 Direct Boot 标志或做大型图标缓存。
+
+## 来源与构建记录
+
+- 源码固定基点：`https://github.com/mastermindwdx-coder/cleanyourtv-living`，提交 `b12b44e132c623e95b84f58923873db3654578f6`，本机有未发布的适配修改。
+- 同型号同固件完整原生桌面实测：[上游 #1355 的 2026-11-04 反馈](https://github.com/Gathin23/cleanyourtv/issues/1355#issuecomment-6634831784)。
+- 现有启动主题缓存来源：[上游 #614](https://github.com/Gathin23/cleanyourtv/pull/614)、[问题 #611](https://github.com/Gathin23/cleanyourtv/issues/611)。当前修复扩展其目录就绪判断及静态壁纸缓存。
+- 本地型号配置：`xiaomi-mftr0-os3.0.28-local`；作者其他固件的默认路径未改成通用绕过。
+- JDK、SDK、Gradle 缓存暂存在 `/private/tmp/cyt-build`，可能被系统清理；源码构建说明在 `cleanyourtv-living/docs/BUILD.md`。需要重建时先读 `AGENTS.md`、适配指南和构建说明，签名密码从私有文件读取，不回显。
+- 本次未提交、推送、创建 PR 或公开发布任何资料。后续操作完成后，在操作日志末尾追加时间、命令、结果、验收及更新后的实际状态。

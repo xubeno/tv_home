@@ -1,0 +1,168 @@
+Unknown command: check-permission
+Activity Resolver Table:
+  Schemes:
+      market:
+        55485a5 com.gathin.tvhome/.AppLaunchActivity filter 8535d7a
+          Action: "android.intent.action.VIEW"
+          Category: "android.intent.category.DEFAULT"
+          Category: "android.intent.category.BROWSABLE"
+          Scheme: "market"
+          Authority: "launch": -1
+
+  Non-Data Actions:
+      android.intent.action.MAIN:
+        814e470 com.gathin.tvhome/.MainActivity filter d1f93e9
+          Action: "android.intent.action.MAIN"
+          Category: "android.intent.category.HOME"
+          Category: "android.intent.category.DEFAULT"
+        814e470 com.gathin.tvhome/.MainActivity filter 4b9286e
+          Action: "android.intent.action.MAIN"
+          Category: "android.intent.category.LEANBACK_LAUNCHER"
+      com.android.tv.action.VIEW_INPUTS:
+        3beb0f com.gathin.tvhome/.InputsRequestActivity filter 7bbd79c
+          Action: "com.android.tv.action.VIEW_INPUTS"
+          Category: "android.intent.category.DEFAULT"
+
+Receiver Resolver Table:
+  Non-Data Actions:
+      android.intent.action.LOCKED_BOOT_COMPLETED:
+        856292b com.gathin.tvhome/.CleanBootReceiver filter f7cd188
+          Action: "android.intent.action.LOCKED_BOOT_COMPLETED"
+          Action: "android.intent.action.BOOT_COMPLETED"
+      android.intent.action.BOOT_COMPLETED:
+        856292b com.gathin.tvhome/.CleanBootReceiver filter f7cd188
+          Action: "android.intent.action.LOCKED_BOOT_COMPLETED"
+          Action: "android.intent.action.BOOT_COMPLETED"
+      com.gathin.tvhome.GUARD:
+        72cd721 com.gathin.tvhome/.GuardConfig filter c29d746
+          Action: "com.gathin.tvhome.GUARD"
+
+Service Resolver Table:
+  Non-Data Actions:
+      android.service.dreams.DreamService:
+        7dec45d com.gathin.tvhome/.ClockDream filter 69c21d2 permission android.permission.BIND_DREAM_SERVICE
+          Action: "android.service.dreams.DreamService"
+          Category: "android.intent.category.DEFAULT"
+      android.service.notification.NotificationListenerService:
+        d3492a3 com.gathin.tvhome/.GuardRevival filter 12249a0 permission android.permission.BIND_NOTIFICATION_LISTENER_SERVICE
+          Action: "android.service.notification.NotificationListenerService"
+      android.accessibilityservice.AccessibilityService:
+        38c2d07 com.gathin.tvhome/.HomeKeyService filter 2d17e34 permission android.permission.BIND_ACCESSIBILITY_SERVICE
+          Action: "android.accessibilityservice.AccessibilityService"
+        fc84959 com.gathin.tvhome/.InputKeyService filter 276891e permission android.permission.BIND_ACCESSIBILITY_SERVICE
+          Action: "android.accessibilityservice.AccessibilityService"
+
+Domain verification status:
+
+Registered ContentProviders:
+  com.gathin.tvhome/.ThemeProvider:
+    Provider{8fcf6ce com.gathin.tvhome/.ThemeProvider}
+
+ContentProvider Authorities:
+  [com.gathin.tvhome.theme]:
+    Provider{8fcf6ce com.gathin.tvhome/.ThemeProvider}
+      applicationInfo=ApplicationInfo{c0a1f72 com.gathin.tvhome}
+
+Key Set Manager:
+  [com.gathin.tvhome]
+      Signing KeySets: 35
+
+Packages:
+  Package [com.gathin.tvhome] (e7de3ba):
+    appId=10073
+    pkg=Package{9b3ef85 com.gathin.tvhome}
+    codePath=/data/app/~~6LGeMpS47YeHIW_QxfDmrw==/com.gathin.tvhome-MvA0oH9sN1R72gIA8eF6zw==
+    resourcePath=/data/app/~~6LGeMpS47YeHIW_QxfDmrw==/com.gathin.tvhome-MvA0oH9sN1R72gIA8eF6zw==
+    legacyNativeLibraryDir=/data/app/~~6LGeMpS47YeHIW_QxfDmrw==/com.gathin.tvhome-MvA0oH9sN1R72gIA8eF6zw==/lib
+    extractNativeLibs=false
+    primaryCpuAbi=null
+    secondaryCpuAbi=null
+    cpuAbiOverride=null
+    versionCode=12 minSdk=26 targetSdk=34
+    minExtensionVersions=[]
+    versionName=3.0-living.1
+    usesNonSdkApi=false
+    splits=[base]
+    apkSigningVersion=2
+    flags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ]
+    privateFlags=[ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION ALLOW_AUDIO_PLAYBACK_CAPTURE PARTIALLY_DIRECT_BOOT_AWARE PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING ]
+    forceQueryable=false
+    queriesPackages=[com.xiaomi.mitv.hyper.screensaver, com.mitv.tvhome, com.xiaomi.mitv.settings, com.tcl.settings, com.amazon.tv.launcher]
+    queriesIntents=[Intent { act=android.settings.SETTINGS }, Intent { act=android.settings.WIFI_SETTINGS }, Intent { act=android.settings.DISPLAY_SETTINGS }, Intent { act=android.settings.MANAGE_APPLICATIONS_SETTINGS }, Intent { act=android.settings.APPLICATION_DETAILS_SETTINGS dat=package:/... }, Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] }, Intent { act=android.intent.action.MAIN cat=[android.intent.category.LEANBACK_LAUNCHER] }, Intent { act=android.intent.action.MAIN cat=[com.gathin.tvhome.category.DOCK_CARD] }, Intent { act=android.intent.action.MAIN cat=[android.intent.category.HOME] }]
+    dataDir=/data/user/0/com.gathin.tvhome
+    supportsScreens=[small, medium, large, xlarge, resizeable, anyDensity]
+    timeStamp=2026-11-16 22:55:42
+    lastUpdateTime=2026-11-16 22:55:42
+    installerPackageName=null
+    installerPackageUid=-1
+    initiatingPackageName=com.android.shell
+    originatingPackageName=null
+    packageSource=1
+    appMetadataFilePath=null
+    signatures=PackageSignatures{a75b1da version:2, signatures:[bf421a48], past signatures:[]}
+    installPermissionsFixed=true
+    pkgFlags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ]
+    privatePkgFlags=[ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION ALLOW_AUDIO_PLAYBACK_CAPTURE PARTIALLY_DIRECT_BOOT_AWARE PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING ]
+    apexModuleName=null
+    requested permissions:
+      android.permission.ACCESS_NETWORK_STATE
+      android.permission.ACCESS_WIFI_STATE
+      android.permission.ACCESS_FINE_LOCATION
+      android.permission.WRITE_SECURE_SETTINGS
+      yandex.tv.permission.ACCESS_TV_SOURCE
+      android.permission.SYSTEM_ALERT_WINDOW
+      android.permission.RECEIVE_BOOT_COMPLETED
+      android.permission.PACKAGE_USAGE_STATS
+      android.permission.ACCESS_COARSE_LOCATION
+    install permissions:
+      android.permission.SYSTEM_ALERT_WINDOW: granted=false
+      android.permission.RECEIVE_BOOT_COMPLETED: granted=true
+      android.permission.PACKAGE_USAGE_STATS: granted=false
+      android.permission.ACCESS_NETWORK_STATE: granted=true
+      android.permission.ACCESS_WIFI_STATE: granted=true
+    User 0: ceDataInode=103315 installed=true hidden=false suspended=false distractionFlags=0 stopped=false notLaunched=false enabled=1 instant=false virtual=false
+      installReason=0
+      firstInstallTime=2026-11-16 22:55:42
+      uninstallReason=0
+      lastDisabledCaller: shell:1000
+      runtime permissions:
+        android.permission.ACCESS_FINE_LOCATION: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+        android.permission.ACCESS_COARSE_LOCATION: granted=false, flags=[ REVOKE_WHEN_REQUESTED|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+
+Queries:
+  system apps queryable: false
+  queries via forceQueryable:
+  queries via package name:
+  queries via component:
+    com.gathin.tvhome:
+      com.xiaomi.tweather
+      com.duokan.videodaily
+      com.ktcp.video
+      com.xiaodianshi.tv.yst
+      com.hunantv.license
+      com.newtv.cboxtv
+      com.google.android.youtube.tvkids
+      com.cibn.tv
+      com.netease.filmlytv
+      com.google.android.youtube.tv
+      top.yogiczy.slcs.tv
+      com.baidu.netdisk.tv
+      com.quark.yun.tv
+  queryable via interaction:
+    User 0:
+      [com.android.dynsystem,android,com.xiaomi.miplay,mediatek.factorymenu.ui,com.android.inputdevices,com.xiaomi.wfdsinkhelperservice,com.xiaomi.tvqs,com.xiaomi.mitv.karaoke.service,com.xiaomi.mi_connect_service,com.mi.bluetooth,com.android.keychain,com.xiaomi.mitv.hyper.screensaver,com.mitv.cloudcontrol,com.android.location.fused,com.mitv.tvhome,mitv.service,com.xiaomi.mitv.smartpanel,com.xiaomi.wakeupservice,com.xiaomi.mitv.tvpush.tvpushservice,com.mediatek.tv.service,com.xiaomi.mitv.settings,com.android.tv.settings,com.xiaomi.setupwizard,com.xiaomi.mitv.smartshare,com.xiaomi.mitv.appstore,com.xiaomi.mitv.mediaexplorer,com.mitv.gallery,com.mitv.toolhouse,com.android.providers.settings,com.mitv.overseaservice,com.xiaomi.account,com.mitv.codec.update,com.xiaomi.mitv.tvplayer,com.xiaomi.voicecontrol,com.xiaomi.gamecenter.sdk.service.mibox,com.xiaomi.mitv.tvmanager,com.xiaomi.mitv.upgrade,com.mediatek.tvinput,com.android.wallpaperbackup,com.xiaomi.mitv.calendar,com.xiaomi.mitv.healthdiagnosis,com.android.localtransport,com.xiaomi.hyper_connect.tv]:
+        com.gathin.tvhome
+      com.gathin.tvhome:
+        [com.android.dynsystem,android,com.xiaomi.miplay,mediatek.factorymenu.ui,com.android.inputdevices,com.xiaomi.wfdsinkhelperservice,com.xiaomi.tvqs,com.xiaomi.mitv.karaoke.service,com.xiaomi.mi_connect_service,com.mi.bluetooth,com.android.keychain,com.xiaomi.mitv.hyper.screensaver,com.mitv.cloudcontrol,com.android.location.fused,com.mitv.tvhome,mitv.service,com.xiaomi.mitv.smartpanel,com.xiaomi.wakeupservice,com.xiaomi.mitv.tvpush.tvpushservice,com.mediatek.tv.service,com.xiaomi.mitv.settings,com.android.tv.settings,com.xiaomi.setupwizard,com.xiaomi.mitv.smartshare,com.xiaomi.mitv.appstore,com.xiaomi.mitv.mediaexplorer,com.mitv.gallery,com.mitv.toolhouse,com.android.providers.settings,com.mitv.overseaservice,com.xiaomi.account,com.mitv.codec.update,com.xiaomi.mitv.tvplayer,com.xiaomi.voicecontrol,com.xiaomi.gamecenter.sdk.service.mibox,com.xiaomi.mitv.tvmanager,com.xiaomi.mitv.upgrade,com.mediatek.tvinput,com.android.wallpaperbackup,com.xiaomi.mitv.calendar,com.xiaomi.mitv.healthdiagnosis,com.android.localtransport,com.xiaomi.hyper_connect.tv]
+        com.android.shell
+  queryable via uses-library:
+
+Dexopt state:
+  [com.gathin.tvhome]
+    path: /data/app/~~6LGeMpS47YeHIW_QxfDmrw==/com.gathin.tvhome-MvA0oH9sN1R72gIA8eF6zw==/base.apk
+      arm: [status=speed] [reason=cmdline] [primary-abi]
+        [location is /data/app/~~6LGeMpS47YeHIW_QxfDmrw==/com.gathin.tvhome-MvA0oH9sN1R72gIA8eF6zw==/oat/arm/base.odex]
+
+Compiler stats:
+  [com.gathin.tvhome]
+    (No recorded stats)

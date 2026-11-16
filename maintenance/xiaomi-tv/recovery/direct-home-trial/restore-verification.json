@@ -1,0 +1,13 @@
+{
+  "home": "priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=true\ncom.mitv.tvhome/.MainActivityUserMode",
+  "guard": {
+    "enabled": true,
+    "keep_adb": false,
+    "clean_restore_hold": null
+  },
+  "mode": {
+    "mode": "clean",
+    "enabled": true,
+    "bound": true
+  }
+}

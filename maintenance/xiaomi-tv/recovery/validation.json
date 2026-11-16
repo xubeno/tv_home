@@ -1,0 +1,45 @@
+{
+  "source_commit": "b12b44e132c623e95b84f58923873db3654578f6",
+  "apk_bytes": 610941,
+  "apk_sha256": "de9c8fdb354606200419515f67dd9082317c364908b9b1ef3cbe8af17cde64b7",
+  "java_tests": 288,
+  "java_failures": 0,
+  "python_tests": 35,
+  "python_failures": 0,
+  "lint_errors": 0,
+  "lint_warnings": 115,
+  "lint_hints": 91,
+  "navigation": {
+    "synthetic_dpad_events": 40,
+    "frames": 40,
+    "janky_frames": 1,
+    "p50_ms": 10,
+    "p90_ms": 12,
+    "p95_ms": 13,
+    "p99_ms": 18
+  },
+  "physical_remote": "passed_user_confirmed",
+  "triple_home_both_directions": "passed_user_confirmed_and_device_logs",
+  "restore": "passed_actual_full_snapshot_restore",
+  "cold_boot": "not_tested",
+  "standby": "not_tested",
+  "hdmi_real_playback": "not_tested",
+  "final_state": "living_active_clean_mode_home_service_bound_stock_preserved",
+  "keep_adb": false,
+  "adb_closed": "not_requested_owner_explicitly_keeps_adb_on",
+  "banner_update": {
+    "layout_changed": false,
+    "native_banners_first": true,
+    "static_covers_for_missing_banners": true,
+    "custom_overrides": [
+      "com.netease.filmlytv",
+      "com.quark.yun.tv"
+    ],
+    "navigation_frames": 40,
+    "janky_frames": 0,
+    "p50_ms": 9,
+    "p90_ms": 12,
+    "p99_ms": 14,
+    "home_guard_bound": true
+  }
+}

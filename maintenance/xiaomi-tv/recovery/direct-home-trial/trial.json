@@ -1,0 +1,72 @@
+{
+  "steps": [
+    {
+      "step": "enable bridge",
+      "output": "Package com.ts.launcher new state: enabled"
+    },
+    {
+      "step": "prefer bridge with stock enabled",
+      "output": "Success"
+    },
+    {
+      "step": "resolve with stock enabled",
+      "output": "priority=0 preferredOrder=0 match=0x0 specificIndex=-1 isDefault=false\nandroid/com.android.internal.app.ResolverActivity"
+    },
+    {
+      "step": "temporarily disable stock",
+      "output": "Package com.mitv.tvhome new state: disabled-user"
+    },
+    {
+      "step": "prefer bridge after stock disabled",
+      "output": "Success"
+    },
+    {
+      "step": "resolve native bridge",
+      "output": "priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=true\ncom.ts.launcher/.HomeActivity"
+    },
+    {
+      "step": "open settings",
+      "output": "Starting: Intent { act=android.settings.SETTINGS }\nStatus: ok\nLaunchState: WARM\nActivity: com.android.tv.settings/.MainSettings\nTotalTime: 252\nWaitTime: 307\nComplete"
+    },
+    {
+      "step": "system Home injection",
+      "output": ""
+    },
+    {
+      "step": "persist package state",
+      "output": ""
+    }
+  ],
+  "foreground": "com.gathin.tvhome/.MainActivity",
+  "guard": {
+    "mode": "clean",
+    "enabled": false,
+    "bound": false
+  },
+  "guard_state": {
+    "enabled": true,
+    "keep_adb": false,
+    "clean_restore_hold": true
+  },
+  "config_unchanged": true,
+  "native_home": "passed",
+  "physical_home": "passed: user confirmed direct Home works",
+  "standby": "passed for automatic return; user saw an unidentified brief flash",
+  "reboot": "failed: bridge could not open existing launcher after reboot",
+  "helper_sha256": "9eb89490c390470630cceb8a4ffd911aad05d8041d6575f235efa9252f7ca775",
+  "helper_bytes": 8531,
+  "rollback": "passed: native Home restored to stock, old guard clean/enabled/bound",
+  "zero_flash": "not_passed: brief flash reported",
+  "wake_events": {
+    "screen_on": "23:41:46.695",
+    "interim_resumed": "com.duokan.videodaily/.videoclip.VideoClipMainActivity",
+    "bridge_resumed": "23:41:47.328",
+    "custom_resumed": "23:41:47.682",
+    "custom_drawn": "23:41:48.385",
+    "stock_home_resumed": false
+  },
+  "rollback_after_reboot": "passed: old Home and guard restored; config unchanged",
+  "failure_cause": "not yet determined; requires device error log",
+  "helper_removed": true,
+  "physical_triple_home_after_restore": "passed: user confirmed bidirectional triple Home normal"
+}

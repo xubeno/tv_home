@@ -1,0 +1,6 @@
+{
+  "enable_stock": "Package com.mitv.tvhome new state: enabled",
+  "prefer_native": "Success",
+  "resolved": "priority=0 preferredOrder=0 match=0x0 specificIndex=-1 isDefault=false\nandroid/com.android.internal.app.ResolverActivity",
+  "stock_enabled_native_home": false
+}

@@ -1,0 +1,33 @@
+{
+  "identity": {
+    "device": "fb6a4723a9473c15e8590ca6d9467dce86110335fb617cb1c0d51983d4a2f0e3",
+    "model": "MiTV-MFTR0",
+    "firmware": "OS3.0.28.0.UFTMATV"
+  },
+  "guard": {
+    "enabled": true,
+    "keep_adb": false,
+    "clean_restore_hold": null
+  },
+  "home_mode": {
+    "mode": "clean",
+    "enabled": true,
+    "bound": true
+  },
+  "permissions": {
+    "android.permission.ACCESS_FINE_LOCATION": false,
+    "android.permission.WRITE_SECURE_SETTINGS": true
+  },
+  "settings": {
+    "enabled_accessibility_services": "com.xiaomi.voicecontrol/.VoiceAccessibilityService:com.gathin.tvhome/.HomeKeyService",
+    "accessibility_enabled": "1",
+    "enabled_notification_listeners": "com.gathin.tvhome/com.gathin.tvhome.GuardRevival",
+    "screensaver_components": "com.google.android.deskclock/com.android.deskclock.Screensaver",
+    "screensaver_enabled": "0"
+  },
+  "package_states": {
+    "com.mitv.tvhome": 1,
+    "com.gathin.tvhome": 0
+  },
+  "home": "priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=true\ncom.mitv.tvhome/.MainActivityUserMode"
+}

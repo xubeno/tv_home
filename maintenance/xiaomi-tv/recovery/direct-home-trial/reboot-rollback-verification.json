@@ -1,0 +1,27 @@
+{
+  "home_mode": {
+    "mode": "clean",
+    "enabled": true,
+    "bound": true
+  },
+  "guard": {
+    "enabled": true,
+    "keep_adb": false,
+    "clean_restore_hold": null
+  },
+  "permissions": {
+    "android.permission.ACCESS_FINE_LOCATION": false,
+    "android.permission.WRITE_SECURE_SETTINGS": true
+  },
+  "config_unchanged": true,
+  "home": "priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=true\ncom.mitv.tvhome/.MainActivityUserMode",
+  "accessibility": "com.xiaomi.voicecontrol/com.xiaomi.voicecontrol.VoiceAccessibilityService:com.gathin.tvhome/.HomeKeyService",
+  "notification_listeners": "com.gathin.tvhome/com.gathin.tvhome.GuardRevival",
+  "packages": {
+    "com.mitv.tvhome": 1,
+    "com.gathin.tvhome": 0,
+    "com.ts.launcher": 3
+  },
+  "helper_uninstall": "Success",
+  "physical_triple_home": "passed: user confirmed 正常"
+}
