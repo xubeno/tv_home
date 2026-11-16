@@ -1,0 +1,31 @@
+{
+  "time": "2026-11-17T00:45:20+08:00",
+  "wallpaper": "wallpaper-red-black.jpg",
+  "new_sha256": "4f235ec7119011e5f69769a98a6a4ed5e384e9686f30ed39ae9f1d3d34574eaf",
+  "new_bytes": 110643,
+  "resolution": [
+    1920,
+    1080
+  ],
+  "configuration_changed": false,
+  "home_changed": false,
+  "old_wallpaper_backup": "before-wallpaper.jpg",
+  "steps": [
+    "wallpaper provider write"
+  ],
+  "wallpaper_readback_verified": true,
+  "config_unchanged_verified": true,
+  "refresh_output": "Starting: Intent { flg=0x8000 cmp=com.ts.launcher/com.gathin.tvhome.MainActivity }\nStatus: ok\nLaunchState: WARM\nActivity: com.ts.launcher/com.gathin.tvhome.MainActivity\nTotalTime: 326\nWaitTime: 344\nComplete\n",
+  "home_after": "priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=true\ncom.ts.launcher/com.gathin.tvhome.MainActivity",
+  "status": "passed: wallpaper file read-back, unchanged config/Home, actual TV screenshot inspected",
+  "boot_cache": "Config.load on Activity recreation updates enabled BootTheme cache; private cache bytes not independently read",
+  "visual_verification": "deep red glow at left fades to black right; real clock and app banners render normally",
+  "new_wallpaper_system_reboot": "not_tested; wallpaper only replacement, existing boot cache refreshed by Activity recreation",
+  "generation": {
+    "mode": "built-in image_gen",
+    "prompt_file": "prompt.txt",
+    "original": "wallpaper-generated.png",
+    "installed": "wallpaper-red-black.jpg",
+    "conversion": "sips JPEG quality 90 at 1920x1080"
+  }
+}

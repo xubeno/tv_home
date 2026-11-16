@@ -1,0 +1,26 @@
+Use case: ui-mockup / precise-object-edit. Input image 1 is the user's CURRENT television launcher screenshot. Edit ONLY the artwork inside the 13 rounded rectangular app/action tiles to produce a revised, beautiful FLAT GRAPHIC DESIGN concept. This is a second concept after the user rejected glowing gradient cards. Their exact feedback is: "扁平风，背景尽量不要这种渐变的，纯色底会好一些". Absolutely obey: every app card background is ONE PERFECTLY UNIFORM SOLID COLOR, no gradients, no highlights, no shadows, no glow, no outlines, no beveled edges, no glass or 3D effects, no textures. Think beautifully typeset flat app identity panels at Apple TV scale: clean vector-like silhouettes, crisp recognizable brand marks, generous breathing room, very large concise wordmarks. The color field should be flat and calm; all interest comes from correct flat branding and excellent type proportions.
+
+Preserve the screenshot's existing overall desktop layout and its dark red-black WALLPAPER outside the cards, the clock, date, and header controls. The user is redesigning APP BANNERS, not requesting another wallpaper. Keep 5 columns and the existing three-row arrangement, existing identical 16:9 card proportions, consistent modest corner radii. Straight-on digital screen preview at 16:9 landscape, ideally 1920x1080. The app order must remain exactly FIVE cards row1, FIVE row2, THREE row3. No missing cards and no extra apps.
+
+Graphic art specification: one coherent flat icon set. Each tile has one large optically centered brand lockup, symbol and name side-by-side, reaching around 75%-85% of the tile width. Use a crisp bold modern sans serif; avoid tiny secondary text, app-store promotional text, captions, ornaments, generic button shapes around icons. Flat solid colors only; no simulated lighting even on the symbols. Respect typography and original recognizable logo silhouettes, not playful redraws. White space and consistent scale must feel premium, not busy. White-background cards really remain uniform off-white; colored-background cards really remain uniform color. The marks can use their authentic flat brand colors.
+
+ROW1 left to right:
+1. Bilibili: solid muted brand pink #ED6F96. Recognizable white Bilibili TV antenna face mark, clean simple line silhouette, followed by a large white lowercase "bilibili" wordmark. No little Chinese subtitle.
+2. Tencent video: solid deep ink blue #172A3A. Crisp recognizable flat layered cyan/green/yellow triangular Tencent play mark and large white "腾讯视频".
+3. Filmly: solid restrained violet #6554B6. A single beautifully proportioned very large bold white "Filmly" wordmark centered, no icon, no decoration, no subtitle.
+4. Quark Netdisk: solid cobalt #315DD0. Simple white recognizable Q/orbit symbol and large white "夸克网盘"; no cloud symbol and no extra TV text.
+5. YouTube: solid warm white #F6F5F2. Authentic simple flat red rounded rectangle with white play triangle and large black "YouTube". Center the whole lockup.
+
+ROW2:
+1. 酷喵: solid warm white #F6F5F2. Flat recognizable orange-blue chevron/play mark and large black "酷喵".
+2. YouTube Kids: solid warm white #F6F5F2. Authentic flat red slightly tilted Kids screen/play mark with dark outline, then large near-black "Kids". No sheen or 3D.
+3. 天光云影: solid flat medium blue #267EC2. A simple flat white circular disc symbol, with large white "天光云影"; NOT a shaded/glowing 3D sphere.
+4. 央视频: solid brand red #CE102D. Crisp white connected square-block symbol from screenshot and large white "央视频".
+5. 百度网盘: solid warm white #F6F5F2. Recognizable flat blue/cyan/pink triple-loop Baidu Netdisk symbol and large black "百度网盘".
+
+ROW3:
+1. 芒果TV: solid warm orange #ED7B16. Flat white authentic Mango M in its rounded outline and large white "芒果TV".
+2. 设置: solid charcoal #292C31. Simple flat white gear outline beside large white "设置". No focus glow, no silver surface.
+3. 添加应用: same solid charcoal #292C31. Large clean white plus beside large white "添加应用".
+
+All 11 apps plus both utility actions must be visible and complete, neatly aligned. Keep symbols and wording separated enough to breathe. Keep the background, header and screen arrangement otherwise unchanged. Output one polished full desktop DESIGN PREVIEW, not a photograph, not a contact sheet with labels, no title, no watermark. FINAL CHECK: every card surface is one uniform solid fill from edge to edge, absolutely NO radial color wash, no colored vignette, no bevel, no gradient, no glowing lower edges.

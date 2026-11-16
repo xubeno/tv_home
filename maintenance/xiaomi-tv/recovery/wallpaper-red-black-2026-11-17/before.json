@@ -1,0 +1,16 @@
+{
+  "time": "2026-11-17T00:44:03+08:00",
+  "home_before": "priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=true\ncom.ts.launcher/com.gathin.tvhome.MainActivity",
+  "model": "MiTV-MFTR0",
+  "firmware": "OS3.0.28.0.UFTMATV",
+  "files": {
+    "config.json": {
+      "bytes": 1533,
+      "sha256": "41b9a7f8d22e9a2f0cd83482129e252c6cc586cb188b5d7699f135b7081e0f37"
+    },
+    "wallpaper.jpg": {
+      "bytes": 482268,
+      "sha256": "972d5e87a8b9108d0d120386d7779e76bb078594ea996af9cb92c6631277cd03"
+    }
+  }
+}

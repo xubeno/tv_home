@@ -1,0 +1,27 @@
+Use case: ui-mockup / precise-object-edit. Create ONE complete television launcher design preview, landscape 1920x1080 / 16:9.
+Input 1 is the REAL current TV desktop screenshot: the layout/edit target.
+Input 2 is the three-card "B · 字标精修" proof: a STYLE REFERENCE only. The user liked its carefully sized wordmarks, whitespace and restrained colors, and now requests a thoughtful MIX of wordmarks-only and SMALL supporting brand symbols.
+Edit ONLY the 13 app/action card artworks in input 1. Keep the existing dark-red-to-black wallpaper, clock, Chinese header controls, tile position, tile dimensions and grid layout. There are exactly FIVE cards in row1, FIVE in row2, THREE in row3. All eleven apps must remain present, plus settings and add action. No missing or duplicate apps. Do NOT paste the heading or the three-card design board into the desktop.
+
+The consistent system is TYPOGRAPHY-FIRST, premium FLAT app banners. Carry forward the sophisticated quiet wordmark composition of input2; for SIX selected apps add a restrained small recognizable symbol integrated into the wordmark, never an oversized icon. Cards have perfectly UNIFORM SOLID background colors, completely flat with NO gradients, vignette, grain, lighting, shine, 3D, bevel, borders or glow. Very crisp vector-like edges. Restrained curated brand-tinted colors, warm-white typography. Keep generous margins: the entire combined brand lockup usually occupies 68-76% of card width, wordmark height 32-36% of card height. For symbols the visual height is only 65-80% of the wordmark capital height. Do not turn these into two separate blocks "huge app icon + small app name". Text must remain the main element and not be reduced merely to accommodate an icon. No small subtitles. Pure-wordmark cards keep the same optical type weight as symbol cards.
+
+ROW 1 left to right:
+1) bilibili — NO SYMBOL. Solid muted rose #C85E7E. The characteristic playful slightly angular custom white lowercase bilibili wordmark, similarly composed to input2, centered with good whitespace. Do not add a TV icon.
+2) 腾讯视频 — WITH SMALL SYMBOL. Solid ink blue #193440. Large clean warm-white custom Chinese wordmark "腾讯视频", sharp confident characters with only a subtle forward energy, plus the small recognizable three-color cyan/green/yellow play mark immediately to its left. The wordmark visually dominates.
+3) Filmly — NO SYMBOL. Solid dusty plum #65557F. A beautifully kerned confident warm-white "Filmly" wordmark with distinct lettering and generous margins. No circle, triangle or video icon.
+4) 夸克网盘 — WITH SMALL SYMBOL. Solid muted cobalt #3F5C99. White "夸克网盘" wordmark and a SMALL crisp white Q/orbit mark to its left, balanced as one lockup. No cloud drawing, no extra TV text.
+5) YouTube — WITH SMALL SYMBOL. Solid rich muted red #B72E38 matching input2. Authentic well-proportioned warm-white YouTube wordmark and small white rounded play rectangle with its triangle knocked out in the card's red, to the left. One-color branding, no red-on-red separate icon plate. Wordmark retains correct distinctive condensed proportions.
+
+ROW 2:
+1) 酷喵 — NO SYMBOL. Solid warm charcoal #4B4A43. Large confident warm-white "酷喵" custom wordmark only, with slight distinctive angular counterforms, beautifully centered. No play icon, no cats, no additional text.
+2) YouTube Kids — WITH SMALL SYMBOL. Solid muted wine-rose #874C5B. Large warm-white "Kids" wordmark, with a small recognizable slightly tilted rounded Kids screen/play symbol to the left. Simple flat warm-white symbol with card-color cutout triangle, not a second giant icon block. Friendly but restrained type.
+3) 天光云影 — NO SYMBOL. Solid smoky slate-blue #49717D. Carefully spaced warm-white "天光云影", crisp confident Chinese letters, optically centered. No sphere, no disc, no stars.
+4) 央视频 — NO SYMBOL. Solid deep crimson #9A3543. Large warm-white "央视频" wordmark, compact crisp clean custom Chinese lettering. No linked-block symbol in this version.
+5) 百度网盘 — WITH SMALL SYMBOL. Solid muted blue #396781. Warm-white "百度网盘" wordmark plus a SMALL recognizable flat blue/cyan/pink Baidu Netdisk three-loop mark left. Brand color accents confined to the small mark, large high-contrast type remains dominant.
+
+ROW 3:
+1) 芒果TV — WITH SMALL SYMBOL. Solid warm burnt orange #BC6B33. Warm-white "芒果TV" lettering and small recognizable Mango M-with-rounded-outline mark on the left, integrated as a single brand lockup. No giant M.
+2) 设置 — neutral SOLID charcoal #292C31, simple restrained white gear next to white "设置", neither oversized nor glossy.
+3) 添加应用 — same SOLID charcoal #292C31, small white plus next to white "添加应用".
+
+All card backgrounds must be one flat uniform paint color. Preserve rounded 16:9 proportions from input1. Keep the artwork silent and typographic, cohesive across ALL 11 apps. Five wordmark-only cards and six symbol-supported cards should naturally interleave. The wallpaper outside the cards may keep its original dark red-black gradient because only the card artwork is being redesigned. Output only the full coherent desktop design preview, no labels saying before/after, no watermark, no explanation text, no new apps.

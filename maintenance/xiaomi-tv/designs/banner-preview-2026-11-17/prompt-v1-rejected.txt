@@ -1,0 +1,25 @@
+Use case: ui-mockup / precise-object-edit. Input image 1 is the actual user's television launcher screenshot, and is the EDIT TARGET. Produce one polished 1920x1080 landscape concept preview by redesigning ONLY the 13 app/action banner rectangles within this screenshot. Preserve the deep burgundy-to-black wallpaper, top clock and Chinese date, header buttons, app tile positions, row spacing, dimensions, and overall layout. All 13 tiles MUST remain present in the same row/column ordering: row 1 FIVE, row 2 FIVE, row 3 THREE. This is a realistic digital UI screenshot, straight-on, no room, no TV bezel.
+
+Design direction: an elegant premium home-theater library. Cohesive, clean, confident, very readable from the sofa. Each card is the existing rounded 16:9 rectangle, around 279x157 pixels. All cards share a very dark charcoal foundation tinted subtly by their brand color, with a refined broad color wash, very subtle edge definition, generous consistent spacing. Large, immediately recognizable brand marks and concise large typography optically centered within each card. A simple bold brand lockup around 70%-80% of card width, large enough at television scale. Consistent visual weight across all apps. Rich restrained color, extremely high quality crisp brand symbols, clear white type. Do NOT use bright solid white cards, cluttered marketing copy, tiny subtitles, glass reflections, metallic effects, glossy 3D, noisy patterns, extra decorations, labels outside tiles, or illustrations. The result should look like a coherent custom TV app icon pack. One unified system with enough brand identity to distinguish each app. The art is static.
+
+Exact tile identities, order and artwork:
+ROW 1:
+1) Bilibili / 云视听小电视: deep charcoal with subtle raspberry-pink glow. A large recognizable pink Bilibili antenna TV-face mark plus a strong white "bilibili" wordmark. No small Chinese subtitle.
+2) 腾讯视频 / 云视听极光: deep midnight teal, with the recognizable layered cyan/green/yellow triangular Tencent Video play mark, and large white text "腾讯视频". Preserve multicolor play mark identity; no small secondary text.
+3) Filmly / 网易爆米花: deep aubergine charcoal. Oversized, beautifully kerned bold white "Filmly" wordmark with a very subtle lavender accent. No generic circular play button and no small subtitle.
+4) 夸克网盘: deep midnight blue, large clean blue/cyan Q-shaped orbit mark and bold white "夸克网盘". No generic cloud-download drawing and no small "TV" subtitle.
+5) YouTube: very dark charcoal, recognizable saturated-red rounded play rectangle with white triangle and big white "YouTube" wordmark, centered as one brand lockup.
+
+ROW 2:
+1) 酷喵: deep ink charcoal with a very subtle amber/cyan wash. Recognizable orange-and-blue Youku/Coolme play-chevron mark and large white "酷喵".
+2) YouTube Kids: deep warm charcoal with subtle red accent. Recognizable playful red tilted screen-play symbol beside large white "Kids". Clean, controlled, friendly and readable.
+3) 天光云影: deep cobalt/navy charcoal. A luminous pale-blue/white sphere mark and bold white "天光云影". The sphere is a simple brand mark, not a complicated 3D scene.
+4) 央视频TV: deep wine/charcoal. The existing recognizable linked white square-block mark from the input screenshot, with large white "央视频". Do not mistake this app for SmartTube.
+5) 百度网盘: deep blue charcoal. Recognizable Baidu Netdisk three-loop blue/cyan/pink mark plus bold white "百度网盘". No tiny "TV版".
+
+ROW 3:
+1) 芒果TV: dark burnt-orange charcoal with subtle amber wash. Large crisp orange Mango M-in-rounded-outline symbol, plus bold white "芒果TV".
+2) 设置: neutral dark charcoal. Large clean white outlined gear and white "设置", optically centered. Remove the screenshot's overly bright silver focus fill. A single thin restrained white focus outline may remain around this selected card.
+3) 添加应用: matching neutral charcoal, clean large white plus symbol with white "添加应用".
+
+All wording must be exact and legible. Keep screenshot header Chinese unchanged. Preserve all 11 actual apps and both utility tiles. Do not add Netflix, Prime Video, or any other app not listed. No watermarks, no board titles, no before/after split, no exploded views. Output the complete coherent updated desktop preview.

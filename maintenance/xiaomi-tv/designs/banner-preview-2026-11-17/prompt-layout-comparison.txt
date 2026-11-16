@@ -1,0 +1,26 @@
+Use case: logo-brand / ui-mockup. Generate a rigorously designed FLAT television app banner comparison board, 1800x1440 landscape-ish or 4:3, sharp print-quality vector-like graphics. This is a design-direction study for a discerning user who rejected decorative gradients and generic icon-plus-name cards. Make the art exceptionally disciplined and understated. Entirely 2D, every surface perfectly uniform solid color. Absolutely NO gradients, bevels, glow, drop shadows, grain, vignette, glossy 3D, mockup photography or texture. Use a plain very light warm-grey #ECECE8 board background, black editorial type, generous whitespace.
+
+Layout: THREE horizontal rows of three 16:9 app cards, each around 480x270, separated by ample regular gaps. Each row has a short black Chinese label above it at left. All rows compare the SAME THREE applications left to right: bilibili, Tencent Video, YouTube. The three approaches must look genuinely different in visual composition, not just different colors. All rounded corners are small and consistent, about 14px, not bloated pill rounding. Board title at top-left, exact text "应用横幅 · 版式对比", modest 28px equivalent. No other prose, no footnotes, no watermark.
+
+ROW A label exactly "A  大符号"
+Three completely uniform ivory-white #FFFFFF cards, with NO TEXT WITHIN ANY CARD. Each card has just ONE extra-large perfectly recognizable brand symbol precisely centered, occupying about 58% of card height:
+- bilibili: pink #FB7299 TV-face logo, clean geometric outline with antennae and straight minimal eyes, recognizable familiar Bilibili mark; do not invent a cat character.
+- Tencent video: the familiar rounded triangular three-color play symbol with flat distinct cyan, green and yellow regions. Not shaded, no gradients.
+- YouTube: authentic red rounded video rectangle with white play triangle, beautifully proportioned.
+Identical optical symbol scale, broad empty margins. Premium simplicity.
+
+ROW B label exactly "B  纯字标"
+Three saturated but tasteful SOLID brand color cards: Bilibili muted pink #EE759C, Tencent deep midnight-blue #162B3A, YouTube bold pure red #E6232B. NO ICONS, NO GRAPHICS, NO SYMBOLS. Each contains ONE HUGE centered white wordmark that almost fills the width with deliberate safe margins:
+- "bilibili" in authentic distinctive playful lowercase brand typography, NOT a plain generic sans serif.
+- "腾讯视频" in crisp beautifully composed confident modern Chinese sans serif, not fake brush calligraphy.
+- "YouTube" in tightly kerned tall heavy condensed brand-like typography.
+Type is the entire design. Perfect clean edges, no secondary text.
+
+ROW C label exactly "C  留白排版"
+Three completely SOLID warm ivory #FAF9F5 cards, coherent editorial design with dramatic asymmetry. On each, a very small authentic brand symbol (around 40x40) sits near the upper left with 32px margin. The brand name appears as HUGE BLACK modern type anchored on the lower left baseline, about 32px from the left and bottom. Deliberately substantial empty space above and to the right, a balanced editorial hierarchy. Do NOT center the symbol or put symbol and text side by side as a conventional lockup:
+- small pink Bilibili TV mark, bottom-left large black "bilibili".
+- small Tencent colored triangular mark, bottom-left large black "腾讯视频".
+- small YouTube red play mark, bottom-left large black "YouTube".
+Use a stark flat typographic magazine/art-gallery aesthetic, absolutely no decorative strokes, no tiny subtitles, no frames, no borders, no embossing.
+
+The purpose is to compare icon-only / wordmark-only / asymmetric editorial composition at a glance. All nine cards visible, same size, very precise alignment. All wording exactly as specified. Pixel-flat solid fields throughout.

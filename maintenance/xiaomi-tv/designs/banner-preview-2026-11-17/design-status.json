@@ -1,0 +1,104 @@
+{
+  "date": "2026-11-17T00:52:31+08:00",
+  "status": "muted mixed-wordmark proposal rejected; vivid flat contrast version awaiting user review, not applied",
+  "apps": [
+    "哔哩哔哩（云视听小电视）",
+    "腾讯视频（云视听极光）",
+    "Filmly（网易爆米花）",
+    "夸克网盘",
+    "YouTube",
+    "酷喵",
+    "YouTube Kids",
+    "天光云影",
+    "央视频TV",
+    "百度网盘",
+    "芒果TV"
+  ],
+  "utilities": [
+    "设置",
+    "添加应用"
+  ],
+  "inventory_source": "fresh live TV screenshot screen-initial.png; red tile confirmed by focus label as 央视频TV",
+  "generation": "built-in imagegen",
+  "prompt": "prompt-v1-rejected.txt",
+  "preview": "preview-v1-rejected.png",
+  "feedback": "太难看了，你一点审美都没有",
+  "next_direction": "three visibly different layout studies using same apps; all previews only",
+  "tv_changes": "only read-only screenshots and focus navigation; focus returned; no configuration write or install",
+  "user_preference": "flat graphic design with vivid color contrast and scale/composition tension; avoid gradients, muted uniform cards and monotonous centered layout",
+  "v2": {
+    "preview": "preview-v2-rejected.png",
+    "prompt": "prompt-v2-rejected.txt",
+    "feedback": "还是不行",
+    "applied": false
+  },
+  "layout_comparison": {
+    "file": "layout-comparison.png",
+    "prompt": "prompt-layout-comparison.txt",
+    "apps": [
+      "bilibili",
+      "腾讯视频",
+      "YouTube"
+    ],
+    "options": [
+      "A 大符号",
+      "B 纯字标",
+      "C 留白排版"
+    ],
+    "mode": "built-in imagegen",
+    "applied": false
+  },
+  "latest_feedback": [
+    "不好看，没有那种冲突感，死气沉沉的",
+    "颜色也没鲜活感",
+    "扁平并不是说这么单调"
+  ],
+  "b_refinement": {
+    "file": "b-refined-preview.png",
+    "prompt": "prompt-b-refined.txt",
+    "changes": [
+      "reduced wordmark fill and increased blank margins",
+      "refined individual lettering",
+      "coordinated muted solid-color direction"
+    ],
+    "generation": "built-in imagegen",
+    "applied": false,
+    "brand_art_status": "concept lettering, not verified official vector assets"
+  },
+  "latest_preview": {
+    "file": "vivid-flat-desktop-preview.png",
+    "prompt": "prompt-vivid-flat.txt",
+    "generation": "built-in imagegen",
+    "apps_count": 11,
+    "utilities_count": 2,
+    "style": "vivid flat poster-inspired branding; complementary colors, type scale and selective cropped graphics",
+    "applied": false,
+    "asset_status": "full-screen concept only, not verified official vector artwork or installed individual banners"
+  },
+  "previous_mixed_preview": {
+    "file": "b-mixed-desktop-preview.png",
+    "prompt": "prompt-b-mixed.txt",
+    "generation": "built-in imagegen",
+    "with_symbols": [
+      "腾讯视频",
+      "夸克网盘",
+      "YouTube",
+      "YouTube Kids",
+      "百度网盘",
+      "芒果TV"
+    ],
+    "wordmark_only": [
+      "bilibili",
+      "Filmly",
+      "酷喵",
+      "天光云影",
+      "央视频"
+    ],
+    "utilities": [
+      "设置",
+      "添加应用"
+    ],
+    "applied": false,
+    "asset_status": "full-screen concept only; final per-app assets not created or installed"
+  }
+}
