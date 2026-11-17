@@ -1,0 +1,10 @@
+{
+  "model": "MiTV-MFTR0",
+  "firmware": "OS3.0.28.0.UFTMATV",
+  "home": "priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=true\ncom.ts.launcher/com.gathin.tvhome.MainActivity",
+  "role": "com.ts.launcher",
+  "accessibility": "com.xiaomi.voicecontrol/.VoiceAccessibilityService:com.xiaomi.voicecontrol/com.xiaomi.voicecontrol.VoiceAccessibilityService",
+  "notifications": "",
+  "screensaver": "com.google.android.deskclock/com.android.deskclock.Screensaver",
+  "disabled_packages": "package:com.mitv.tvhome\npackage:com.gathin.tvhome"
+}

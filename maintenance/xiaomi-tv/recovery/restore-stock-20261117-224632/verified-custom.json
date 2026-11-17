@@ -1,0 +1,11 @@
+{
+  "mode": "custom",
+  "home": "priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=true\ncom.ts.launcher/com.gathin.tvhome.MainActivity",
+  "role": "com.ts.launcher",
+  "foreground": "com.ts.launcher/com.gathin.tvhome.MainActivity",
+  "accessibility": "com.xiaomi.voicecontrol/.VoiceAccessibilityService:com.xiaomi.voicecontrol/com.xiaomi.voicecontrol.VoiceAccessibilityService",
+  "disabled_packages": "package:com.mitv.tvhome\npackage:com.gathin.tvhome",
+  "app_data": "retained; no uninstall or data clearing",
+  "physical_remote": "not_tested",
+  "reboot": "not_tested"
+}

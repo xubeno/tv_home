@@ -1,0 +1,3 @@
+already connected to 192.168.2.120:5555
+Restored previous desktop and triple-Home guard: {'mode': 'clean', 'enabled': True, 'bound': True}
+Stopped: Restore paused before changes: setting:secure:accessibility_enabled

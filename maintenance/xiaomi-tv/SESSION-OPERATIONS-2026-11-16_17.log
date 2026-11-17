@@ -29346,3 +29346,36 @@ Operations: backed up actual installed APK/theme/system state; routed existing c
   "physical_remote": "not_tested",
   "system_reboot": "not_tested"
 }
+
+
+[Restore Xiaomi stock desktop and retain reversible custom desktop]
+{
+  "timestamp": "2026-11-17T22:50:18+08:00",
+  "request": "Restore Xiaomi stock desktop; back up current custom desktop and keep ability to switch back.",
+  "backup": "maintenance/xiaomi-tv/recovery/restore-stock-20261117-224632",
+  "initial_command": "sh maintenance/xiaomi-tv/recovery/restore-xiaomi.sh 192.168.2.120:5555",
+  "initial_result": "Native Home reverted; old guard restore stopped on accessibility_enabled conflict.",
+  "resolution": "Saved conflict receipt; retained current accessibility_enabled=1 and Xiaomi voice services, resumed existing restore targets using finish-restore.py. Original before/after snapshots unchanged; receipt status restored.",
+  "stock_direct_start": "Rejected by HOME_STATE permission; used normal system Home key without changing permissions.",
+  "backup_scope": "Actual installed APK, external theme/config/wallpaper, uploaded Cinnamoroll image, pre-restore system state, hashes and screenshots. Private app preferences/static-wallpapers retained on device, not fully exported.",
+  "verified_roundtrip": [
+    "use-custom-desktop.sh",
+    "use-xiaomi-desktop.sh"
+  ],
+  "final_state": {
+    "mode": "stock",
+    "home": "priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=true\ncom.mitv.tvhome/.MainActivityUserMode",
+    "role": "com.mitv.tvhome",
+    "foreground": "com.mitv.tvhome/.MainActivityUserMode",
+    "accessibility": "com.xiaomi.voicecontrol/.VoiceAccessibilityService:com.xiaomi.voicecontrol/com.xiaomi.voicecontrol.VoiceAccessibilityService",
+    "disabled_packages": "package:com.ts.launcher\npackage:com.gathin.tvhome",
+    "app_data": "retained; no uninstall or data clearing",
+    "physical_remote": "not_tested",
+    "reboot": "not_tested"
+  },
+  "visual_verification": "Retained custom layout/red-black wallpaper and final Xiaomi office-mode screenshot checked; final screenshot recaptured after transition.",
+  "uninstall_clear_data_reboot": false,
+  "physical_remote": "not_tested",
+  "reboot": "not_tested",
+  "adb": "Left available per existing maintenance preference."
+}

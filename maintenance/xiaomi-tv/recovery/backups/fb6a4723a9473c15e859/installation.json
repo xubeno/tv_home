@@ -6,7 +6,7 @@
     "firmware": "OS3.0.28.0.UFTMATV"
   },
   "created": 1794841268,
-  "status": "recorded",
+  "status": "restored",
   "before": {
     "setting:secure:screensaver_components": "com.google.android.deskclock/com.android.deskclock.Screensaver",
     "setting:secure:screensaver_enabled": "0",
@@ -60,5 +60,50 @@
       "keep_adb": false,
       "clean_restore_hold": null
     }
-  }
+  },
+  "restore_observed": {
+    "setting:secure:screensaver_components": "com.google.android.deskclock/com.android.deskclock.Screensaver",
+    "setting:secure:screensaver_enabled": "0",
+    "setting:secure:enabled_accessibility_services": "com.xiaomi.voicecontrol/.VoiceAccessibilityService:com.xiaomi.voicecontrol/com.xiaomi.voicecontrol.VoiceAccessibilityService:com.gathin.tvhome/.HomeKeyService",
+    "setting:secure:accessibility_enabled": "1",
+    "setting:secure:enabled_notification_listeners": "com.gathin.tvhome/com.gathin.tvhome.GuardRevival",
+    "setting:global:adb_enabled": "1",
+    "op:SYSTEM_ALERT_WINDOW": "allow",
+    "op:WRITE_SETTINGS": "default",
+    "op:REQUEST_INSTALL_PACKAGES": "default",
+    "op:GET_USAGE_STATS": "allow",
+    "op:APP_AUTO_START": {
+      "unsupported": true
+    },
+    "op:APP_ASSOC_START": {
+      "unsupported": true
+    },
+    "permission:android.permission.ACCESS_FINE_LOCATION": false,
+    "permission:android.permission.WRITE_SECURE_SETTINGS": true,
+    "property:persist.vt.use_home_pkg": "",
+    "home": "com.mitv.tvhome/.MainActivityUserMode",
+    "guard": {
+      "enabled": true,
+      "keep_adb": false,
+      "clean_restore_hold": null
+    }
+  },
+  "restore_targets": {
+    "setting:secure:enabled_accessibility_services": "com.xiaomi.voicecontrol/.VoiceAccessibilityService:com.xiaomi.voicecontrol/com.xiaomi.voicecontrol.VoiceAccessibilityService",
+    "setting:secure:enabled_notification_listeners": null,
+    "op:SYSTEM_ALERT_WINDOW": "default",
+    "op:GET_USAGE_STATS": "default",
+    "permission:android.permission.WRITE_SECURE_SETTINGS": false,
+    "guard": {
+      "enabled": null,
+      "keep_adb": null,
+      "clean_restore_hold": null
+    }
+  },
+  "conflicts": [],
+  "conflict_resolution": {
+    "setting:secure:accessibility_enabled": "Keep current value 1: Xiaomi voice service was added after the original installation snapshot.",
+    "scope": "Resume existing durable targets only; original before/after snapshots retained."
+  },
+  "mismatches": []
 }

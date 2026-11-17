@@ -1,0 +1,21 @@
+{
+  "files": {
+    "launcher-current.apk": {
+      "bytes": 643077,
+      "sha256": "db0c1cd3403626f1c8a3a15dfc8946ee40000a4f37810b362d17c80f906e4299"
+    },
+    "theme-wallpaper.jpg": {
+      "bytes": 110643,
+      "sha256": "4f235ec7119011e5f69769a98a6a4ed5e384e9686f30ed39ae9f1d3d34574eaf"
+    },
+    "theme-config.json": {
+      "bytes": 1621,
+      "sha256": "56e3301d26e4064c4f46a52ba4c99c584b5bc447352d5759dbfebf4eaed98074"
+    },
+    "theme-wallpapers-cinnamoroll-blue-4k.jpg": {
+      "bytes": 536706,
+      "sha256": "ca29a00af853b84f060109813ea99c7e0f18b24f591c04f61d10b27ec2bc5423"
+    }
+  },
+  "note": "App-private preferences and imported static images remain on TV. No uninstall or data clearing."
+}
