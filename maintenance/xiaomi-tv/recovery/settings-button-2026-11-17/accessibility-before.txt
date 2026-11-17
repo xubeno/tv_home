@@ -1,0 +1,1 @@
+com.xiaomi.voicecontrol/.VoiceAccessibilityService:com.xiaomi.voicecontrol/com.xiaomi.voicecontrol.VoiceAccessibilityService

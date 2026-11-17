@@ -1,0 +1,10 @@
+{
+  "home": "priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=true\ncom.ts.launcher/com.gathin.tvhome.MainActivity",
+  "role": "com.ts.launcher",
+  "accessibility": "com.xiaomi.voicecontrol/.VoiceAccessibilityService:com.xiaomi.voicecontrol/com.xiaomi.voicecontrol.VoiceAccessibilityService",
+  "screensaver": "com.google.android.deskclock/com.android.deskclock.Screensaver",
+  "boot_count": "579",
+  "wm": "Physical size: 1920x1080",
+  "config.json_sha256": "56e3301d26e4064c4f46a52ba4c99c584b5bc447352d5759dbfebf4eaed98074",
+  "wallpaper.jpg_sha256": "4f235ec7119011e5f69769a98a6a4ed5e384e9686f30ed39ae9f1d3d34574eaf"
+}

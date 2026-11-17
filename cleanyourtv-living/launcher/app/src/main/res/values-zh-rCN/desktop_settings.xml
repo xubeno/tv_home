@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ds_intro">让桌面更合你的心意</string>
+    <string name="ds_layout">布局与应用</string>
+    <string name="ds_appearance">壁纸与外观</string>
+    <string name="ds_system">更多设置</string>
+    <string name="ds_layout_hint">调整应用排列与底栏，修改后自动保存。</string>
+    <string name="ds_appearance_hint">选择喜欢的画面，设置桌面的动态效果。</string>
+    <string name="ds_system_hint">管理开机行为、主题默认值与电视系统设置。</string>
+    <string name="ds_columns_hint">每行显示的应用个数</string>
+    <string name="ds_rows">底栏下方行数</string>
+    <string name="ds_rows_hint">设为 0，仅保留常用应用底栏</string>
+    <string name="ds_opacity">底栏不透明度</string>
+    <string name="ds_opacity_hint">数值越低，透出的壁纸越多</string>
+    <string name="ds_remote">↑ ↓ 切换选项    → 进入设置    确定 选择    返回 退出</string>
+    <string name="ds_automatic">设置自动保存</string>
+    <string name="ds_back">返回桌面</string>
+    <string name="ds_theme">恢复主题默认设置</string>
+    <string name="ds_wallpaper_hint">图片选择、桌面预览与壁纸明暗</string>
+    <string name="ds_effects_hint">开启动态效果后，可使用高级效果。</string>
+    <string name="ds_page">%1$d / 3</string>
+</resources>

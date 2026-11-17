@@ -1,0 +1,100 @@
+{
+  "flows": [
+    {
+      "from": "01-layout",
+      "to": "09-layout-dropdown",
+      "label": "选择数量、行数或不透明度"
+    },
+    {
+      "from": "01-layout",
+      "to": "08-reorder",
+      "label": "调整应用顺序"
+    },
+    {
+      "from": "02-wallpaper",
+      "to": "05-wallpaper-editor",
+      "label": "选择壁纸"
+    },
+    {
+      "from": "02-wallpaper",
+      "to": "07-video",
+      "label": "4K 动态壁纸"
+    },
+    {
+      "from": "05-wallpaper-editor",
+      "to": "06-wallpaper-gallery",
+      "label": "选择自己的图片"
+    },
+    {
+      "from": "05-wallpaper-editor",
+      "to": "13-wallpaper-source",
+      "label": "主题与已导入图片"
+    },
+    {
+      "from": "06-wallpaper-gallery",
+      "to": "05-wallpaper-editor",
+      "label": "使用这张图片，返回预览"
+    },
+    {
+      "from": "07-video",
+      "to": "14-video-picker",
+      "label": "分别选择主页或时钟视频"
+    },
+    {
+      "from": "03-effects",
+      "to": "12-advanced-confirm",
+      "label": "开启高级效果"
+    },
+    {
+      "from": "04-more",
+      "to": "10-startup-picker",
+      "label": "开机时打开"
+    },
+    {
+      "from": "04-more",
+      "to": "11-reset-confirm",
+      "label": "恢复主题默认值"
+    },
+    {
+      "from": "04-more",
+      "to": "15-clean-check",
+      "label": "广告体检"
+    },
+    {
+      "from": "15-clean-check",
+      "to": "16-clean-verify",
+      "label": "效果验证"
+    },
+    {
+      "from": "15-clean-check",
+      "to": "17-clean-restore",
+      "label": "备份与恢复"
+    },
+    {
+      "from": "15-clean-check",
+      "to": "18-clean-confirm",
+      "label": "查看屏保处理方案"
+    }
+  ],
+  "states": {
+    "wallpaper_loading": "正在加载壁纸…；暂时禁用应用",
+    "wallpaper_invalid": "这张图片无法显示，请选择其他壁纸；保留返回和选图入口",
+    "wallpaper_importing": "正在处理图片…；避免重复导入",
+    "wallpaper_save_error": "壁纸保存失败，请重试；保留已选预览",
+    "gallery_empty": "没有可用图片；保留从其他位置选择",
+    "no_system_picker": "提示未安装可用选择器，并允许返回",
+    "video_verifying": "正在检查视频…；避免重复操作",
+    "video_invalid": "无效视频回退原背景",
+    "advanced_disabled": "主动态效果关闭时高级效果灰显，不能获取焦点",
+    "helper_offline": "保留只读检查与人工记录；禁用系统改动按钮",
+    "restore_conflict": "检测到外部改动，停止恢复，保留新设置"
+  },
+  "saveRules": {
+    "layout": "选择后自动保存",
+    "effects": "选择后自动保存",
+    "startup": "选择后自动保存",
+    "wallpaper": "选图和明暗先预览；应用后才保存；返回取消",
+    "gallery": "只返回图片选择，不直接应用桌面"
+  },
+  "scope": "只设计本桌面拥有的页面；系统设置、系统 Home 选择器与文件选择器保留原生样式"
+}

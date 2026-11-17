@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="DesktopSettingRow">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">52dp</item>
+        <item name="android:layout_marginBottom">10dp</item>
+        <item name="android:paddingStart">18dp</item>
+        <item name="android:paddingEnd">18dp</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textColor">#F3F6FA</item>
+        <item name="android:background">@drawable/desktop_setting_bg</item>
+        <item name="android:focusable">true</item>
+        <item name="android:clickable">true</item>
+        <item name="android:singleLine">true</item>
+        <item name="android:ellipsize">end</item>
+    </style>
+    <style name="DesktopSettingNumber" parent="DesktopSettingRow">
+        <item name="android:layout_width">66dp</item>
+        <item name="android:layout_height">40dp</item>
+        <item name="android:layout_marginBottom">0dp</item>
+        <item name="android:layout_marginStart">8dp</item>
+        <item name="android:paddingStart">0dp</item>
+        <item name="android:paddingEnd">0dp</item>
+        <item name="android:gravity">center</item>
+    </style>
+    <style name="DesktopSettingNav" parent="DesktopSettingRow">
+        <item name="android:background">@drawable/desktop_nav_bg</item>
+        <item name="android:layout_height">54dp</item>
+        <item name="android:layout_marginBottom">8dp</item>
+        <item name="android:textSize">16sp</item>
+    </style>
+    <style name="DesktopSettingHint">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textColor">#909EAF</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:lineSpacingExtra">3dp</item>
+        <item name="android:layout_marginBottom">14dp</item>
+    </style>
+    <string name="ds_intro">Make room for what you like.</string>
+    <string name="ds_layout">Layout and apps</string>
+    <string name="ds_appearance">Wallpaper and effects</string>
+    <string name="ds_system">More settings</string>
+    <string name="ds_layout_hint">Arrange your apps and fine-tune the dock. Changes save automatically.</string>
+    <string name="ds_appearance_hint">Choose a background and the way your desktop moves.</string>
+    <string name="ds_system_hint">Startup, theme defaults and TV settings in one place.</string>
+    <string name="ds_columns_hint">Apps in each row</string>
+    <string name="ds_rows">Extra app rows</string>
+    <string name="ds_rows_hint">0 keeps only the main dock</string>
+    <string name="ds_opacity">Dock opacity</string>
+    <string name="ds_opacity_hint">Lower values reveal more wallpaper</string>
+    <string name="ds_remote">↑ ↓ Navigate     → Enter options     OK Select     Back Return</string>
+    <string name="ds_automatic">Preferences save automatically</string>
+    <string name="ds_back">Back to desktop</string>
+    <string name="ds_theme">Restore theme defaults</string>
+    <string name="ds_wallpaper_hint">Pictures, previews and wallpaper brightness</string>
+    <string name="ds_effects_hint">Advanced effects require animations to be enabled.</string>
+    <string name="ds_page">%1$d / 3</string>
+</resources>

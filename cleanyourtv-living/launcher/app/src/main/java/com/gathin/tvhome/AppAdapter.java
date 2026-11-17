@@ -205,6 +205,7 @@ public class AppAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
     /** Packages with a leanback entry at the last reload(): their tiles launch with the leanback category. */
     private Set<String> leanbackPackages = new HashSet<>();
     private final boolean showHomeSettings;
+    private final boolean nativeSettingsTile;
     /** Calmer motion for weak GPUs (config.xml, reduced_motion): no overshoot, shorter fades. */
     private final boolean reducedMotion;
     /** The focus zoom may overshoot (config.xml, focus_overshoot). */
@@ -231,6 +232,7 @@ public class AppAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
         this.animations = cfg.animations;
         this.advancedEffects = cfg.animations && cfg.advancedEffects;
         this.showHomeSettings = cfg.showHomeSettingsShortcut;
+        this.nativeSettingsTile = cfg.nativeSettingsTile;
         this.showLibrary = LibraryApps.showPill(cfg.appLibrary, cfg.libraryButton, cfg.showLibraryPill);
         this.reducedMotion = cfg.reducedMotion;
         this.focusOvershoot = cfg.focusOvershoot;
@@ -544,6 +546,11 @@ public class AppAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
             // ("Activity not started"), so the screen never opens while the app is up, e.g. MagentaTV's boot-time task.
             Intent byAction = new Intent(action).setPackage(e.pkg).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
             if (ctx.getPackageManager().resolveActivity(byAction, 0) != null) i = byAction;
+        }
+        // Optional vendor page for the existing Android Settings tile; keep its icon and saved order.
+        if (nativeSettingsTile && "com.android.tv.settings".equals(e.pkg)) {
+            Intent vendor = SystemSettings.vendorIntent(ctx);
+            if (vendor != null) i = vendor.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
         }
         try {
             ctx.startActivity(i);

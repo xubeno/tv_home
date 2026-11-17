@@ -1,0 +1,40 @@
+{
+  "result": "passed",
+  "installed_apk_sha256": "8b328d36ab7189ae794316e9689b110ff347896057ed911b34112d9a4e094e6b",
+  "apk_bytes": 624049,
+  "unit_tests": 298,
+  "unit_failures": 0,
+  "lint": "passed",
+  "same_signature": "passed",
+  "editor_entry": "Desktop settings -> Desktop wallpaper",
+  "actual_photo_picker": "com.android.providers.media.module",
+  "photo_import": "passed through real picker with controlled test picture",
+  "import_after_original_removed_and_app_update": "passed",
+  "preview_cancel": "passed, retained previous imported picture and 30% dim",
+  "dpad_navigation_and_five_percent_steps": "passed via adb input",
+  "dimming_pixel_check": {
+    "zero_percent": [
+      131,
+      162,
+      180
+    ],
+    "sixty_percent": [
+      52,
+      65,
+      72
+    ]
+  },
+  "apply_and_reopen": "passed, mist preset and 15% dim",
+  "external_theme_and_wallpaper_bytes": "unchanged",
+  "system_state": {
+    "home": "priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=true\ncom.ts.launcher/com.gathin.tvhome.MainActivity",
+    "accessibility": "com.xiaomi.voicecontrol/.VoiceAccessibilityService:com.xiaomi.voicecontrol/com.xiaomi.voicecontrol.VoiceAccessibilityService",
+    "notifications": "",
+    "screensaver": "com.google.android.deskclock/com.android.deskclock.Screensaver",
+    "disabled_packages": "package:com.mitv.tvhome\npackage:com.gathin.tvhome"
+  },
+  "physical_remote": "not_tested",
+  "system_reboot": "not_tested",
+  "source_export_check": "5 pre-existing unlisted files; no public export performed",
+  "companion_size_check": "not applicable, companion unchanged and not built"
+}

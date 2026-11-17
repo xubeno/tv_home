@@ -6,7 +6,7 @@
     },
     {
       "step": "open complete native launcher",
-      "output": "Starting: Intent { cmp=com.ts.launcher/com.gathin.tvhome.MainActivity }\nStatus: ok\nLaunchState: COLD\nActivity: com.ts.launcher/com.gathin.tvhome.MainActivity\nTotalTime: 740\nWaitTime: 765\nComplete"
+      "output": "Starting: Intent { cmp=com.ts.launcher/com.gathin.tvhome.MainActivity }\nStatus: ok\nLaunchState: COLD\nActivity: com.ts.launcher/com.gathin.tvhome.MainActivity\nTotalTime: 673\nWaitTime: 689\nComplete"
     },
     {
       "step": "disable previous local launcher, data retained",
@@ -30,7 +30,7 @@
     },
     {
       "step": "open settings",
-      "output": "Starting: Intent { act=android.settings.SETTINGS }\nStatus: ok\nLaunchState: WARM\nActivity: com.android.tv.settings/.MainSettings\nTotalTime: 575\nWaitTime: 595\nComplete"
+      "output": "Starting: Intent { act=android.settings.SETTINGS }\nStatus: ok\nLaunchState: WARM\nActivity: com.android.tv.settings/.MainSettings\nTotalTime: 287\nWaitTime: 305\nComplete"
     },
     {
       "step": "send system Home",

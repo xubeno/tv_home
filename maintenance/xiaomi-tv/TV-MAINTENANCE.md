@@ -53,6 +53,22 @@ maintenance/xiaomi-tv/
 
 仍有一个待处理问题：用户反馈**完整重启后先只有酷喵，约三四秒后其他应用才齐全**。尚未修复，不要把“主题保留通过”理解为“启动首屏完整通过”。断电冷启动、真实 HDMI 播放、长期稳定性未完成验收。
 
+## 最新设置入口更新
+
+### 最新安装：独立壁纸页
+
+**最新入口调整（2026-11-17）**：静态图片目录为 `/data/user/0/com.ts.launcher/files/static-wallpapers/`。现在“选择自己的图片”直接浏览这个目录中的内置、导入及缓存图片，不再仅限小米原生五张；右上“静态壁纸”保留显示但不响应点击，遥控器跳过它。当前APK为 [wallpaper-folder.apk](recovery/wallpaper-folder-2026-11-17/wallpaper-folder.apk)，备份及验证见 [入口调整记录](recovery/wallpaper-folder-2026-11-17/README.md)。下方原厂五张资源浏览记录按历史保留。
+
+**最新图片浏览页（2026-11-17）**：“选择自己的图片”现在先打开本地统一风格的新页面，展示小米原厂图库的五张原生壁纸。已通过公开资源API定位到 `com.mitv.gallery:raw/wallpaper_1`～`wallpaper_5`，不再依赖原厂页面写出的受保护文件，也不新增相册读取权限。确认图片仅返回壁纸预览，最终按“应用壁纸”保存；其他图片通过新页面右下角“从其他位置选择”。最新包为 [wallpaper-gallery.apk](recovery/wallpaper-gallery-2026-11-17/wallpaper-gallery.apk)，来源、备份与验收见 [本轮记录](recovery/wallpaper-gallery-2026-11-17/README.md)。此前原生入口回传试验的失败记录按历史保留，不适用于本轮公开资源读取方案。
+
+原厂五张壁纸接入试验已按用户要求取消（2026-11-17）：原厂选择后只写共享文件，不回传图片；当前桌面读取该文件被 EACCES 拒绝。未扩大权限，已逐字节核验恢复原安装包，壁纸及15%压暗保留。不要安装 xiaomi-picture-picker-2026-11-17 中的 probe APK。详见该目录 diagnosis.json。
+
+**后续样式与清晰度更新（2026-11-17）**：已按设计图调整右侧按钮、矢量小图标、虚线选图按钮、浅蓝应用按钮、缩略图选中标记；更多图片入口在右侧标题“静态壁纸 >”。最新安装包为 [wallpaper-style.apk](recovery/wallpaper-style-2026-11-17/wallpaper-style.apk)，备份与验证见 [本轮记录](recovery/wallpaper-style-2026-11-17/README.md)。内置壁纸与新导入支持最高4K，缩略图按实际像素加载。系统实测只提供1920×1080 UI模式、320 DPI，未改全局分辨率，**不是原生4K桌面验收**。原选图及明暗保留，299项测试和lint通过。下方初版壁纸页记录按历史保留。
+
+2026-11-17 已按用户确认的独立页面方案安装。右上角 **桌面设置 → 桌面壁纸** 可预览、更换内置静态壁纸、从系统照片选择器导入自己的图片，并调节 0–90% 压暗；返回取消，应用后保存。当前为 **晨雾山峦 / 15% 压暗**，保存在应用私有目录和偏好中。原外部红黑壁纸及主题 JSON 保持不变。当前 APK 为 [wallpaper-page.apk](recovery/wallpaper-page-2026-11-17/wallpaper-page.apk)；备份、入口、回退及验收见 [本轮记录](recovery/wallpaper-page-2026-11-17/README.md)。298 项测试及 lint 通过，ADB 真实选图、导入、明暗、取消和保存重开验证通过；Home、小爱、屏保未变，实体遥控器与重启未重测。下方设置图标版本及红黑壁纸记录按历史保留。
+
+2026-11-17 最终按用户纠正：右上角恢复桌面设置，文字缩短为“桌面设置”；应用区已有的“设置”齿轮打开小米原厂设置。移除底部“添加应用”卡片，保留顶部应用库。主题启用 `native_settings_tile=true`，移除上一轮 `native_settings_button`，`launcher_settings_button=true`、`show_library_pill=false`、`library_button=true`。293 项测试及 lint 通过。备份、当前 APK 与验证记录见 [settings-tile-2026-11-17](recovery/settings-tile-2026-11-17/README.md)。上一轮顶部原厂入口已撤回；其历史记录留在 settings-button-2026-11-17。实体遥控器及重启未重测。
+
 ## 最新外观更新：深红黑静态壁纸
 
 2026-11-17 已按用户参考图，把当前原生桌面的山景替换为深红到黑色的柔和渐变。当前壁纸是 1920×1080、约 108 KB 的单张静态 JPEG；动画及高级效果继续关闭，横幅、布局和 Home 接管不变。
@@ -63,7 +79,7 @@ maintenance/xiaomi-tv/
 
 ## 打开 ADB
 
-在当前桌面，用遥控器选中右上角设置，**长按 OK**，选“原生设置” → “账号与安全” → “ADB 调试”。此路径已经用户确认可用，不依赖小爱。单按 OK 打开的是桌面自身设置。
+在当前桌面，打开应用区的“设置”齿轮 → 小米原厂设置 → “账号与安全” → “ADB 调试”。右上角“桌面设置”管理当前桌面；长按右上角 → “原生设置”也可进入原厂设置。
 
 电脑和电视需在同一可互通网络；电视调试已开启并完成授权，电脑有 `adb`、`python3`：
 
@@ -150,9 +166,9 @@ adb -s 192.168.2.120:5555 shell cat /proc/uptime
 
 源码目录：`/Users/beno/Documents/GitHub/Raft_Test/cleanyourtv-living`。恢复脚本导入其中 `custom-tools/clean_tv.py`，完整恢复及再启用还用到 `custom-tools/clean_install.py`。固定目录 `maintenance/xiaomi-tv/` 内含说明、日志、恢复工具、快照、APK、主题与签名；不要当临时目录清理。恢复还依赖上述固定源码目录。临时构建目录 `/private/tmp/cyt-build` 可单独重建，不是恢复工具的依赖。本维护目录已被 Git 忽略。
 
-当前 APK SHA-256：`270699165bcb4ca37606f5b8634c89ebecad4f6be9d9c44e931006af4de7b0c3`。
+当前 APK SHA-256：`daecea6ea06176d8093519e5a4dbae1b5cbd8862e215393f6580699e642c18e4`。
 
-当前主题 SHA-256：`41b9a7f8d22e9a2f0cd83482129e252c6cc586cb188b5d7699f135b7081e0f37`。
+当前主题 SHA-256：`56e3301d26e4064c4f46a52ba4c99c584b5bc447352d5759dbfebf4eaed98074`。
 
 当前深红黑壁纸 SHA-256：`4f235ec7119011e5f69769a98a6a4ed5e384e9686f30ed39ae9f1d3d34574eaf`。此前山景壁纸 SHA-256：`972d5e87a8b9108d0d120386d7779e76bb078594ea996af9cb92c6631277cd03`，保存在原生接管历史备份中。
 

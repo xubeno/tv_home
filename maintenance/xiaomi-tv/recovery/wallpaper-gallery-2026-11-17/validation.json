@@ -1,0 +1,25 @@
+{
+  "result": "passed",
+  "source": "com.mitv.gallery raw/wallpaper_1..wallpaper_5",
+  "source_resolution": "1920x1080",
+  "count": 5,
+  "low_resolution_duplicates_excluded": true,
+  "same_signature": true,
+  "apk_sha256": "2bde49647ed4905a561a017238712b2060a04454fd678972c472b8a5d829bc6b",
+  "apk_bytes": 636697,
+  "tests": {
+    "tests": 302,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "lint": "passed",
+  "preview_and_confirm_to_editor": "passed on TV",
+  "cancel_preserves_wallpaper_and_dim": "passed on TV",
+  "new_media_permissions": false,
+  "system_state_unchanged": true,
+  "original_theme_and_wallpaper_bytes": "unchanged",
+  "screenshot": "final-gallery.png",
+  "physical_remote": "not_tested",
+  "system_reboot": "not_tested"
+}

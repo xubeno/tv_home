@@ -13,8 +13,8 @@ import android.view.View;
 import android.widget.TextView;
 import android.widget.LinearLayout;
 import android.widget.Toast;
+import android.widget.ViewFlipper;
 
-import java.io.File;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -42,11 +42,15 @@ public final class LauncherSettingsActivity extends Activity {
     private int dockOpacity;
     private boolean animations;
     private boolean advancedEffects;
+    private final TextView[] categoryTabs = new TextView[3];
+    private int category;
 
     @Override
     protected void onCreate(Bundle state) {
         super.onCreate(state);
         setContentView(R.layout.activity_launcher_settings);
+        getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_FULLSCREEN
+                | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY);
         choices = getSharedPreferences(Config.SETTINGS_NAME, MODE_PRIVATE);
         Config config = Config.load(this);
         View reorderChoice = findViewById(R.id.reorderChoice);
@@ -107,7 +111,7 @@ public final class LauncherSettingsActivity extends Activity {
             reverseRow(dockChoices);
         }
         wallpaperChoice = findViewById(R.id.wallpaperChoice);
-        wallpaperChoice.setOnClickListener(v -> showWallpaperPicker());
+        wallpaperChoice.setOnClickListener(v -> startActivity(new Intent(this, WallpaperActivity.class)));
         findViewById(R.id.videoWallpaperChoice).setOnClickListener(v -> {
             changed();
             startActivity(new Intent(this, VideoWallpaperActivity.class));
@@ -144,7 +148,7 @@ public final class LauncherSettingsActivity extends Activity {
             if (!hasOnTvChoices()) return;
             choices.edit().remove("columns").remove(Config.ROWS_BELOW_DOCK_KEY).remove("animations")
                     .remove("advanced_effects").remove(Config.WALLPAPER_CHOICE_KEY)
-                    .remove(Config.DOCK_OPACITY_KEY).remove(OpenOnStart.KEY).commit();
+                    .remove(Config.DOCK_OPACITY_KEY).remove(StaticWallpapers.DIM_KEY).remove(OpenOnStart.KEY).commit();
             Config current = Config.load(this);
             columns = current.columns;
             rowsBelowDock = current.rowsBelowDock;
@@ -161,51 +165,70 @@ public final class LauncherSettingsActivity extends Activity {
         findViewById(R.id.tvSettingsChoice).setOnClickListener(v ->
                 open(SystemSettings.intent(this, Settings.ACTION_SETTINGS)));
         findViewById(R.id.cleanChoice).setOnClickListener(v -> startActivity(new Intent(this, CleanActivity.class)));
+        int[] tabIds = {R.id.settingsLayoutTab, R.id.settingsAppearanceTab, R.id.settingsSystemTab};
+        for (int i = 0; i < tabIds.length; i++) {
+            final int index = i;
+            categoryTabs[i] = findViewById(tabIds[i]);
+            categoryTabs[i].setOnFocusChangeListener((v, focused) -> { if (focused) showCategory(index); });
+            categoryTabs[i].setOnClickListener(v -> {
+                showCategory(index);
+                firstChoice(index).requestFocus();
+            });
+        }
+        findViewById(R.id.settingsBack).setOnClickListener(v -> finish());
+        for (TextView[] group : new TextView[][] {columnChoices, rowChoices, dockChoices}) {
+            // Whichever numeric option is first visually must lead back to the sidebar.
+            LinearLayout parent = (LinearLayout) group[0].getParent();
+            parent.getChildAt(0).setNextFocusLeftId(R.id.settingsLayoutTab);
+        }
+        int[][] pageRows = {{R.id.reorderChoice}, {R.id.wallpaperChoice, R.id.videoWallpaperChoice,
+                R.id.animationsChoice, R.id.advancedChoice}, {R.id.openOnStartChoice,
+                R.id.followThemeChoice, R.id.cleanChoice, R.id.defaultHomeChoice, R.id.tvSettingsChoice}};
+        for (int page = 0; page < pageRows.length; page++)
+            for (int id : pageRows[page]) findViewById(id).setNextFocusLeftId(tabIds[page]);
         refresh();
-        if (config.launcherSettingsButton) reorderChoice.requestFocus();
-        else columnChoices[Math.max(0, Math.min(columns - 4, 3))].requestFocus();
+        category = state == null ? 0 : Math.max(0, Math.min(2, state.getInt("category", 0)));
+        showCategory(category);
+        categoryTabs[category].requestFocus();
+    }
+
+    private View firstChoice(int page) {
+        if (page == 1) return wallpaperChoice;
+        if (page == 2) return openOnStartChoice.getVisibility() == View.VISIBLE
+                ? openOnStartChoice : followThemeChoice;
+        View reorder = findViewById(R.id.reorderChoice);
+        return reorder.getVisibility() == View.VISIBLE ? reorder
+                : columnChoices[Math.max(0, Math.min(columns - 4, 3))];
+    }
+
+    private void showCategory(int page) {
+        category = page;
+        ((ViewFlipper) findViewById(R.id.settingsPages)).setDisplayedChild(page);
+        int[] titles = {R.string.ds_layout, R.string.ds_appearance, R.string.ds_system};
+        int[] hints = {R.string.ds_layout_hint, R.string.ds_appearance_hint, R.string.ds_system_hint};
+        ((TextView) findViewById(R.id.settingsSectionTitle)).setText(titles[page]);
+        ((TextView) findViewById(R.id.settingsSectionHint)).setText(hints[page]);
+        ((TextView) findViewById(R.id.settingsSectionNumber)).setText(getString(R.string.ds_page, page + 1));
+        for (int i = 0; i < categoryTabs.length; i++) {
+            categoryTabs[i].setSelected(i == page);
+            categoryTabs[i].setNextFocusRightId(firstChoice(i).getId());
+        }
+    }
+
+    @Override protected void onSaveInstanceState(Bundle state) {
+        super.onSaveInstanceState(state);
+        state.putInt("category", category);
+    }
+
+    @Override protected void onResume() {
+        super.onResume();
+        if (wallpaperChoice != null) refresh();
     }
 
     private void reverseRow(TextView[] views) {
         LinearLayout row = (LinearLayout) views[0].getParent();
         row.removeAllViews();
         for (int i = views.length - 1; i >= 0; i--) row.addView(views[i]);
-    }
-
-    private void showWallpaperPicker() {
-        File dir = Config.dir(this);
-        List<File> images = new java.util.ArrayList<>(WallpaperRotation.images(
-                dir == null ? null : new File(dir, "wallpapers")));
-        // A theme with a single wallpaper.jpg offers that picture too (Config maps the choice back to it).
-        File single = dir == null ? null : new File(dir, Config.WALLPAPER_NAME);
-        if (single != null && single.isFile()) images.add(0, single);
-        String[] labels = new String[images.size() + 1];
-        for (int i = 0; i < images.size(); i++) labels[i] = images.get(i).getName();
-        labels[images.size()] = getString(R.string.wallpaper_none);
-        String current = choices.getString(Config.WALLPAPER_CHOICE_KEY, null);
-        int checked = "none".equals(current) ? images.size()
-                : indexOf(images, current);
-        new AlertDialog.Builder(this)
-                .setTitle(R.string.wallpaper_label)
-                .setSingleChoiceItems(labels, checked, (dialog, which) -> {
-                    dialog.dismiss();
-                    if (which == images.size()) {
-                        choices.edit().putString(Config.WALLPAPER_CHOICE_KEY, "none").apply();
-                    } else {
-                        choices.edit().putString(Config.WALLPAPER_CHOICE_KEY,
-                                images.get(which).getName()).apply();
-                    }
-                    changed();
-                    Toast.makeText(this, R.string.wallpaper_applied, Toast.LENGTH_SHORT).show();
-                    refresh();
-                })
-                .setNeutralButton(R.string.wallpaper_theme_default, (dialog, which) -> {
-                    choices.edit().remove(Config.WALLPAPER_CHOICE_KEY).apply();
-                    changed();
-                    refresh();
-                })
-                .setNegativeButton(android.R.string.cancel, null)
-                .show();
     }
 
     /** Off, then every app with a TV entry point by name. Saved at once; it is read on the next boot. */
@@ -256,14 +279,6 @@ public final class LauncherSettingsActivity extends Activity {
         }
     }
 
-    private static int indexOf(List<File> images, String name) {
-        if (name == null) return -1;
-        for (int i = 0; i < images.size(); i++) {
-            if (images.get(i).getName().equals(name)) return i;
-        }
-        return -1;
-    }
-
     /**
      * A choice was saved. Home rebuilds when it next resumes because the change count moved, whether these
      * settings are left with Back or with the remote's Home button (which cancels the activity result).
@@ -297,20 +312,18 @@ public final class LauncherSettingsActivity extends Activity {
                 getString(advancedEffects ? R.string.on : R.string.off)));
         advancedChoice.setEnabled(animations);
         advancedChoice.setAlpha(animations ? 1f : 0.5f);
-        String wallpaperCurrent = choices.getString(Config.WALLPAPER_CHOICE_KEY, null);
-        wallpaperChoice.setText(getString(R.string.wallpaper_state,
-                "none".equals(wallpaperCurrent) ? getString(R.string.wallpaper_none)
-                        : wallpaperCurrent != null ? wallpaperCurrent
-                        : getString(R.string.wallpaper_theme_default)));
+        wallpaperChoice.setText(getString(R.string.wp_title));
         openOnStartChoice.setText(getString(R.string.open_on_start_state, openOnStartLabel()));
         followThemeChoice.setSelected(!hasOnTvChoices());
+        // Keep the entry target aligned with the active value after a preference change.
+        if (categoryTabs[0] != null) categoryTabs[0].setNextFocusRightId(firstChoice(0).getId());
     }
 
     private boolean hasOnTvChoices() {
         return choices.contains("columns") || choices.contains(Config.ROWS_BELOW_DOCK_KEY)
                 || choices.contains("animations") || choices.contains("advanced_effects")
                 || choices.contains(Config.WALLPAPER_CHOICE_KEY) || choices.contains(Config.DOCK_OPACITY_KEY)
-                || choices.contains(OpenOnStart.KEY);
+                || choices.contains(OpenOnStart.KEY) || choices.contains(StaticWallpapers.DIM_KEY);
     }
 
     private void open(Intent intent) {

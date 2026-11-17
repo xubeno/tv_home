@@ -1,163 +1,87 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:background="#FF101419"
-    android:fillViewport="true">
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:paddingStart="72dp"
-        android:paddingEnd="72dp"
-        android:paddingTop="38dp"
-        android:paddingBottom="38dp">
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/launcher_settings"
-            android:textColor="#FFFFFFFF"
-            android:textSize="34sp" />
-
-        <TextView
-            android:id="@+id/reorderChoice"
-            style="@style/SettingsRow"
-            android:layout_marginTop="28dp"
-            android:text="@string/reorder"
-            android:visibility="gone" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="28dp"
-            android:text="@string/columns_label"
-            android:textColor="#FFFFFFFF"
-            android:textSize="20sp" />
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:orientation="horizontal">
-
-            <TextView android:id="@+id/columns4" style="@style/SettingsColumnChoice" android:text="4" />
-            <TextView android:id="@+id/columns5" style="@style/SettingsColumnChoice" android:text="5" />
-            <TextView android:id="@+id/columns6" style="@style/SettingsColumnChoice" android:text="6" />
-            <TextView android:id="@+id/columns7" style="@style/SettingsColumnChoice" android:text="7" />
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:background="#101318" android:orientation="vertical" android:paddingStart="40dp" android:paddingEnd="40dp" android:paddingTop="28dp" android:paddingBottom="18dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="horizontal">
+        <LinearLayout android:layout_width="208dp" android:layout_height="match_parent" android:orientation="vertical" android:paddingEnd="24dp">
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/launcher_settings" android:textColor="#F3F6FA" android:textSize="28sp"/>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:layout_marginBottom="32dp" android:text="@string/ds_intro" android:textColor="#909EAF" android:textSize="12sp"/>
+            <TextView android:id="@+id/settingsLayoutTab" style="@style/DesktopSettingNav" android:text="@string/ds_layout"/>
+            <TextView android:id="@+id/settingsAppearanceTab" style="@style/DesktopSettingNav" android:text="@string/ds_appearance"/>
+            <TextView android:id="@+id/settingsSystemTab" style="@style/DesktopSettingNav" android:text="@string/ds_system"/>
+            <Space android:layout_width="1dp" android:layout_height="0dp" android:layout_weight="1"/>
+            <TextView android:id="@+id/settingsBack" style="@style/DesktopSettingNav" android:text="@string/ds_back" android:drawableStart="@drawable/wp_ic_arrow_left" android:drawablePadding="8dp"/>
+            <TextView style="@style/DesktopSettingHint" android:text="@string/ds_automatic" android:layout_marginBottom="4dp" android:gravity="center"/>
         </LinearLayout>
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="18dp"
-            android:text="@string/rows_below_dock_label"
-            android:textColor="#FFFFFFFF"
-            android:textSize="20sp" />
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:orientation="horizontal">
-
-            <TextView android:id="@+id/rows0" style="@style/SettingsColumnChoice" android:text="0" />
-            <TextView android:id="@+id/rows1" style="@style/SettingsColumnChoice" android:text="1" />
-            <TextView android:id="@+id/rows2" style="@style/SettingsColumnChoice" android:text="2" />
-            <TextView android:id="@+id/rows3" style="@style/SettingsColumnChoice" android:text="3" />
+        <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:orientation="vertical" android:background="@drawable/desktop_panel_bg" android:padding="24dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+                <TextView android:id="@+id/settingsSectionTitle" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:textSize="24sp" android:textColor="#F3F6FA"/>
+                <TextView android:id="@+id/settingsSectionNumber" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="13sp" android:textColor="#8295AB"/>
+            </LinearLayout>
+            <TextView android:id="@+id/settingsSectionHint" style="@style/DesktopSettingHint" android:layout_marginTop="8dp" android:layout_marginBottom="24dp"/>
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#28323F" android:layout_marginBottom="18dp"/>
+            <ViewFlipper android:id="@+id/settingsPages" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+                <ScrollView android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true" android:clipToPadding="false">
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="3dp">
+                        <TextView android:id="@+id/reorderChoice" style="@style/DesktopSettingRow" android:text="@string/reorder" android:visibility="gone"/>
+                        <LinearLayout android:layout_width="match_parent" android:layout_height="76dp" android:orientation="horizontal" android:gravity="center_vertical">
+                            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/columns_label" android:textColor="#F3F6FA" android:textSize="16sp"/>
+                                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:text="@string/ds_columns_hint" android:textColor="#909EAF" android:textSize="12sp"/>
+                            </LinearLayout>
+                            <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal">
+                                <TextView android:id="@+id/columns4" style="@style/DesktopSettingNumber" android:text="4"/>
+                                <TextView android:id="@+id/columns5" style="@style/DesktopSettingNumber" android:text="5"/>
+                                <TextView android:id="@+id/columns6" style="@style/DesktopSettingNumber" android:text="6"/>
+                                <TextView android:id="@+id/columns7" style="@style/DesktopSettingNumber" android:text="7"/>
+                            </LinearLayout>
+                        </LinearLayout>
+                        <LinearLayout android:layout_width="match_parent" android:layout_height="76dp" android:orientation="horizontal" android:gravity="center_vertical">
+                            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/ds_rows" android:textColor="#F3F6FA" android:textSize="16sp"/>
+                                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:text="@string/ds_rows_hint" android:textColor="#909EAF" android:textSize="12sp"/>
+                            </LinearLayout>
+                            <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal">
+                                <TextView android:id="@+id/rows0" style="@style/DesktopSettingNumber" android:text="0"/>
+                                <TextView android:id="@+id/rows1" style="@style/DesktopSettingNumber" android:text="1"/>
+                                <TextView android:id="@+id/rows2" style="@style/DesktopSettingNumber" android:text="2"/>
+                                <TextView android:id="@+id/rows3" style="@style/DesktopSettingNumber" android:text="3"/>
+                            </LinearLayout>
+                        </LinearLayout>
+                        <LinearLayout android:layout_width="match_parent" android:layout_height="76dp" android:orientation="horizontal" android:gravity="center_vertical">
+                            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/ds_opacity" android:textColor="#F3F6FA" android:textSize="16sp"/>
+                                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:text="@string/ds_opacity_hint" android:textColor="#909EAF" android:textSize="12sp"/>
+                            </LinearLayout>
+                            <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal">
+                                <TextView android:id="@+id/dock100" style="@style/DesktopSettingNumber" android:text="100%"/>
+                                <TextView android:id="@+id/dock70" style="@style/DesktopSettingNumber" android:text="70%"/>
+                                <TextView android:id="@+id/dock50" style="@style/DesktopSettingNumber" android:text="50%"/>
+                                <TextView android:id="@+id/dock30" style="@style/DesktopSettingNumber" android:text="30%"/>
+                            </LinearLayout>
+                        </LinearLayout>
+                    </LinearLayout>
+                </ScrollView>
+                <ScrollView android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true" android:clipToPadding="false">
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="3dp">
+                        <TextView android:id="@+id/wallpaperChoice" style="@style/DesktopSettingRow" android:text="@string/wp_title"/>
+                        <TextView style="@style/DesktopSettingHint" android:text="@string/ds_wallpaper_hint"/>
+                        <TextView android:id="@+id/videoWallpaperChoice" style="@style/DesktopSettingRow" android:text="@string/video_wallpaper_title"/>
+                        <TextView android:id="@+id/animationsChoice" style="@style/DesktopSettingRow" android:text="@string/animations_state"/>
+                        <TextView android:id="@+id/advancedChoice" style="@style/DesktopSettingRow" android:text="@string/advanced_effects"/>
+                        <TextView style="@style/DesktopSettingHint" android:text="@string/ds_effects_hint"/>
+                    </LinearLayout>
+                </ScrollView>
+                <ScrollView android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true" android:clipToPadding="false">
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="3dp">
+                        <TextView android:id="@+id/openOnStartChoice" style="@style/DesktopSettingRow" android:text="@string/open_on_start_label" android:visibility="gone"/>
+                        <TextView android:id="@+id/followThemeChoice" style="@style/DesktopSettingRow" android:text="@string/ds_theme"/>
+                        <TextView style="@style/DesktopSettingHint" android:text="@string/follow_theme_hint"/>
+                        <TextView android:id="@+id/cleanChoice" style="@style/DesktopSettingRow" android:text="@string/clean_title"/>
+                        <TextView android:id="@+id/defaultHomeChoice" style="@style/DesktopSettingRow" android:text="@string/home_settings"/>
+                        <TextView android:id="@+id/tvSettingsChoice" style="@style/DesktopSettingRow" android:text="@string/tv_settings"/>
+                    </LinearLayout>
+                </ScrollView>
+            </ViewFlipper>
         </LinearLayout>
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="18dp"
-            android:text="@string/dock_opacity_label"
-            android:textColor="#FFFFFFFF"
-            android:textSize="20sp" />
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:orientation="horizontal">
-
-            <TextView android:id="@+id/dock100" style="@style/SettingsColumnChoice" android:text="100%" />
-            <TextView android:id="@+id/dock70" style="@style/SettingsColumnChoice" android:text="70%" />
-            <TextView android:id="@+id/dock50" style="@style/SettingsColumnChoice" android:text="50%" />
-            <TextView android:id="@+id/dock30" style="@style/SettingsColumnChoice" android:text="30%" />
-        </LinearLayout>
-
-        <TextView
-            android:id="@+id/wallpaperChoice"
-            style="@style/SettingsRow"
-            android:layout_marginTop="28dp" />
-
-        <TextView android:id="@+id/videoWallpaperChoice" style="@style/SettingsRow"
-            android:layout_marginTop="18dp" android:text="@string/video_wallpaper_title" />
-
-        <TextView
-            android:id="@+id/animationsChoice"
-            style="@style/SettingsRow"
-            android:layout_marginTop="28dp" />
-
-        <TextView
-            android:id="@+id/advancedChoice"
-            style="@style/SettingsRow"
-            android:layout_marginTop="10dp" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:text="@string/advanced_effects_warning"
-            android:textColor="#FFACB8C1"
-            android:textSize="14sp" />
-
-        <TextView
-            android:id="@+id/openOnStartChoice"
-            style="@style/SettingsRow"
-            android:layout_marginTop="28dp"
-            android:visibility="gone" />
-
-        <TextView
-            android:id="@+id/followThemeChoice"
-            style="@style/SettingsRow"
-            android:layout_marginTop="18dp"
-            android:text="@string/follow_theme" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="7dp"
-            android:text="@string/follow_theme_hint"
-            android:textColor="#FFACB8C1"
-            android:textSize="14sp" />
-
-        <TextView
-            android:id="@+id/cleanChoice"
-            style="@style/SettingsRow"
-            android:layout_marginTop="28dp"
-            android:text="@string/clean_title" />
-
-        <TextView
-            android:id="@+id/defaultHomeChoice"
-            style="@style/SettingsRow"
-            android:layout_marginTop="28dp"
-            android:text="@string/home_settings" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="7dp"
-            android:text="@string/home_settings_help"
-            android:textColor="#FFACB8C1"
-            android:textSize="14sp" />
-
-        <TextView
-            android:id="@+id/tvSettingsChoice"
-            style="@style/SettingsRow"
-            android:layout_marginTop="18dp"
-            android:text="@string/tv_settings" />
     </LinearLayout>
-</ScrollView>
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:gravity="end" android:text="@string/ds_remote" android:textSize="12sp" android:textColor="#8290A2"/>
+</LinearLayout>

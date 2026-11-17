@@ -1,19 +1,19 @@
 ACTIVITY MANAGER ACTIVITIES (dumpsys activity activities)
 Display #0 (activities from top to bottom):
-  * Task{d8598b8 #17 type=home U=0 visible=true visibleRequested=true mode=fullscreen translucent=false sz=1}
-    * Task{47841f7 #18 type=home A=10075:com.ts.launcher U=0 rootTaskId=17 visible=true visibleRequested=true mode=fullscreen translucent=false sz=1}
+  * Task{fa468bd #19 type=home U=0 visible=true visibleRequested=true mode=fullscreen translucent=false sz=1}
+    * Task{7760180 #20 type=home A=10075:com.ts.launcher U=0 rootTaskId=19 visible=true visibleRequested=true mode=fullscreen translucent=false sz=1}
       mLastNonFullscreenBounds=Rect(420, 237 - 1500, 844)
       isSleeping=false
-      topResumedActivity=ActivityRecord{1f669f6 u0 com.ts.launcher/com.gathin.tvhome.MainActivity t18}
-      * Hist  #0: ActivityRecord{1f669f6 u0 com.ts.launcher/com.gathin.tvhome.MainActivity t18}
+      topResumedActivity=ActivityRecord{6e6be03 u0 com.ts.launcher/com.gathin.tvhome.MainActivity t20}
+      * Hist  #0: ActivityRecord{6e6be03 u0 com.ts.launcher/com.gathin.tvhome.MainActivity t20}
         packageName=com.ts.launcher processName=com.ts.launcher
         launchedFromUid=0 launchedFromPackage=null launchedFromFeature=null userId=0
-        app=ProcessRecord{24d9068 4675:com.ts.launcher/u0a75}
+        app=ProcessRecord{4694781 12429:com.ts.launcher/u0a75}
         Intent { act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10800100 cmp=com.ts.launcher/com.gathin.tvhome.MainActivity (has extras) }
-        rootOfTask=true task=Task{47841f7 #18 type=home A=10075:com.ts.launcher}
+        rootOfTask=true task=Task{7760180 #20 type=home A=10075:com.ts.launcher}
         taskAffinity=10075:com.ts.launcher
         mActivityComponent=com.ts.launcher/com.gathin.tvhome.MainActivity
-        baseDir=/data/app/~~_kvAWhpUiD60pZPHPHrsWA==/com.ts.launcher-shxTnIJy5DEDkwq8vtiMZg==/base.apk
+        baseDir=/data/app/~~yAx_v1djqRa2h-uuxra8ag==/com.ts.launcher-oK2OcKP16x2gmQimPO27mQ==/base.apk
         dataDir=/data/user/0/com.ts.launcher
         stateNotNeeded=true componentSpecified=false mActivityType=home
         compat={320dpi always-compat} labelRes=0x7f100006 icon=0x7f0d0000 theme=0x7f110007
@@ -25,7 +25,7 @@ Display #0 (activities from top to bottom):
         taskDescription: label="null" icon=null iconResource=/0 iconFilename=null primaryColor=ff212121
           backgroundColor=ff000000 statusBarColor=ff000000 navigationBarColor=808080
          backgroundColorFloating=ff424242
-        launchFailed=false launchCount=1 lastLaunchTime=-4s74ms
+        launchFailed=false launchCount=1 lastLaunchTime=-4s121ms
         mHaveState=false mIcicle=null
         state=RESUMED delayedResume=false finishing=false
         keysPaused=false inHistory=true idle=true
@@ -33,7 +33,7 @@ Display #0 (activities from top to bottom):
         frozenBeforeDestroy=false forceNewConfig=false
         mActivityType=home
         mImeInsetsFrozenUntilStartInput=false
-        windows=[Window{62ae02c u0 com.ts.launcher/com.gathin.tvhome.MainActivity}]
+        windows=[Window{2cf2047 u0 com.ts.launcher/com.gathin.tvhome.MainActivity}]
         windowType=2 waitingToShow=true
         mOccludesParent=true
         overrideOrientation=SCREEN_ORIENTATION_LANDSCAPE
@@ -41,7 +41,7 @@ Display #0 (activities from top to bottom):
         mVisibleRequested=true mVisible=true mClientVisible=true reportedDrawn=true reportedVisible=true
         mNumInterestingWindows=1 mNumDrawnWindows=1 allDrawn=true lastAllDrawn=true)
         startingData=null firstWindowDrawn=true mIsExiting=false
-        nowVisible=true lastVisibleTime=-3s728ms
+        nowVisible=true lastVisibleTime=-3s841ms
         resizeMode=RESIZE_MODE_UNRESIZEABLE
         mLastReportedMultiWindowMode=false mLastReportedPictureInPictureMode=false
         supportsSizeChanges=SIZE_CHANGES_UNSUPPORTED_METADATA
@@ -52,31 +52,31 @@ Display #0 (activities from top to bottom):
         mCameraCompatControlState=hidden
         mCameraCompatControlEnabled=false
 
-  * Task{4d92934 #3 type=undefined U=0 visible=false visibleRequested=false mode=fullscreen translucent=true sz=2}
+  * Task{83de4ef #3 type=undefined U=0 visible=false visibleRequested=false mode=fullscreen translucent=true sz=2}
     mCreatedByOrganizer=true
-    * Task{16d6991 #5 type=undefined U=0 rootTaskId=3 visible=false visibleRequested=false mode=multi-window translucent=true sz=0}
+    * Task{e34c285 #5 type=undefined U=0 rootTaskId=3 visible=false visibleRequested=false mode=multi-window translucent=true sz=0}
       mBounds=Rect(1920, 0 - 2880, 1080)
       mCreatedByOrganizer=true
       isSleeping=false
-    * Task{d3479a3 #4 type=undefined U=0 rootTaskId=3 visible=false visibleRequested=false mode=multi-window translucent=true sz=0}
+    * Task{df57bfc #4 type=undefined U=0 rootTaskId=3 visible=false visibleRequested=false mode=multi-window translucent=true sz=0}
       mCreatedByOrganizer=true
       isSleeping=false
 
   Resumed activities in task display areas (from top to bottom):
-    Resumed: ActivityRecord{1f669f6 u0 com.ts.launcher/com.gathin.tvhome.MainActivity t18}
+    Resumed: ActivityRecord{6e6be03 u0 com.ts.launcher/com.gathin.tvhome.MainActivity t20}
 
-  ResumedActivity: ActivityRecord{1f669f6 u0 com.ts.launcher/com.gathin.tvhome.MainActivity t18}
+  ResumedActivity: ActivityRecord{6e6be03 u0 com.ts.launcher/com.gathin.tvhome.MainActivity t20}
 
 ActivityTaskSupervisor state:
-  topDisplayFocusedRootTask=Task{d8598b8 #17 type=home}
+  topDisplayFocusedRootTask=Task{fa468bd #19 type=home}
   Display: mDisplayId=0 (organized)
     init=1920x1080 320dpi mMinSizeOfResizeableTaskDp=220 cur=1920x1080 app=1920x1080 rng=1080x1080-1920x1920
     deferred=false mLayoutNeeded=false mTouchExcludeRegion=SkRegion((0,0,1920,1080))
 
   overrideConfig={1.0 ?mcc0mnc [zh_CN] ldltr sw540dp w960dp h540dp 320dpi lrg long land television -touch -keyb/v/h dpad/v winConfig={ mBounds=Rect(0, 0 - 1920, 1080) mAppBounds=Rect(0, 0 - 1920, 1080) mMaxBounds=Rect(0, 0 - 1920, 1080) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.6 fontWeightAdjustment=0}
-  mLayoutSeq=142
-  mCurrentFocus=Window{62ae02c u0 com.ts.launcher/com.gathin.tvhome.MainActivity}
-  mFocusedApp=ActivityRecord{1f669f6 u0 com.ts.launcher/com.gathin.tvhome.MainActivity t18}
+  mLayoutSeq=249
+  mCurrentFocus=Window{2cf2047 u0 com.ts.launcher/com.gathin.tvhome.MainActivity}
+  mFocusedApp=ActivityRecord{6e6be03 u0 com.ts.launcher/com.gathin.tvhome.MainActivity t20}
 
   mHoldScreenWindow=null
   mObscuringWindow=null
@@ -134,24 +134,24 @@ ActivityTaskSupervisor state:
   Task display areas in top down Z order:
     TaskDisplayArea DefaultTaskDisplayArea
       overrideConfig={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=undefined} ?fontWeightAdjustment}
-      mPreferredTopFocusableRootTask=Task{d8598b8 #17 type=home}
-      mLastFocusedRootTask=Task{d8598b8 #17 type=home}
+      mPreferredTopFocusableRootTask=Task{fa468bd #19 type=home}
+      mLastFocusedRootTask=Task{fa468bd #19 type=home}
       Application tokens in top down Z order:
-      * Task{d8598b8 #17 type=home U=0 visible=true visibleRequested=true mode=fullscreen translucent=false sz=1}
+      * Task{fa468bd #19 type=home U=0 visible=true visibleRequested=true mode=fullscreen translucent=false sz=1}
         bounds=[0,0][1920,1080]
-        * Task{47841f7 #18 type=home A=10075:com.ts.launcher U=0 rootTaskId=17 visible=true visibleRequested=true mode=fullscreen translucent=false sz=1}
+        * Task{7760180 #20 type=home A=10075:com.ts.launcher U=0 rootTaskId=19 visible=true visibleRequested=true mode=fullscreen translucent=false sz=1}
           bounds=[0,0][1920,1080]
-          * ActivityRecord{1f669f6 u0 com.ts.launcher/com.gathin.tvhome.MainActivity t18}
-      * Task{4d92934 #3 type=undefined U=0 visible=false visibleRequested=false mode=fullscreen translucent=true sz=2}
+          * ActivityRecord{6e6be03 u0 com.ts.launcher/com.gathin.tvhome.MainActivity t20}
+      * Task{83de4ef #3 type=undefined U=0 visible=false visibleRequested=false mode=fullscreen translucent=true sz=2}
         bounds=[0,0][1920,1080]
-        * Task{16d6991 #5 type=undefined U=0 rootTaskId=3 visible=false visibleRequested=false mode=multi-window translucent=true sz=0}
+        * Task{e34c285 #5 type=undefined U=0 rootTaskId=3 visible=false visibleRequested=false mode=multi-window translucent=true sz=0}
           bounds=[1920,0][2880,1080]
-        * Task{d3479a3 #4 type=undefined U=0 rootTaskId=3 visible=false visibleRequested=false mode=multi-window translucent=true sz=0}
+        * Task{df57bfc #4 type=undefined U=0 rootTaskId=3 visible=false visibleRequested=false mode=multi-window translucent=true sz=0}
           bounds=[0,0][1920,1080]
 
   no ScreenRotationAnimation 
 
-  rootHomeTask=Task=17
+  rootHomeTask=Task=19
 
   PinnedTaskController
     mIsImeShowing=false
@@ -170,8 +170,8 @@ ActivityTaskSupervisor state:
     mLastBehavior=SHOW_TRANSIENT_BARS_BY_SWIPE
     mShowingDream=false mDreamingLockscreen=false
     isKeyguardShowing=false
-    mFocusedWindow=Window{62ae02c u0 com.ts.launcher/com.gathin.tvhome.MainActivity}
-    mTopFullscreenOpaqueWindowState=Window{62ae02c u0 com.ts.launcher/com.gathin.tvhome.MainActivity}
+    mFocusedWindow=Window{2cf2047 u0 com.ts.launcher/com.gathin.tvhome.MainActivity}
+    mTopFullscreenOpaqueWindowState=Window{2cf2047 u0 com.ts.launcher/com.gathin.tvhome.MainActivity}
     mLastStatusBarAppearanceRegions=
     mLastLetterboxDetails=
     mTopIsFullscreen=true
@@ -187,7 +187,7 @@ ActivityTaskSupervisor state:
       mSwipeStartThreshold=Rect(48, 48 - 48, 48)
       mSwipeDistanceThreshold=48
     Looper state:
-      Looper (android.ui, tid 20) {f808f3c}
+      Looper (android.ui, tid 20) {3e8096}
         (Total messages: 0, polling=true, quitting=false)
 
   DisplayRotation
@@ -227,7 +227,7 @@ ActivityTaskSupervisor state:
         mSourceFrame=Rect(0, 0 - 0, 0)
         mInsetsHint=Insets{left=0, top=0, right=0, bottom=0} stale
         mIsLeashReadyForDispatching=true
-        mPendingControlTarget=com.android.server.wm.InsetsStateController$1@d15278b
+        mPendingControlTarget=com.android.server.wm.InsetsStateController$1@90c1a8d
         mImeShowing=false
   InsetsPolicy
     status: WINDOW_STATE_HIDDEN
@@ -245,18 +245,18 @@ ActivityTaskSupervisor state:
     mLockTaskModeTasks=
     mLockTaskPackages (userId:packages)=
 
-  mCurTaskIdForUser={0=18}
+  mCurTaskIdForUser={0=20}
   mUserRootTaskInFront={}
   mVisibilityTransactionDepth=0
   isHomeRecentsComponent=false
   mNoHistoryActivities=[]
 
   TaskOrganizerController:
-      android.window.ITaskOrganizer$Stub$Proxy@47d486 uid=10031:
-        (fullscreen) Task{4d92934 #3 type=undefined}
-        (multi-window) Task{d3479a3 #4 type=undefined}
-        (multi-window) Task{16d6991 #5 type=undefined}
-        (fullscreen) Task{d8598b8 #17 type=home}
+      android.window.ITaskOrganizer$Stub$Proxy@ef0b4b8 uid=10031:
+        (fullscreen) Task{83de4ef #3 type=undefined}
+        (multi-window) Task{df57bfc #4 type=undefined}
+        (multi-window) Task{e34c285 #5 type=undefined}
+        (fullscreen) Task{fa468bd #19 type=home}
 
-  VisibleActivityProcess:[ ProcessRecord{24d9068 4675:com.ts.launcher/u0a75}]
+  VisibleActivityProcess:[ ProcessRecord{4694781 12429:com.ts.launcher/u0a75}]
   NumNonAppVisibleWindowUidMap:[]

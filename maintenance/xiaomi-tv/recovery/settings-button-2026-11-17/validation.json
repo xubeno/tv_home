@@ -1,0 +1,15 @@
+{
+  "single_click": "passed",
+  "foreground": "com.xiaomi.mitv.settings/.entry.MainActivity",
+  "long_press_launcher_settings": "passed",
+  "launcher_settings_foreground": [
+    "com.ts.launcher/com.gathin.tvhome.LauncherSettingsActivity"
+  ],
+  "home": "priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=true\ncom.ts.launcher/com.gathin.tvhome.MainActivity",
+  "wallpaper_unchanged": true,
+  "config_added": {
+    "native_settings_button": true
+  },
+  "physical_remote": "not_tested",
+  "reboot": "not_tested"
+}

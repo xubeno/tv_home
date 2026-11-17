@@ -1,0 +1,52 @@
+{
+  "screenshots": 11,
+  "categories": [
+    "网络设置",
+    "图像设置",
+    "声音设置",
+    "通用设置",
+    "屏保",
+    "外设与蓝牙",
+    "信号源设置"
+  ],
+  "states": [
+    "sidebar focus",
+    "setting row focus",
+    "option dropdown",
+    "dropdown cancel"
+  ],
+  "visible_values_unchanged_after_cancel": true,
+  "source_or_apk_modified": false,
+  "observations": {
+    "composition": "sidebar x120..640; content x799..1760; title centered over content",
+    "typography_px": {
+      "sidebar": 40,
+      "page_title": 44,
+      "setting_title": 34,
+      "section_label": 30,
+      "description": 28
+    },
+    "focus": "one blue focus at a time; focused item expands 1.03x; previous active category uses gray background",
+    "grouping": "related rows share a rounded gray group; no separators or outer panel border",
+    "values": "current value at right with stacked up/down chevrons; OK opens vertical dropdown",
+    "dropdown": "background dims; rounded popup at right; current value uses check mark",
+    "toggles": "blue on, gray off; aligned to same right edge"
+  },
+  "colors_rgb": {
+    "background": [
+      27,
+      29,
+      33
+    ],
+    "group": [
+      36,
+      38,
+      42
+    ],
+    "focus": [
+      71,
+      136,
+      255
+    ]
+  }
+}

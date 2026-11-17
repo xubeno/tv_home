@@ -1,0 +1,134 @@
+{
+  "title": "桌面设置完整设计预览",
+  "mode": "preview_only",
+  "built_with": "built-in image_gen",
+  "screens": [
+    {
+      "id": "01-layout",
+      "title": "布局与应用",
+      "group": "分类页面"
+    },
+    {
+      "id": "02-wallpaper",
+      "title": "桌面壁纸 · 分类页",
+      "group": "分类页面"
+    },
+    {
+      "id": "03-effects",
+      "title": "动态效果",
+      "group": "分类页面"
+    },
+    {
+      "id": "04-more",
+      "title": "更多设置",
+      "group": "分类页面"
+    },
+    {
+      "id": "05-wallpaper-editor",
+      "title": "壁纸预览与明暗",
+      "group": "编辑与浏览"
+    },
+    {
+      "id": "06-wallpaper-gallery",
+      "title": "原生壁纸图片浏览",
+      "group": "编辑与浏览"
+    },
+    {
+      "id": "07-video",
+      "title": "4K 动态壁纸",
+      "group": "编辑与浏览"
+    },
+    {
+      "id": "08-reorder",
+      "title": "调整应用顺序",
+      "group": "编辑与浏览"
+    },
+    {
+      "id": "09-layout-dropdown",
+      "title": "布局数值选择",
+      "group": "选择与确认"
+    },
+    {
+      "id": "10-startup-picker",
+      "title": "开机时打开 · 选择应用",
+      "group": "选择与确认"
+    },
+    {
+      "id": "11-reset-confirm",
+      "title": "恢复主题默认值 · 确认",
+      "group": "选择与确认"
+    },
+    {
+      "id": "12-advanced-confirm",
+      "title": "高级动态效果 · 确认",
+      "group": "选择与确认"
+    },
+    {
+      "id": "13-wallpaper-source",
+      "title": "主题与已导入图片",
+      "group": "选择与确认"
+    },
+    {
+      "id": "14-video-picker",
+      "title": "动态壁纸 · 选择视频",
+      "group": "选择与确认"
+    },
+    {
+      "id": "15-clean-check",
+      "title": "广告体检 · 检查广告",
+      "group": "广告体检"
+    },
+    {
+      "id": "16-clean-verify",
+      "title": "广告体检 · 效果验证",
+      "group": "广告体检"
+    },
+    {
+      "id": "17-clean-restore",
+      "title": "广告体检 · 备份与恢复",
+      "group": "广告体检"
+    },
+    {
+      "id": "18-clean-confirm",
+      "title": "屏保处理 · 操作确认",
+      "group": "广告体检"
+    }
+  ],
+  "componentValues": {
+    "columns": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "rows": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "dockOpacity": [
+      "100%",
+      "70%",
+      "50%",
+      "30%"
+    ],
+    "dim": "0–90%，每次5%",
+    "verification": [
+      "通过",
+      "失败",
+      "未测试"
+    ]
+  },
+  "externalRoutes": [
+    "电视系统设置 → 小米原生面板",
+    "选择默认桌面 → 系统 Home 选择页",
+    "从其他位置选择、导入视频 → 系统文件选择器"
+  ],
+  "notes": [
+    "所有画面仅为审核设计稿，未修改应用源码或安装包。",
+    "广告体检状态与视频文件名是设计示例。",
+    "壁纸先预览，按应用壁纸才保存；返回取消。",
+    "主题重置确认框是本次提出的交互改进，尚未实现。"
+  ]
+}

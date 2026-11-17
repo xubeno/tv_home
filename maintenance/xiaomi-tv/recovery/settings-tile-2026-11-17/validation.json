@@ -1,0 +1,15 @@
+{
+  "header_label": "桌面设置",
+  "header_target": "com.ts.launcher/com.gathin.tvhome.LauncherSettingsActivity",
+  "settings_tile_target": [
+    "com.xiaomi.mitv.settings/.entry.MainActivity"
+  ],
+  "add_apps_tile_removed": true,
+  "top_app_library_retained": true,
+  "wallpaper_unchanged": true,
+  "home_unchanged": true,
+  "result": "passed",
+  "verification": "ADB clicks, foreground components and UI hierarchy",
+  "physical_remote": "not_tested",
+  "reboot": "not_tested"
+}

@@ -29,6 +29,9 @@
     <uses-permission android:name="android.permission.PACKAGE_USAGE_STATS" tools:ignore="ProtectedPermissions" />
 
     <queries>
+        <package android:name="com.mitv.gallery" />
+        <intent><action android:name="android.intent.action.OPEN_DOCUMENT" /><category android:name="android.intent.category.OPENABLE" /><data android:mimeType="image/*" /></intent>
+        <intent><action android:name="android.intent.action.GET_CONTENT" /><category android:name="android.intent.category.OPENABLE" /><data android:mimeType="image/*" /></intent>
         <package android:name="com.xiaomi.mitv.hyper.screensaver" />
         <package android:name="com.mitv.tvhome" />
         <!-- The standard settings handlers, so package visibility doesn't hide them and send the pills to a vendor fallback by mistake. -->
@@ -105,6 +108,8 @@
             </intent-filter>
         </activity>
 
+        <activity android:name=".WallpaperActivity" android:exported="false" android:screenOrientation="landscape" />
+        <activity android:name=".WallpaperImagesActivity" android:exported="false" android:screenOrientation="landscape" />
         <activity android:name=".VideoWallpaperActivity" android:exported="false" android:screenOrientation="landscape" />
         <activity android:name=".CleanActivity" android:exported="true"
             android:screenOrientation="landscape" android:excludeFromRecents="true" />

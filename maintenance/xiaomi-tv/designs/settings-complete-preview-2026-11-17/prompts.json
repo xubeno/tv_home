@@ -1,0 +1,129 @@
+{
+  "base": "Use case: ui-mockup. Asset: one Chinese Xiaomi TV desktop settings DESIGN PREVIEW, flat front-facing 1920x1080 (16:9), no TV frame. Reference image 1 is the approved latest launcher style, reference image 2 is the real Xiaomi native settings UI. Match them consistently: charcoal #1b1d21 background, shared rounded dark-gray #24262a setting groups, native Chinese sans-serif, white titles (34px), gray secondary text (28px), native blue #4788ff for exactly ONE current remote-control focus, softly expanded focused row, no white outlines. No page counters, slogans, website chrome, excessive nested cards, decorative gradients, blue outlines or fake technical details.\nFor main category screens keep IDENTICAL sidebar: icon+布局与应用; icon+桌面壁纸; icon+动态效果; icon+更多设置. Sidebar spans x120..640 and first row centered y220 then y334,448,562, matching image1. Selected category is dark gray if focus is in content; never highlight both sidebar and content blue. Right content spans x799..1760, heading centered above it y140, section captions small gray. Values and toggles aligned right. Choice rows use stacked UP/DOWN tiny chevrons beside right-hand current value, not horizontal arrows. Links use one right chevron. Related rows share ONE rounded gray background, no separators.\nFor full-screen subpages replace sidebar with small back arrow at top left, centered page title, generous margins and same palette. For dialogs dim entire underlying page and use a rounded dark-gray overlay, blue focused option and clear current-value checkmark. Exact Chinese text below must be correct and comfortably readable from a sofa. Any status or filename is illustrative UI copy, not a claim about the user's device.",
+  "jobs": [
+    {
+      "id": "02-wallpaper",
+      "title": "桌面壁纸 · 分类页",
+      "detail": "Main category screen. Heading 桌面壁纸; active sidebar 桌面壁纸. Section 静态壁纸: first focused blue row title 选择壁纸, description 预览图片并调整壁纸明暗, right current 晨雾山峦 and chevron; second row 壁纸压暗 right 15% plus stacked chevrons. Section 更多背景: 4K 动态壁纸 with right chevron, description 主页和待机时钟可分别设置. Keep only these 3 rows. No direct apply button here: 选择壁纸 enters staged editor."
+    },
+    {
+      "id": "03-effects",
+      "title": "动态效果",
+      "detail": "Main category screen heading 动态效果, matching active sidebar. Section 动效: first focused blue row 动态效果; short description 应用切换与桌面过渡动画; right native switch OFF (gray track white thumb on left). Below same group row 高级动态效果 with disabled gray OFF switch and muted label, description 开启动态效果后可使用. Below group small muted paragraph 增加卡片上浮、图标缩放和背景过渡，可能增加资源占用。 Disabled row does not get blue focus."
+    },
+    {
+      "id": "04-more",
+      "title": "更多设置",
+      "detail": "Main category 更多设置. Section 启动: focused blue row 开机时打开, right 关闭 with stacked up/down chevrons. Section 主题: 恢复主题默认设置 with chevron. Section 工具与系统, 3 rows in one group: 广告体检; 选择默认桌面; 电视系统设置; all link chevrons. Make five total rows fit with readable native font and appropriate 85px row height, no extra paragraphs. The heading and sidebar remain same style as reference."
+    },
+    {
+      "id": "05-wallpaper-editor",
+      "title": "壁纸预览与明暗",
+      "detail": "Full-screen wallpaper editor. Top-left back arrow 桌面壁纸, page centered title 选择壁纸. Two columns: big left preview x100..1100 y230..790 showing stylized muted blue layered mountain landscape, clock 22:30 top-left and 5 small app banners at bottom, label 桌面效果预览. Right column x1190..1810: caption 内置壁纸 and 2x2 16:9 image thumbnails labeled 晨雾山峦, 海岸微光, 暖沙日落, 深红渐变. First selected thumbnail shows small check only, NO blue focus border; remote focus on bottom-right native-blue button 应用壁纸. Under grid neutral gray full-width row 选择自己的图片 then Theme link 主题与已导入图片. Bottom-left beneath preview, native slider label 壁纸压暗 with value 15%, left caption 原图亮度 right 更暗. Bottom line subdued 返回取消，本页预览不立即保存. Preserve blue focus only Apply button. Source 3 reference is existing editor for CONTENT only, restyle native.",
+      "extra": "editor"
+    },
+    {
+      "id": "06-wallpaper-gallery",
+      "title": "原生壁纸图片浏览",
+      "detail": "Full-screen gallery. Top-left back arrow 桌面壁纸. Centered title 选择壁纸图片. Left 3-column grid of FIVE native wallpaper thumbnails, simple snow mountains, green aurora, yellow-green leaf, blue sunset sky, colorful nebula. Captions 小米壁纸 1 through 小米壁纸 5. Active first tile native blue caption strip with white check, no white outline. Right column shows large preview of same snow mountains; below title 小米壁纸 1 and small 1920 × 1080. Neutral full-width action 使用这张图片 below preview, not blue because focus is first tile. Bottom right separate neutral button 从其他位置选择. Muted footer 确认后返回壁纸预览，点击“应用壁纸”保存. Source3 existing gallery for content only; use native palette, scale and flat gray surfaces.",
+      "extra": "gallery"
+    },
+    {
+      "id": "07-video",
+      "title": "4K 动态壁纸",
+      "detail": "Full-screen native settings subpage with centered title 4K 动态壁纸, top-left back arrow 桌面壁纸. Small subdued subtitle 主页和待机时钟可分别选择，静音循环播放. Section 使用位置. One grouped gray card, three rows: first blue focused row 主页壁纸 with right 关闭 and stacked chevrons; second 待机时钟壁纸 right 关闭 and stacked chevrons; third 预览待机时钟 with right link chevron. Below small muted text 导入视频后可选择使用，离开桌面时停止播放. No playback image or false current video."
+    },
+    {
+      "id": "08-reorder",
+      "title": "调整应用顺序",
+      "detail": "Full-screen native app ordering subpage. Top-left back arrow 桌面设置, centered title 调整应用顺序. Large centered 5-column app banner grid, two rows, generous spacing. First row tiles 云视听小电视, 云视听极光, 酷喵, YouTube, Filmly; second row 夸克网盘, 设置, 应用库, 浏览器, 文件管理. Use simple recognizable tasteful banner colors, exact names. Numbered position badges 1..10. Second tile is grabbed for movement: native blue expanded frame/caption with small four-direction move symbol. No other blue highlights. A small muted status label 已选中：云视听极光. Footer exact 抓起后用方向键移动，按确定放下，按返回完成. This is an illustrative design preview of existing reorder feature, do not add delete or uninstall actions."
+    },
+    {
+      "id": "09-layout-dropdown",
+      "title": "布局数值选择",
+      "detail": "Modal on main 布局与应用 page from reference1. Dim entire underlying screenshot by ~75% so layout remains barely visible. Anchor rounded gray dropdown at right x1274..1774 y312..768 with 4 vertically stacked options exact 4, 5, 6, 7. Option 5 is focused native-blue full-row with right white checkmark. Other options gray/white text. No title in popup, no buttons, mimic native dropdown reference3. Underlying selected control is 每行应用数量 with value 5.",
+      "extra": "dropdown"
+    },
+    {
+      "id": "10-startup-picker",
+      "title": "开机时打开 · 选择应用",
+      "detail": "Native selection overlay over dimmed 更多设置 main page. A large rounded gray popup to right x1150..1770 y230..890, small heading 开机时打开. Vertical options exact 关闭, 云视听小电视, 云视听极光, 酷喵, YouTube, Filmly. 关闭 is current and focused blue row with right check. Other rows white on gray, no colored icons needed. Include subtle scrollbar. No confirm button because choosing one option saves. Native spacing, exact Chinese."
+    },
+    {
+      "id": "11-reset-confirm",
+      "title": "恢复主题默认值 · 确认",
+      "detail": "Native confirmation dialog over dimmed 更多设置 main page. Center rounded dark-gray modal 900px wide. Large heading 恢复主题默认设置？. Body text in 2 lines 将重置布局、壁纸、动效和开机打开设置。 then 已导入的图片和视频不会删除。. Bottom two equal native buttons 取消 and 恢复默认. Focus on 取消 in blue, restore button dark gray. No alarming red, no graphic illustration, concise and readable."
+    },
+    {
+      "id": "12-advanced-confirm",
+      "title": "高级动态效果 · 确认",
+      "detail": "Native confirmation dialog over dimmed 动态效果 page with base animations switch ON and advanced OFF behind. Center rounded dark-gray modal 900px wide, heading 开启高级动态效果？. Body 添加卡片上浮、图标缩放与背景过渡。 then 可能增加资源占用，流畅度取决于电视性能。. Bottom buttons 取消 blue focused, 开启 dark gray. Native typography, no icons or fabricated hardware requirements."
+    },
+    {
+      "id": "13-wallpaper-source",
+      "title": "主题与已导入图片",
+      "detail": "Full-screen native wallpaper selection list. Back arrow 选择壁纸, centered title 主题与已导入图片. Section 主题, grouped rows first 当前主题壁纸 with right check (not blue); second 不使用壁纸 no check. Section 已导入, grouped 2 rows with small 16:9 image thumbnails on left: imported blue landscape labeled 自己的图片 1; imported sunset labeled 自己的图片 2. First imported row focused blue. Small gray footer 选中后返回预览，点击“应用壁纸”保存. Keep this a local app-owned list, not cloud library; no deletion actions."
+    },
+    {
+      "id": "14-video-picker",
+      "title": "动态壁纸 · 选择视频",
+      "detail": "Native dropdown over dimmed 4K 动态壁纸 subpage. Right rounded gray popup titled 主页壁纸, vertical options 关闭, 山间云海.mp4, 海岸日落.mp4, 导入 4K 视频. Current 关闭 row has blue focus and white check. Other choices plain white text, bottom import has subtle small plus icon. No thumbnails necessary. Footer on popup small 所列文件为示例. No claim these files exist on user's TV."
+    },
+    {
+      "id": "15-clean-check",
+      "title": "广告体检 · 检查广告",
+      "detail": "Full-screen subpage 广告体检 in Xiaomi-native style. Top-left 返回更多设置. Left menu with 3 native icon categories 检查广告, 效果验证, 备份与恢复; active first gray. Right centered heading 检查广告. Gray grouped list of 4 rows: 待机屏保 right 待检查; 开机广告 right 画面待验证; 首页推荐 right Home 键待验证; 广告推送 right 未测试. Focus first row native blue. Below group gray disabled button 查看屏保处理方案; muted footer 处理广告需连接电脑助手. Do not imply cleanup success or universal ad removal; all status text is sample unresolved state."
+    },
+    {
+      "id": "16-clean-verify",
+      "title": "广告体检 · 效果验证",
+      "detail": "Full-screen native subpage 广告体检. Left menu 检查广告 / 效果验证 / 备份与恢复 with second category active gray. Right heading 效果验证. Subtle intro 请用实体遥控器实际操作后记录. One grouped list rows 实体 Home 键, 待机唤醒, HDMI 切换, 闲置屏保. Each right value 未测试 with native stacked chevrons. First row blue focused. No green success or automatic test claims. Short bottom muted 通过 / 失败 / 未测试可在选项中记录."
+    },
+    {
+      "id": "17-clean-restore",
+      "title": "广告体检 · 备份与恢复",
+      "detail": "Full-screen native subpage 广告体检. Same left menu 3categories, 备份与恢复 active gray. Right heading 备份与恢复. Group titled 本次改动 with first focused blue row 恢复记录, right 无可恢复改动. Below group muted explanatory text 只恢复本次记录的改动，检测到后续更改时停止恢复。. Native gray disabled full-width action 恢复本次改动 below. Small bottom status 电脑助手未连接. No general factory reset, no promise all TV settings revert."
+    },
+    {
+      "id": "18-clean-confirm",
+      "title": "屏保处理 · 操作确认",
+      "detail": "Native centered confirmation modal over dimmed 广告体检 检查广告 page. Title 关闭小米影视待机屏保？. Body 其时钟、天气和相册屏保也会停用。 then 执行前会保存原状态，桌面内置屏保不受影响。. Bottom buttons 取消 blue focused, 确认执行 gray. No red exclamation or marketing claims. This is only a review mockup of existing confirmation."
+    }
+  ],
+  "revisions": [
+    {
+      "id": "02-wallpaper",
+      "ref": "02-wallpaper",
+      "prompt": "Edit only the tiny arrow at the far right of the BLUE 选择壁纸 row: replace the two stacked up/down chevrons with ONE right-pointing link chevron. This row enters an editor, not a numeric selector. Keep every other pixel, text, value, row, sidebar, palette and geometry unchanged. In particular the SECOND 壁纸压暗 row keeps its stacked up/down chevrons. Flat TV screenshot 16:9."
+    },
+    {
+      "id": "10-startup-picker",
+      "ref": "04-more",
+      "prompt": "Use this EXACT input screen as the unmodified underlying page. Do not alter its layout, labels, menu items or sidebar. Add a native modal dropdown over it, dimming the underlying screen 75%. Right popup titled 开机时打开, options vertically: 关闭 (blue focused row with check), 云视听小电视, 云视听极光, 酷喵, YouTube, Filmly. Native rounded gray panel and subtle scrollbar. The background MUST retain only the input screen's 开机时打开 / 恢复主题默认设置 / 广告体检 / 选择默认桌面 / 电视系统设置. NEVER add 定时关机, 语言, 恢复出厂设置, or any other new features. Only draw dim overlay and popup over the provided image. Preserve 16:9 geometry."
+    },
+    {
+      "id": "11-reset-confirm",
+      "ref": "04-more",
+      "prompt": "Keep provided main 更多设置 screen EXACTLY as the background, every existing label and layout unchanged. Dim it 75% and overlay a centered native gray rounded confirmation dialog. Title 恢复主题默认设置？. Body 将重置布局、壁纸、动效和开机打开设置。 then 已导入的图片和视频不会删除。. Two bottom buttons 取消 (blue focus), 恢复默认 (gray). Do not redraw or invent any setting behind the modal: input's exact five rows must remain. Do not add switches, factory reset, language, auto organizer or other functionality. Only overlay dimming and confirmation on exact source. 16:9 flat screenshot."
+    },
+    {
+      "id": "14-video-picker",
+      "ref": "07-video",
+      "prompt": "Keep the provided 4K 动态壁纸 screen EXACTLY as the underlying page, including its 主页壁纸 / 待机时钟壁纸 / 预览待机时钟 rows, title, back link and subtitle. Do NOT invent playback sound, automatic play switches, downloads or any other settings. Add a 75% black dimming overlay and a right-hand native rounded gray popup titled 主页壁纸. Vertical choices 关闭 (blue focus and right white check), 山间云海.mp4, 海岸日落.mp4, 导入 4K 视频. Small bottom note 所列文件为示例. Only popup and dimming are changes to source. 16:9 screenshot."
+    },
+    {
+      "id": "15-clean-check",
+      "ref": "15-clean-check",
+      "prompt": "Edit only one detail in this otherwise unchanged screen: REMOVE the up/down chevron pair to the right of EACH of the four read-only statuses 待检查 / 画面待验证 / Home 键待验证 / 未测试. These four rows show diagnosis status and cannot be manually changed. Leave plain right-aligned status text WITHOUT any arrow or switch. Keep every title, label, gray group, blue focus row, sidebar 3categories, disabled button and footer unchanged. No new buttons or functions. 16:9 flat screenshot."
+    },
+    {
+      "id": "17-clean-restore",
+      "ref": "16-clean-verify",
+      "prompt": "Create the sibling 备份与恢复 screen using this EXACT three-category 广告体检 sidebar and layout. Keep top-left back label 广告体检 and exact three sidebar categories 检查广告 / 效果验证 / 备份与恢复. Make third category active dark-gray, other 2 no background. Do not use the four main desktop settings categories. Right title 备份与恢复. Right content caption 本次改动. One gray group with first blue focused read-only row 恢复记录 and right text 无可恢复改动 with NO arrows. Below group muted description 只恢复本次记录的改动，检测到后续更改时停止恢复。. Beneath a separate gray disabled action button 恢复本次改动. Bottom status 电脑助手未连接. Preserve input's palette, Chinese font and exact sidebar icons/positions. No invented recovery action or factory reset."
+    },
+    {
+      "id": "18-clean-confirm",
+      "prompt": "Use the provided EXACT 广告体检 / 检查广告 screenshot as the background without changing any of its labels, geometry or its THREE-category sidebar 检查广告 / 效果验证 / 备份与恢复. Dim that screenshot by 75% and ONLY add a centered Xiaomi-native rounded dark gray confirmation modal. Modal title exact 关闭小米影视待机屏保？. Body exact 其时钟、天气和相册屏保也会停用。 then 执行前会保存原状态，桌面内置屏保不受影响。. Two large buttons at bottom: 取消 (blue focused) and 确认执行 (gray). Do not invent settings, ad management, scan buttons or any new rows in the dimmed underlying screenshot. Preserve the same Chinese typography, flat charcoal palette and 16:9 screenshot aspect. Single blue focus inside dialog; dimmed blue underlying row is barely visible."
+    }
+  ]
+}

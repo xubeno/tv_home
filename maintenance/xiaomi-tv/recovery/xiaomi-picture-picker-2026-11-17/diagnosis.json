@@ -1,0 +1,19 @@
+{
+  "stock_gallery_action": "com.mitv.gallery.action.SELECT_WALLPAPER",
+  "stock_gallery_ui": "5 bundled wallpapers, preview with Set Wallpaper and Cancel",
+  "standard_personal_image_picker": "no gallery activity registered for GET_CONTENT, OPEN_DOCUMENT or PICK image/*",
+  "gallery_home_explicit_get_content": "regular gallery home, not a confirmed selection flow",
+  "native_set_wallpaper": "tested once; original gallery writes external wallpaper.jpg instead of returning a picture",
+  "native_cancel_result": {
+    "resultCode": 0,
+    "data": false
+  },
+  "trial_app": "original APK restored and pulled back; SHA256 identical",
+  "trial_source": "restored exactly from pre-trial source",
+  "current_wallpaper": "mist, 15%, verified in UI",
+  "external_config_and_wallpaper": "unchanged",
+  "next_step": "none; user requested cancel if integration fails and no further questions",
+  "result": "cancelled_per_user_instruction",
+  "native_image_read": "EACCES in current launcher without new storage/media permissions",
+  "native_trial_file": "saved locally for audit and removed from TV; no MediaStore row existed"
+}

@@ -1,0 +1,38 @@
+{
+  "result": "passed",
+  "apk_sha256": "bfd51b2a179cadb08b1695c8a9d8616c5b2139d08a94c7be7ad4f92d48b19ae8",
+  "apk_bytes": 629841,
+  "same_signature": true,
+  "unit_tests": 299,
+  "failures": 0,
+  "lint": "passed",
+  "screenshot": "final-editor.png",
+  "selection": "mist and 15% retained",
+  "design_changes": [
+    "outline vector icons",
+    "thumbnail-only outline and check badge",
+    "transparent dashed image import",
+    "blue primary button",
+    "compact back and gallery controls",
+    "separate dim value and consistent slider tint"
+  ],
+  "photo_picker_open_and_cancel": "passed via actual MediaProvider",
+  "gallery_menu": "passed",
+  "dpad_slider_down_to_apply": "passed",
+  "staged_preview_cancel_and_apply_reopen": "passed",
+  "wallpaper_assets": "builtins and newly imported images up to 3840x2160; pre-existing resized imports require original source to improve",
+  "ui_render_mode": "Physical size: 1920x1080",
+  "density": "Physical density: 320",
+  "native_4k_ui": "not enabled; device exposes only 1080p UI mode",
+  "global_display_settings": "unchanged",
+  "external_theme_and_original_wallpaper": "unchanged byte for byte",
+  "system_state": {
+    "home": "priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=true\ncom.ts.launcher/com.gathin.tvhome.MainActivity",
+    "accessibility": "com.xiaomi.voicecontrol/.VoiceAccessibilityService:com.xiaomi.voicecontrol/com.xiaomi.voicecontrol.VoiceAccessibilityService",
+    "notifications": "",
+    "screensaver": "com.google.android.deskclock/com.android.deskclock.Screensaver",
+    "disabled_packages": "package:com.mitv.tvhome\npackage:com.gathin.tvhome"
+  },
+  "physical_remote": "not_tested",
+  "system_reboot": "not_tested"
+}

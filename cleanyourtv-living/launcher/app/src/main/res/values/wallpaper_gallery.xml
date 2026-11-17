@@ -1,0 +1,11 @@
+<resources>
+    <item name="wgBack" type="id"/><item name="wgPreview" type="id"/><item name="wgConfirm" type="id"/><item name="wgOther" type="id"/>
+    <string name="wg_title">Choose a wallpaper picture</string><string name="wg_location">Desktop wallpaper / Browse pictures</string>
+    <string name="wg_subtitle">Browse, preview, then confirm your choice</string>
+    <string name="wg_collection">Static wallpaper folder</string><string name="wg_preview">Picture preview</string>
+    <string name="wg_count">%1$d pictures</string><string name="wg_number">Xiaomi wallpaper %1$d</string>
+    <string name="wg_dimensions">%1$d × %2$d</string>
+    <string name="wg_use">Use this picture</string><string name="wg_confirm_hint">Returns to wallpaper preview. Apply there to save.</string>
+    <string name="wg_empty">No pictures are available in this folder. Choose from another location.</string>
+    <string name="wg_other">Choose from another location</string><string name="wg_remote_hint">Direction keys: browse · OK: preview · Back: cancel</string>
+</resources>

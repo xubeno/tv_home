@@ -29040,3 +29040,309 @@
   }
 }
 只使用已有实机截图作为编辑目标，内置imagegen生成新的11应用+2工具入口概念。色彩改为鲜明色块，使用字形大小和少量品牌图形裁切制造对比。提示词与预览均保存在固定设计目录。没有连接电视、修改配置、安装素材或改源码。
+
+[Settings button update] 2026-11-17T07:34:16+08:00
+# 设置按钮直达小米原厂设置
+
+2026-11-17：保留完整自定义桌面、深红黑壁纸、布局和原生 Home。单击顶部“设置”打开小米原厂设置；长按后选择“简洁桌面设置”仍能管理桌面。
+
+主题仅增加 `native_settings_button=true`。原签名同包更新，293 项测试及 lint 通过。ADB 实际点击、长按及桌面设置入口已验证，实体遥控器及完整重启未重测。见 validation.json 及实际截图。
+
+回退按钮：通过 `content://com.ts.launcher.theme/config.json` 写回 before-config.json，再用 `am start -W --activity-clear-task -n com.ts.launcher/com.gathin.tvhome.MainActivity` 重建界面。原 APK 为 launcher-before.apk，新 APK 为 launcher-native-settings.apk；同包安装保留数据。
+
+本轮最初误解为恢复小米桌面，restore-xiaomi.sh 撤销原生接管后，因小爱无障碍校验冲突停在完整恢复写入前。用户澄清后，activate.py 已恢复原生桌面。取消收据在 cancelled-restore-receipt.json；首次安装快照 before/after 未改，状态回 recorded，无待执行恢复计划。
+
+Operations: connected via ADB; restore-xiaomi.sh stopped before full restore writes on accessibility conflict; user clarified intent; activate.py restored native Home. Original APK/config/wallpaper backed up. Added opt-in native_settings_button. Same-signature update built with testReleaseUnitTest (293 passed), lintRelease and assembleRelease; installed with adb install -r. Provider config added only native_settings_button=true. Real click and long press tested. No uninstall, data clearing, root or reboot.
+{
+  "single_click": "passed",
+  "foreground": "com.xiaomi.mitv.settings/.entry.MainActivity",
+  "long_press_launcher_settings": "passed",
+  "launcher_settings_foreground": [
+    "com.ts.launcher/com.gathin.tvhome.LauncherSettingsActivity"
+  ],
+  "home": "priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=true\ncom.ts.launcher/com.gathin.tvhome.MainActivity",
+  "wallpaper_unchanged": true,
+  "config_added": {
+    "native_settings_button": true
+  },
+  "physical_remote": "not_tested",
+  "reboot": "not_tested"
+}
+
+[Final settings tile correction] 2026-11-17T07:41:05+08:00
+# 最终设置入口和添加卡片调整
+
+2026-11-17 按用户纠正完成：
+
+- 右上角为“桌面设置”，打开 LauncherSettingsActivity。
+- 应用区已有的“设置”齿轮打开小米原厂设置，保留其图标及排序。
+- 移除底部“添加应用”，保留顶部应用库。
+
+主题移除上一轮 native_settings_button，启用 native_settings_tile=true；launcher_settings_button、library_button、app_library 均为 true，show_library_pill=false。源码已核实后者仅控制底部卡片，顶部按钮独立控制。
+
+同签名更新 APK：launcher-settings-tile.apk。293 项单元测试通过，最终文字修改后重新运行 lint 和 assembleRelease。实际 ADB 点击及界面证据见 validation.json、header-open.xml、tile-open.png、final-home.png。壁纸字节和原生 HOME 保留；实体遥控器与系统重启未重测。
+
+本轮前配置及壁纸在 before-*；最终配置在 after-config.json。若需回到最初未改入口的版本，使用 ../settings-button-2026-11-17/launcher-before.apk 及其中 before-config.json。不要用上一轮 launcher-native-settings.apk 作为最终版本。
+
+Operations: removed previous header override; added opt-in native_settings_tile to AppAdapter launch for com.android.tv.settings. Simplified Chinese header label shortened. Same-signature install -r; provider config updated; no root, uninstall, data clear or reboot. Existing 293 tests passed; final label build and lint passed.
+{
+  "header_label": "桌面设置",
+  "header_target": "com.ts.launcher/com.gathin.tvhome.LauncherSettingsActivity",
+  "settings_tile_target": [
+    "com.xiaomi.mitv.settings/.entry.MainActivity"
+  ],
+  "add_apps_tile_removed": true,
+  "top_app_library_retained": true,
+  "wallpaper_unchanged": true,
+  "home_unchanged": true,
+  "result": "passed",
+  "verification": "ADB clicks, foreground components and UI hierarchy",
+  "physical_remote": "not_tested",
+  "reboot": "not_tested"
+}
+
+[Independent wallpaper editor] 2026-11-17T08:01:57+08:00
+# 独立壁纸页：已安装到电视
+
+2026-11-17 按用户确认的“独立壁纸页”实现并安装，同包 `com.ts.launcher`、原签名更新，未清除应用数据或重配 Home。
+
+入口：右上角 **桌面设置 → 桌面壁纸**。左侧预览，右侧四款本地静态图，可选主题、已导入图片或自己的照片。滑块左右每次调节 5%，0% 为原图亮度，最高压暗 90%。先预览，按“应用壁纸”保存；返回取消。
+
+自己的图片通过系统选择器导入，不申请整个媒体库权限。本机 OPEN_DOCUMENT 只有 DocumentsStub，代码跳过它，实际使用系统 MediaProvider 的照片选择器。选图后复制、处理 EXIF 旋转、限制解码内存、按 16:9 裁切并保存为最高 1920×1080 JPEG，最大源图 32 MiB。导入后的图片不依赖原图或电脑在线。
+
+当前已应用 **晨雾山峦 / 压暗 15%**，存于应用私有 static-wallpapers 及 launcher_settings 偏好；外部 config.json、原深红黑 wallpaper.jpg 均逐字节保留。当前 APK：wallpaper-page.apk，安装前 APK：launcher-before.apk。原生 Home、原厂小爱无障碍、屏保及其他包停用状态均与本轮前一致。
+
+验证：298 项单元测试、lint、Release 构建通过，APK 在 768 KiB 预算内。实际 ADB 点击与方向键验证系统选图、导入、移除受控测试原图后显示、同签名更新后保留、返回取消、0%/60% 明暗像素变化、应用及重开后的 15% 保留。验证记录在 validation.json；final-editor.png、final-home.png 为最终真实效果。实体遥控器、系统重启及断电启动未重测。
+
+受控测试使用原壁纸副本，公共目录中的测试源图及其 MediaStore 记录已移除；没有选择或修改电视原有个人照片。导入测试得到的红黑副本保留在“已导入图片”里，可用作旧风格。系统照片选择器原始截图含本机照片缩略图，仅本地保存，不公开。
+
+回退：同签名安装本目录 launcher-before.apk，再以 `am start -W --activity-clear-task -n com.ts.launcher/com.gathin.tvhome.MainActivity` 重建桌面；旧版本会忽略本次新增的私有选图与明暗设置并使用保留的原主题。不要卸载或清除数据。已导入文件仍留存，以便重新升级。
+
+本轮新增公开源码已加入 public-files.json。额外源码导出预检报告了此前已有的五个未列入清单文件（不是本轮新增文件），本次未扩大其公开范围或执行发布。全工程 APK 尺寸脚本因未构建未改动的 companion 停止；已独立检查本轮 launcher 尺寸通过。
+
+Operations: read project guidance, inspect existing Config/WallpaperPlayer/BootTheme and system image pickers; snapshot actual APK/theme/wallpaper/system state; implement local-only WallpaperActivity and StaticWallpapers; add tests and source allowlist; testReleaseUnitTest lintRelease assembleRelease; same-signature adb install -r; enter via actual desktop settings; real MediaProvider photo picker selected only controlled test wallpaper; apply local copy and delete only its public test source; update and reopen editor; D-pad navigation, cancel and staged preview checks; compare 0/60 percent preview pixels; apply mist at 15 percent; reopen and compare system state and original external file bytes. No root, unrelated settings changes, uninstall, data clearing, or reboot.
+{
+  "result": "passed",
+  "installed_apk_sha256": "8b328d36ab7189ae794316e9689b110ff347896057ed911b34112d9a4e094e6b",
+  "apk_bytes": 624049,
+  "unit_tests": 298,
+  "unit_failures": 0,
+  "lint": "passed",
+  "same_signature": "passed",
+  "editor_entry": "Desktop settings -> Desktop wallpaper",
+  "actual_photo_picker": "com.android.providers.media.module",
+  "photo_import": "passed through real picker with controlled test picture",
+  "import_after_original_removed_and_app_update": "passed",
+  "preview_cancel": "passed, retained previous imported picture and 30% dim",
+  "dpad_navigation_and_five_percent_steps": "passed via adb input",
+  "dimming_pixel_check": {
+    "zero_percent": [
+      131,
+      162,
+      180
+    ],
+    "sixty_percent": [
+      52,
+      65,
+      72
+    ]
+  },
+  "apply_and_reopen": "passed, mist preset and 15% dim",
+  "external_theme_and_wallpaper_bytes": "unchanged",
+  "system_state": {
+    "home": "priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=true\ncom.ts.launcher/com.gathin.tvhome.MainActivity",
+    "accessibility": "com.xiaomi.voicecontrol/.VoiceAccessibilityService:com.xiaomi.voicecontrol/com.xiaomi.voicecontrol.VoiceAccessibilityService",
+    "notifications": "",
+    "screensaver": "com.google.android.deskclock/com.android.deskclock.Screensaver",
+    "disabled_packages": "package:com.mitv.tvhome\npackage:com.gathin.tvhome"
+  },
+  "physical_remote": "not_tested",
+  "system_reboot": "not_tested",
+  "source_export_check": "5 pre-existing unlisted files; no public export performed",
+  "companion_size_check": "not applicable, companion unchanged and not built"
+}
+
+[Wallpaper visual polish and UHD assets] 2026-11-17T08:13:57+08:00
+# 壁纸页样式对齐与高清素材
+
+2026-11-17：按已确认的独立壁纸页设计图调整并同签名安装。
+
+- 缩略图本身描边，名称置于图外；选中图片右上角有圆形勾选标记。
+- 选择自己的图片：线条图片加号、透明底和虚线边框。
+- 应用壁纸：浅蓝主按钮、深色文字，无系统按钮阴影。
+- 返回箭头、预览显示器、预览设置小房子使用矢量图标；明暗数值分离并着浅蓝色，滑块颜色统一。
+- 主题及已导入图片移至右侧标题“静态壁纸 >”入口，保留原功能。
+
+用户随后反馈4K电视有些模糊。实际 `wm size` 为 1920×1080、密度320；dumpsys display / SurfaceFlinger display modes 只报告1920×1080@60。未修改全局分辨率或密度，不能声称已实现原生4K界面。
+
+内置图片升级为3840×2160，保留原文件名和用户选择。新导入图片支持最高3840×2160，低分辨率图片不放大；旧版已缩小的副本无法凭空恢复细节，需从原图重导。缩略图与预览解码尺寸按实际显示像素选取；主页仍按系统UI实际尺寸解码，避免无谓的4K纹理常驻。Android官方说明部分4K电视会在1080p运行UI并放大：[Surface types](https://developer.android.com/media/media3/ui/surface)。
+
+当前安装包 wallpaper-style.apk；安装前版本 launcher-before.apk，保留数据同包回退。before-editor-state.json 记录原选图与15%压暗，验证只比较有资源ID的选项节点，忽略不同布局传播出的匿名子节点选中状态。外部主题与原始壁纸字节不改。显示诊断在 display-diagnostic.txt，最终截图 final-editor.png。
+
+299项测试与lint通过，新增4K源图导入分辨率保留测试。实际电视端检查更多图片菜单、照片选择器、焦点与明暗控件；实体遥控器及系统重启未重测。最终结果见validation.json。
+
+Operations: backed up actual APK/theme/wallpaper/system state; compared approved HTML design; added six vector icons and separate thumbnail/secondary/primary styles; moved gallery into heading; inspected wm and dumpsys display after user 4K feedback; only1080 UI mode exposed, no global display mutation; upgraded builtins and bounded new image imports to UHD, adaptive preview sampling; fixed explicit D-pad traversal from slider; testReleaseUnitTest lintRelease assembleRelease; matching-certificate install -r; actual gallery/picker open and cancel, D-pad navigation, preview cancellation and apply/reopen. No unrelated app changes, root, uninstall, data clearing or reboot.
+{
+  "result": "passed",
+  "apk_sha256": "bfd51b2a179cadb08b1695c8a9d8616c5b2139d08a94c7be7ad4f92d48b19ae8",
+  "apk_bytes": 629841,
+  "same_signature": true,
+  "unit_tests": 299,
+  "failures": 0,
+  "lint": "passed",
+  "screenshot": "final-editor.png",
+  "selection": "mist and 15% retained",
+  "design_changes": [
+    "outline vector icons",
+    "thumbnail-only outline and check badge",
+    "transparent dashed image import",
+    "blue primary button",
+    "compact back and gallery controls",
+    "separate dim value and consistent slider tint"
+  ],
+  "photo_picker_open_and_cancel": "passed via actual MediaProvider",
+  "gallery_menu": "passed",
+  "dpad_slider_down_to_apply": "passed",
+  "staged_preview_cancel_and_apply_reopen": "passed",
+  "wallpaper_assets": "builtins and newly imported images up to 3840x2160; pre-existing resized imports require original source to improve",
+  "ui_render_mode": "Physical size: 1920x1080",
+  "density": "Physical density: 320",
+  "native_4k_ui": "not enabled; device exposes only 1080p UI mode",
+  "global_display_settings": "unchanged",
+  "external_theme_and_original_wallpaper": "unchanged byte for byte",
+  "system_state": {
+    "home": "priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=true\ncom.ts.launcher/com.gathin.tvhome.MainActivity",
+    "accessibility": "com.xiaomi.voicecontrol/.VoiceAccessibilityService:com.xiaomi.voicecontrol/com.xiaomi.voicecontrol.VoiceAccessibilityService",
+    "notifications": "",
+    "screensaver": "com.google.android.deskclock/com.android.deskclock.Screensaver",
+    "disabled_packages": "package:com.mitv.tvhome\npackage:com.gathin.tvhome"
+  },
+  "physical_remote": "not_tested",
+  "system_reboot": "not_tested"
+}
+
+[Xiaomi native picker investigation] 2026-11-17T08:23:11+08:00
+{
+  "stock_gallery_action": "com.mitv.gallery.action.SELECT_WALLPAPER",
+  "stock_gallery_ui": "5 bundled wallpapers, preview with Set Wallpaper and Cancel",
+  "standard_personal_image_picker": "no gallery activity registered for GET_CONTENT, OPEN_DOCUMENT or PICK image/*",
+  "gallery_home_explicit_get_content": "regular gallery home, not a confirmed selection flow",
+  "native_set_wallpaper": "not pressed",
+  "native_cancel_result": {
+    "resultCode": 0,
+    "data": false
+  },
+  "trial_app": "removed by reinstalling exact backed-up original APK",
+  "trial_source": "reverted",
+  "current_wallpaper": "mist, 15%, verified in UI",
+  "external_config_and_wallpaper": "unchanged",
+  "next_step": "waiting for user choice between custom TV photo browser, native presets or existing behavior"
+}
+
+[Native wallpaper integration cancelled] 2026-11-17T08:28:57+08:00
+{
+  "stock_gallery_action": "com.mitv.gallery.action.SELECT_WALLPAPER",
+  "stock_gallery_ui": "5 bundled wallpapers, preview with Set Wallpaper and Cancel",
+  "standard_personal_image_picker": "no gallery activity registered for GET_CONTENT, OPEN_DOCUMENT or PICK image/*",
+  "gallery_home_explicit_get_content": "regular gallery home, not a confirmed selection flow",
+  "native_set_wallpaper": "tested once; original gallery writes external wallpaper.jpg instead of returning a picture",
+  "native_cancel_result": {
+    "resultCode": 0,
+    "data": false
+  },
+  "trial_app": "original APK restored and pulled back; SHA256 identical",
+  "trial_source": "restored exactly from pre-trial source",
+  "current_wallpaper": "mist, 15%, verified in UI",
+  "external_config_and_wallpaper": "unchanged",
+  "next_step": "none; user requested cancel if integration fails and no further questions",
+  "result": "cancelled_per_user_instruction",
+  "native_image_read": "EACCES in current launcher without new storage/media permissions",
+  "native_trial_file": "saved locally for audit and removed from TV; no MediaStore row existed"
+}
+
+
+[2026-11-17T22:05:57+08:00] User-requested wallpaper upload only
+Source: /Users/beno/Downloads/cinnamoroll-sanrio-minimalist-blue-desktop-wallpaper-variant_4k.jpg
+Device: 192.168.2.120:5555, verified MiTV-MFTR0
+Destination: /sdcard/Android/data/com.ts.launcher/files/wallpapers/cinnamoroll-blue-4k.jpg
+Method: adb push to /data/local/tmp/cinnamoroll-blue-4k.jpg, then content write --uri content://com.ts.launcher.theme/wallpapers/cinnamoroll-blue-4k.jpg
+Validation: original JPEG 3840x2160, 536706 bytes; device SHA-256 equals local ca29a00af853b84f060109813ea99c7e0f18b24f591c04f61d10b27ec2bc5423. Existing config.json and wallpaper.jpg hashes unchanged. Wallpaper selection/preferences not changed; no activity launch, installation, or reboot.
+
+[Unified Xiaomi wallpaper browser] 2026-11-17T22:06:44+08:00
+# 统一风格的原厂壁纸图片浏览页
+
+2026-11-17 用户要求给“选择自己的图片”添加独立浏览页，随后明确要定位小米原生壁纸对应的图片来源，不是读取整个电视相册。
+
+已定位：原生图库包 `com.mitv.gallery` 的 raw 资源 `wallpaper_1`～`wallpaper_5`，每张为1920×1080；另有同名 `_720p` 副本，浏览页排除重复低分辨率副本。它们不是电脑上的普通图片文件夹。直接通过 Android 的 PackageManager / Resources 公开接口读取安装应用资源，按需缓存至本桌面的私有 static-wallpapers 目录，文件名 `xiaomi-wallpaper_N.jpg`；不改原厂应用或原厂图库设置。
+
+页面保持壁纸页的深色、浅蓝选中边框、线条图标和主按钮：左侧三列图片网格，右侧大图预览与“使用这张图片”，底部返回提示和“从其他位置选择”。确认后返回原壁纸页，可调节明暗；按“应用壁纸”才保存，返回取消。已保存的原生图片选择可在重开壁纸页和浏览页时读取。
+
+其他个人图片继续通过明确点击“从其他位置选择”使用系统单张图片选择器。未添加 READ_MEDIA_IMAGES、READ_EXTERNAL_STORAGE、整个相册授权或联网权限。
+
+本轮APK `wallpaper-gallery.apk`，安装前包 `launcher-before.apk`。使用同包同签名覆盖更新，保留全部数据。回退只需同签名安装 launcher-before.apk 并重建 MainActivity；请勿卸载或清数据。备份主题与原始壁纸在 before-*，状态在 before-state.json。
+
+初次调查曾只读尝试 adb pull 原厂图库APK，电视拒绝读取；未绕过该文件访问限制。随后的标准公开资源API在桌面应用内读取成功。早期诊断版本曾把5份720p副本也列出，最终版已限定5张原始资源。catalog-log.txt 是私有本机诊断，原厂图片未捆绑入源码、APK或公开文件清单。
+
+测试及最终实机验收见 validation.json。final-gallery.png 为最终页面截图。测试过程中保持原壁纸及明暗，未改全局显示、Home、屏保、小爱、网络配置，未root、卸载、清数据或重启。实体遥控器、冷启动不冒充已测。
+
+Operations: read project instructions and prior cancelled native-picker diagnosis; user clarified original Xiaomi wallpaper source instead of whole media-library browsing. Backed up actual APK/theme/state. Read-only adb pull of vendor Gallery APK was denied; used supported PackageManager/Resources APIs instead, without root or media permission changes. Discovery located raw/wallpaper_1..5 and duplicate _720p resources. Final reader uses only five originals. Added non-exported styled browser; return local cached choice to existing editor for staged preview. Same-signature install; actual 5-picture grid, aurora preview and confirm-to-editor, Back cancel and saved wallpaper/dim retention verified. System and original external files unchanged. No public publishing.
+{
+  "result": "passed",
+  "source": "com.mitv.gallery raw/wallpaper_1..wallpaper_5",
+  "source_resolution": "1920x1080",
+  "count": 5,
+  "low_resolution_duplicates_excluded": true,
+  "same_signature": true,
+  "apk_sha256": "2bde49647ed4905a561a017238712b2060a04454fd678972c472b8a5d829bc6b",
+  "apk_bytes": 636697,
+  "tests": {
+    "tests": 302,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "lint": "passed",
+  "preview_and_confirm_to_editor": "passed on TV",
+  "cancel_preserves_wallpaper_and_dim": "passed on TV",
+  "new_media_permissions": false,
+  "system_state_unchanged": true,
+  "original_theme_and_wallpaper_bytes": "unchanged",
+  "screenshot": "final-gallery.png",
+  "physical_remote": "not_tested",
+  "system_reboot": "not_tested"
+}
+
+[Static wallpaper folder routing] 2026-11-17T22:17:06+08:00
+# 静态壁纸目录与入口调整
+
+2026-11-17 按用户要求：
+
+- 静态图片目录是 `/data/user/0/com.ts.launcher/files/static-wallpapers/`，来自应用 `getFilesDir()/static-wallpapers`，不是电脑目录。
+- “选择自己的图片”打开现有统一风格浏览页，直接列出上述文件夹中可读的内置、已导入、缓存图片；支持 JPG/JPEG/PNG/WebP，显示友好名称。历史小米720p诊断重复副本继续排除。
+- “静态壁纸”文字及布局保留，移除点击事件，设为不可点击、不可聚焦；海岸微光等上方焦点改回返回按钮，不指向这个静态标签。
+- 确认选择返回编辑页；只有“应用壁纸”才保存，取消保留原壁纸和明暗。
+
+文件路径解析限制于实际目录内，拒绝目录遍历及越界符号链接。没有新增媒体权限、变更全局显示或系统 Home。
+
+当前安装包 wallpaper-folder.apk，安装前包 launcher-before.apk；原主题、原壁纸及系统状态在 before-*。同签名覆盖更新，保留数据。测试及实机验证见 validation.json，最终浏览页截图 final-folder.png。
+
+Operations: backed up actual installed APK/theme/system state; routed existing custom browser to app files/static-wallpapers directory; friendly preset/import/Xiaomi names; canonical contained path validation with JPG/JPEG/PNG/WebP; excluded legacy 720p diagnostic duplicates. Removed static-heading click listener and focus, adjusted grid Up focus to Back. Built testReleaseUnitTest lintRelease assembleRelease and installed same-signature APK. Actual static-label click remained in editor; chooser listed 10 folder images; confirm-to-editor and Back cancel retained old selection and dim. No root, media permission grants, global display changes, uninstall, data clearing or reboot.
+{
+  "result": "passed",
+  "folder": "/data/user/0/com.ts.launcher/files/static-wallpapers/",
+  "choose_own_picture": "opens local static wallpaper folder",
+  "static_wallpaper_label": "visible, not clickable, not focusable, no menu event",
+  "visible_catalog_count": 10,
+  "same_signature": true,
+  "apk_sha256": "daecea6ea06176d8093519e5a4dbae1b5cbd8862e215393f6580699e642c18e4",
+  "apk_bytes": 636285,
+  "unit_tests": 303,
+  "unit_failures": 0,
+  "lint": "passed",
+  "folder_browse_and_confirm": "passed on TV",
+  "cancel_retains_original_selection_and_dim": "passed on TV",
+  "system_state_unchanged": true,
+  "external_theme_and_original_wallpaper": "unchanged byte for byte",
+  "physical_remote": "not_tested",
+  "system_reboot": "not_tested"
+}

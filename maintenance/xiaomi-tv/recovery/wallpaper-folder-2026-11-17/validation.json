@@ -1,0 +1,19 @@
+{
+  "result": "passed",
+  "folder": "/data/user/0/com.ts.launcher/files/static-wallpapers/",
+  "choose_own_picture": "opens local static wallpaper folder",
+  "static_wallpaper_label": "visible, not clickable, not focusable, no menu event",
+  "visible_catalog_count": 10,
+  "same_signature": true,
+  "apk_sha256": "daecea6ea06176d8093519e5a4dbae1b5cbd8862e215393f6580699e642c18e4",
+  "apk_bytes": 636285,
+  "unit_tests": 303,
+  "unit_failures": 0,
+  "lint": "passed",
+  "folder_browse_and_confirm": "passed on TV",
+  "cancel_retains_original_selection_and_dim": "passed on TV",
+  "system_state_unchanged": true,
+  "external_theme_and_original_wallpaper": "unchanged byte for byte",
+  "physical_remote": "not_tested",
+  "system_reboot": "not_tested"
+}
