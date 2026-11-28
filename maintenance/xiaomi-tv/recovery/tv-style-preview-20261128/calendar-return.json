@@ -1,0 +1,15 @@
+{
+  "opened": [
+    "topResumedActivity=ActivityRecord{3a35792 u0 com.xiaomi.mitv.calendar/.CalendarActivity t29}"
+  ],
+  "returned": [
+    "topResumedActivity=ActivityRecord{2a4ce46 u0 com.gathin.tvhome.tvstyle/com.gathin.tvhome.MainActivity t29}"
+  ],
+  "focus": [
+    {
+      "text": "",
+      "description": "日历"
+    }
+  ],
+  "physical_remote": "not_tested"
+}

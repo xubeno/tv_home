@@ -1,0 +1,14 @@
+<resources>
+    <item type="id" name="ts_tab_home" />
+    <item type="id" name="ts_tab_apps" />
+    <item type="id" name="ts_tab_search" />
+    <item type="id" name="ts_query" />
+    <item type="id" name="ts_favorites" />
+    <item type="id" name="ts_all_apps" />
+    <item type="id" name="ts_search_results" />
+    <item type="id" name="ts_film_hero" />
+    <item type="id" name="ts_genres" />
+    <item type="id" name="ts_movie_shelf" />
+    <item type="id" name="ts_tv_shelf" />
+    <item type="id" name="ts_film_search" />
+</resources>

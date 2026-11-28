@@ -1,0 +1,8 @@
+Starting: Intent { cmp=com.google.android.gms/.auth.uiflows.addaccount.AccountIntroActivity (has extras) }
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
+Status: ok
+LaunchState: UNKNOWN (0)
+Activity: com.google.android.gms/.auth.uiflows.addaccount.AccountIntroActivity
+TotalTime: 0
+WaitTime: 52
+Complete

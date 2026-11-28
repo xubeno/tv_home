@@ -4,3 +4,6 @@ cleanyourtv-living/launcher/local.properties
 cleanyourtv-living/launcher/.gradle/
 cleanyourtv-living/launcher/app/build/
 cleanyourtv-living/**/__pycache__/
+
+# Keep the downloaded Play Store recovery APK local.
+maintenance/xiaomi-tv/recovery/google-home-gms-20261128/playstore.apk

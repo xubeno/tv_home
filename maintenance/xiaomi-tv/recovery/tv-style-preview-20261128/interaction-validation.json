@@ -1,0 +1,11 @@
+{
+  "google_services_temporarily_disabled": {
+    "com.google.android.gms": 0,
+    "com.android.vending": 0
+  },
+  "long_press_reorder_and_restore": "passed",
+  "local_search_without_google": "passed",
+  "temporary_favorite_toggle": "performed; final home checked below",
+  "favorite_original_set_restored": "passed",
+  "google_states_restored": true
+}

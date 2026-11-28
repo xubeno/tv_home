@@ -1,0 +1,10 @@
+{
+  "opened": [
+    "topResumedActivity=ActivityRecord{cfc2ef2 u0 com.xiaomi.mitv.settings/.entry.MainActivity t26}"
+  ],
+  "returned": [
+    "topResumedActivity=ActivityRecord{efbfe5b u0 com.xiaomi.mitv.hyper.screensaver/.MainActivity t22}"
+  ],
+  "focus": [],
+  "physical_remote": "not_tested"
+}

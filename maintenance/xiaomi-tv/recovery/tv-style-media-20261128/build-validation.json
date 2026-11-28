@@ -1,0 +1,36 @@
+{
+  "mode": "tvStyleHome=true, independent preview package",
+  "tests": {
+    "tests": 321,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 1
+  },
+  "passed": 320,
+  "lint": {
+    "Error": 0,
+    "Fatal": 0,
+    "Warning": 142
+  },
+  "public_source_check": {
+    "ok": true,
+    "files": 395
+  },
+  "diff_check": "passed",
+  "python_syntax": "passed",
+  "apk": {
+    "package": "com.gathin.tvhome.tvstyle",
+    "bytes": 676466,
+    "sha256": "7b13471e1908e3f0a0e2311d277cdb73ca5c1edc61c8898e0c7d2b2213818792",
+    "signature": "Verifies\nVerified using v1 scheme (JAR signing): false\nVerified using v2 scheme (APK Signature Scheme v2): true\nVerified using v3 scheme (APK Signature Scheme v3): true\nVerified using v3.1 scheme (APK Signature Scheme v3.1): false\nVerified using v4 scheme (APK Signature Scheme v4): false\nVerified for SourceStamp: false\nNumber of signers: 1\n"
+  },
+  "device_evidence": [
+    "interactions.json",
+    "final-state.json"
+  ],
+  "limitations": [
+    "No direct movie playback",
+    "Manual local catalogue refresh",
+    "Physical remote, real HDMI, reboot, long-term stability not tested"
+  ]
+}

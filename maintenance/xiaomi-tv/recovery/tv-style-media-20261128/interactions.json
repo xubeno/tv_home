@@ -1,0 +1,8 @@
+{
+  "native_film_detail": "passed",
+  "genre_filter": "passed",
+  "series_shelf": "passed",
+  "film_search": "passed",
+  "google_dependency": false,
+  "playback": "not_tested; action explicitly opens video app"
+}

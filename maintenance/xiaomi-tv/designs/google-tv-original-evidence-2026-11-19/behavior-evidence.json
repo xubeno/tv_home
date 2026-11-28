@@ -1,0 +1,184 @@
+{
+  "checked_on": "2026-11-19",
+  "target": {
+    "description": "Google TV classic seven-tab navigation visible in the user-specified Play Store screenshots; Google launch documentation dated 2020 is the primary behavioral baseline",
+    "exact_apk_version": "not verified",
+    "country": "classic US demonstration content; not assumed equivalent to Chinese regional firmware",
+    "claim": "No complete pixel/interaction equivalence is claimed."
+  },
+  "constraints": {
+    "independent_ui_design": false,
+    "modify_android_source": false,
+    "install_on_tv": false,
+    "apk_reverse_engineering_performed": false,
+    "unverified_layout_policy": "Do not invent; obtain same-version screen recording or matching APK plus runtime evidence."
+  },
+  "tabs": [
+    {
+      "name": "搜索",
+      "original": "Search",
+      "verified_function": [
+        "Global content and app search",
+        "Official 2020 animation shows voice query overlay followed by a separate results screen",
+        "Observed result view includes query text, category chips, horizontally grouped titles and provider/price metadata"
+      ],
+      "screen_evidence": [
+        "for-you-search.gif",
+        "search-results-frame350.png"
+      ],
+      "primary_sources": [
+        "https://blog.google/products-and-platforms/platforms/google-tv/entertainment-you-love-google-tv/",
+        "https://support.google.com/googletv/answer/10050570?hl=en"
+      ],
+      "not_yet_verified": [
+        "Exact classic Search tab initial empty state",
+        "Keyboard and focus behavior for a matching APK build"
+      ]
+    },
+    {
+      "name": "为你推荐",
+      "original": "For you",
+      "verified_function": [
+        "Hero carousel, personalized Top picks, Your apps",
+        "Scrolling down reveals Continue watching and genre rows",
+        "Focusing different content can change backdrop and title context as shown by the 2020 official animation"
+      ],
+      "screen_evidence": [
+        "for-you-search.gif",
+        "store-2.jpg"
+      ],
+      "primary_sources": [
+        "https://blog.google/products-and-platforms/platforms/google-tv/entertainment-you-love-google-tv/",
+        "https://play.google.com/store/apps/details?id=com.google.android.apps.tv.launcherx"
+      ],
+      "not_yet_verified": [
+        "Exact ranking and account-dependent rows",
+        "All focus transitions for a matching APK build"
+      ]
+    },
+    {
+      "name": "直播",
+      "original": "Live",
+      "verified_function": [
+        "Top picks of currently airing programs with LIVE marker and progress/time metadata",
+        "Channel guide below with channel names, time columns, current-time line and current/next programs"
+      ],
+      "screen_evidence": [
+        "store-4.jpg",
+        "live.webp"
+      ],
+      "primary_sources": [
+        "https://blog.google/products-and-platforms/platforms/google-tv/entertainment-you-love-google-tv/",
+        "https://play.google.com/store/apps/details?id=com.google.android.apps.tv.launcherx"
+      ],
+      "not_yet_verified": [
+        "Same-build no-provider empty state",
+        "Every provider-specific playback action"
+      ]
+    },
+    {
+      "name": "电影",
+      "original": "Movies",
+      "verified_function": [
+        "Movie discovery and personalized recommendations using interests, history and services"
+      ],
+      "screen_evidence": [],
+      "primary_sources": [
+        "https://blog.google/products-and-platforms/platforms/google-tv/tailor-your-recommendations/"
+      ],
+      "not_yet_verified": [
+        "Complete classic Movies tab first screen and exact row ordering",
+        "Do not substitute a self-designed movie grid or a newer 2023 content page"
+      ]
+    },
+    {
+      "name": "剧集",
+      "original": "Shows",
+      "verified_function": [
+        "Official store screenshot shows a horizontal top rail of large featured series cards containing title and summary",
+        "Below are Trending and Dramas rails"
+      ],
+      "screen_evidence": [
+        "store-3.jpg"
+      ],
+      "primary_sources": [
+        "https://play.google.com/store/apps/details?id=com.google.android.apps.tv.launcherx",
+        "https://blog.google/products-and-platforms/platforms/google-tv/tailor-your-recommendations/"
+      ],
+      "not_yet_verified": [
+        "All scroll and focus states",
+        "Series detail episode selector for matching build"
+      ]
+    },
+    {
+      "name": "应用",
+      "original": "Apps",
+      "verified_function": [
+        "Find/open installed apps and discover/install apps via Google Play",
+        "Category-based browsing, app detail and installation",
+        "Long-press an installed app can expose move/details; exact placement varies by version"
+      ],
+      "screen_evidence": [],
+      "primary_sources": [
+        "https://support.google.com/googletv/answer/10050570?hl=en",
+        "https://www.documents.philips.com/assets/20240312/3747c6e8139c4d6c89d1b13100e64f9b.pdf"
+      ],
+      "not_yet_verified": [
+        "Complete classic Apps tab first screen",
+        "Exact featured app and category row geometry",
+        "store-2.jpg is a scrolled For you screen, not evidence for the Apps tab"
+      ]
+    },
+    {
+      "name": "片库",
+      "original": "Library",
+      "verified_function": [
+        "Watchlist and purchased/rented titles",
+        "2020 official animation demonstrates adding titles on a phone and seeing the TV Watchlist update"
+      ],
+      "screen_evidence": [
+        "details-watchlist.gif"
+      ],
+      "primary_sources": [
+        "https://blog.google/products-and-platforms/platforms/google-tv/google-tv-holiday-movie-queue/",
+        "https://support.google.com/googletv/answer/10066529?hl=en"
+      ],
+      "not_yet_verified": [
+        "Complete classic Library first screen in all purchased/rented/empty states"
+      ]
+    }
+  ],
+  "shared_content_details": {
+    "verified": [
+      "Title, rating/genre/year metadata and description",
+      "Streaming provider / ways-to-watch choices",
+      "Watchlist add/remove, Watched it and like/dislike controls appear in official launch-era materials",
+      "Playback delegated to the chosen streaming app; absent app can prompt Google Play installation"
+    ],
+    "primary_sources": [
+      "https://support.google.com/googletv/answer/10059392?hl=en",
+      "https://blog.google/products-and-platforms/platforms/google-tv/tailor-your-recommendations/"
+    ],
+    "not_yet_verified": [
+      "Exact same-build detail focus order and back-stack restoration"
+    ]
+  },
+  "version_difference": {
+    "evidence": "Google's 2023 announcement moved Movies/Shows into content pages under For you and changed navigation positions. Current help documents country/language dependent tabs.",
+    "sources": [
+      "https://blog.google/products-and-platforms/platforms/google-tv/new-content-pages/",
+      "https://support.google.com/googletv/answer/10467234?hl=en"
+    ],
+    "rule": "Do not mix layouts from different versions."
+  },
+  "existing_custom_mockups": {
+    "status": "not original Google TV",
+    "approved_earlier_changes": [
+      "Chinese labels",
+      "Spirited Away backdrop",
+      "Six local favorite apps",
+      "Removed home recommendations"
+    ],
+    "note": "These departures must be explicitly distinguished from a claim of 100% original behavior; the latest user says no self-designed behavior."
+  }
+}

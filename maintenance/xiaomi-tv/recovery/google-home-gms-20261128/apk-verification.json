@@ -1,0 +1,70 @@
+[
+  {
+    "file": "com.google.android.tvlauncher.apk",
+    "sha256": "48036248dc2be29fb02ab610a9669c5e06634915e70fc3eacb02776b5d07951b",
+    "signature_verification": "v2 verified\nv3 verified\n",
+    "cert_sha256": [
+      "d53185b68f049093851b761d124edc25ab3d179dc232e7575d45d020e5d6613e"
+    ],
+    "package": "com.google.android.tvlauncher",
+    "version": "7.8.9-1024466822-f",
+    "sdk": {
+      "@android:minSdkVersion": "26",
+      "@android:targetSdkVersion": "36"
+    }
+  },
+  {
+    "file": "config.zh.apk",
+    "sha256": "23f84d2d9f2a3ddda7f417a9e9761fc55ba960b35a907e1049e0aa5ab9c3353e",
+    "signature_verification": "v2 verified\nv3 verified\n",
+    "cert_sha256": [
+      "d53185b68f049093851b761d124edc25ab3d179dc232e7575d45d020e5d6613e"
+    ],
+    "package": "com.google.android.tvlauncher",
+    "version": null,
+    "sdk": {
+      "@android:minSdkVersion": "26"
+    }
+  },
+  {
+    "file": "gsf.apk",
+    "sha256": "7a0f9e6400ba74b95f95e2bd11a3197abcc9199fe2781a2d8ccd6a9bd2b9422d",
+    "signature_verification": "v2 verified\nv3 verified\n",
+    "cert_sha256": [
+      "7ce83c1b71f3d572fed04c8d40c5cb10ff75e6d87d9df6fbd53f0468c2905053",
+      "f0fd6c5b410f25cb25c3b53346c8972fae30f8ee7411df910480ad6b2d60db83"
+    ],
+    "package": "com.google.android.gsf",
+    "version": "14",
+    "sdk": {
+      "@android:minSdkVersion": "34",
+      "@android:targetSdkVersion": "34"
+    }
+  },
+  {
+    "file": "config.xhdpi.apk",
+    "sha256": "775ebf3380c08d22ce0074c7d3efff0597245bdc3528b1d99c088724de64a2c7",
+    "signature_verification": "v2 verified\nv3 verified\n",
+    "cert_sha256": [
+      "d53185b68f049093851b761d124edc25ab3d179dc232e7575d45d020e5d6613e"
+    ],
+    "package": "com.google.android.tvlauncher",
+    "version": null,
+    "sdk": {
+      "@android:minSdkVersion": "26"
+    }
+  },
+  {
+    "file": "config.en.apk",
+    "sha256": "18879348c488b078e01e260641f6bfd98236a65036fdf9220a14df65d7d8d821",
+    "signature_verification": "v2 verified\nv3 verified\n",
+    "cert_sha256": [
+      "d53185b68f049093851b761d124edc25ab3d179dc232e7575d45d020e5d6613e"
+    ],
+    "package": "com.google.android.tvlauncher",
+    "version": null,
+    "sdk": {
+      "@android:minSdkVersion": "26"
+    }
+  }
+]

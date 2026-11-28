@@ -1,0 +1,18 @@
+{
+  "package": "com.google.android.apps.tv.launcherx",
+  "versionName": "1.0.331643392",
+  "versionCode": 5124,
+  "bytes": 11874170,
+  "sha256": "9177852e231ae4beeb4aabd5a4359d7e76937b01e23250233cc9c4a6d241245c",
+  "certificate_sha256": "5202f9072a0f75c831b2296428755df2548296947d11804e7579a934a5f700ae",
+  "hash_matches_apkmirror_published": true,
+  "signature_verified_with_apksigner": true,
+  "installed": false,
+  "executed": false,
+  "analysis": "aapt2 resource/XML extraction and JADX 1.5.6 DEX decompilation",
+  "jadx_summary": {
+    "classes": 7626,
+    "notes": "Partial decompilation; inspected navigation, focus, search-launch and back handling classes. No APK execution.",
+    "reported_errors": 20
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "menu": [
+    "桌面设置",
+    "桌面壁纸",
+    "电视设置",
+    "管理收藏"
+  ],
+  "opened": [
+    "topResumedActivity=ActivityRecord{5ce1162 u0 com.gathin.tvhome.tvstyle/com.gathin.tvhome.WallpaperActivity t29}"
+  ],
+  "returned": [
+    "topResumedActivity=ActivityRecord{2a4ce46 u0 com.gathin.tvhome.tvstyle/com.gathin.tvhome.MainActivity t29}"
+  ],
+  "changes_saved": false
+}

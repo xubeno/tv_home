@@ -1,0 +1,29 @@
+--------- beginning of crash
+E/AndroidRuntime(10624): FATAL EXCEPTION: main
+E/AndroidRuntime(10624): Process: com.google.android.gms.ui, PID: 10624
+E/AndroidRuntime(10624): java.lang.RuntimeException: Unable to start activity ComponentInfo{com.google.android.gms/com.google.android.gms.auth.uiflows.addaccount.AccountIntroActivity}: java.lang.IllegalArgumentException: accountType must be present when trying to add account
+E/AndroidRuntime(10624): 	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:3845)
+E/AndroidRuntime(10624): 	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:3988)
+E/AndroidRuntime(10624): 	at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:103)
+E/AndroidRuntime(10624): 	at android.app.servertransaction.TransactionExecutor.executeCallbacks(TransactionExecutor.java:139)
+E/AndroidRuntime(10624): 	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:96)
+E/AndroidRuntime(10624): 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2491)
+E/AndroidRuntime(10624): 	at android.os.Handler.dispatchMessage(Handler.java:106)
+E/AndroidRuntime(10624): 	at android.os.Looper.loopOnce(Looper.java:205)
+E/AndroidRuntime(10624): 	at android.os.Looper.loop(Looper.java:294)
+E/AndroidRuntime(10624): 	at android.app.ActivityThread.main(ActivityThread.java:8379)
+E/AndroidRuntime(10624): 	at java.lang.reflect.Method.invoke(Native Method)
+E/AndroidRuntime(10624): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:567)
+E/AndroidRuntime(10624): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1078)
+E/AndroidRuntime(10624): Caused by: java.lang.IllegalArgumentException: accountType must be present when trying to add account
+E/AndroidRuntime(10624): 	at ahfy.performExtractArgument(:com.google.android.gms@264531112@26.45.31 (080306-1020418964):626)
+E/AndroidRuntime(10624): 	at ppv.extractArgument(:com.google.android.gms@264531112@26.45.31 (080306-1020418964):59)
+E/AndroidRuntime(10624): 	at com.google.android.gms.auth.uiflows.addaccount.AccountIntroChimeraActivity.onCreate(:com.google.android.gms@264531112@26.45.31 (080306-1020418964):33)
+E/AndroidRuntime(10624): 	at uxc.public_onCreate(:com.google.android.gms@264531112@26.45.31 (080306-1020418964):1)
+E/AndroidRuntime(10624): 	at com.google.android.chimera.Activity.public_onCreate(:com.google.android.gms@264531112@26.45.31 (080306-1020418964):6)
+E/AndroidRuntime(10624): 	at aiod.onCreate(:com.google.android.gms@264531112@26.45.31 (080306-1020418964):61)
+E/AndroidRuntime(10624): 	at android.app.Activity.performCreate(Activity.java:8621)
+E/AndroidRuntime(10624): 	at android.app.Activity.performCreate(Activity.java:8599)
+E/AndroidRuntime(10624): 	at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1456)
+E/AndroidRuntime(10624): 	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:3827)
+E/AndroidRuntime(10624): 	... 12 more

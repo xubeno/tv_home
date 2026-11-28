@@ -1,0 +1,6 @@
+{
+  "file": "gms.apk",
+  "timed_out": true,
+  "stdout": "None",
+  "stderr": "b'maintenance/xiaomi-tv/recovery/google-home-gms-20261128/gms.apk: 1 file pushed, 0 skipped. 10.0 MB/s (54801205 bytes in 5.226s)\\n'"
+}

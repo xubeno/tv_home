@@ -1,0 +1,56 @@
+{
+  "checked_at": "2026-11-28T09:26:34.842212+08:00",
+  "read_only": true,
+  "checks": {
+    "model": {
+      "exit_code": 0,
+      "stdout": "MiTV-MFTR0",
+      "stderr": ""
+    },
+    "firmware": {
+      "exit_code": 0,
+      "stdout": "OS3.0.28.0.UFTMATV",
+      "stderr": ""
+    },
+    "android": {
+      "exit_code": 0,
+      "stdout": "14",
+      "stderr": ""
+    },
+    "abi": {
+      "exit_code": 0,
+      "stdout": "armeabi-v7a,armeabi",
+      "stderr": ""
+    },
+    "google_packages_including_uninstalled": {
+      "exit_code": 0,
+      "stdout": "package:com.google.android.youtube.tvkids\npackage:com.google.android.youtube.tv",
+      "stderr": ""
+    },
+    "play_store_including_uninstalled": {
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "tv_core_services": {
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "home_candidates": {
+      "exit_code": 0,
+      "stdout": "2 activities found:\n  Activity #0:\n    priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=true\n    com.mitv.tvhome/.MainActivityUserMode\n  Activity #1:\n    priority=-1000 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=true\n    com.xiaomi.mitv.settings/.entry.FallbackHome",
+      "stderr": ""
+    },
+    "current_home": {
+      "exit_code": 0,
+      "stdout": "priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=true\ncom.mitv.tvhome/.MainActivityUserMode",
+      "stderr": ""
+    },
+    "tv_features": {
+      "exit_code": 0,
+      "stdout": "feature:android.hardware.type.television\nfeature:android.software.leanback\nfeature:android.software.leanback_only\nfeature:com.google.android.tv.installed",
+      "stderr": ""
+    }
+  }
+}

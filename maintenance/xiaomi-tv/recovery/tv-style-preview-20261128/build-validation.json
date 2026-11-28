@@ -1,0 +1,16 @@
+{
+  "tests": {
+    "tests": 316,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 1
+  },
+  "lint": {
+    "Error": 0,
+    "Fatal": 0,
+    "Warning": 141
+  },
+  "public_source_check": "passed; 391 files reviewed",
+  "legacy_mode_lifecycle": "passed in default build",
+  "apk_size_budget_bytes": 786432
+}

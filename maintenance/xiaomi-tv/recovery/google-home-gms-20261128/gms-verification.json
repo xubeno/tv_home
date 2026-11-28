@@ -1,0 +1,16 @@
+{
+  "package": "com.google.android.gms",
+  "version": "26.45.31 (080306-1020418964)",
+  "sdk": {
+    "@android:minSdkVersion": "24",
+    "@android:targetSdkVersion": "37"
+  },
+  "native_libraries": [
+    "armeabi-v7a"
+  ],
+  "sha256": "b557e8bb2ffb6a8a2adb63f48b955afb9f5bd5641116e42e8a63e1f6c515dc3e",
+  "certificate_sha256": [
+    "f0fd6c5b410f25cb25c3b53346c8972fae30f8ee7411df910480ad6b2d60db83"
+  ],
+  "signature_verification": "v2 verified\nv3 verified\n"
+}

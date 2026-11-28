@@ -1,0 +1,6 @@
+Starting: Intent { cmp=com.google.android.gms/.auth.uiflows.addaccount.AccountIntroActivity }
+Status: ok
+LaunchState: UNKNOWN (0)
+Activity: com.google.android.gms/.auth.uiflows.addaccount.AccountIntroActivity
+WaitTime: 128
+Complete

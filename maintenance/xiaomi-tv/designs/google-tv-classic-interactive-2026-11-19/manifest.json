@@ -1,0 +1,203 @@
+{
+  "title": "Google TV classic original-screen interactive preview",
+  "states": [
+    {
+      "id": "home",
+      "group": "home",
+      "tab": "为你推荐",
+      "title": "首屏 · 主视觉与推荐",
+      "note": "保留原版主视觉、观看入口、推荐和应用横排。",
+      "file": "For-You-Tab.jpg",
+      "sha256": "f0be93356c7b32a960fbeb9502bd563afffb1a22dab05789973fc807680ede96",
+      "url": "https://www.xda-developers.com/files/2020/10/For-You-Tab.jpg"
+    },
+    {
+      "id": "home-scroll",
+      "group": "home",
+      "tab": "为你推荐",
+      "title": "向下浏览状态",
+      "note": "原始截图记录的首页滚动位置；未重新排列任何分区。",
+      "file": "For-You-Tab-Scrolled-Down.jpg",
+      "sha256": "adbe5729b0f9c0d9c3ecfc9e31971a1207af9f535e840d954e584fc69f394f70",
+      "url": "https://www.xda-developers.com/files/2020/10/For-You-Tab-Scrolled-Down.jpg"
+    },
+    {
+      "id": "search",
+      "group": "search",
+      "tab": "搜索",
+      "title": "搜索入口",
+      "note": "Google 助理提示、示例问题和内容类型入口。",
+      "file": "Search-Tab-1.jpg",
+      "sha256": "93d87ad8ce311aacfd402f29d869125f691fa7daf9a6577ae64c62cec8389337",
+      "url": "https://www.xda-developers.com/files/2020/10/Search-Tab-1.jpg"
+    },
+    {
+      "id": "search-more",
+      "group": "search",
+      "tab": "搜索",
+      "title": "更多搜索建议",
+      "note": "原始建议卡片与内容类型入口。",
+      "file": "Search-Tab-2.jpg",
+      "sha256": "820df651fa24e447861d3e68d0926f3da4c1fdd96de38668e197e7f9bec69bb3",
+      "url": "https://www.xda-developers.com/files/2020/10/Search-Tab-2.jpg"
+    },
+    {
+      "id": "search-nature",
+      "group": "search",
+      "tab": "搜索",
+      "title": "自然类剧集结果",
+      "note": "查询、筛选标签、内容结果和服务分区。",
+      "file": "Search-Tab-3.jpg",
+      "sha256": "2c8556a2a2cd08fcc548756f69b62bf0037e44510b9092c9cc8bd2ef865cfe25",
+      "url": "https://www.xda-developers.com/files/2020/10/Search-Tab-3.jpg"
+    },
+    {
+      "id": "voice",
+      "group": "search",
+      "tab": "搜索",
+      "title": "语音识别示例",
+      "note": "原屏录下的 John Grisham movies 查询；预览不会开启麦克风。",
+      "file": "Google-Assistant-Search-for-John-Grisham-Movies.jpg",
+      "sha256": "cbfd442727d16bd5b1a9c5df58bb88227be8394713916dd0cdcaf9bdfc09b254",
+      "url": "https://www.xda-developers.com/files/2020/10/Google-Assistant-Search-for-John-Grisham-Movies.jpg"
+    },
+    {
+      "id": "voice-results",
+      "group": "search",
+      "tab": "搜索",
+      "title": "语音查询结果",
+      "note": "John Grisham 相关结果、分类标签及播放来源。",
+      "file": "Google-Assistant-Search-Results-for-John-Grisham-Movies.jpg",
+      "sha256": "79cd23c6ce1e821be8581c48493346f4e6ebd7e833a6606676858871591165bf",
+      "url": "https://www.xda-developers.com/files/2020/10/Google-Assistant-Search-Results-for-John-Grisham-Movies.jpg"
+    },
+    {
+      "id": "live",
+      "group": "live",
+      "tab": "直播",
+      "title": "直播首页与节目表",
+      "note": "正在播出的节目、剩余时间、频道与节目时间轴。",
+      "file": "Live-Tab.jpg",
+      "sha256": "24eb945b2df19a20db89fa38459c73016049d274903b028e4da1c90f11f7732b",
+      "url": "https://www.xda-developers.com/files/2020/10/Live-Tab.jpg"
+    },
+    {
+      "id": "live-preview",
+      "group": "live",
+      "tab": "直播",
+      "title": "直播节目预览",
+      "note": "该截图记录的节目预览。触发时机与完整播放路径尚未同构建录屏核验。",
+      "file": "Live-Tab-Selection-Preview.jpg",
+      "sha256": "b318dce385f02917813ba1a7ad0f53cb01bbfb368c1cce30bc4146110eafdb65",
+      "url": "https://www.xda-developers.com/files/2020/10/Live-Tab-Selection-Preview.jpg"
+    },
+    {
+      "id": "movies",
+      "group": "movies",
+      "tab": "电影",
+      "title": "电影首页",
+      "note": "顶端精选电影大卡，下方热门电影、新电影等横排。",
+      "file": "Movies-Tab.jpg",
+      "sha256": "1033a535c536e544ee6c89eb153d8ead656b81ef31901e4ba69100accdb365cd",
+      "url": "https://www.xda-developers.com/files/2020/10/Movies-Tab.jpg"
+    },
+    {
+      "id": "shows",
+      "group": "shows",
+      "tab": "剧集",
+      "title": "剧集首页",
+      "note": "顶端精选剧集大卡，下方热门剧集、新剧集等横排。",
+      "file": "Shows-Tab.jpg",
+      "sha256": "23727acc26eed84f82150eabf88079a4a86f08ce8a24fe00a1fcbb7aa25810dc",
+      "url": "https://www.xda-developers.com/files/2020/10/Shows-Tab.jpg"
+    },
+    {
+      "id": "apps",
+      "group": "apps",
+      "tab": "应用",
+      "title": "应用首页",
+      "note": "推广应用、已安装应用横排和应用分类。",
+      "file": "Apps-Tab.jpg",
+      "sha256": "66dd9fa244f74686a622eac7bb6f6b3f628cc07641670cdd31d3af61ef840c66",
+      "url": "https://www.xda-developers.com/files/2020/10/Apps-Tab.jpg"
+    },
+    {
+      "id": "all-apps",
+      "group": "apps",
+      "tab": "应用",
+      "title": "我的应用网格",
+      "note": "完整应用网格；APK 中存在独立 AllAppsVerticalGridView 与网格尺寸。",
+      "file": "Apps-Tab-My-Apps.jpg",
+      "sha256": "83b349770cdd49aaee341f591f856e1eb229a0839e4b6891c1576248a64348aa",
+      "url": "https://www.xda-developers.com/files/2020/10/Apps-Tab-My-Apps.jpg"
+    },
+    {
+      "id": "tools",
+      "group": "apps",
+      "tab": "应用",
+      "title": "工具分类",
+      "note": "工具分类的热门应用横排。",
+      "file": "Apps-Tab-Tools-Category.jpg",
+      "sha256": "9c226aad742fc719df73007c57784e0b8b0a2d20249f964f40c3cdaff282717d",
+      "url": "https://www.xda-developers.com/files/2020/10/Apps-Tab-Tools-Category.jpg"
+    },
+    {
+      "id": "library",
+      "group": "library",
+      "tab": "片库",
+      "title": "片库首页",
+      "note": "待看清单、已购电影和剧集；保留同组截图中的原始内容。",
+      "file": "Library-Tab.jpg",
+      "sha256": "ce446ee6e88658ddbc7410327f92495b67ad0e38bfef877d225538dac022e647",
+      "url": "https://www.xda-developers.com/files/2020/10/Library-Tab.jpg"
+    },
+    {
+      "id": "dashboard",
+      "group": "library",
+      "tab": "片库",
+      "title": "账号与快捷设置浮层",
+      "note": "原图背景是片库。不同账号/订阅条件下的屏幕内容不作统一改造。",
+      "file": "Settings-Panel.jpg",
+      "sha256": "088880c57d115109fddef13969cd6d2f870d36c41c174118bdd015ca6cb5f8e8",
+      "url": "https://www.xda-developers.com/files/2020/10/Settings-Panel.jpg"
+    },
+    {
+      "id": "settings",
+      "group": "library",
+      "tab": "片库",
+      "title": "完整系统设置",
+      "note": "原始系统设置与隐私选项画面。",
+      "file": "Settings.jpg",
+      "sha256": "b890703793faa7fd5de9f0ef5429a3115055fa8e089f43093b7972e8e7d22949",
+      "url": "https://www.xda-developers.com/files/2020/10/Settings.jpg"
+    }
+  ],
+  "apk": {
+    "package": "com.google.android.apps.tv.launcherx",
+    "versionName": "1.0.331643392",
+    "versionCode": 5124,
+    "bytes": 11874170,
+    "sha256": "9177852e231ae4beeb4aabd5a4359d7e76937b01e23250233cc9c4a6d241245c",
+    "certificate_sha256": "5202f9072a0f75c831b2296428755df2548296947d11804e7579a934a5f700ae",
+    "hash_matches_apkmirror_published": true,
+    "signature_verified_with_apksigner": true,
+    "installed": false,
+    "executed": false,
+    "analysis": "aapt2 resource/XML extraction and JADX 1.5.6 DEX decompilation",
+    "jadx_summary": {
+      "classes": 7626,
+      "notes": "Partial decompilation; inspected navigation, focus, search-launch and back handling classes. No APK execution.",
+      "reported_errors": 20
+    }
+  },
+  "limitations": [
+    "目标是 2020 年首发经典七页签代际。17 张主画面来自同一篇当年实测、同一组原图，不混入 2023/2025 新版排布。",
+    "截图没有展示 APK 构建号，且作者为测试直播更换过账号；不能证明每张图都运行 build 5124。已核验的 APK 为 1.0.331643392 / 5124。",
+    "本页是原屏状态交互回放：画面逐字节嵌入，点击热点和键盘用于浏览已记录状态；不等于运行原生 Launcher 或复现所有焦点中间帧。",
+    "影片详情、购租/观看来源弹层、应用安装页、长按排序菜单、键盘输入、账号切换、空状态与所有返回路径，未全部获得同构建原屏证据；不自制替代界面。",
+    "没有实际播放、购买、安装、登录、麦克风或联网搜索；所有内容均是当年记录的界面。",
+    "中文仅用于本页的预览导航和说明；原屏保留原有英文、账号头像、影片和应用，不再次重绘或替换。",
+    "未修改 Android 项目源码、主题、电视配置；未在电视或模拟器安装/运行 APK。"
+  ],
+  "implementation_scope": "New standalone single HTML only; original pixels plus transparent navigation hotspots, not an executable Android launcher."
+}

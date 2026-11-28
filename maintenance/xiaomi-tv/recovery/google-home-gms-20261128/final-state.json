@@ -1,0 +1,8 @@
+{
+  "home": "priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=true\ncom.mitv.tvhome/.MainActivityUserMode",
+  "google_packages": "package:com.google.android.tvlauncher\npackage:com.google.android.youtube.tvkids\npackage:com.google.android.youtube.tv\npackage:com.google.android.gms\npackage:com.android.vending",
+  "frozen": "Frozen packages:\n  (none)\n\n\nLoaded volumes:\n  (none)\n\nService permissions:\n    com.google.android.gms/.chimera.container.ConfigService: com.google.android.gms.permission.BIND_NETWORK_TASK_SERVICE",
+  "foreground": [
+    "topResumedActivity=ActivityRecord{8545b1e u0 com.google.android.tvlauncher/.MainActivity t14}"
+  ]
+}

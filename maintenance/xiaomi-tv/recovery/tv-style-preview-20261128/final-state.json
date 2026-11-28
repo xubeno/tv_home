@@ -1,0 +1,21 @@
+{
+  "home_after_home_key": [
+    "topResumedActivity=ActivityRecord{5432e81 u0 com.mitv.tvhome/.MainActivityUserMode t2}"
+  ],
+  "default_home": "priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=true\ncom.mitv.tvhome/.MainActivityUserMode",
+  "preview_foreground": [
+    "topResumedActivity=ActivityRecord{a2ab95f u0 com.gathin.tvhome.tvstyle/com.gathin.tvhome.MainActivity t30}"
+  ],
+  "favorites_after_recreation": [
+    "云视听小电视，已收藏",
+    "云视听极光，已收藏",
+    "网易爆米花，已收藏",
+    "夸克网盘，已收藏",
+    "YouTube，已收藏",
+    "添加应用"
+  ],
+  "google_states": {
+    "com.google.android.gms": 0,
+    "com.android.vending": 0
+  }
+}

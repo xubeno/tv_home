@@ -1,0 +1,122 @@
+package com.gathin.tvhome;
+
+import android.view.View;
+import android.widget.EditText;
+import androidx.recyclerview.widget.RecyclerView;
+import org.junit.Test;
+import org.junit.runner.RunWith;
+import org.robolectric.Robolectric;
+import org.robolectric.RobolectricTestRunner;
+import org.robolectric.android.controller.ActivityController;
+import org.robolectric.annotation.Config;
+import static org.junit.Assert.*;
+
+@RunWith(RobolectricTestRunner.class)
+@Config(sdk=28, qualifiers="zh-rCN")
+public class TvStyleActivityTest {
+    @org.junit.Before public void disableLiveNetworkInUiTests() {
+        org.robolectric.Shadows.shadowOf(org.robolectric.RuntimeEnvironment.getApplication())
+                .denyPermissions(android.Manifest.permission.INTERNET);
+    }
+
+    @Test public void tabsWorkWithoutGoogleServicesAndBackReturnsHome() {
+        try (ActivityController<TvStyleActivity> c = Robolectric.buildActivity(TvStyleActivity.class).setup()) {
+            TvStyleActivity a = c.get();
+            assertEquals("首页", ((android.widget.TextView)a.findViewById(R.id.ts_tab_home)).getText().toString());
+            a.findViewById(R.id.ts_tab_search).requestFocus();
+            EditText query = a.findViewById(R.id.ts_query);
+            assertTrue(query.isShown());
+            query.setText("腾讯"); a.onBackPressed(); assertEquals("", query.getText().toString());
+            a.onBackPressed();
+            assertTrue(a.findViewById(R.id.ts_favorites).isShown());
+            assertFalse(a.isFinishing());
+        }
+    }
+    @Test public void headerFocusDuringGridLayoutDoesNotNotifyOrCrash() {
+        try (ActivityController<TvStyleActivity> c = Robolectric.buildActivity(TvStyleActivity.class).setup()) {
+            RecyclerView grid = c.get().findViewById(R.id.ts_all_apps);
+            org.robolectric.util.ReflectionHelpers.setField(grid, "mLayoutOrScrollCounter", 1);
+            try {
+                c.get().findViewById(R.id.ts_tab_apps).requestFocus();
+                assertTrue(grid.isShown());
+            } finally {
+                org.robolectric.util.ReflectionHelpers.setField(grid, "mLayoutOrScrollCounter", 0);
+            }
+        }
+    }
+
+    @Test public void sameAppArtworkKeepsIndependentBoundsAcrossShelves() {
+        android.content.res.Resources resources = org.robolectric.RuntimeEnvironment.getApplication().getResources();
+        android.graphics.drawable.Drawable source = new android.graphics.drawable.BitmapDrawable(resources,
+                android.graphics.Bitmap.createBitmap(4, 4, android.graphics.Bitmap.Config.ARGB_8888));
+        android.graphics.drawable.Drawable home = TvStyleActivity.tileArtwork(source, resources);
+        android.graphics.drawable.Drawable search = TvStyleActivity.tileArtwork(source, resources);
+        assertNotSame(home, search);
+        home.setBounds(0, 0, 260, 148);
+        search.setBounds(0, 0, 255, 148);
+        assertEquals(260, home.getBounds().width());
+        assertEquals(255, search.getBounds().width());
+    }
+
+    @Test public void clickingTabsWithoutFocusSelectsThreeDifferentPages() {
+        try (ActivityController<TvStyleActivity> c = Robolectric.buildActivity(TvStyleActivity.class).setup()) {
+            TvStyleActivity a = c.get();
+            a.findViewById(R.id.ts_tab_apps).performClick();
+            assertTrue(a.findViewById(R.id.ts_all_apps).isShown());
+            a.findViewById(R.id.ts_tab_search).performClick();
+            assertTrue(a.findViewById(R.id.ts_query).isShown());
+            assertFalse(a.findViewById(R.id.ts_all_apps).isShown());
+            a.findViewById(R.id.ts_tab_home).performClick();
+            assertTrue(a.findViewById(R.id.ts_film_hero).isShown());
+            assertFalse(a.findViewById(R.id.ts_query).isShown());
+        }
+    }
+    @Test public void loadedFilmHasNativeDetailsAndSeparateShelves() throws Exception {
+        try (ActivityController<TvStyleActivity> c = Robolectric.buildActivity(TvStyleActivity.class).setup()) {
+            FilmPanels panels = org.robolectric.util.ReflectionHelpers.getField(c.get(), "films");
+            panels.setCatalog(new FilmCatalog(FilmCatalog.parse(FilmCatalogTest.sample()), "2026-11-28"));
+            assertTrue(c.get().findViewById(R.id.ts_movie_shelf).isShown());
+            assertTrue(c.get().findViewById(R.id.ts_tv_shelf).isShown());
+            c.get().findViewById(R.id.ts_film_hero).performClick();
+            android.app.AlertDialog dialog = org.robolectric.shadows.ShadowAlertDialog.getLatestAlertDialog();
+            assertNotNull(dialog); assertTrue(dialog.isShowing());
+            assertEquals("打开视频应用", dialog.getButton(android.app.AlertDialog.BUTTON_POSITIVE).getText().toString());
+        }
+    }
+
+    @Test public void backgroundRefreshKeepsFilmFocusAndCurrentPage() throws Exception {
+        try (ActivityController<TvStyleActivity> c = Robolectric.buildActivity(TvStyleActivity.class).setup().visible()) {
+            TvStyleActivity activity = c.get();
+            activity.displayCatalog(new FilmCatalog(FilmCatalog.parse(FilmCatalogTest.sample()), "2026-11-28T10:00"));
+            View movie = activity.findViewById(R.id.ts_movie_shelf).findViewWithTag("film:123");
+            assertTrue(movie.requestFocus());
+            // ShadowActivity exposes a separate current-focus slot; native Views still track their own focus.
+            org.robolectric.Shadows.shadowOf(activity).setCurrentFocus(movie);
+            org.json.JSONObject update = FilmCatalogTest.sample();
+            update.getJSONArray("items").getJSONObject(0).put("title", "电影测试更新");
+            activity.displayCatalog(new FilmCatalog(FilmCatalog.parse(update), "2026-11-28T11:00"));
+            View replacement = activity.findViewById(R.id.ts_movie_shelf).findViewWithTag("film:123");
+            assertNotSame(movie, replacement);
+            assertTrue(replacement.hasFocus());
+            assertTrue(activity.findViewById(R.id.ts_film_hero).isShown());
+            assertFalse(activity.findViewById(R.id.ts_query).isShown());
+            assertTrue(activity.findViewById(R.id.ts_film_hero).getContentDescription().toString().contains("电影测试更新"));
+        }
+    }
+
+    @Test public void emptyHomeAlwaysHasAnAddAction() {
+        try (ActivityController<TvStyleActivity> c = Robolectric.buildActivity(TvStyleActivity.class).setup()) {
+            RecyclerView row = c.get().findViewById(R.id.ts_favorites);
+            assertEquals(1, row.getAdapter().getItemCount());
+        }
+    }
+    @Test public void recreationKeepsSearchQueryAndPage() {
+        try (ActivityController<TvStyleActivity> c = Robolectric.buildActivity(TvStyleActivity.class).setup()) {
+            c.get().findViewById(R.id.ts_tab_search).requestFocus();
+            ((EditText)c.get().findViewById(R.id.ts_query)).setText("video");
+            c.recreate();
+            EditText query = c.get().findViewById(R.id.ts_query);
+            assertTrue(query.isShown()); assertEquals("video", query.getText().toString());
+        }
+    }
+}

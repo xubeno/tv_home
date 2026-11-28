@@ -1,0 +1,1336 @@
+    resource 0x7f010018 anim/dashboard_enter
+      () (file) res/zN.xml type=XML
+    resource 0x7f010019 anim/dashboard_exit
+      () (file) res/fq.xml type=XML
+    resource 0x7f010033 anim/mtrl_card_lowers_interpolator
+      () (file) res/bn.xml type=XML
+    resource 0x7f01003e anim/top_nav_ease
+      () (file) res/E1.xml type=XML
+    resource 0x7f06000d color/abc_search_url_text
+      () (file) res/color/abc_search_url_text.xml type=XML
+    resource 0x7f06000e color/abc_search_url_text_normal
+      () #ff7fa87f
+    resource 0x7f06000f color/abc_search_url_text_pressed
+      () @0x0106000c
+    resource 0x7f060010 color/abc_search_url_text_selected
+      () @0x0106000c
+    resource 0x7f06001d color/account_removal_action_card_icon_background
+      () #0affffff
+    resource 0x7f06001f color/account_removal_focused_action_card_icon_background
+      () #1a174ea6
+    resource 0x7f060024 color/action_button_background_focused_color
+      () @color/google_screen_white
+    resource 0x7f060025 color/action_button_background_unfocused_color
+      () @color/google_screen_white_10
+    resource 0x7f060045 color/card_badge_background
+      () #13d8d8d8
+    resource 0x7f060046 color/card_description_color
+      () (file) res/color/card_description_color.xml type=XML
+    resource 0x7f060047 color/card_dim_color
+      () #c0000000
+    resource 0x7f060049 color/card_focused_foreground_frame_outer_color
+      () @color/google_white
+    resource 0x7f06004a color/card_subtitle_color
+      () (file) res/color/card_subtitle_color.xml type=XML
+    resource 0x7f06004b color/card_title_color
+      () (file) res/color/card_title_color.xml type=XML
+    resource 0x7f06004c color/cardview_dark_background
+      () #ff424242
+    resource 0x7f06004d color/cardview_light_background
+      () #ffffffff
+    resource 0x7f060050 color/cast_card_spotlight_color
+      () #ffecbcb4
+    resource 0x7f060051 color/category_card_background_color
+      () #ff1e232c
+    resource 0x7f060052 color/category_card_spotlight_shadow_color
+      () @color/google_screen_white_50
+    resource 0x7f060058 color/check_box_focused_color
+      () @color/google_screen_black_30
+    resource 0x7f060067 color/compound_button_background_color_unfocused
+      () #3cfafafa
+    resource 0x7f06006a color/dashboard_background
+      () #ff1e232c
+    resource 0x7f06006b color/dashboard_icon_focused
+      () #141e232c
+    resource 0x7f06006c color/dashboard_icon_unfocused
+      () #0ae8eaed
+    resource 0x7f06006d color/dashboard_notification_blue_dot_color_state_list
+      () (file) res/color/dashboard_notification_blue_dot_color_state_list.xml type=XML
+    resource 0x7f06006e color/dashboard_notification_blue_dot_stroke_color_state_list
+      () (file) res/color/dashboard_notification_blue_dot_stroke_color_state_list.xml type=XML
+    resource 0x7f06006f color/dashboard_notification_red_dot_color_state_list
+      () (file) res/color/dashboard_notification_red_dot_color_state_list.xml type=XML
+    resource 0x7f060070 color/dashboard_tile_focused
+      () #ffe8f0fe
+    resource 0x7f060079 color/daypicker_item_checked_focused_color_dark
+      () @color/google_screen_white
+    resource 0x7f06007a color/daypicker_item_checked_focused_color_light
+      () @color/google_blue500
+    resource 0x7f06007b color/daypicker_item_checked_unfocused_color_dark
+      () #14e8eaed
+    resource 0x7f06007c color/daypicker_item_checked_unfocused_color_light
+      () #1f4285f4
+    resource 0x7f060086 color/daypicker_item_unchecked_focused_color_dark
+      () @color/google_screen_white_60
+    resource 0x7f060087 color/daypicker_item_unchecked_focused_color_light
+      () @color/google_screen_black_60
+    resource 0x7f060088 color/daypicker_item_unchecked_unfocused_color_dark
+      () #0ae8eaed
+    resource 0x7f060089 color/daypicker_item_unchecked_unfocused_color_light
+      () #0f0e0e0f
+    resource 0x7f06008a color/daypicker_label_checked_unfocused_color_dark
+      () @color/google_screen_white_60
+    resource 0x7f06008b color/daypicker_label_checked_unfocused_color_light
+      () @color/google_blue500
+    resource 0x7f06008c color/daypicker_label_focused_color_dark
+      () @color/google_screen_black
+    resource 0x7f06008d color/daypicker_label_focused_color_light
+      () #fff8f9fa
+    resource 0x7f06008e color/daypicker_label_unchecked_unfocused_color_dark
+      () @color/google_screen_white_30
+    resource 0x7f06008f color/daypicker_label_unchecked_unfocused_color_light
+      () @color/google_screen_black_40
+    resource 0x7f0600cc color/dvr_view_all_background_card_color
+      () #ff1f232b
+    resource 0x7f0600f3 color/feedback_action_button_text_unfocused
+      () #fff8f9fa
+    resource 0x7f0600f5 color/feedback_button_text_focused
+      () @color/google_screen_black
+    resource 0x7f0600f8 color/feedback_edit_description_text_unfocused
+      () @color/google_screen_white_72
+    resource 0x7f0600fb color/feedback_info_button_text_unfocused
+      () @color/google_screen_white_60
+    resource 0x7f060100 color/focusable_description_background_color_state_list
+      () (file) res/color/focusable_description_background_color_state_list.xml type=XML
+    resource 0x7f060101 color/focusable_description_color_state_list
+      () (file) res/color/focusable_description_color_state_list.xml type=XML
+    resource 0x7f060102 color/focused_foreground_frame_outer_color_light
+      () #ffffffff
+    resource 0x7f06011d color/google_bottom_nav_icon_tint
+      () (file) res/color/google_bottom_nav_icon_tint.xml type=XML
+    resource 0x7f06011e color/google_bottom_nav_ripple_color_selector
+      () (file) res/color/google_bottom_nav_ripple_color_selector.xml type=XML
+    resource 0x7f06011f color/google_bottom_nav_text_color
+      () (file) res/color/google_bottom_nav_text_color.xml type=XML
+    resource 0x7f06012a color/google_card_foreground
+      () (file) res/color/google_card_foreground.xml type=XML
+    resource 0x7f06012b color/google_card_ripple
+      () (file) res/color/google_card_ripple.xml type=XML
+    resource 0x7f06012c color/google_card_stroke
+      () (file) res/color/google_card_stroke.xml type=XML
+    resource 0x7f0601bd color/google_navigation_item_background_color
+      () (file) res/color/google_navigation_item_background_color.xml type=XML
+    resource 0x7f0601be color/google_navigation_item_icon_tint
+      () (file) res/color/google_navigation_item_icon_tint.xml type=XML
+    resource 0x7f0601bf color/google_navigation_item_text_color
+      () (file) res/color/google_navigation_item_text_color.xml type=XML
+    resource 0x7f06024a color/icon_text_card_default_text_color
+      () (file) res/color/icon_text_card_default_text_color.xml type=XML
+    resource 0x7f06024f color/kids_action_card_icon_color
+      () (file) res/color/kids_action_card_icon_color.xml type=XML
+    resource 0x7f060250 color/kids_action_card_spotlight_color
+      () @color/google_blue500
+    resource 0x7f060251 color/kids_action_card_text_color
+      () (file) res/color/kids_action_card_text_color.xml type=XML
+    resource 0x7f06025c color/kids_button_focused_color_dark
+      () @color/google_screen_white
+    resource 0x7f06025d color/kids_button_focused_color_light
+      () @color/google_blue500
+    resource 0x7f060262 color/kids_button_text_focused_color_dark
+      () @color/google_screen_black
+    resource 0x7f060263 color/kids_button_text_focused_color_light
+      () @color/google_grey50
+    resource 0x7f060264 color/kids_button_text_unfocused_color_dark
+      () @color/google_screen_white_70
+    resource 0x7f060265 color/kids_button_text_unfocused_color_light
+      () #ff3568bd
+    resource 0x7f060266 color/kids_button_unfocused_color_dark
+      () @color/google_screen_white_10
+    resource 0x7f060267 color/kids_button_unfocused_color_light
+      () #1f4285f4
+    resource 0x7f060268 color/kids_card_dim_color_light
+      () @color/google_white_30
+    resource 0x7f060274 color/kids_monochrome_button_background_focused_color_dark_theme
+      () @color/google_screen_white
+    resource 0x7f060275 color/kids_monochrome_button_background_focused_color_light_theme
+      () @color/google_screen_black
+    resource 0x7f06027b color/kids_monochrome_button_text_focused_color_dark_theme
+      () @color/google_screen_black
+    resource 0x7f06027c color/kids_monochrome_button_text_focused_color_light_theme
+      () @color/google_screen_white
+    resource 0x7f060280 color/kids_profile_card_background_color_focused
+      () @color/google_blue500
+    resource 0x7f060281 color/kids_profile_card_background_color_normal
+      () #144285f4
+    resource 0x7f060282 color/kids_profile_card_secondary_text_color
+      () (file) res/color/kids_profile_card_secondary_text_color.xml type=XML
+    resource 0x7f060283 color/kids_profile_card_shadow_color
+      () #33000000
+    resource 0x7f060284 color/kids_profile_card_text_color
+      () (file) res/color/kids_profile_card_text_color.xml type=XML
+    resource 0x7f060285 color/kids_profile_card_text_color_focused
+      () @color/google_grey50
+    resource 0x7f060286 color/kids_profile_card_text_color_normal
+      () #ff3568bd
+    resource 0x7f060289 color/kids_profile_secondary_text_focused
+      () #99f8f9fa
+    resource 0x7f060298 color/lb_basic_card_bg_color
+      () #ff263238
+    resource 0x7f060299 color/lb_basic_card_content_text_color
+      () #b3eeeeee
+    resource 0x7f06029a color/lb_basic_card_info_bg_color
+      () #ff37474f
+    resource 0x7f06029b color/lb_basic_card_title_text_color
+      () #ffeeeeee
+    resource 0x7f0602a3 color/lb_default_search_color
+      () #ff86c739
+    resource 0x7f0602a4 color/lb_default_search_icon_color
+      () #ffffffff
+    resource 0x7f0602a5 color/lb_details_description_body_color
+      () #b2eeeeee
+    resource 0x7f0602a6 color/lb_details_description_color
+      () #ffeeeeee
+    resource 0x7f0602ac color/lb_guidedactions_background
+      () #ff111111
+    resource 0x7f0602ad color/lb_guidedactions_background_dark
+      () #ff080808
+    resource 0x7f0602ae color/lb_guidedactions_item_unselected_text_color
+      () #fff1f1f1
+    resource 0x7f0602c5 color/lb_search_bar_hint
+      () #ff888888
+    resource 0x7f0602c6 color/lb_search_bar_hint_speech_mode
+      () #66222222
+    resource 0x7f0602c7 color/lb_search_bar_text
+      () #80eeeeee
+    resource 0x7f0602c8 color/lb_search_bar_text_speech_mode
+      () #ff444444
+    resource 0x7f0602d5 color/local_apps_banner_background_color
+      () #ffffffff
+    resource 0x7f0602f5 color/mtrl_bottom_nav_item_tint
+      () (file) res/color/mtrl_bottom_nav_item_tint.xml type=XML
+    resource 0x7f0602f6 color/mtrl_bottom_nav_ripple_color
+      () (file) res/color/mtrl_bottom_nav_ripple_color.xml type=XML
+    resource 0x7f060301 color/mtrl_card_view_foreground
+      () (file) res/color/mtrl_card_view_foreground.xml type=XML
+    resource 0x7f060302 color/mtrl_card_view_ripple
+      () (file) res/color/mtrl_card_view_ripple.xml type=XML
+    resource 0x7f060313 color/mtrl_navigation_item_background_color
+      () (file) res/color/mtrl_navigation_item_background_color.xml type=XML
+    resource 0x7f060314 color/mtrl_navigation_item_icon_tint
+      () (file) res/color/mtrl_navigation_item_icon_tint.xml type=XML
+    resource 0x7f060315 color/mtrl_navigation_item_text_color
+      () (file) res/color/mtrl_navigation_item_text_color.xml type=XML
+    resource 0x7f060324 color/mtrl_textinput_focused_box_stroke_color
+      () #00000000
+    resource 0x7f060328 color/notification_detail_page_button_icon_unfocused
+      () @color/google_screen_white_8
+    resource 0x7f060329 color/notification_detail_page_button_unfocused
+      () #0fe8eaed
+    resource 0x7f06032c color/now_playing_card_image
+      () (file) res/color/now_playing_card_image.xml type=XML
+    resource 0x7f06032d color/now_playing_card_text
+      () (file) res/color/now_playing_card_text.xml type=XML
+    resource 0x7f06032f color/optional_setting_card_icon_color
+      () (file) res/color/optional_setting_card_icon_color.xml type=XML
+    resource 0x7f060330 color/optional_setting_card_spotlight_color
+      () @color/google_blue500
+    resource 0x7f060331 color/optional_setting_card_text_color
+      () (file) res/color/optional_setting_card_text_color.xml type=XML
+    resource 0x7f060342 color/placeholder_card_background_dark_theme
+      () #140e0e0f
+    resource 0x7f060343 color/placeholder_card_background_light_theme
+      () #140e0e0f
+    resource 0x7f0603ee color/primary_account_reselection_action_card_icon_background
+      () (file) res/color/primary_account_reselection_action_card_icon_background.xml type=XML
+    resource 0x7f0603ef color/primary_account_reselection_action_card_icon_color
+      () (file) res/color/primary_account_reselection_action_card_icon_color.xml type=XML
+    resource 0x7f0603f0 color/primary_account_reselection_card_background_color
+      () (file) res/color/primary_account_reselection_card_background_color.xml type=XML
+    resource 0x7f0603f1 color/primary_account_reselection_card_text_color
+      () (file) res/color/primary_account_reselection_card_text_color.xml type=XML
+    resource 0x7f060404 color/season_tab_unfocused_background_color
+      () @color/google_screen_white_5
+    resource 0x7f06041a color/time_up_button_focused_color
+      () @color/google_screen_white
+    resource 0x7f06041b color/time_up_button_unfocused_color
+      () #1fc8cdd6
+    resource 0x7f06041d color/time_up_icon_color_unfocused
+      () @color/google_screen_white_60
+    resource 0x7f060421 color/top_nav_background_dark_theme_tint_focused
+      () #ffe8eaed
+    resource 0x7f060422 color/top_nav_background_dark_theme_tint_unfocused
+      () #ffe8eaed
+    resource 0x7f060423 color/top_nav_background_light_theme_tint_focused
+      () #ff0e0e0f
+    resource 0x7f060424 color/top_nav_background_light_theme_tint_unfocused
+      () #ff0e0e0f
+    resource 0x7f060425 color/top_nav_balloon_dark_theme_tint
+      () #cce8eaed
+    resource 0x7f060426 color/top_nav_balloon_light_theme_tint
+      () #cc0e0e0f
+    resource 0x7f060427 color/top_nav_icon_dark_theme_tint_focused
+      () #cc0e0e0f
+    resource 0x7f060428 color/top_nav_icon_dark_theme_tint_unfocused
+      () #ffe8eaed
+    resource 0x7f060429 color/top_nav_icon_light_theme_tint_focused
+      () #ffe8eaed
+    resource 0x7f06042a color/top_nav_icon_light_theme_tint_unfocused
+      () #cc0e0e0f
+    resource 0x7f06042d color/top_nav_text_dark_theme_color
+      () #ff0e0e0f
+    resource 0x7f06042e color/top_nav_text_light_theme_color
+      () #ffe8eaed
+    resource 0x7f06042f color/top_navigation_avatar_circle
+      () #ff3c4043
+    resource 0x7f060430 color/top_navigation_menu_active_circle
+      () #ff0e0e0f
+    resource 0x7f060434 color/top_pick_for_you_card_dimmed_color
+      () @color/google_grey900
+    resource 0x7f060451 color/view_all_card_color
+      () #ff1f232b
+    resource 0x7f070001 dimen/abc_action_bar_content_inset_with_nav
+      () 72.000000dp
+      (sw600dp) 80.000000dp
+    resource 0x7f070077 dimen/account_removal_focused_animation_scale
+      () 1.08
+    resource 0x7f070079 dimen/account_removal_unfocused_animation_scale
+      () 1
+    resource 0x7f07007f dimen/action_button_focused_elevation
+      () 4.000000dp
+    resource 0x7f070099 dimen/all_apps_card_image_height
+      () 70.000000dp
+    resource 0x7f07009a dimen/all_apps_card_image_margin_bottom
+      () 8.000000dp
+    resource 0x7f07009c dimen/all_apps_grid_title_margin_top
+      () 64.000000dp
+    resource 0x7f07009d dimen/all_apps_grid_view_horizontal_padding
+      () 52.000000dp
+    resource 0x7f07009e dimen/all_apps_grid_view_horizontal_spacing
+      () 23.000000dp
+    resource 0x7f07009f dimen/all_apps_grid_view_keyline
+      () 278.000000dp
+    resource 0x7f0700a0 dimen/all_apps_grid_view_padding_bottom
+      () 30.000000dp
+    resource 0x7f0700a1 dimen/all_apps_grid_view_padding_top
+      () 168.000000dp
+    resource 0x7f0700a2 dimen/all_apps_highlight_view_height
+      () 235.000000dp
+    resource 0x7f0700a3 dimen/all_apps_highlight_view_margin_top
+      () 139.000000dp
+    resource 0x7f0700aa dimen/app_card_aspect_ratio
+      () 1.77777
+    resource 0x7f0700ab dimen/app_card_image_height
+      () 58.000000dp
+    resource 0x7f0700ac dimen/app_card_image_margin_bottom
+      () 8.000000dp
+    resource 0x7f0700ad dimen/app_card_title_font_size
+      () @dimen/text_size_h5
+    resource 0x7f0700b7 dimen/apps_category_card_height
+      () 69.750000dp
+    resource 0x7f0700b8 dimen/apps_category_spotlight_blur_distance
+      () 20.000000dp
+    resource 0x7f0700b9 dimen/apps_category_title_horizontal_margin
+      () 7.500000sp
+    resource 0x7f0700ba dimen/apps_category_title_text_size
+      () 6.000000sp
+    resource 0x7f0700bb dimen/apps_first_row_additional_offset
+      () 25.000000dp
+    resource 0x7f0700bc dimen/apps_first_row_no_promotion_additional_offset
+      () 16777199.000000dp
+    resource 0x7f0700bd dimen/apps_only_button_text_padding_bottom
+      () 18.000000dp
+    resource 0x7f0700be dimen/apps_only_button_text_padding_end
+      () 26.000000dp
+    resource 0x7f0700bf dimen/apps_only_button_text_padding_start
+      () 26.000000dp
+    resource 0x7f0700c0 dimen/apps_only_button_text_padding_top
+      () 18.000000dp
+    resource 0x7f0700c1 dimen/apps_only_cancel_button_margin_top
+      () 17.000000dp
+    resource 0x7f0700c2 dimen/apps_only_confirm_button_height
+      () 51.000000dp
+    resource 0x7f0700c3 dimen/apps_only_confirm_button_margin_left
+      () 70.000000dp
+    resource 0x7f0700c5 dimen/apps_only_confirm_button_margin_top
+      () 194.000000dp
+    resource 0x7f0700c6 dimen/apps_only_confirm_button_width
+      () 232.000000dp
+    resource 0x7f0700c8 dimen/apps_only_confirm_subtitle_margin_top
+      () 19.000000dp
+    resource 0x7f0700c9 dimen/apps_only_confirm_title_height
+      () 37.000000dp
+    resource 0x7f0700ca dimen/apps_only_confirm_title_margin_top
+      () 100.000000dp
+    resource 0x7f0700cb dimen/apps_tab_app_card_height
+      () 69.750000dp
+    resource 0x7f0700cc dimen/apps_tab_app_card_image_margin_bottom
+      () 9.000000dp
+    resource 0x7f0700cd dimen/apps_view_ads_height
+      () 192.000000dp
+    resource 0x7f0700ce dimen/apps_view_ads_width
+      () 412.000000dp
+    resource 0x7f0700d3 dimen/background_transition_scale
+      () 1.03
+    resource 0x7f0700d4 dimen/basic_card_image_height
+      () 110.500000dp
+    resource 0x7f0700d5 dimen/basic_card_image_margin_bottom
+      () 9.000000dp
+    resource 0x7f0700ea dimen/candidate_card_height
+      () 180.000000dp
+    resource 0x7f0700eb dimen/card_badge_background_size
+      () 20.000000dp
+    resource 0x7f0700ec dimen/card_badge_icon_size
+      () 14.000000dp
+    resource 0x7f0700ed dimen/card_base_elevation
+      () 0.000000dp
+    resource 0x7f0700ee dimen/card_focused_elevation
+      () 4.000000dp
+    resource 0x7f0700ef dimen/card_focused_frame_outer_stroke_width
+      () 2.000000dp
+    resource 0x7f0700f2 dimen/card_rounded_corner_radius
+      () 6.000000dp
+    resource 0x7f0700f4 dimen/card_span_badge_background_size
+      () 14.000000dp
+    resource 0x7f0700f5 dimen/card_span_badge_icon_size
+      () 10.000000dp
+    resource 0x7f0700f6 dimen/card_text_badge_min_height
+      () 15.000000dp
+    resource 0x7f0700f7 dimen/card_text_badge_size
+      () 9.000000sp
+    resource 0x7f0700f8 dimen/card_top_end_badge_default_margin_top_end
+      () 10.000000dp
+    resource 0x7f0700f9 dimen/card_video_badge_margin_bottom
+      () 8.000000dp
+    resource 0x7f0700fa dimen/card_video_badge_margin_start
+      () 12.000000dp
+    resource 0x7f0700fb dimen/card_whats_on_badge_horizontal_padding
+      () 5.000000dp
+    resource 0x7f0700fc dimen/card_whats_on_badge_vertical_padding
+      () 0.000000dp
+    resource 0x7f0700fe dimen/cardview_default_elevation
+      () 2.000000dp
+    resource 0x7f0700ff dimen/cardview_default_radius
+      () 2.000000dp
+    resource 0x7f070100 dimen/cast_card_height
+      () 167.000000dp
+    resource 0x7f070101 dimen/cast_card_image_size
+      () 124.000000dp
+    resource 0x7f070102 dimen/cast_card_subtitle_top_margin
+      () 4.000000dp
+    resource 0x7f070103 dimen/cast_card_text_area_height
+      () 50.000000sp
+    resource 0x7f070104 dimen/cast_card_text_size
+      () 12.000000sp
+    resource 0x7f070105 dimen/cast_card_title_top_margin
+      () 8.000000dp
+    resource 0x7f07010a dimen/channel_header_focused_translation_y
+      () 11.000000dp
+    resource 0x7f070122 dimen/compound_button_focused_elevation
+      () 4.000000dp
+    resource 0x7f070141 dimen/content_rating_fragment_card_height
+      () 151.000000dp
+    resource 0x7f070142 dimen/content_rating_fragment_card_start_margin
+      () 10.000000dp
+    resource 0x7f070143 dimen/content_rating_fragment_card_top_margin
+      () 64.000000dp
+    resource 0x7f070144 dimen/content_rating_fragment_card_width
+      () 268.000000dp
+    resource 0x7f07014b dimen/continue_watching_card_badge_margin_bottom
+      () 8.000000dp
+    resource 0x7f07014c dimen/continue_watching_card_image_height
+      () 110.500000dp
+    resource 0x7f07014d dimen/continue_watching_card_progress_margin_bottom
+      () 8.000000dp
+    resource 0x7f07014e dimen/continue_watching_card_progress_margin_horizontal
+      () 12.000000dp
+    resource 0x7f070150 dimen/dashboard_avatar_image_height
+      () 28.000000dp
+    resource 0x7f070152 dimen/dashboard_avatar_size
+      () 34.000000dp
+    resource 0x7f070154 dimen/dashboard_blue_dot_size
+      () 4.000000dp
+    resource 0x7f070155 dimen/dashboard_button_corner_radius
+      () 14.000000dp
+    resource 0x7f070156 dimen/dashboard_button_size
+      () 24.000000dp
+    resource 0x7f070157 dimen/dashboard_now_playing_image_size
+      () 28.000000dp
+    resource 0x7f070158 dimen/dashboard_tile_corner_radius
+      () 11.000000dp
+    resource 0x7f07017c dimen/design_bottom_navigation_elevation
+      () 8.000000dp
+    resource 0x7f07017e dimen/design_bottom_navigation_icon_size
+      () 24.000000dp
+    resource 0x7f07018c dimen/design_fab_translation_z_hovered_focused
+      () 6.000000dp
+    resource 0x7f07018e dimen/design_navigation_elevation
+      () 16.000000dp
+    resource 0x7f07018f dimen/design_navigation_icon_padding
+      () 32.000000dp
+    resource 0x7f070190 dimen/design_navigation_icon_size
+      () 24.000000dp
+    resource 0x7f070191 dimen/design_navigation_item_horizontal_padding
+      () 16.000000dp
+    resource 0x7f070192 dimen/design_navigation_item_icon_padding
+      () 32.000000dp
+    resource 0x7f070193 dimen/design_navigation_max_width
+      () 280.000000dp
+      (sw600dp) 320.000000dp
+    resource 0x7f0701ab dimen/dvr_card_height
+      () 110.500000dp
+    resource 0x7f0701ac dimen/dvr_card_image_margin_bottom
+      () 12.000000dp
+    resource 0x7f0701ad dimen/dvr_library_view_all_card_aspect_ratio
+      () 1.77777
+    resource 0x7f0701af dimen/dvr_view_all_card_text_size
+      () 6.000000sp
+    resource 0x7f0701b1 dimen/empty_state_card_corner_radius
+      () 12.000000dp
+    resource 0x7f0701b4 dimen/entity_background_transition_x
+      () 0.02
+    resource 0x7f0701b8 dimen/entity_details_description_alpha
+      () 0.72
+    resource 0x7f0701b9 dimen/entity_details_description_margin_top
+      () 8.000000dp
+    resource 0x7f0701ba dimen/entity_details_description_padding
+      () 16.000000dp
+    resource 0x7f0701bb dimen/entity_details_description_translation_x
+      () 16777200.000000dp
+      (ldrtl) 16.000000dp
+    resource 0x7f0701bc dimen/entity_details_description_width
+      () 590.000000dp
+    resource 0x7f0701bd dimen/entity_details_image_margin_start
+      () 20.000000dp
+    resource 0x7f0701be dimen/entity_details_subtitle_margin_top
+      () 8.000000dp
+    resource 0x7f0701bf dimen/entity_details_title_height
+      () 120.000000dp
+    resource 0x7f0701dd dimen/entity_person_details_description_padding
+      () 8.000000dp
+    resource 0x7f0701de dimen/entity_person_details_description_translation_x
+      () 16777208.000000dp
+      (ldrtl) 8.000000dp
+    resource 0x7f07024e dimen/first_apps_category_row_screen_offset
+      () 292.500000dp
+    resource 0x7f07024f dimen/first_apps_category_row_to_panel_title_gap
+      () 146.500000dp
+    resource 0x7f070250 dimen/first_live_row_additional_offset
+      () 16777199.000000dp
+    resource 0x7f070251 dimen/focused_frame_outer_stroke_width_light
+      () 4.000000dp
+    resource 0x7f07025d dimen/get_recommendations_card_subtitle_text_size
+      () 14.000000sp
+    resource 0x7f07025e dimen/get_recommendations_card_text_horizontal_margin
+      () 13.000000dp
+    resource 0x7f07025f dimen/get_recommendations_card_text_vertical_margin
+      () 10.000000dp
+    resource 0x7f070260 dimen/get_recommendations_card_title_text_size
+      () 18.000000sp
+    resource 0x7f070274 dimen/google_btn_translation_z_hovered_focused
+      () 1.000000dp
+    resource 0x7f070276 dimen/google_card_corner_radius
+      () 8.000000dp
+    resource 0x7f070277 dimen/google_card_dragged_z
+      () 8.000000dp
+    resource 0x7f070279 dimen/google_card_elevation
+      () 0.000000dp
+    resource 0x7f07027a dimen/google_card_stroke_width
+      () 1.000000dp
+    resource 0x7f070291 dimen/google_fab_translation_z_hovered_focused
+      () 2.000000dp
+    resource 0x7f070294 dimen/google_high_ripple_focused_alpha
+      () 0.4
+    resource 0x7f070298 dimen/google_low_ripple_focused_alpha
+      () 0.2
+    resource 0x7f07029d dimen/google_navigation_item_horizontal_padding
+      () 24.000000dp
+    resource 0x7f07029e dimen/google_navigation_item_icon_padding
+      () 16.000000dp
+    resource 0x7f07029f dimen/google_navigation_item_icon_size
+      () 20.000000dp
+    resource 0x7f0702a0 dimen/google_navigation_item_shape_corner_size_left
+      () 0.000000dp
+      (ldrtl) 24.000000dp
+    resource 0x7f0702a1 dimen/google_navigation_item_shape_corner_size_right
+      () 24.000000dp
+      (ldrtl) 0.000000dp
+    resource 0x7f0702a2 dimen/google_navigation_item_shape_margin_end
+      () 8.000000dp
+      (ldrtl) 0.000000dp
+    resource 0x7f0702a3 dimen/google_navigation_item_shape_margin_start
+      () 0.000000dp
+      (ldrtl) 8.000000dp
+    resource 0x7f0702a4 dimen/google_navigation_item_shape_vertical_margin
+      () 0.000000dp
+    resource 0x7f0702a6 dimen/google_opensearchbar_elevation
+      () 3.000000dp
+    resource 0x7f0702a7 dimen/google_opensearchbar_height
+      () 50.000000dp
+    resource 0x7f0702ac dimen/google_opensearchbar_text_size
+      () 16.000000sp
+    resource 0x7f0702ae dimen/google_opensearchview_elevation
+      () 6.000000dp
+    resource 0x7f0702c3 dimen/guide_google_tv_logo_translation_x
+      () 16777206.000000dp
+      (ldrtl) 10.000000dp
+    resource 0x7f0702cc dimen/guide_home_feature_card_logo_height
+      () 18.000000dp
+    resource 0x7f0702cd dimen/guide_home_feature_card_logo_with_title_height
+      () 50.000000dp
+    resource 0x7f0702cf dimen/guide_home_feature_channel_height
+      () 182.000000dp
+    resource 0x7f0702d0 dimen/guide_home_feature_channel_indicator_container_additional_translation_y
+      () 16777179.000000dp
+    resource 0x7f0702d1 dimen/guide_home_feature_channel_margin_on_tabs
+      () 35.000000dp
+    resource 0x7f0702d2 dimen/guide_home_feature_content_default_height
+      () 192.000000dp
+    resource 0x7f0702d3 dimen/guide_home_feature_content_height_when_selected
+      () 300.000000dp
+    resource 0x7f0702d4 dimen/guide_home_feature_extra_expand_translation
+      () 24.000000dp
+    resource 0x7f0702d7 dimen/guide_home_feature_on_tabs_background_scale
+      () 1.1
+    resource 0x7f0702d8 dimen/guide_home_feature_row_extra_space_after_keyline
+      () 107.000000dp
+    resource 0x7f0702dc dimen/guide_home_first_row_additional_offset
+      () 16777199.000000dp
+    resource 0x7f0702de dimen/guide_home_first_row_no_header_additional_offset
+      () 25.000000dp
+    resource 0x7f0702df dimen/guide_home_meta_height
+      () 195.000000dp
+    resource 0x7f0702e0 dimen/guide_home_promotion_card_height
+      () 192.000000dp
+    resource 0x7f0702e1 dimen/guide_home_promotion_card_logo_height
+      () 12.000000dp
+    resource 0x7f0702e2 dimen/guide_home_promotion_card_margin
+      () 20.000000dp
+    resource 0x7f0702e3 dimen/guide_home_promotion_card_width
+      () 412.000000dp
+    resource 0x7f0702e4 dimen/guide_home_tab_bottom_padding
+      () 22.000000dp
+    resource 0x7f0702e5 dimen/guide_home_tab_bottom_padding_kids
+      () 80.000000dp
+    resource 0x7f0702e6 dimen/guide_home_tab_top_padding
+      () 32.000000dp
+    resource 0x7f0702e7 dimen/guide_home_tab_top_padding_kids
+      () 54.500000dp
+    resource 0x7f0702e8 dimen/guide_home_tabs_padding
+      () 16.000000dp
+    resource 0x7f0702ec dimen/guide_kids_top_fading_edge_length
+      () 50.000000dp
+    resource 0x7f0702ed dimen/guide_library_first_row_additional_offset
+      () 16777199.000000dp
+    resource 0x7f0702ef dimen/guide_meta_money_icon_size
+      () 16.000000dp
+    resource 0x7f0702f3 dimen/guide_meta_view_default_width
+      () 770.000000dp
+    resource 0x7f0702f4 dimen/guide_tabs_container_width
+      () 680.000000dp
+    resource 0x7f0702f5 dimen/guide_tabs_fading_edge_length
+      () 50.000000dp
+    resource 0x7f07030a dimen/immersive_card_background_image_bottom
+      () 426.500000dp
+    resource 0x7f07030b dimen/immersive_card_background_image_left
+      () 202.000000dp
+    resource 0x7f07030c dimen/immersive_card_background_image_right
+      () 960.000000dp
+    resource 0x7f07030d dimen/immersive_card_background_image_top
+      () 0.000000dp
+    resource 0x7f070316 dimen/kid_app_card_aspect_ratio
+      () 1.78
+    resource 0x7f070317 dimen/kid_app_card_image_corner_radius
+      () 16.000000dp
+    resource 0x7f070318 dimen/kid_app_card_image_height
+      () 110.000000dp
+    resource 0x7f070319 dimen/kid_app_card_image_margin_bottom
+      () 13.500000dp
+    resource 0x7f07031b dimen/kid_app_card_title_font_size
+      () @dimen/text_size_h5
+    resource 0x7f07031c dimen/kid_basic_card_image_height
+      () 151.000000dp
+    resource 0x7f07031d dimen/kid_basic_card_image_margin_bottom
+      () 15.549988dp
+    resource 0x7f07031e dimen/kid_card_rounded_corner_radius_light
+      () 16.000000dp
+    resource 0x7f070320 dimen/kid_channel_header_focused_translation_y
+      () 11.000000dp
+    resource 0x7f070325 dimen/kid_profile_card_corner_radius
+      () 6.000000dp
+    resource 0x7f070326 dimen/kid_profile_card_shadow_blur_dist
+      () 26.000000dp
+    resource 0x7f070327 dimen/kid_profile_card_shadow_y_offset
+      () 6.000000dp
+    resource 0x7f07032d dimen/kids_action_card_description_margin_top
+      () 4.000000dp
+    resource 0x7f07032e dimen/kids_action_card_description_text_size
+      () 15.000000sp
+    resource 0x7f07032f dimen/kids_action_card_elevation
+      () 1.000000dp
+    resource 0x7f070330 dimen/kids_action_card_height
+      () 151.000000dp
+    resource 0x7f070331 dimen/kids_action_card_icon_margin_top
+      () 26.000000dp
+    resource 0x7f070332 dimen/kids_action_card_icon_size
+      () 40.000000dp
+    resource 0x7f070333 dimen/kids_action_card_title_margin_side
+      () 4.000000dp
+    resource 0x7f070334 dimen/kids_action_card_title_margin_top
+      () 12.000000dp
+    resource 0x7f070335 dimen/kids_action_card_title_text_size
+      () 16.000000sp
+    resource 0x7f070336 dimen/kids_action_card_width
+      () 268.000000dp
+    resource 0x7f070337 dimen/kids_app_card_corner_radius
+      () 16.000000dp
+    resource 0x7f070338 dimen/kids_app_card_image_height
+      () 110.000000dp
+    resource 0x7f070339 dimen/kids_app_card_image_margin_bottom
+      () 14.000000dp
+    resource 0x7f07034f dimen/kids_profile_card_height
+      () 79.000000dp
+    resource 0x7f070350 dimen/kids_profile_card_margin_bottom
+      () 8.000000dp
+    resource 0x7f07035c dimen/kids_screen_time_set_up_card_height
+      () 151.000000dp
+    resource 0x7f07035d dimen/kids_screen_time_set_up_card_horizontal_margin
+      () 10.000000dp
+    resource 0x7f07035e dimen/kids_screen_time_set_up_card_width
+      () 268.000000dp
+    resource 0x7f070363 dimen/kids_theme_selector_card_image_height
+      () 151.000000dp
+    resource 0x7f070364 dimen/kids_theme_selector_card_image_margin
+      () 16.000000dp
+    resource 0x7f070365 dimen/kids_theme_selector_card_width
+      () 268.000000dp
+    resource 0x7f070373 dimen/lb_basic_card_content_text_size
+      () 12.000000sp
+    resource 0x7f070375 dimen/lb_basic_card_info_badge_size
+      () 16.000000dp
+    resource 0x7f070378 dimen/lb_basic_card_info_padding_bottom
+      () 8.000000dp
+    resource 0x7f070379 dimen/lb_basic_card_info_padding_horizontal
+      () 11.000000dp
+    resource 0x7f07037a dimen/lb_basic_card_info_padding_top
+      () 7.000000dp
+    resource 0x7f07037b dimen/lb_basic_card_info_text_margin
+      () 1.000000dp
+    resource 0x7f07037e dimen/lb_basic_card_title_text_size
+      () 14.000000sp
+    resource 0x7f070391 dimen/lb_browse_row_hovercard_description_font_size
+      () 14.000000sp
+    resource 0x7f070392 dimen/lb_browse_row_hovercard_max_width
+      () 400.000000dp
+    resource 0x7f070393 dimen/lb_browse_row_hovercard_title_font_size
+      () 18.000000sp
+    resource 0x7f0703a6 dimen/lb_details_description_body_text_size
+      () 14.000000sp
+    resource 0x7f0703a7 dimen/lb_details_description_subtitle_text_size
+      () 16.000000sp
+    resource 0x7f0703aa dimen/lb_details_description_title_padding_adjust_bottom
+      () 2.000000dp
+    resource 0x7f0703ab dimen/lb_details_description_title_padding_adjust_top
+      () 16777215.000000dp
+    resource 0x7f0703ac dimen/lb_details_description_title_resized_text_size
+      () 28.000000sp
+    resource 0x7f0703ad dimen/lb_details_description_title_text_size
+      () 34.000000sp
+    resource 0x7f0703d4 dimen/lb_guidedactions_elevation
+      () 12.000000dp
+    resource 0x7f0703d5 dimen/lb_guidedactions_item_bottom_padding
+      () 13.000000dp
+    resource 0x7f0703d6 dimen/lb_guidedactions_item_checkmark_diameter
+      () 16.000000dp
+    resource 0x7f0703d7 dimen/lb_guidedactions_item_delimiter_padding
+      () 4.000000dp
+    resource 0x7f0703d8 dimen/lb_guidedactions_item_description_font_size
+      () 12.000000sp
+    resource 0x7f0703d9 dimen/lb_guidedactions_item_disabled_chevron_alpha
+      () 0.5
+    resource 0x7f0703dc dimen/lb_guidedactions_item_enabled_chevron_alpha
+      () 1
+    resource 0x7f0703dd dimen/lb_guidedactions_item_end_padding
+      () 16.000000dp
+    resource 0x7f0703de dimen/lb_guidedactions_item_icon_height
+      () 32.000000dp
+    resource 0x7f0703df dimen/lb_guidedactions_item_icon_width
+      () 32.000000dp
+    resource 0x7f0703e0 dimen/lb_guidedactions_item_space_between_title_and_description
+      () 2.000000dp
+    resource 0x7f0703e1 dimen/lb_guidedactions_item_start_padding
+      () 16.000000dp
+    resource 0x7f0703e4 dimen/lb_guidedactions_item_title_font_size
+      () 14.000000sp
+    resource 0x7f0703e5 dimen/lb_guidedactions_item_top_padding
+      () 14.000000dp
+    resource 0x7f0703e6 dimen/lb_guidedactions_item_unselected_description_text_alpha
+      () 0.5
+    resource 0x7f0703e7 dimen/lb_guidedactions_item_unselected_text_alpha
+      () 1
+    resource 0x7f0703e8 dimen/lb_guidedactions_list_padding_end
+      () 24.000000dp
+    resource 0x7f0703e9 dimen/lb_guidedactions_list_padding_start
+      () 24.000000dp
+    resource 0x7f0703ea dimen/lb_guidedactions_list_vertical_spacing
+      () 8.000000dp
+    resource 0x7f0703ec dimen/lb_guidedactions_sublist_bottom_margin
+      () 28.000000dp
+    resource 0x7f0703ed dimen/lb_guidedactions_sublist_padding_bottom
+      () 8.000000dp
+    resource 0x7f0703ee dimen/lb_guidedactions_sublist_padding_top
+      () 8.000000dp
+    resource 0x7f0703ef dimen/lb_guidedactions_vertical_padding
+      () 14.000000dp
+    resource 0x7f0703f0 dimen/lb_guidedactions_width_weight
+      () 0.714286
+    resource 0x7f0703f1 dimen/lb_guidedactions_width_weight_two_panels
+      () 1.19178
+    resource 0x7f0703f2 dimen/lb_guidedbuttonactions_width_weight
+      () 0.45
+    resource 0x7f0703f3 dimen/lb_guidedstep_height_weight
+      () 2
+    resource 0x7f0703f5 dimen/lb_guidedstep_keyline
+      () 40
+    resource 0x7f0703f6 dimen/lb_guidedstep_slide_ime_distance
+      () 16777116.000000dp
+    resource 0x7f070451 dimen/lb_search_bar_edit_text_margin_start
+      () 24.000000dp
+    resource 0x7f070452 dimen/lb_search_bar_height
+      () 60.000000dp
+    resource 0x7f070454 dimen/lb_search_bar_icon_height
+      () 32.000000dp
+    resource 0x7f070455 dimen/lb_search_bar_icon_margin_start
+      () 16.000000dp
+    resource 0x7f070456 dimen/lb_search_bar_icon_width
+      () 32.000000dp
+    resource 0x7f070457 dimen/lb_search_bar_inner_margin_bottom
+      () 2.000000dp
+    resource 0x7f070458 dimen/lb_search_bar_inner_margin_top
+      () 2.000000dp
+    resource 0x7f070459 dimen/lb_search_bar_items_height
+      () 56.000000dp
+    resource 0x7f07045b dimen/lb_search_bar_items_margin_start
+      () 70.000000dp
+    resource 0x7f07045c dimen/lb_search_bar_items_width
+      () 600.000000dp
+    resource 0x7f07045f dimen/lb_search_bar_speech_orb_margin_start
+      () 56.000000dp
+    resource 0x7f070460 dimen/lb_search_bar_speech_orb_size
+      () 52.000000dp
+    resource 0x7f070461 dimen/lb_search_bar_text_size
+      () 18.000000sp
+    resource 0x7f070465 dimen/lb_search_orb_focused_z
+      () 8.000000dp
+    resource 0x7f07046a dimen/lb_search_orb_size
+      () 52.000000dp
+    resource 0x7f07046b dimen/lb_search_orb_unfocused_z
+      () 2.000000dp
+    resource 0x7f07046e dimen/live_tv_card_image_margin_bottom
+      () 12.000000dp
+    resource 0x7f07046f dimen/live_tv_row_additional_extra_space_after_keyline
+      () 2.000000dp
+    resource 0x7f070470 dimen/local_apps_fallback_icon_height
+      () 40.000000dp
+    resource 0x7f070473 dimen/magic_app_card_image_height
+      () 70.000000dp
+    resource 0x7f07047d dimen/manage_services_channel_focused_scale
+      () 1.05
+    resource 0x7f0704a5 dimen/mtrl_btn_focused_z
+      () 2.000000dp
+    resource 0x7f0704d0 dimen/mtrl_calendar_navigation_bottom_padding
+      () 4.000000dp
+    resource 0x7f0704d1 dimen/mtrl_calendar_navigation_height
+      () 48.000000dp
+    resource 0x7f0704d2 dimen/mtrl_calendar_navigation_top_padding
+      () 4.000000dp
+    resource 0x7f0704e3 dimen/mtrl_card_dragged_z
+      () 5.000000dp
+    resource 0x7f0704e4 dimen/mtrl_card_elevation
+      () 1.000000dp
+    resource 0x7f0704fb dimen/mtrl_extended_fab_translation_z_hovered_focused
+      () 2.000000dp
+    resource 0x7f0704ff dimen/mtrl_fab_translation_z_hovered_focused
+      () 2.000000dp
+    resource 0x7f070502 dimen/mtrl_high_ripple_focused_alpha
+      () 0.4
+    resource 0x7f070506 dimen/mtrl_low_ripple_focused_alpha
+      () 0.2
+    resource 0x7f07050b dimen/mtrl_navigation_item_horizontal_padding
+      () 22.000000dp
+    resource 0x7f07050c dimen/mtrl_navigation_item_icon_padding
+      () 14.000000dp
+    resource 0x7f07050d dimen/mtrl_navigation_item_icon_size
+      () 24.000000dp
+    resource 0x7f07050e dimen/mtrl_navigation_item_shape_horizontal_margin
+      () 8.000000dp
+    resource 0x7f07050f dimen/mtrl_navigation_item_shape_vertical_margin
+      () 4.000000dp
+    resource 0x7f07052a dimen/mtrl_textinput_box_stroke_width_focused
+      () 2.000000dp
+    resource 0x7f070536 dimen/new_in_library_card_image_height
+      () 151.000000dp
+    resource 0x7f070537 dimen/new_in_library_card_image_margin_bottom
+      () 12.000000dp
+    resource 0x7f07053d dimen/no_live_row_filter_additional_offset
+      () 20.000000dp
+    resource 0x7f070542 dimen/notification_detail_page_action_container_width
+      () 285.000000dp
+    resource 0x7f070544 dimen/notification_detail_page_notification_button_icon_size
+      () 30.000000dp
+    resource 0x7f070545 dimen/notification_detail_page_title_and_description_container_margin_start
+      () 120.000000dp
+    resource 0x7f070546 dimen/notification_detail_page_title_and_description_container_margin_top
+      () 124.000000dp
+    resource 0x7f070547 dimen/notification_detail_page_title_and_description_container_width
+      () 340.000000dp
+    resource 0x7f07055b dimen/optional_Setting_dashboard_fragment_description_margin_top
+      () 8.000000dp
+    resource 0x7f07055c dimen/optional_Setting_dashboard_fragment_rows_bottom_overlay_height
+      () 110.000000dp
+    resource 0x7f07055d dimen/optional_Setting_dashboard_fragment_rows_top_overlay_height
+      () 80.000000dp
+    resource 0x7f07055e dimen/optional_Setting_dashboard_fragment_title_margin_top
+      () 64.000000dp
+    resource 0x7f070560 dimen/optional_setting_card_description_margin_top
+      () 4.000000dp
+    resource 0x7f070561 dimen/optional_setting_card_description_text_size
+      () 15.000000sp
+    resource 0x7f070563 dimen/optional_setting_card_height
+      () 151.000000dp
+    resource 0x7f070564 dimen/optional_setting_card_icon_margin_top
+      () 26.000000dp
+    resource 0x7f070565 dimen/optional_setting_card_icon_size
+      () 40.000000dp
+    resource 0x7f070567 dimen/optional_setting_card_title_margin_top
+      () 12.000000dp
+    resource 0x7f070568 dimen/optional_setting_card_title_text_size
+      () 16.000000sp
+    resource 0x7f070569 dimen/optional_setting_card_width
+      () 268.000000dp
+    resource 0x7f070581 dimen/pinpad_center_guideline_percent
+      () 0.5
+      (ldrtl) 0.566
+    resource 0x7f07064a dimen/play_store_card_image_height
+      () 110.500000dp
+    resource 0x7f07064b dimen/play_store_card_image_margin_bottom
+      () 9.000000dp
+    resource 0x7f070652 dimen/playbackland_card_image_height
+      () 151.000000dp
+    resource 0x7f070654 dimen/playbackland_card_text_translation_y_when_focused
+      () 5.000000dp
+    resource 0x7f070662 dimen/profile_avatar_button_focused_elevation
+      () 4.000000dp
+    resource 0x7f070667 dimen/profile_card_base_elevation
+      () 0.000000dp
+    resource 0x7f070668 dimen/profile_card_focused_elevation
+      () 4.000000dp
+    resource 0x7f070669 dimen/profile_card_image_height
+      () @dimen/profile_card_width
+    resource 0x7f07066a dimen/profile_card_image_title_margin
+      () 20.000000dp
+    resource 0x7f07066b dimen/profile_card_image_width
+      () @dimen/profile_card_width
+    resource 0x7f07066e dimen/profile_card_spacing
+      () 52.000000dp
+    resource 0x7f070670 dimen/profile_card_title_text_size
+      () 16.000000sp
+    resource 0x7f070671 dimen/profile_card_width
+      () 132.000000dp
+    resource 0x7f070672 dimen/profile_image_focused_scale_factor
+      () 1.1
+    resource 0x7f070673 dimen/profile_image_unfocused_scale_factor
+      () 1
+    resource 0x7f07067e dimen/purchaseland_item_card_height
+      () 152.000000dp
+    resource 0x7f070682 dimen/recommended_app_card_corner_radius
+      () 16.000000dp
+    resource 0x7f070683 dimen/recommended_app_card_footer_text_size
+      () 9.000000sp
+    resource 0x7f070684 dimen/recommended_app_card_image_height
+      () 110.000000dp
+    resource 0x7f070685 dimen/recommended_app_card_image_margin_bottom
+      () 16.000000dp
+    resource 0x7f07068b dimen/removal_account_card_icon_size
+      () 32.000000dp
+    resource 0x7f07068c dimen/removal_account_card_margin_bottom
+      () 16.000000dp
+    resource 0x7f07068d dimen/removal_account_card_margin_top
+      () 6.000000dp
+    resource 0x7f07068e dimen/removal_account_card_padding_vertical
+      () 12.000000dp
+    resource 0x7f07068f dimen/removal_account_card_subtitle_text_height
+      () 16.000000dp
+    resource 0x7f070690 dimen/removal_account_card_subtitle_text_size
+      () 12.000000sp
+    resource 0x7f070691 dimen/removal_account_card_title_text_height
+      () 20.000000dp
+    resource 0x7f070692 dimen/removal_account_card_title_text_size
+      () 16.000000sp
+    resource 0x7f070693 dimen/removal_action_card_icon_background_size
+      () 36.000000dp
+    resource 0x7f070694 dimen/removal_action_card_icon_size
+      () 20.000000dp
+    resource 0x7f070695 dimen/removal_action_card_margin_top
+      () 20.000000dp
+    resource 0x7f070696 dimen/removal_action_card_padding_horizontal
+      () 20.000000dp
+    resource 0x7f070697 dimen/removal_action_card_padding_vertical
+      () 12.000000dp
+    resource 0x7f070698 dimen/removal_action_card_text_size
+      () 14.000000sp
+    resource 0x7f070699 dimen/removal_card_border_radius
+      () 8.000000dp
+    resource 0x7f07069a dimen/removal_card_height
+      () 60.000000dp
+    resource 0x7f07069b dimen/removal_card_icon_margin_vertical
+      () 2.000000dp
+    resource 0x7f07069c dimen/removal_card_padding_horizontal
+      () 16.000000dp
+    resource 0x7f07069d dimen/removal_card_text_margin_start
+      () 12.000000dp
+    resource 0x7f07069e dimen/removal_card_text_width
+      () 272.000000dp
+    resource 0x7f07069f dimen/removal_card_width
+      () 340.000000dp
+    resource 0x7f0706b8 dimen/rich_metadata_card_image_height
+      () 110.500000dp
+    resource 0x7f0706c1 dimen/second_apps_category_row_screen_offset
+      () 153.500000dp
+    resource 0x7f0706c2 dimen/select_apps_fragment_button_top_margin
+      () 80.000000dp
+    resource 0x7f0706c3 dimen/select_apps_fragment_description_horizontal_margin
+      () 254.000000dp
+    resource 0x7f0706c4 dimen/select_apps_fragment_description_top_margin
+      () 8.000000dp
+    resource 0x7f0706c5 dimen/select_apps_fragment_title_top_margin
+      () 180.000000dp
+    resource 0x7f0706e5 dimen/show_browse_episode_card_height
+      () 151.000000dp
+    resource 0x7f0706f0 dimen/status_bar_button_unfocused_scale
+      () 0.9
+    resource 0x7f070722 dimen/top_nav_arrow_height
+      () 6.000000dp
+    resource 0x7f070723 dimen/top_nav_arrow_width
+      () 12.000000dp
+    resource 0x7f070724 dimen/top_nav_balloon_corner
+      () 4.000000dp
+    resource 0x7f070725 dimen/top_nav_balloon_height
+      () 32.000000dp
+    resource 0x7f070726 dimen/top_nav_balloon_margintop
+      () 4.000000dp
+    resource 0x7f070727 dimen/top_nav_balloon_padbotm
+      () 4.000000dp
+    resource 0x7f070728 dimen/top_nav_balloon_padside
+      () 10.000000dp
+    resource 0x7f070729 dimen/top_nav_balloon_padtop
+      () 9.000000dp
+    resource 0x7f07072b dimen/top_nav_default_item_elevation
+      () 4.000000dp
+    resource 0x7f070731 dimen/top_nav_focused_item_elevation
+      () 10.000000dp
+    resource 0x7f070733 dimen/top_nav_icon_size
+      () 30.000000dp
+    resource 0x7f070734 dimen/top_nav_title_size
+      () 12.000000sp
+    resource 0x7f070735 dimen/top_navigation_container_avatar_elevation
+      () 4.000000dp
+    resource 0x7f070736 dimen/top_navigation_container_avatar_size
+      () 48.000000dp
+    resource 0x7f070737 dimen/top_navigation_container_height
+      () 180.000000dp
+    resource 0x7f070739 dimen/top_navigation_container_margin_left
+      () 53.000000dp
+    resource 0x7f07073a dimen/top_navigation_container_margin_top
+      () 35.000000dp
+    resource 0x7f07073b dimen/top_navigation_container_menuitem_size
+      () 58.000000dp
+    resource 0x7f07073c dimen/top_navigation_container_menuitem_spacing
+      () 6.000000dp
+    resource 0x7f07073d dimen/top_navigation_container_text_padding
+      () 12.000000dp
+    resource 0x7f07073e dimen/top_navigation_container_text_size
+      () 24.000000sp
+    resource 0x7f070749 dimen/trailer_park_browse_card_height
+      () 52.000000dp
+    resource 0x7f07074a dimen/trailer_park_browse_card_vertical_spacing
+      () 13.000000dp
+    resource 0x7f07074f dimen/trailer_park_channel_card_height
+      () 192.000000dp
+    resource 0x7f070750 dimen/trailer_park_channel_card_text_horizontal_margin
+      () 20.000000dp
+    resource 0x7f070751 dimen/trailer_park_channel_card_text_vertical_margin
+      () 16.000000dp
+    resource 0x7f070753 dimen/tv_provider_card_image_height
+      () 151.000000dp
+    resource 0x7f070754 dimen/tv_provider_card_image_margin_bottom
+      () 18.000000dp
+    resource 0x7f070763 dimen/vanilla_apps_expanded_extra_space
+      () 80.000000dp
+    resource 0x7f070764 dimen/vanilla_apps_expansion
+      () 50.000000dp
+    resource 0x7f070765 dimen/vanilla_apps_top_offset
+      () 46.000000dp
+    resource 0x7f070766 dimen/vanilla_sign_in_card_expanded_height
+      () 260.000000dp
+    resource 0x7f070767 dimen/vanilla_sign_in_card_top_extra_space
+      () 30.000000dp
+    resource 0x7f070768 dimen/vanilla_sign_in_card_top_shift
+      () 24.000000dp
+    resource 0x7f070769 dimen/vanilla_sign_in_card_unexpanded_height
+      () 156.000000dp
+    resource 0x7f07076b dimen/view_all_apps_card_text_margin
+      () 20.000000dp
+    resource 0x7f07076c dimen/view_all_apps_card_text_size
+      () 10.000000dp
+    resource 0x7f070787 dimen/youtube_card_image_height
+      () 151.000000dp
+    resource 0x7f070788 dimen/youtube_card_image_margin_bottom
+      () 12.000000dp
+    resource 0x7f07078c dimen/youtube_tv_card_badge_timing_size
+      () 12.000000sp
+    resource 0x7f07078d dimen/youtube_tv_card_image_height
+      () 151.000000dp
+    resource 0x7f07078e dimen/youtube_tv_card_image_margin_bottom
+      () 12.000000dp
+    resource 0x7f07078f dimen/youtube_tv_card_progress_margin_bottom
+      () 8.000000dp
+    resource 0x7f070790 dimen/youtube_tv_card_progress_margin_horizontal
+      () 12.000000dp
+    resource 0x7f070791 dimen/youtube_tv_card_video_logo_height
+      () 17.500000dp
+    resource 0x7f070792 dimen/youtube_tv_card_video_logo_margin_bottom
+      () 8.000000dp
+  type drawable id=08 entryCount=499
+    resource 0x7f0c0009 integer/background_transition_duration
+      () 200
+    resource 0x7f0c0010 integer/button_focused_animation_duration_ms
+      () @integer/default_focused_animation_duration_ms
+    resource 0x7f0c0012 integer/card_focused_animation_duration_ms
+      () @integer/default_focused_animation_duration_ms
+    resource 0x7f0c0013 integer/card_key_animation_duration_ms
+      () @integer/default_focused_animation_duration_ms
+    resource 0x7f0c0014 integer/card_row_exit_fade_duration
+      () 400
+    resource 0x7f0c0015 integer/card_row_exit_non_selected_zoom_duration
+      () 600
+    resource 0x7f0c0016 integer/compound_button_focused_animation_duration_ms
+      () 250
+    resource 0x7f0c001f integer/dashboard_transition_duration
+      () @0x010e0001
+    resource 0x7f0c0021 integer/default_focused_animation_duration_ms
+      () 150
+    resource 0x7f0c0025 integer/entity_details_description_max_lines
+      () 2
+    resource 0x7f0c0026 integer/entity_exit_transition_duration
+      () 600
+    resource 0x7f0c002b integer/feature_action_focus_duration
+      () 500
+    resource 0x7f0c002c integer/feature_background_transition_duration
+      () 400
+    resource 0x7f0c002e integer/feature_card_focus_duration
+      () 750
+    resource 0x7f0c0031 integer/feature_card_scroll_duration
+      () 500
+    resource 0x7f0c0032 integer/feature_card_unfocus_duration
+      () 150
+    resource 0x7f0c0033 integer/focused_frame_animator_duration_ms
+      () 1200
+    resource 0x7f0c0043 integer/lb_details_description_subtitle_max_lines
+      () 1
+    resource 0x7f0c0044 integer/lb_details_description_title_max_lines
+      () 2
+    resource 0x7f0c0046 integer/lb_guidedactions_item_animation_duration
+      () 100
+    resource 0x7f0c0047 integer/lb_guidedactions_item_description_min_lines
+      () 2
+    resource 0x7f0c0048 integer/lb_guidedactions_item_title_max_lines
+      () 3
+    resource 0x7f0c0049 integer/lb_guidedactions_item_title_min_lines
+      () 1
+    resource 0x7f0c004a integer/lb_guidedstep_activity_background_fade_duration_ms
+      () 350
+    resource 0x7f0c0058 integer/lb_search_bar_speech_mode_background_alpha
+      () 179
+    resource 0x7f0c0059 integer/lb_search_bar_text_mode_background_alpha
+      () 51
+    resource 0x7f0c005a integer/lb_search_orb_pulse_duration_ms
+      () 1000
+    resource 0x7f0c005b integer/lb_search_orb_scale_duration_ms
+      () 150
+    resource 0x7f0c005e integer/more_apps_grid_number_of_columns
+      () 6
+    resource 0x7f0c0065 integer/mtrl_card_anim_delay_ms
+      () 75
+    resource 0x7f0c0066 integer/mtrl_card_anim_duration_ms
+      () 120
+    resource 0x7f0c0074 integer/profile_avatar_focused_animation_duration_ms
+      () 250
+    resource 0x7f0c0075 integer/profile_card_focus_animation_duration_ms
+      () 150
+    resource 0x7f0c0083 integer/tab_focus_duration
+      () 300
+    resource 0x7f0c008a integer/top_nav_animation_duration_focus
+      () 100
+    resource 0x7f0c008b integer/top_nav_animation_duration_unfocus
+      () 200
+    resource 0x7f0c008c integer/top_navigation_menu_animation_duration
+      () 250
+    resource 0x7f0c008d integer/top_navigation_menu_animation_zoom_percentage
+      () 120
+    resource 0x7f0c008e integer/unblur_transition_delay
+      () 100
+    resource 0x7f0c008f integer/unblur_transition_duration
+      () 800
+    resource 0x7f0e0018 layout/abc_search_dropdown_item_icons_2line
+      () (file) res/o-.xml type=XML
+    resource 0x7f0e0019 layout/abc_search_view
+      () (file) res/e1.xml type=XML
+    resource 0x7f0e0038 layout/all_local_apps_fragment
+      () (file) res/YU.xml type=XML
+    resource 0x7f0e003a layout/apps_fragment
+      () (file) res/l-.xml type=XML
+    resource 0x7f0e003b layout/apps_fragment_container
+      () (file) res/qA.xml type=XML
+    resource 0x7f0e003c layout/apps_only_mode_confirm_activity
+      () (file) res/ZP.xml type=XML
+    resource 0x7f0e0045 layout/card_text_area
+      () (file) res/93.xml type=XML
+    resource 0x7f0e0046 layout/card_video_badge
+      () (file) res/Wn.xml type=XML
+    resource 0x7f0e0047 layout/cast_card
+      () (file) res/6K.xml type=XML
+    resource 0x7f0e004d layout/continue_watching_card
+      () (file) res/Q6.xml type=XML
+    resource 0x7f0e0053 layout/dashboard_ambient_tile
+      () (file) res/DN.xml type=XML
+    resource 0x7f0e0054 layout/dashboard_delete_all_notification_tile
+      () (file) res/VW.xml type=XML
+    resource 0x7f0e0055 layout/dashboard_fragment
+      () (file) res/Qi.xml type=XML
+    resource 0x7f0e0056 layout/dashboard_kids_tile
+      () (file) res/p0.xml type=XML
+    resource 0x7f0e0057 layout/dashboard_notification_empty_state
+      () (file) res/je.xml type=XML
+    resource 0x7f0e0058 layout/dashboard_notification_tile
+      () (file) res/oL1.xml type=XML
+    resource 0x7f0e0059 layout/dashboard_notification_title
+      () (file) res/px.xml type=XML
+    resource 0x7f0e005a layout/dashboard_now_playing_tile
+      () (file) res/SG.xml type=XML
+    resource 0x7f0e005b layout/dashboard_profile_tile
+      () (file) res/k1.xml type=XML
+    resource 0x7f0e005c layout/dashboard_settings_tile
+      () (file) res/Vx.xml type=XML
+    resource 0x7f0e005d layout/dashboard_settings_tile_with_kids_tile_visible
+      () (file) res/6H.xml type=XML
+    resource 0x7f0e005e layout/dashboard_view_all_notification_tile
+      () (file) res/Xw.xml type=XML
+    resource 0x7f0e006d layout/design_navigation_menu_item
+      () (file) res/vz.xml type=XML
+    resource 0x7f0e0076 layout/entity_details_meta_title
+      () (file) res/6e.xml type=XML
+    resource 0x7f0e0077 layout/entity_details_meta_view
+      () (file) res/Xz.xml type=XML
+    resource 0x7f0e00a9 layout/get_recommendations_card
+      () (file) res/pT.xml type=XML
+    resource 0x7f0e00ab layout/guide_home_feature_card
+      () (file) res/ND.xml type=XML
+    resource 0x7f0e00ac layout/guide_home_feature_channel
+      () (file) res/qj.xml type=XML
+    resource 0x7f0e00ad layout/guide_home_feature_video
+      () (file) res/LM1.xml type=XML
+    resource 0x7f0e00ae layout/guide_home_fragment
+      () (file) res/lV.xml type=XML
+    resource 0x7f0e00af layout/guide_home_page_tab
+      () (file) res/ry.xml type=XML
+    resource 0x7f0e00b0 layout/guide_home_promotion_card
+      () (file) res/Kx.xml type=XML
+    resource 0x7f0e00b1 layout/guide_home_search_tab
+      () (file) res/-41.xml type=XML
+    resource 0x7f0e00b2 layout/guide_home_tabs
+      () (file) res/By.xml type=XML
+    resource 0x7f0e00b3 layout/guide_kids_fragment
+      () (file) res/VP.xml type=XML
+    resource 0x7f0e00b5 layout/guide_meta_view
+      () (file) res/RV.xml type=XML
+    resource 0x7f0e00b9 layout/icon_text_card
+      () (file) res/W1.xml type=XML
+    resource 0x7f0e00ba layout/icon_text_card_vertical
+      () (file) res/IN.xml type=XML
+    resource 0x7f0e00bc layout/image_text_card
+      () (file) res/6R.xml type=XML
+    resource 0x7f0e00bd layout/image_with_checkbox_card
+      () (file) res/co.xml type=XML
+    resource 0x7f0e00c4 layout/kids_action_card
+      () (file) res/N_.xml type=XML
+    resource 0x7f0e00c5 layout/kids_app_card
+      () (file) res/1g.xml type=XML
+    resource 0x7f0e00cf layout/kids_navigation_root_fragment
+      () (file) res/Kb.xml type=XML
+    resource 0x7f0e00d5 layout/kids_profile_add_account_card
+      () (file) res/u7.xml type=XML
+    resource 0x7f0e00d6 layout/kids_profile_card
+      () (file) res/Hu.xml type=XML
+    resource 0x7f0e00d7 layout/kids_profile_loading_card
+      () (file) res/5A1.xml type=XML
+    resource 0x7f0e00da layout/kids_profile_selector_parent_card
+      () (file) res/wY.xml type=XML
+    resource 0x7f0e0111 layout/lb_search_bar
+      () (file) res/tv.xml type=XML
+    resource 0x7f0e0113 layout/lb_search_orb
+      () (file) res/LM.xml type=XML
+    resource 0x7f0e0129 layout/library_empty_state_row
+      () (file) res/r8.xml type=XML
+    resource 0x7f0e012a layout/library_fragment_container
+      () (file) res/oa.xml type=XML
+    resource 0x7f0e012b layout/live_fragment_container
+      () (file) res/ZS.xml type=XML
+    resource 0x7f0e012f layout/magic_button_apps_fragment
+      () (file) res/Wa.xml type=XML
+    resource 0x7f0e013f layout/mtrl_calendar_month_navigation
+      () (file) res/ew.xml type=XML
+    resource 0x7f0e0152 layout/notification_detail_fragment
+      () (file) res/Vr.xml type=XML
+    resource 0x7f0e0153 layout/notification_detail_page_dismiss_button
+      () (file) res/fS.xml type=XML
+    resource 0x7f0e0154 layout/notification_detail_page_open_button
+      () (file) res/Qv.xml type=XML
+    resource 0x7f0e0162 layout/now_playing_card
+      () (file) res/UW.xml type=XML
+    resource 0x7f0e0164 layout/optional_setting_card
+      () (file) res/X6.xml type=XML
+    resource 0x7f0e0165 layout/optional_setting_dashboard_fragment
+      () (file) res/rc.xml type=XML
+    resource 0x7f0e01ab layout/playbackland_card
+      () (file) res/WR.xml type=XML
+    resource 0x7f0e01ac layout/playbackland_card_text_area
+      () (file) res/DL.xml type=XML
+    resource 0x7f0e01ad layout/playbackland_details_row
+      () (file) res/bR.xml type=XML
+    resource 0x7f0e01c6 layout/primary_account_reselection_account_card
+      () (file) res/YM.xml type=XML
+    resource 0x7f0e01c8 layout/primary_account_reselection_action_card
+      () (file) res/fC.xml type=XML
+    resource 0x7f0e01cb layout/profile_card
+      () (file) res/xs.xml type=XML
+    resource 0x7f0e01d1 layout/purchaseland_item_card
+      () (file) res/cR.xml type=XML
+    resource 0x7f0e01d4 layout/recommended_app_card
+      () (file) res/js.xml type=XML
+    resource 0x7f0e01d6 layout/select_apps_fragment
+      () (file) res/bk.xml type=XML
+    resource 0x7f0e01dd layout/show_browse_episode_card
+      () (file) res/7k.xml type=XML
+    resource 0x7f0e01eb layout/top_navigation
+      () (file) res/8W.xml type=XML
+    resource 0x7f0e01ed layout/topnav_item
+      () (file) res/0Q.xml type=XML
+    resource 0x7f0e01ee layout/trailer_park_browser_card
+      () (file) res/_c.xml type=XML
+    resource 0x7f0e01ef layout/trailer_park_channel_card
+      () (file) res/9x.xml type=XML
+    resource 0x7f0e01f9 layout/vanilla_app_card
+      () (file) res/Sb.xml type=XML
+    resource 0x7f0e0206 layout/youtube_tv_card
+      () (file) res/wX.xml type=XML
+  type mipmap id=0f entryCount=2

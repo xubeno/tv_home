@@ -1,0 +1,7 @@
+N: android=http://schemas.android.com/apk/res/android (line=2)
+  E: view (line=2)
+    A: http://schemas.android.com/apk/res/android:id(0x010100d0)=@0x7f0b0358
+    A: http://schemas.android.com/apk/res/android:layout_width(0x010100f4)=-2
+    A: http://schemas.android.com/apk/res/android:layout_height(0x010100f5)=-2
+    A: class="com.google.android.libraries.tv.widgets.color.ViewTinter$TintedTextView" (Raw: "com.google.android.libraries.tv.widgets.color.ViewTinter$TintedTextView")
+    A: style=@0x7f1401ab

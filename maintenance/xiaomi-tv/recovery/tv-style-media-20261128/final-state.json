@@ -1,0 +1,18 @@
+{
+  "dpad_down_center_opens_native_detail": "passed",
+  "video_app_picker": "passed",
+  "default_home": "priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=true\ncom.mitv.tvhome/.MainActivityUserMode",
+  "home_role": "com.mitv.tvhome",
+  "home_key_returns_stock": "passed",
+  "previous_disabled_launchers_preserved": true,
+  "google_packages_not_disabled": true,
+  "version": [
+    "versionCode=13 minSdk=26 targetSdk=34",
+    "versionName=3.0-living.2-preview"
+  ],
+  "final_screen": "media preview home",
+  "physical_remote": "not_tested",
+  "real_hdmi": "not_tested",
+  "reboot": "not_tested",
+  "direct_movie_playback": "not_implemented"
+}

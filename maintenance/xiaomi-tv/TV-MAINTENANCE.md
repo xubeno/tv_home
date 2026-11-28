@@ -1,8 +1,19 @@
 # 小米电视桌面维护与恢复
 
-更新日期：2026-11-17（北京时间）。供本人和后续会话使用；本文件优先于各目录中早期试验的 README。用户要求删除的最早桌面方案及其试用材料不再纳入维护范围。
+更新日期：2026-11-28（北京时间）。供本人和后续会话使用；本文件优先于各目录中早期试验的 README。用户要求删除的最早桌面方案及其试用材料不再纳入维护范围。
 
 ## 最新实际状态：已恢复小米桌面
+
+2026-11-28 新增独立“客厅桌面 · 试用版” `com.gathin.tvhome.tvstyle`，基于本地 CleanYourTV 源码，原生主入口 `com.gathin.tvhome.MainActivity` 直接绘制 Android TV Home 风格界面。默认 Home/角色仍为小米，旧 `com.ts.launcher` 和 `com.gathin.tvhome` 的启用状态与数据未改。不是 Google APK 改包，无 Google 服务依赖；不要用此试用版的签名覆盖旧桌面。
+
+最新影视版为versionCode15 / 3.0-living.3-preview，已原位更新到同一试用包。精选大图、电影与电视剧海报、简介评分、分类及影片搜索保留；豆瓣公开资料改为电视端实时请求并落本地缓存。按用户最新要求，最短请求间隔1小时，开始请求前保存时间，失败或进程重开也不会立即重试；新请求未完成或失败时显示旧缓存。设置中的手动刷新同样遵守1小时限制。当前20条资料已实际由电视请求成功；“打开视频应用”仍是应用入口，不代表影片直达播放。
+
+最新APK、前后片单、请求日志及验收位于 `recovery/tv-style-live-20261128/`，上一版手动缓存材料保留于 `recovery/tv-style-media-20261128/`，原首版与独立预览签名保留于 `recovery/tv-style-preview-20261128/`。各版使用同一试用签名，不能用于覆盖旧桌面。影视构建显式合入INTERNET权限，标准离线桌面仍不申请；默认Home未变。
+
+打开试用版：`adb -s 192.168.2.120:5555 shell am start -n com.gathin.tvhome.tvstyle/com.gathin.tvhome.MainActivity`。本次只验证并行试用，不代表已接管开机或默认 Home。详情见最新目录 README；实体遥控器、HDMI及重启未验收。
+
+本会话此前试装的 Android TV Home、Play服务与Play商店仍保留；框架未装入、商店不可用，不得称完整GMS安装成功。验证新桌面期间短时停用GMS与商店，已恢复安装前的默认启用状态。新桌面本身不调用这些服务。
+
 
 2026-11-17 22:49，用户要求恢复小米默认桌面并备份以便以后换回。已通过 ADB 恢复，默认 Home、角色、前台均为小米 `com.mitv.tvhome/.MainActivityUserMode`。`com.ts.launcher` / `com.gathin.tvhome` 均停用且保留应用数据。小爱无障碍服务保持原样。
 

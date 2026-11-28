@@ -29,6 +29,15 @@ public class ThemeFilesTest {
         assertFalse(ThemeFiles.collectionImage("captions.txt"));
     }
 
+    @Test public void catalogueOnlyAllowsBoundedNumericArtworkNames() {
+        assertEquals("film_catalog.json", ThemeFiles.path(Collections.singletonList("film_catalog.json")));
+        assertEquals("recommendations/123-poster.jpg", ThemeFiles.path(Arrays.asList("recommendations", "123-poster.jpg")));
+        assertEquals("recommendations/123-hero.jpg", ThemeFiles.path(Arrays.asList("recommendations", "123-hero.jpg")));
+        assertNull(ThemeFiles.path(Arrays.asList("recommendations", "../config.json")));
+        assertNull(ThemeFiles.path(Arrays.asList("recommendations", "abc-poster.jpg")));
+        assertNull(ThemeFiles.path(Arrays.asList("recommendations", "123-poster.jpg/other")));
+    }
+
     @Test public void anythingElseIsRefused() {
         assertNull(ThemeFiles.path(null));
         assertNull(ThemeFiles.path(Collections.emptyList()));

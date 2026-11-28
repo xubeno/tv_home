@@ -1,0 +1,12 @@
+{
+  "fresh_cache_reused": true,
+  "initial_cache_age_seconds": 1795.665982,
+  "test_setup": "Only cached updated_at was temporarily aged by 2 hours; original catalogue backed up",
+  "pending_shows_previous_cache": true,
+  "old_items_count": 20,
+  "new_items_count": 20,
+  "old_updated_at": "2026-11-28T11:37:23.220329+08:00",
+  "new_updated_at": "2026-11-28T12:07:24.239730+08:00",
+  "network_refresh_seconds_observed": 5.31,
+  "network_success": true
+}

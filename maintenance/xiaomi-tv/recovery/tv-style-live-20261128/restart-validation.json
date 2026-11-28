@@ -1,0 +1,13 @@
+{
+  "same_apk_reinstall_restarted_process": true,
+  "catalogue_preserved": true,
+  "additional_request_after_restart": false,
+  "manual_refresh_respects_hour_minimum": true,
+  "total_logged_request_batches": 1,
+  "default_home": "priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=true\ncom.mitv.tvhome/.MainActivityUserMode",
+  "home_role": "com.mitv.tvhome",
+  "final_screen": "updated film home",
+  "physical_remote": "not_tested",
+  "hdmi": "not_tested",
+  "reboot": "not_tested"
+}

@@ -1,0 +1,30 @@
+{
+  "date": "2026-11-28",
+  "installed": {
+    "android_tv_home": "7.8.9-1024466822-f",
+    "google_play_services_tv": "26.45.31 (080306-1020418964)",
+    "google_play_store": "52.9.21-24 [0] [PR] 968642861 (universal, not TV-specific)"
+  },
+  "gsf": "not installed: INSTALL_FAILED_DUPLICATE_PERMISSION with com.android.tv.settings; Android13 candidate shares same conflict and was not installed",
+  "desktop_home_and_app_grid": "rendered on device; screenshots inspected",
+  "app_selected_by_dpad": [
+    "topResumedActivity=ActivityRecord{8545b1e u0 com.google.android.tvlauncher/.MainActivity t14}"
+  ],
+  "home_key": [
+    "topResumedActivity=ActivityRecord{5432e81 u0 com.mitv.tvhome/.MainActivityUserMode t2}"
+  ],
+  "default_home_changed": false,
+  "google_sign_in": "not verified; AccountIntro UI did not show usable login",
+  "play_store_runtime": "launch timed out; screenshot black; not usable in this test",
+  "services_complete": false,
+  "frozen_packages_final": "none",
+  "root_or_firmware_changes": false,
+  "private_backups": "before-state.json; all installation and verification records in this directory",
+  "rollback_order": [
+    "adb -s <TV> shell input keyevent KEYCODE_HOME",
+    "adb -s <TV> uninstall com.google.android.tvlauncher",
+    "adb -s <TV> uninstall com.android.vending",
+    "adb -s <TV> uninstall com.google.android.gms"
+  ],
+  "rollback_note": "Only these newly installed packages; do not uninstall Xiaomi packages or preexisting YouTube. Rollback not executed."
+}

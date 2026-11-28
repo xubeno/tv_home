@@ -17,13 +17,16 @@ final class ThemeFiles {
         if (segments == null) return null;
         if (segments.size() == 1) {
             String name = segments.get(0);
-            return Config.FILE_NAME.equals(name) || "wallpaper.jpg".equals(name) || "theme_revision".equals(name)
+            return Config.FILE_NAME.equals(name) || FilmCatalog.FILE.equals(name) || "wallpaper.jpg".equals(name) || "theme_revision".equals(name)
                     ? name : null;
         }
         if (segments.size() == 2 && WALLPAPERS.equals(segments.get(0))
                 && (collectionImage(segments.get(1)) || WallpaperCaptions.FILE_NAME.equals(segments.get(1)))) {
             return WALLPAPERS + "/" + segments.get(1);
         }
+        if (segments.size() == 2 && "recommendations".equals(segments.get(0))
+                && segments.get(1).matches("[0-9]{1,12}-(poster|hero)\\.jpg"))
+            return "recommendations/" + segments.get(1);
         return null;
     }
 

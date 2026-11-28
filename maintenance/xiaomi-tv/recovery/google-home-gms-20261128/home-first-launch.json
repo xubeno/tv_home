@@ -1,0 +1,7 @@
+{
+  "stdout": "Starting: Intent { cmp=com.google.android.tvlauncher/.MainActivity }\nStatus: ok\nLaunchState: COLD\nActivity: com.google.android.tvlauncher/.MainActivity\nTotalTime: 1114\nWaitTime: 1132\nComplete\n",
+  "stderr": "",
+  "foreground": [
+    "    topResumedActivity=ActivityRecord{8545b1e u0 com.google.android.tvlauncher/.MainActivity t14}"
+  ]
+}

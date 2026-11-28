@@ -1,0 +1,6 @@
+{
+  "package": "com.gathin.tvhome.tvstyle",
+  "bytes": 668274,
+  "sha256": "38000ddea306e0304e3a95cf75ea2224ea820622f8128425041daaa4db267c8a",
+  "signature": "Verifies\nVerified using v1 scheme (JAR signing): false\nVerified using v2 scheme (APK Signature Scheme v2): true\nVerified using v3 scheme (APK Signature Scheme v3): true\nVerified using v3.1 scheme (APK Signature Scheme v3.1): false\nVerified using v4 scheme (APK Signature Scheme v4): false\nVerified for SourceStamp: false\nNumber of signers: 1\n"
+}

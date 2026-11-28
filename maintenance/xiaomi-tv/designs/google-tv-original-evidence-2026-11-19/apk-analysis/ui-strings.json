@@ -1,0 +1,932 @@
+[
+  {
+    "resource": "resource 0x7f130013 string/abc_search_hint",
+    "en": "\"Search…\"",
+    "zh_CN": "\"搜索…\""
+  },
+  {
+    "resource": "resource 0x7f130014 string/abc_searchview_description_clear",
+    "en": "\"Clear query\"",
+    "zh_CN": "\"清除查询\""
+  },
+  {
+    "resource": "resource 0x7f130016 string/abc_searchview_description_search",
+    "en": "\"Search\"",
+    "zh_CN": "\"搜索\""
+  },
+  {
+    "resource": "resource 0x7f130017 string/abc_searchview_description_submit",
+    "en": "\"Submit query\"",
+    "zh_CN": "\"提交查询\""
+  },
+  {
+    "resource": "resource 0x7f130018 string/abc_searchview_description_voice",
+    "en": "\"Voice search\"",
+    "zh_CN": "\"语音搜索\""
+  },
+  {
+    "resource": "resource 0x7f130036 string/actions_only_dialog_ways_to_watch",
+    "en": "\"ways to watch\"",
+    "zh_CN": "\"观看方式\""
+  },
+  {
+    "resource": "resource 0x7f130043 string/add_to_watchlist_snackbar_message",
+    "en": "\"Added to your watch list\"",
+    "zh_CN": "\"已添加到观看列表\""
+  },
+  {
+    "resource": "resource 0x7f130044 string/add_to_watchlist_with_title_snackbar_message",
+    "en": "\"Added %1$s to your watch list\"",
+    "zh_CN": "\"已将%1$s添加到观看列表\""
+  },
+  {
+    "resource": "resource 0x7f130047 string/adult_guide_fragment_description",
+    "en": "\"Main user home screen\"",
+    "zh_CN": "\"主要用户主屏幕\""
+  },
+  {
+    "resource": "resource 0x7f130048 string/alert_cannot_open_app_description",
+    "en": "\"You need permission to open this app\"",
+    "zh_CN": "\"您需要获得相应权限才能打开此应用\""
+  },
+  {
+    "resource": "resource 0x7f130049 string/alert_cannot_open_app_name_placeholder",
+    "en": "\"app\"",
+    "zh_CN": "\"应用\""
+  },
+  {
+    "resource": "resource 0x7f13004a string/alert_cannot_open_app_title",
+    "en": "\"Can't open %1$s\"",
+    "zh_CN": "\"无法打开%1$s\""
+  },
+  {
+    "resource": "resource 0x7f13004c string/all_local_apps_title",
+    "en": "\"My apps\"",
+    "zh_CN": "\"我的应用\""
+  },
+  {
+    "resource": "resource 0x7f13004f string/app_suspended_message",
+    "en": "\"%1$s is suspended\"",
+    "zh_CN": "\"%1$s已暂停\""
+  },
+  {
+    "resource": "resource 0x7f130051 string/apps_category_unable_to_load_data_message",
+    "en": "\"Unable to load %1$s.\"",
+    "zh_CN": "\"无法加载“%1$s”。\""
+  },
+  {
+    "resource": "resource 0x7f130052 string/apps_only_mode_button_text_cancel",
+    "en": "\"Cancel\"",
+    "zh_CN": "\"取消\""
+  },
+  {
+    "resource": "resource 0x7f130053 string/apps_only_mode_button_text_continue",
+    "en": "\"Continue\"",
+    "zh_CN": "\"继续\""
+  },
+  {
+    "resource": "resource 0x7f130054 string/apps_only_mode_confirm_description",
+    "en": "\"This will hide Google’s recommendations from your home screen along with your ability to give feedback on movies or shows, or add them to your watchlist. Previously purchased titles from Google Play Movies will not be accessible but can be casted from your phone or found in the YouTube app under purchases.",
+    "zh_CN": "\"此模式开启后，您将不会在您的主屏幕中看到 Google 推荐内容，并且无法对影视节目提供反馈，也无法将影视节目添加到观看列表。以前从 Google Play 电影购买或租借的影视节目将无法在手机上播放，但可以通过手机投射或在 YouTube 应用的“购买的内容”部分下找到。"
+  },
+  {
+    "resource": "resource 0x7f130055 string/apps_only_mode_confirm_title",
+    "en": "\"Enabled apps only mode\"",
+    "zh_CN": "\"已启用“仅限应用”模式\""
+  },
+  {
+    "resource": "resource 0x7f130056 string/apps_only_mode_switch_info",
+    "en": "\"When on, this will hide Google's recommendations from your home screen along with your ability to give feedback on movies or shows, or add them to your watchlist.",
+    "zh_CN": "\"此模式开启后，系统将会在您的主屏幕中隐藏 Google 推荐内容，并且您将无法对电影或节目提供反馈，也无法将电影或节目添加到观看列表。"
+  },
+  {
+    "resource": "resource 0x7f130057 string/apps_only_mode_switch_title",
+    "en": "\"Apps only mode\"",
+    "zh_CN": "\"“仅限应用”模式\""
+  },
+  {
+    "resource": "resource 0x7f130058 string/apps_tab_unable_to_load_data_message",
+    "en": "\"Unable to load %1$s.\"",
+    "zh_CN": "\"无法加载“%1$s”。\""
+  },
+  {
+    "resource": "resource 0x7f13005a string/assistant_app_category_description",
+    "en": "\"Search for apps\"",
+    "zh_CN": "\"搜索应用\""
+  },
+  {
+    "resource": "resource 0x7f130066 string/button_text_when_app_being_installed",
+    "en": "\"Set up later\"",
+    "zh_CN": "\"以后再设置\""
+  },
+  {
+    "resource": "resource 0x7f130067 string/button_text_when_app_installation_fails",
+    "en": "\"Try later\"",
+    "zh_CN": "\"稍后重试\""
+  },
+  {
+    "resource": "resource 0x7f130068 string/button_text_when_app_installed",
+    "en": "\"Get started\"",
+    "zh_CN": "\"开始使用\""
+  },
+  {
+    "resource": "resource 0x7f130072 string/card_content_description_with_watch_action",
+    "en": "\"%1$s, %2$s\"",
+    "zh_CN": "\"《%1$s》，播映平台：%2$s\""
+  },
+  {
+    "resource": "resource 0x7f130073 string/card_content_description_with_watch_action_and_score",
+    "en": "\"%1$s, %2$s, %3$s: %4$s%% on Rotten Tomato\"",
+    "zh_CN": "\"《%1$s》，播映平台：%2$s，烂番茄%3$s：%4$s%%\""
+  },
+  {
+    "resource": "resource 0x7f13007c string/card_text_badge_watch",
+    "en": "\"watch\"",
+    "zh_CN": "\"观看\""
+  },
+  {
+    "resource": "resource 0x7f13009c string/confirm_app_selection_activity_name",
+    "en": "\"Confirm app selection\"",
+    "zh_CN": "\"确认所选应用\""
+  },
+  {
+    "resource": "resource 0x7f13009d string/confirm_app_selection_view_description",
+    "en": "\"This app may contain content that's not suitable for all ages. Google can't control settings for this app, but the app may offer its own parental controls.\"",
+    "zh_CN": "\"此应用包含的内容可能不适合部分年龄段的用户。Google 无法控制此应用的设置，不过此应用可能提供自有的家长控制功能。\""
+  },
+  {
+    "resource": "resource 0x7f13009e string/confirm_app_selection_view_title",
+    "en": "\"Allow %1$s?\"",
+    "zh_CN": "\"要允许%1$s吗？\""
+  },
+  {
+    "resource": "resource 0x7f1300ae string/content_rating_movie_card_title",
+    "en": "\"Movies\"",
+    "zh_CN": "\"电影\""
+  },
+  {
+    "resource": "resource 0x7f1300af string/content_rating_movie_description",
+    "en": "\"Allow movies up to:\"",
+    "zh_CN": "\"允许不超过以下分级的电影：\""
+  },
+  {
+    "resource": "resource 0x7f1300b2 string/content_rating_tv_shows_title",
+    "en": "\"TV shows\"",
+    "zh_CN": "\"电视节目\""
+  },
+  {
+    "resource": "resource 0x7f1300b4 string/context_menu_move_down",
+    "en": "\"Move down\"",
+    "zh_CN": "\"下移\""
+  },
+  {
+    "resource": "resource 0x7f1300b5 string/context_menu_move_left",
+    "en": "\"Move left\"",
+    "zh_CN": "\"左移\""
+  },
+  {
+    "resource": "resource 0x7f1300b6 string/context_menu_move_right",
+    "en": "\"Move right\"",
+    "zh_CN": "\"右移\""
+  },
+  {
+    "resource": "resource 0x7f1300b7 string/context_menu_move_up",
+    "en": "\"Move up\"",
+    "zh_CN": "\"上移\""
+  },
+  {
+    "resource": "resource 0x7f1300b9 string/continue_watching_default_primary_watch_title",
+    "en": "\"Resume on %1$s\"",
+    "zh_CN": "\"继续在%1$s上观看\""
+  },
+  {
+    "resource": "resource 0x7f1300ba string/continue_watching_episode_fallback_primary_watch_title",
+    "en": "\"%1$s • Resume on %2$s\"",
+    "zh_CN": "\"《%1$s》• 继续在%2$s上观看\""
+  },
+  {
+    "resource": "resource 0x7f1300bb string/continue_watching_episode_primary_watch_title",
+    "en": "\"S %1$s Ep %2$s • Resume on %3$s\"",
+    "zh_CN": "\"第 %1$s 季第 %2$s 集 • 继续在%3$s上观看\""
+  },
+  {
+    "resource": "resource 0x7f1300bc string/continue_watching_movie_primary_watch_title",
+    "en": "\"%1$s left • Resume on %2$s\"",
+    "zh_CN": "\"还剩 %1$s • 继续在%2$s上观看\""
+  },
+  {
+    "resource": "resource 0x7f130144 string/dev_options_title_crash_app",
+    "en": "\"Crash app\"",
+    "zh_CN": null
+  },
+  {
+    "resource": "resource 0x7f130154 string/empty_library_dialog_button_content_ratings",
+    "en": "\"Review ratings\"",
+    "zh_CN": "\"检查分级\""
+  },
+  {
+    "resource": "resource 0x7f130155 string/empty_library_dialog_button_done",
+    "en": "\"It's done\"",
+    "zh_CN": "\"完成\""
+  },
+  {
+    "resource": "resource 0x7f130156 string/empty_library_dialog_button_later",
+    "en": "\"Later\"",
+    "zh_CN": "\"以后再说\""
+  },
+  {
+    "resource": "resource 0x7f130157 string/empty_library_dialog_no_content_message",
+    "en": "\"If you don't see eligible purchased movies & TV shows from your parent's library, ask them to review Family Library ratings chosen for you\"",
+    "zh_CN": "\"如果您在家长内容库中没有看到符合条件的已购买电影和电视节目，请让家长检查为您选择的家人共享内容库分级\""
+  },
+  {
+    "resource": "resource 0x7f130158 string/empty_library_dialog_no_content_title",
+    "en": "\"Show content from Family Library\"",
+    "zh_CN": "\"显示家人共享内容库中的内容\""
+  },
+  {
+    "resource": "resource 0x7f130159 string/empty_library_dialog_not_signed_up_message",
+    "en": "\"Share eligible purchased movies &amp; TV shows with whole family. To sign up, the family manager can go to <b>g.co/familylibrary</b> using a computer or mobile device\"",
+    "zh_CN": "\"与全家共享符合条件的已购买电影和电视节目。如需申请家人共享内容库，家人群组管理员可以使用计算机或移动设备访问 <b>g.co/familylibrary</b>\""
+  },
+  {
+    "resource": "resource 0x7f13015a string/empty_library_dialog_not_signed_up_title",
+    "en": "\"Sign up for Family Library\"",
+    "zh_CN": "\"申请家人共享内容库\""
+  },
+  {
+    "resource": "resource 0x7f130169 string/entity_menu_app_category_open",
+    "en": "\"Open\"",
+    "zh_CN": "\"打开\""
+  },
+  {
+    "resource": "resource 0x7f13016c string/entity_menu_move_app",
+    "en": "\"Move\"",
+    "zh_CN": "\"移动\""
+  },
+  {
+    "resource": "resource 0x7f13016d string/entity_menu_no_distributor_for_watch_action",
+    "en": "\"No distributor available\"",
+    "zh_CN": "\"没有可用的发布者\""
+  },
+  {
+    "resource": "resource 0x7f130172 string/entity_menu_play_watch_action",
+    "en": "\"Play\"",
+    "zh_CN": "\"播放\""
+  },
+  {
+    "resource": "resource 0x7f13017f string/entity_menu_report_metadata_subcategory_inappropriate_image",
+    "en": "\"Inappropriate image\"",
+    "zh_CN": "\"图片不当\""
+  },
+  {
+    "resource": "resource 0x7f130182 string/entity_menu_report_metadata_subcategory_missing_watch_action",
+    "en": "\"Missing watch action\"",
+    "zh_CN": "\"缺少观看操作\""
+  },
+  {
+    "resource": "resource 0x7f130183 string/entity_menu_report_metadata_subcategory_person_image_inappropriate",
+    "en": "\"Person image inappropriate\"",
+    "zh_CN": "\"人物图片不当\""
+  },
+  {
+    "resource": "resource 0x7f130193 string/entity_menu_view_app",
+    "en": "\"View Details\"",
+    "zh_CN": "\"查看详细信息\""
+  },
+  {
+    "resource": "resource 0x7f130195 string/entity_menu_watch_action_watch_on_template",
+    "en": "\"Watch on %1$s\"",
+    "zh_CN": "\"通过%1$s观看\""
+  },
+  {
+    "resource": "resource 0x7f130196 string/entity_menu_watch_trailer_action",
+    "en": "\"Watch Trailer\"",
+    "zh_CN": "\"观看预告片\""
+  },
+  {
+    "resource": "resource 0x7f130197 string/entity_menu_watched_it",
+    "en": "\"Watched it?\"",
+    "zh_CN": "\"已观看过？\""
+  },
+  {
+    "resource": "resource 0x7f130198 string/entity_menu_watchlist",
+    "en": "\"Add to Watchlist\"",
+    "zh_CN": "\"添加到观看列表\""
+  },
+  {
+    "resource": "resource 0x7f130199 string/entity_menu_watchlist_remove",
+    "en": "\"Remove from Watchlist\"",
+    "zh_CN": "\"从观看列表中移除\""
+  },
+  {
+    "resource": "resource 0x7f13019b string/entity_more_watch_actions",
+    "en": "\"%1$s ways to watch\"",
+    "zh_CN": "\"%1$s 种观看方式\""
+  },
+  {
+    "resource": "resource 0x7f1301a8 string/entity_watch_action_add_to_watch_list_error_message",
+    "en": "\"Failed to add to watchlist\"",
+    "zh_CN": "\"无法添加到观看列表\""
+  },
+  {
+    "resource": "resource 0x7f1301a9 string/entity_watch_action_add_to_watch_list_success_message",
+    "en": "\"Added to watchlist\"",
+    "zh_CN": "\"已添加到观看列表\""
+  },
+  {
+    "resource": "resource 0x7f1301aa string/entity_watch_action_buy_text",
+    "en": "\"Buy\"",
+    "zh_CN": "\"购买\""
+  },
+  {
+    "resource": "resource 0x7f1301ab string/entity_watch_action_cancel_preorder",
+    "en": "\"Cancel Pre-order\"",
+    "zh_CN": "\"取消预订\""
+  },
+  {
+    "resource": "resource 0x7f1301ac string/entity_watch_action_live_episode_subtitle",
+    "en": "\"%1$s • S%2$s E%3$s • %4$s\"",
+    "zh_CN": "\"%1$s • 第 %2$s 季第 %3$s 集 • %4$s\""
+  },
+  {
+    "resource": "resource 0x7f1301ad string/entity_watch_action_live_movie_subtitle",
+    "en": "\"%1$s • %2$s left\"",
+    "zh_CN": "\"%1$s • 还剩 %2$s\""
+  },
+  {
+    "resource": "resource 0x7f1301ae string/entity_watch_action_mark_as_unwatched_error_message",
+    "en": "\"Failed to mark as unwatched\"",
+    "zh_CN": "\"无法标记为未观看\""
+  },
+  {
+    "resource": "resource 0x7f1301af string/entity_watch_action_mark_as_unwatched_success_message",
+    "en": "\"Marked as unwatched\"",
+    "zh_CN": "\"已标记为未观看\""
+  },
+  {
+    "resource": "resource 0x7f1301b0 string/entity_watch_action_mark_as_watched_error_message",
+    "en": "\"Failed to mark as watched\"",
+    "zh_CN": "\"无法标记为已观看\""
+  },
+  {
+    "resource": "resource 0x7f1301b1 string/entity_watch_action_mark_as_watched_success_message",
+    "en": "\"Marked as watched\"",
+    "zh_CN": "\"已标记为已观看\""
+  },
+  {
+    "resource": "resource 0x7f1301b2 string/entity_watch_action_play_trailer",
+    "en": "\"Trailer\"",
+    "zh_CN": "\"预告片\""
+  },
+  {
+    "resource": "resource 0x7f1301b3 string/entity_watch_action_pre_order_text",
+    "en": "\"Pre-order\"",
+    "zh_CN": "\"预订\""
+  },
+  {
+    "resource": "resource 0x7f1301b4 string/entity_watch_action_processing_message",
+    "en": "\"Processing\"",
+    "zh_CN": "\"正在处理\""
+  },
+  {
+    "resource": "resource 0x7f1301b5 string/entity_watch_action_remove_from_watch_list_error_message",
+    "en": "\"Failed to remove from watchlist\"",
+    "zh_CN": "\"无法从观看列表中移除\""
+  },
+  {
+    "resource": "resource 0x7f1301b6 string/entity_watch_action_remove_from_watch_list_success_message",
+    "en": "\"Removed from watchlist\"",
+    "zh_CN": "\"已从观看列表中移除\""
+  },
+  {
+    "resource": "resource 0x7f1301b7 string/entity_watch_action_rent_text",
+    "en": "\"Rent\"",
+    "zh_CN": "\"租看\""
+  },
+  {
+    "resource": "resource 0x7f1301b8 string/entity_watch_action_start_playback",
+    "en": "\"Play\"",
+    "zh_CN": "\"播放\""
+  },
+  {
+    "resource": "resource 0x7f1301b9 string/entity_watch_action_subtitle_ended",
+    "en": "\"Ended\"",
+    "zh_CN": "\"已结束\""
+  },
+  {
+    "resource": "resource 0x7f1301ba string/entity_watch_action_subtitle_open_in",
+    "en": "\"Open in %1$s\"",
+    "zh_CN": "\"在%1$s中打开\""
+  },
+  {
+    "resource": "resource 0x7f1301bb string/entity_watch_action_toggle_watch_list",
+    "en": "\"Watchlist\"",
+    "zh_CN": "\"观看列表\""
+  },
+  {
+    "resource": "resource 0x7f1301bc string/entity_watch_action_toggle_watch_listed",
+    "en": "\"Watchlisted\"",
+    "zh_CN": "\"已加入观看列表\""
+  },
+  {
+    "resource": "resource 0x7f1301be string/entity_watched_it",
+    "en": "\"Watched it?\"",
+    "zh_CN": "\"已观看过？\""
+  },
+  {
+    "resource": "resource 0x7f130216 string/failed_to_remove_account_error_message",
+    "en": "\"Failed to remove account.\"",
+    "zh_CN": "\"无法移除帐号。\""
+  },
+  {
+    "resource": "resource 0x7f130217 string/failed_to_remove_unicorn_account_error_message",
+    "en": "\"Failed to remove account.\"",
+    "zh_CN": "\"无法移除帐号。\""
+  },
+  {
+    "resource": "resource 0x7f130218 string/fallback_apps_row_title",
+    "en": "\"Your apps\"",
+    "zh_CN": "\"您的应用\""
+  },
+  {
+    "resource": "resource 0x7f130226 string/footer_button_text_when_app_selected",
+    "en": "\"Install & continue\"",
+    "zh_CN": "\"安装并继续\""
+  },
+  {
+    "resource": "resource 0x7f130227 string/footer_button_text_when_no_app_selected",
+    "en": "\"Continue\"",
+    "zh_CN": "\"继续\""
+  },
+  {
+    "resource": "resource 0x7f130235 string/guide_home_search_tab_title",
+    "en": "\"Search\"",
+    "zh_CN": "\"搜索\""
+  },
+  {
+    "resource": "resource 0x7f130236 string/guide_meta_accessibility_content_rating",
+    "en": "\"Content rating: %1$s\"",
+    "zh_CN": "\"内容分级：%1$s\""
+  },
+  {
+    "resource": "resource 0x7f130237 string/guide_meta_accessibility_rating",
+    "en": "\"Rated %1$.1f stars\"",
+    "zh_CN": "\"评分：%1$.1f 星\""
+  },
+  {
+    "resource": "resource 0x7f130238 string/guide_meta_accessibility_tomatoes_rating",
+    "en": "\"Rated %1$d%% on Rotten Tomatoes\"",
+    "zh_CN": "\"在烂番茄上的评分为 %1$d%%\""
+  },
+  {
+    "resource": "resource 0x7f130239 string/guide_meta_get_recommendations_subtitle",
+    "en": "\"This will help us suggest stuff you'll love\"",
+    "zh_CN": "\"协助我们提供合您心意的推荐内容\""
+  },
+  {
+    "resource": "resource 0x7f13023a string/guide_meta_get_recommendations_title",
+    "en": "\"Let us know what you like\"",
+    "zh_CN": "\"告诉我们您喜欢的内容\""
+  },
+  {
+    "resource": "resource 0x7f13023b string/guide_meta_heterogeneous_item_joiner",
+    "en": "\"%1$s, %2$s\"",
+    "zh_CN": "\"%1$s，%2$s\""
+  },
+  {
+    "resource": "resource 0x7f13023c string/guide_meta_now_playing",
+    "en": "\"Now playing\"",
+    "zh_CN": "\"正在播放\""
+  },
+  {
+    "resource": "resource 0x7f13023d string/guide_meta_paused",
+    "en": "\"Paused\"",
+    "zh_CN": "\"已暂停\""
+  },
+  {
+    "resource": "resource 0x7f13023f string/guide_meta_resume_now",
+    "en": "\"Resume now\"",
+    "zh_CN": "\"立即继续播放\""
+  },
+  {
+    "resource": "resource 0x7f130240 string/guide_meta_start_watching",
+    "en": "\"Start watching\"",
+    "zh_CN": "\"开始观看\""
+  },
+  {
+    "resource": "resource 0x7f130241 string/guide_meta_tomatoes_rating",
+    "en": "\"%1$d%%\"",
+    "zh_CN": "\"%1$d%%\""
+  },
+  {
+    "resource": "resource 0x7f130243 string/guide_meta_watch_next_open_app",
+    "en": "\"Open app\"",
+    "zh_CN": "\"打开应用\""
+  },
+  {
+    "resource": "resource 0x7f13024b string/hide_apps_on_device",
+    "en": "\"Hide apps on device\"",
+    "zh_CN": "\"隐藏设备上的应用\""
+  },
+  {
+    "resource": "resource 0x7f13025b string/in_app_purchases_meta_text",
+    "en": "\"In-app purchases\"",
+    "zh_CN": "\"应用内购商品\""
+  },
+  {
+    "resource": "resource 0x7f130267 string/key_preference_crash_app",
+    "en": "\"crash_app\"",
+    "zh_CN": null
+  },
+  {
+    "resource": "resource 0x7f130273 string/kid_graduation_button_remove_profile",
+    "en": "\"Remove\"",
+    "zh_CN": "\"移除\""
+  },
+  {
+    "resource": "resource 0x7f13027d string/kids_apps_placeholder_action_select_apps",
+    "en": "\"Select apps\"",
+    "zh_CN": "\"选择应用\""
+  },
+  {
+    "resource": "resource 0x7f13027e string/kids_apps_placeholder_description",
+    "en": "\"A parent can add apps to the home screen, making it easier to see all favorite apps in one place\"",
+    "zh_CN": "\"家长可以将应用添加到主屏幕，让孩子更轻松地在一个位置查看所有喜爱的应用\""
+  },
+  {
+    "resource": "resource 0x7f13027f string/kids_apps_placeholder_title",
+    "en": "\"Choose apps to see more content\"",
+    "zh_CN": "\"选择应用即可查看更多内容\""
+  },
+  {
+    "resource": "resource 0x7f130280 string/kids_auth_error_remove_account_button",
+    "en": "\"Remove account\"",
+    "zh_CN": "\"移除帐号\""
+  },
+  {
+    "resource": "resource 0x7f13028d string/kids_home_app_is_installing_message",
+    "en": "\"App is being installed.\"",
+    "zh_CN": "\"正在安装应用。\""
+  },
+  {
+    "resource": "resource 0x7f130292 string/kids_in_app_purchases",
+    "en": "\"In-app purchases\"",
+    "zh_CN": "\"应用内购商品\""
+  },
+  {
+    "resource": "resource 0x7f130293 string/kids_library_placeholder_action_learn_more",
+    "en": "\"Learn more\"",
+    "zh_CN": "\"了解详情\""
+  },
+  {
+    "resource": "resource 0x7f130294 string/kids_library_placeholder_description_no_content",
+    "en": "\"Your library may be empty or your content may be restricted because of its rating\"",
+    "zh_CN": "\"您的内容库可能为空，或您的内容可能因分级限制而无法显示\""
+  },
+  {
+    "resource": "resource 0x7f130295 string/kids_library_placeholder_description_not_signed_up",
+    "en": "\"Share eligible purchased movies & TV shows with the whole family\"",
+    "zh_CN": "\"与全家共享符合条件的已购买电影和电视节目\""
+  },
+  {
+    "resource": "resource 0x7f130296 string/kids_library_placeholder_title_no_content",
+    "en": "\"Show content from Family Library\"",
+    "zh_CN": "\"显示家人共享内容库中的内容\""
+  },
+  {
+    "resource": "resource 0x7f130297 string/kids_library_placeholder_title_not_signed_up",
+    "en": "\"Google Play Family Library\"",
+    "zh_CN": "\"Google Play 家人共享内容库\""
+  },
+  {
+    "resource": "resource 0x7f130298 string/kids_movie_card_title",
+    "en": "\"%1$s • %2$s\"",
+    "zh_CN": null
+  },
+  {
+    "resource": "resource 0x7f1302b5 string/launcherx_app_name",
+    "en": "\"LauncherX\"",
+    "zh_CN": "\"LauncherX\""
+  },
+  {
+    "resource": "resource 0x7f1302bb string/lb_navigation_menu_contentDescription",
+    "en": "\"Navigation menu\"",
+    "zh_CN": "\"导航菜单\""
+  },
+  {
+    "resource": "resource 0x7f1302d8 string/lb_search_bar_hint",
+    "en": "\"Search\"",
+    "zh_CN": "\"搜索\""
+  },
+  {
+    "resource": "resource 0x7f1302d9 string/lb_search_bar_hint_speech",
+    "en": "\"Speak to search\"",
+    "zh_CN": "\"说话即可开始搜索\""
+  },
+  {
+    "resource": "resource 0x7f1302da string/lb_search_bar_hint_with_title",
+    "en": "\"Search %1$s\"",
+    "zh_CN": "\"搜索%1$s\""
+  },
+  {
+    "resource": "resource 0x7f1302db string/lb_search_bar_hint_with_title_speech",
+    "en": "\"Speak to search %1$s\"",
+    "zh_CN": "\"说话即可在%1$s中搜索\""
+  },
+  {
+    "resource": "resource 0x7f1302dd string/library_card_rental_expiration",
+    "en": "\"Expires in %1$s\"",
+    "zh_CN": "\"%1$s后到期\""
+  },
+  {
+    "resource": "resource 0x7f1302de string/library_card_rental_expired",
+    "en": "\"Expired\"",
+    "zh_CN": "\"Expired\""
+  },
+  {
+    "resource": "resource 0x7f1302df string/library_icon_and_title",
+    "en": "\"​<annotation>RATING_ICON</annotation> %1$s\"",
+    "zh_CN": null
+  },
+  {
+    "resource": "resource 0x7f1302e2 string/library_tab_unable_to_load_data_message",
+    "en": "\"Unable to load %1$s.\"",
+    "zh_CN": "\"无法加载“%1$s”。\""
+  },
+  {
+    "resource": "resource 0x7f1302ed string/magic_apps_selection_activity_label",
+    "en": "\"Magic App Service\"",
+    "zh_CN": "\"最爱应用服务\""
+  },
+  {
+    "resource": "resource 0x7f1302ee string/magic_apps_selection_subtitle",
+    "en": "(styled string) \"Every time you press BUTTON your favorite app will launch\" annotation;icon=magic_icon:21,26",
+    "zh_CN": "(styled string) \"只要您按按钮，您喜爱的应用就会启动\" annotation;icon=magic_icon:4,5"
+  },
+  {
+    "resource": "resource 0x7f1302ef string/magic_apps_selection_title",
+    "en": "\"Select your favorite app\"",
+    "zh_CN": "\"选择您最爱的应用\""
+  },
+  {
+    "resource": "resource 0x7f1302f0 string/manage_account_remove",
+    "en": "\"Remove\"",
+    "zh_CN": "\"移除\""
+  },
+  {
+    "resource": "resource 0x7f1302f1 string/manage_account_remove_info_title",
+    "en": "\"Remove account?\"",
+    "zh_CN": "\"要移除帐号吗？\""
+  },
+  {
+    "resource": "resource 0x7f1302f2 string/manage_account_remove_other_info_title",
+    "en": "\"Remove this account from your device.\"",
+    "zh_CN": "\"将此帐号从您的设备中移除。\""
+  },
+  {
+    "resource": "resource 0x7f1302f3 string/manage_account_remove_primary_info_text",
+    "en": "\"Removing this account will delete all the related data from your device including associated kids accounts.\"",
+    "zh_CN": "\"您移除此帐号后，系统将删除您设备中的所有相关数据，包括关联的儿童帐号。\""
+  },
+  {
+    "resource": "resource 0x7f1302fc string/message_instruction_to_reconfigure_magic_app",
+    "en": "\"Press and hold to reconfigure it\"",
+    "zh_CN": "\"按住即可重新配置\""
+  },
+  {
+    "resource": "resource 0x7f1302fd string/message_shown_after_magic_app_is_configured",
+    "en": "\"Click on it anytime to open %1$s\"",
+    "zh_CN": "\"点按该按钮即可随时打开%1$s\""
+  },
+  {
+    "resource": "resource 0x7f1302fe string/message_shown_after_youtube_magic_app_is_configured",
+    "en": "\"Click on the YouTube button anytime to open %1$s\"",
+    "zh_CN": "\"只要按 YouTube 按钮，即可打开 %1$s\""
+  },
+  {
+    "resource": "resource 0x7f130315 string/mtrl_picker_navigate_to_year_description",
+    "en": "\"Navigate to year %1$s\"",
+    "zh_CN": "\"转到 %1$s 年\""
+  },
+  {
+    "resource": "resource 0x7f130329 string/no_apps_available_error_description",
+    "en": "\"You can add apps later from Settings > Accounts & Sign In > %1$s > Manage apps\"",
+    "zh_CN": "\"以后您可以依次转到“设置”>“帐号和登录”>“%1$s”>“管理应用”来添加应用\""
+  },
+  {
+    "resource": "resource 0x7f13032a string/no_apps_available_error_title",
+    "en": "\"Your device doesn't have any apps\"",
+    "zh_CN": "\"您的设备中没有任何应用\""
+  },
+  {
+    "resource": "resource 0x7f130344 string/optional_setting_family_library_rating_title",
+    "en": "\"Controls on Google Play\"",
+    "zh_CN": "\"Google Play 中的家长控制功能\""
+  },
+  {
+    "resource": "resource 0x7f13034b string/orb_search_action",
+    "en": "\"Search Action\"",
+    "zh_CN": "\"搜索操作\""
+  },
+  {
+    "resource": "resource 0x7f13037b string/post_purchase_action_watch_later",
+    "en": "\"Watch later\"",
+    "zh_CN": "\"稍后观看\""
+  },
+  {
+    "resource": "resource 0x7f13037c string/post_purchase_action_watch_now",
+    "en": "\"Watch now\"",
+    "zh_CN": "\"立即观看\""
+  },
+  {
+    "resource": "resource 0x7f1303aa string/recommended_app_card_content_description",
+    "en": "\"%1$s is %2$s. Click it to %3$s it.\"",
+    "zh_CN": "\"%1$s处于%2$s状态。 点按即可将其%3$s。\""
+  },
+  {
+    "resource": "resource 0x7f1303ab string/recommended_app_is_selected",
+    "en": "\"selected\"",
+    "zh_CN": "\"已选择\""
+  },
+  {
+    "resource": "resource 0x7f1303ac string/recommended_app_is_unselected",
+    "en": "\"unselected\"",
+    "zh_CN": "\"未选择\""
+  },
+  {
+    "resource": "resource 0x7f1303ad string/recommended_app_long_press_title",
+    "en": "\"Press and hold for more info\"",
+    "zh_CN": "\"按住即可了解详情\""
+  },
+  {
+    "resource": "resource 0x7f1303b2 string/removal_confirmation_remove_text",
+    "en": "\"Remove account\"",
+    "zh_CN": "\"移除帐号\""
+  },
+  {
+    "resource": "resource 0x7f1303bf string/remove_from_watchlist_snackbar_message",
+    "en": "\"Removed from your watch list\"",
+    "zh_CN": "\"已从观看列表中移除\""
+  },
+  {
+    "resource": "resource 0x7f1303c0 string/remove_from_watchlist_with_title_snackbar_message",
+    "en": "\"Removed %1$s from your watch list\"",
+    "zh_CN": "\"已将%1$s从观看列表中移除\""
+  },
+  {
+    "resource": "resource 0x7f1303d8 string/select_apps_fragment_description",
+    "en": "\"Choose apps for %1$s's home screen. We'll install any apps that aren't available on your device.\"",
+    "zh_CN": "\"为%1$s选择要显示在主屏幕上的应用。如果您的设备上没有相应的应用，系统将会为您安装。\""
+  },
+  {
+    "resource": "resource 0x7f1303d9 string/select_apps_fragment_title",
+    "en": "\"Select apps\"",
+    "zh_CN": "\"选择应用\""
+  },
+  {
+    "resource": "resource 0x7f1303da string/select_recommended_app",
+    "en": "\"select\"",
+    "zh_CN": "\"选中\""
+  },
+  {
+    "resource": "resource 0x7f1303f1 string/show_apps_on_device",
+    "en": "\"Show apps on device\"",
+    "zh_CN": "\"显示设备上的应用\""
+  },
+  {
+    "resource": "resource 0x7f1303f2 string/show_browse_entity_meta",
+    "en": "\"S%1$s EP%2$s\"",
+    "zh_CN": "\"第 %1$s 季，第 %2$s 集\""
+  },
+  {
+    "resource": "resource 0x7f1303f3 string/show_browse_entity_subtitle_with_duration",
+    "en": "\"%1$s • %2$s\"",
+    "zh_CN": null
+  },
+  {
+    "resource": "resource 0x7f1303f5 string/show_browse_unable_to_load_data_message",
+    "en": "\"Unable to load seasons and episodes.\"",
+    "zh_CN": "\"无法加载剧季和剧集。\""
+  },
+  {
+    "resource": "resource 0x7f130425 string/top_navigation_greet_user",
+    "en": "\"Hello, %1$s!\"",
+    "zh_CN": null
+  },
+  {
+    "resource": "resource 0x7f130426 string/topnav_profile_title",
+    "en": "\"Switch profile\"",
+    "zh_CN": "\"切换个人资料\""
+  },
+  {
+    "resource": "resource 0x7f130427 string/topnav_settings_title",
+    "en": "\"Settings\"",
+    "zh_CN": "\"设置\""
+  },
+  {
+    "resource": "resource 0x7f130428 string/topnav_themes_title",
+    "en": "\"Customize\"",
+    "zh_CN": "\"自定义\""
+  },
+  {
+    "resource": "resource 0x7f13042e string/unable_to_save_apps_only_mode_switch_error_message",
+    "en": "\"Unable to save apps only mode state.\"",
+    "zh_CN": "\"无法保存“仅限应用”模式状态。\""
+  },
+  {
+    "resource": "resource 0x7f130430 string/unavailable_to_watch_blackout_description",
+    "en": "\"This program is blocked in your area\"",
+    "zh_CN": "\"此节目在您所在的地区已被禁播\""
+  },
+  {
+    "resource": "resource 0x7f130431 string/unavailable_to_watch_filtered_description",
+    "en": "\"This program is unavailable due to filtering\"",
+    "zh_CN": "\"因过滤条件限制，您无法观看此节目\""
+  },
+  {
+    "resource": "resource 0x7f130432 string/unavailable_to_watch_title",
+    "en": "\"Unavailable to watch\"",
+    "zh_CN": "\"无法观看\""
+  },
+  {
+    "resource": "resource 0x7f130437 string/unicorn_account_manage_app_description",
+    "en": "\"Add or remove apps on home screen\"",
+    "zh_CN": "\"添加或移除主屏幕上的应用\""
+  },
+  {
+    "resource": "resource 0x7f130438 string/unicorn_account_manage_app_subtitle",
+    "en": "\"Choose from the suggestions below. We'll install any new apps from your selections.\"",
+    "zh_CN": "\"从以下建议中选择应用。系统将安装您选择的所有新应用。\""
+  },
+  {
+    "resource": "resource 0x7f130439 string/unicorn_account_manage_apps_title",
+    "en": "\"Manage apps\"",
+    "zh_CN": "\"管理应用\""
+  },
+  {
+    "resource": "resource 0x7f13043b string/unicorn_account_movies",
+    "en": "\"Movies\"",
+    "zh_CN": "\"电影\""
+  },
+  {
+    "resource": "resource 0x7f13044a string/unicorn_allow_app_confirmation_subtitle",
+    "en": "\"This app may contain content that's not suitable for all ages. Google can't control settings for this app, but the app may offer its own parental controls.\"",
+    "zh_CN": "\"此应用包含的内容可能不适合部分年龄段的用户。Google 无法控制此应用的设置，不过此应用可能提供自有的家长控制功能。\""
+  },
+  {
+    "resource": "resource 0x7f13044b string/unicorn_allow_app_confirmation_title",
+    "en": "\"Allow %1$s?\"",
+    "zh_CN": "\"要允许%1$s吗？\""
+  },
+  {
+    "resource": "resource 0x7f13044e string/unicorn_app_meta_separator",
+    "en": "\"   \"",
+    "zh_CN": null
+  },
+  {
+    "resource": "resource 0x7f130452 string/unicorn_manage_account_remove",
+    "en": "\"Remove\"",
+    "zh_CN": "\"移除\""
+  },
+  {
+    "resource": "resource 0x7f130453 string/unicorn_manage_account_remove_info",
+    "en": "\"Remove %1$s's profile from this device.",
+    "zh_CN": "\"从这部设备中移除%1$s的个人资料。"
+  },
+  {
+    "resource": "resource 0x7f130459 string/unselect_recommended_app",
+    "en": "\"unselect\"",
+    "zh_CN": "\"取消选中\""
+  },
+  {
+    "resource": "resource 0x7f13046c string/view_all_apps_card_description",
+    "en": "\"See all\"",
+    "zh_CN": "\"查看全部\""
+  },
+  {
+    "resource": "resource 0x7f130474 string/watch_action_and_rating_with_icon",
+    "en": "\"%1$s   <annotation>RATING_ICON</annotation> %2$s%%\"",
+    "zh_CN": null
+  },
+  {
+    "resource": "resource 0x7f130475 string/watch_action_with_badge",
+    "en": "\"​<annotation>WATCH_ACTION_BADGE</annotation> %1$s\"",
+    "zh_CN": null
+  },
+  {
+    "resource": "resource 0x7f130476 string/watch_action_with_badge_and_rating_with_icon",
+    "en": "\"​<annotation>WATCH_ACTION_BADGE</annotation> %1$s   <annotation>RATING_ICON</annotation> %2$s%%\"",
+    "zh_CN": null
+  },
+  {
+    "resource": "resource 0x7f130485 string/youtube_apps_selection_subtitle",
+    "en": "\"Every time you press the YouTube button your favorite YouTube app will launch\"",
+    "zh_CN": "\"您每次按下 YouTube 按钮，系统都会启动您最爱的 YouTube 应用\""
+  },
+  {
+    "resource": "resource 0x7f130487 string/youtube_magic_apps_selection_title",
+    "en": "\"Select your favorite YouTube app\"",
+    "zh_CN": "\"选择您最爱的 YouTube 应用\""
+  }
+]

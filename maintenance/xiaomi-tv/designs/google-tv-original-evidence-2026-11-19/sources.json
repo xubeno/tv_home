@@ -1,0 +1,44 @@
+[
+  {
+    "file": "for-you-search.gif",
+    "url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/original_images/Google_TV_For_You_and_Search_Results_enUS.gif",
+    "page": "https://blog.google/products-and-platforms/platforms/google-tv/entertainment-you-love-google-tv/",
+    "role": "2020 launch For You and Search official animation"
+  },
+  {
+    "file": "library.webp",
+    "url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/1a_clusters_standard_copy_232x.width-1200.format-webp.webp",
+    "page": "https://blog.google/products-and-platforms/platforms/google-tv/entertainment-you-love-google-tv/",
+    "role": "2020 launch Watchlist / Library screenshot"
+  },
+  {
+    "file": "live.webp",
+    "url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/image_12_mQrDF1I.width-1200.format-webp.webp",
+    "page": "https://blog.google/products-and-platforms/platforms/google-tv/entertainment-you-love-google-tv/",
+    "role": "2020 launch Live screen"
+  },
+  {
+    "file": "details-watchlist.gif",
+    "url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/original_images/Watchlist.gif",
+    "page": "https://blog.google/products-and-platforms/platforms/google-tv/tailor-your-recommendations/",
+    "role": "2020 content details and watchlist behavior"
+  },
+  {
+    "file": "store-2.jpg",
+    "url": "https://play-lh.googleusercontent.com/O3DcI9sWGuhQ4UY7qN-isO-w9urIYEDLBP1aG22SpwUQqde585roAoXvgHI1fHqwBC6fuJMV542KflcwvroRnw=w1920",
+    "page": "https://play.google.com/store/apps/details?id=com.google.android.apps.tv.launcherx",
+    "role": "Official store screenshot 2"
+  },
+  {
+    "file": "store-3.jpg",
+    "url": "https://play-lh.googleusercontent.com/lPTo4kI-ytrSeCZ_JVtGubzfCkj6QyKByJGZfvceFF0031tqotkWup1zea5bHd99F5JBbRPp8BWS71ajV8Aq4w=w1920",
+    "page": "https://play.google.com/store/apps/details?id=com.google.android.apps.tv.launcherx",
+    "role": "Official store screenshot 3"
+  },
+  {
+    "file": "store-4.jpg",
+    "url": "https://play-lh.googleusercontent.com/OwGkPePy2tAC3HKe6RQu_d442FwFJz-P1S6kzlZe5dUviA1x7G9GcuAcqVyMdkb7Ab0FAITLnlwFVh2p03ChG94=w1920",
+    "page": "https://play.google.com/store/apps/details?id=com.google.android.apps.tv.launcherx",
+    "role": "Official store screenshot 4"
+  }
+]

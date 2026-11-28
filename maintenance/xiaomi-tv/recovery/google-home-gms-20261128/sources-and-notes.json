@@ -1,0 +1,17 @@
+{
+  "home": "https://d.apkpure.net/b/XAPK/com.google.android.tvlauncher?version=latest",
+  "gms": "https://d.apkpure.net/b/APK/com.google.android.gms?versionCode=264531112",
+  "gsf_rejected": "https://d.apkpure.net/b/APK/com.google.android.gsf?versionCode=34",
+  "playstore": "https://d.apkpure.net/b/APK/com.android.vending?version=latest",
+  "certificate_references": [
+    "https://www.apkmirror.com/apk/google-inc/android-tv-home-android-tv/android-tv-home-7-8-9-1024466822-f-release/",
+    "https://www.apkmirror.com/apk/google-inc/google-services-framework/google-services-framework-14-release/"
+  ],
+  "notes": [
+    "All installed APKs had v2/v3 cryptographic signatures verified and Google certificate fingerprints checked.",
+    "Android 13 GSF candidate was inspected only, not installed, because it declared the same conflicting permission.",
+    "A newer GSF14 candidate was not downloaded due to mirror HTTP403.",
+    "GMS installer client timed out; subsequent system session 1889888531 confirms mFinalStatus=1, mSessionApplied=true; freezing later cleared.",
+    "AccountIntroActivity first direct invocation omitted accountType and crashed; this is a test invocation error, not proof of system incompatibility."
+  ]
+}

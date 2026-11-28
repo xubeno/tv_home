@@ -1,0 +1,8 @@
+{
+  "identity": "MiTV-MFTR0\nOS3.0.28.0.UFTMATV",
+  "home": "priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=true\ncom.mitv.tvhome/.MainActivityUserMode",
+  "roles": "com.mitv.tvhome",
+  "google_packages": "package:com.google.android.youtube.tvkids\npackage:com.google.android.youtube.tv",
+  "accessibility": "null",
+  "locale": "zh-CN\nPhysical density: 320"
+}

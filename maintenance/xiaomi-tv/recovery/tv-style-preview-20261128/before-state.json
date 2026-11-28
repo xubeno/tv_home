@@ -1,0 +1,6 @@
+{
+  "device": "MiTV-MFTR0\nOS3.0.28.0.UFTMATV",
+  "home": "priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=true\ncom.mitv.tvhome/.MainActivityUserMode",
+  "preview_before": "",
+  "accessibility": "null"
+}

@@ -1,0 +1,8 @@
+[
+  {
+    "file": "gsf.apk",
+    "exit_code": 1,
+    "stdout": "Performing Push Install\nFailure [INSTALL_FAILED_DUPLICATE_PERMISSION: Package com.google.android.gsf attempting to redeclare permission androidx.core.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION already owned by com.android.tv.settings]\n",
+    "stderr": "maintenance/xiaomi-tv/recovery/google-home-gms-20261128/gsf.apk: 1 file pushed, 0 skipped. 14.7 MB/s (5716267 bytes in 0.370s)\n"
+  }
+]

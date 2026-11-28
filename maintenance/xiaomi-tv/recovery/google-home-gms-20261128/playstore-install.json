@@ -1,0 +1,5 @@
+{
+  "exit_code": 0,
+  "stdout": "Performing Push Install\nSuccess\n",
+  "stderr": "maintenance/xiaomi-tv/recovery/google-home-gms-20261128/playstore.apk: 1 file pushed, 0 skipped. 9.7 MB/s (106020565 bytes in 10.467s)\n"
+}

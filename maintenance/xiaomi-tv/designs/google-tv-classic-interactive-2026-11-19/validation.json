@@ -1,0 +1,53 @@
+{
+  "date": "2026-11-19",
+  "test_environment": "Node.js + LinkeDOM, DOM/event logic only; no browser, rendering engine, file-navigation or network page loading",
+  "browser_visual_qa": "Not performed: in-app browser URL policy rejected local file protocol. No alternate browser/protocol workaround attempted.",
+  "passed": 11,
+  "results": [
+    {
+      "name": "Seven tab buttons open distinct captured root screens",
+      "passed": true
+    },
+    {
+      "name": "All 17 captured states reachable from function overview",
+      "passed": true
+    },
+    {
+      "name": "Original top navigation hotspots switch pages",
+      "passed": true
+    },
+    {
+      "name": "Captured app category hotspot and back navigation",
+      "passed": true
+    },
+    {
+      "name": "Captured search voice overlay and results transition",
+      "passed": true
+    },
+    {
+      "name": "Captured live preview, dashboard and settings are reachable",
+      "passed": true
+    },
+    {
+      "name": "Keyboard tab boundary does not wrap",
+      "passed": true
+    },
+    {
+      "name": "Keyboard recorded-state navigation and Escape return",
+      "passed": true
+    },
+    {
+      "name": "Overview and evidence panels contain all states and verification facts",
+      "passed": true
+    },
+    {
+      "name": "All embedded screen bytes equal original evidence files",
+      "passed": true
+    },
+    {
+      "name": "Standalone HTML requires no external media/script resources",
+      "passed": true
+    }
+  ],
+  "limitations": "These tests verify preview navigation and embedded evidence integrity, not Android runtime equivalence or unobserved Google TV interactions."
+}
