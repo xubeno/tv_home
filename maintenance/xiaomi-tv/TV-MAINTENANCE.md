@@ -2,7 +2,17 @@
 
 更新日期：2026-11-29（北京时间）。供本人和后续会话使用；本文件优先于各目录中早期试验的 README。用户要求删除的最早桌面方案及其试用材料不再纳入维护范围。
 
-## 最新实际状态：已恢复小米桌面
+## 最新实际状态：当前客厅桌面已设为默认，Google 桌面与 Play 试装组件已卸载
+
+2026-11-29 14:46（北京时间），按用户要求将当前客厅桌面设为默认，并卸载此前试装的 Google 桌面及其配套 Play 组件。**最终系统 Home、HOME 角色和前台均为 `com.ts.launcher/com.gathin.tvhome.MainActivity`；界面为当前23版 / 3.0-living.7.2-preview。** 原 `com.gathin.tvhome.tvstyle` 试用包停用并保留全部数据；小米 `com.mitv.tvhome` 与更早的 `com.gathin.tvhome` 停用并保留安装及数据。
+
+本机固件对试用包的标准 Home 设置返回 Success，HOME 角色也能改变，但实际 Home 解析仍为小米；仅停用小米后解析为系统 FallbackHome，仍不选试用包。因此沿用11月已验证的完整原生包名 `com.ts.launcher`，从当前相同源码使用 `-PtvStyleHome=true -PlauncherApplicationId=com.ts.launcher` 构建，以原生桌面原有签名同签名更新。没有使用历史失败桥接 APK，也没有启用无障碍 Home 守护。后续更新这个默认桌面必须使用原生签名，**不能使用独立 tvstyle 试用签名覆盖它**。
+
+当前主题已原样复制，酒红黑3840×2160原图经既有壁纸页重新导入并应用，压暗仍0%；六个收藏与原顺序一致。影视缓存已先迁入；原生包首次启动初始化自己的同步偏好，正常联网更新为14:41的51条缓存（原为14:04的51条），随后核对无额外更新。已从原厂设置注入 Home，并在1秒和随后3秒分别核对前台为原生桌面；默认解析和角色一致，已 sync。无障碍、通知监听、屏保设置及 boot_count 前后不变。346项回归通过、2项跳过，lint无Error/Fatal。**实体遥控器、待机唤醒、完整重启及断电启动本轮未测试。**
+
+已实际完整卸载 `com.google.android.tvlauncher`（Google 桌面）、`com.android.vending`（Play 商店）、`com.google.android.gms`（Play 服务）；包列表差异仅这三项。Google服务框架、Backdrop、Google语音搜索和旧Leanback桌面均未安装，没有将“原本不存在”记为卸载成功。
+
+本轮证据与备份在 `cleanyourtv-living/private/default-home-20261129/`，该目录被Git忽略：`before.json`、`google-removal.json`、`retained-native-before.apk`、两套外部主题备份、`living-native-v23.apk`、`native-apk.json`、`validation.json` 和 `final-home.png`。应用私有偏好及私有图片仍保留在各原应用中，未导出全量私有数据。回小米仍使用根入口 `recovery/use-xiaomi-desktop.sh`；切回当前新版默认桌面使用 `recovery/use-custom-desktop.sh`，它现在启用的是更新后的23版原生桌面。以下“未改默认Home”等描述均为各次更新当时的历史状态。
 
 2026-11-29 搜索分页移除：独立 `com.gathin.tvhome.tvstyle` 已同签名更新至23 / 3.0-living.7.2-preview。顶部仅保留“首页、应用”，旧搜索页保存状态恢复首页。348项回归中346通过、2项条件跳过，lint无Error/Fatal，实机ADB页面切换、左侧边界、上下导航与返回首页检查通过。已有22版APK保存在 `cleanyourtv-living/private/home-label-cleanup-20261129/living-label-cleanup-v22.apk`；新包与验证在 `cleanyourtv-living/private/remove-search-tab-20261129/`。本轮未导出额外设备快照，未改系统Home或桌面配置；实体遥控器和重启未重测。
 
@@ -22,7 +32,7 @@
 
 打开试用版：`adb -s 192.168.2.120:5555 shell am start -n com.gathin.tvhome.tvstyle/com.gathin.tvhome.MainActivity`。本次只验证并行试用，不代表已接管开机或默认 Home。详情见最新目录 README；实体遥控器、HDMI及重启未验收。
 
-本会话此前试装的 Android TV Home、Play服务与Play商店仍保留；框架未装入、商店不可用，不得称完整GMS安装成功。验证新桌面期间短时停用GMS与商店，已恢复安装前的默认启用状态。新桌面本身不调用这些服务。
+2026-11-28试装历史（相关试装包已于2026-11-29按用户要求卸载）：当时 Android TV Home、Play服务与Play商店曾保留；框架未装入、商店不可用，不得称完整GMS安装成功。新桌面本身不依赖这些服务。当前安装状态以本节开头的卸载核验为准。
 
 
 2026-11-17 22:49，用户要求恢复小米默认桌面并备份以便以后换回。已通过 ADB 恢复，默认 Home、角色、前台均为小米 `com.mitv.tvhome/.MainActivityUserMode`。`com.ts.launcher` / `com.gathin.tvhome` 均停用且保留应用数据。小爱无障碍服务保持原样。

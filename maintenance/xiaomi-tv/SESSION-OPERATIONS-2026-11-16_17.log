@@ -29430,3 +29430,45 @@ Operations: backed up actual installed APK/theme/system state; routed existing c
   "physical_remote": "not_tested",
   "evidence": "cleanyourtv-living/private/home-label-cleanup-20261129/validation.json"
 }
+
+[Current desktop default and Google trial removal]
+{
+  "timestamp": "2026-11-29T14:46:12.679807+08:00",
+  "request": "Find previous desktop logs, make current living-room desktop the default; remove previously trial-installed Google desktop and all associated Play components.",
+  "removed": [
+    "com.google.android.tvlauncher",
+    "com.android.vending",
+    "com.google.android.gms"
+  ],
+  "diagnosis": "Standard tvstyle Home role succeeded but firmware resolved stock Home; with stock disabled firmware resolved FallbackHome. Restored automatically. Reused historical verified full native launcher identity instead of bridge or accessibility guard.",
+  "implementation": "Same current source with tvStyleHome=true and launcherApplicationId=com.ts.launcher, original native signing identity verified against actual installed APK; same-signature adb install -r version23. No source changes. Copied current external theme and catalogue; imported same wallpaper using existing system picker, dim0%; restored identical six favorites/order through existing UI. Retained independent preview as disabled data backup. Disabled stock Home retaining APK/data.",
+  "validation": {
+    "home": "priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=true\ncom.ts.launcher/com.gathin.tvhome.MainActivity",
+    "role": "com.ts.launcher",
+    "foreground_checks": [
+      "com.ts.launcher/com.gathin.tvhome.MainActivity",
+      "com.ts.launcher/com.gathin.tvhome.MainActivity"
+    ],
+    "tests": {
+      "tests": 348,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 2
+    },
+    "lint": "no Error/Fatal",
+    "settings": "accessibility, notification, screensaver and boot count unchanged",
+    "catalog_refresh": {
+      "reason": "Initial launch of native package initialized per-package recommendation sync preferences",
+      "before_updated_at": "2026-11-29T14:04:43.651010+08:00",
+      "after_updated_at": "2026-11-29T14:41:42.339806+08:00",
+      "before_items": 51,
+      "after_items": 51
+    },
+    "physical_remote": "not_tested",
+    "standby": "not_tested",
+    "reboot": "not_tested"
+  },
+  "evidence": "cleanyourtv-living/private/default-home-20261129/validation.json",
+  "restore": "Existing recovery/use-xiaomi-desktop.sh restores stock; recovery/use-custom-desktop.sh now selects current version23 native desktop.",
+  "publication": "No commit, push, public release or external messages."
+}

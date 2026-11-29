@@ -11,11 +11,11 @@
 
 恢复所需脚本、安装快照、APK、壁纸和签名均已完整迁入 `recovery/`；脚本仍依赖项目下的 `cleanyourtv-living/custom-tools/` 源码。旧的 `tv-launcher-backup/` 目录已移除，请使用上述新入口。
 
-**当前状态（2026-11-17 22:49）：已恢复小米默认桌面**。完整自定义桌面 `com.ts.launcher` 与旧桌面均停用并保留数据。已实测切回完整自定义桌面，再切回小米成功。APK、主题、壁纸和状态备份见 [本次恢复记录](recovery/restore-stock-20261117-224632/README.md)。
+**当前状态（2026-11-29 14:46）：当前客厅桌面已设为默认**。`com.ts.launcher` 已同签名更新为当前23版影视界面，系统Home、角色与前台一致；当前酒红黑壁纸和六个收藏已恢复。小米与独立tvstyle试用包停用并保留数据。Google桌面、Play商店和Play服务已按用户要求完整卸载。ADB从原厂设置按Home验证通过；本轮未测实体遥控器、待机及重启。最新证据见 [本轮私有验证](../../cleanyourtv-living/private/default-home-20261129/validation.json)，详细过程先读维护说明顶部。11月17日的备份按历史保留于 [原恢复记录](recovery/restore-stock-20261117-224632/README.md)。
 
 - [以后切回本次完整自定义桌面](recovery/use-custom-desktop.sh)
 - [再次切回小米桌面](recovery/use-xiaomi-desktop.sh)
 
 下列旧守护入口及维护说明中的早期试验按历史保留；不要将旧山景守护方案当作本次完整自定义桌面。
 
-本目录包含本机私有日志、快照和签名，已被 Git 忽略，仅供本地维护。
+本目录包含本机私有日志、快照和签名，仅供本地维护；本轮新增证据保存在被Git忽略的 `cleanyourtv-living/private/`。不要把维护目录整体打包、推送或公开。
