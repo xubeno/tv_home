@@ -24,8 +24,6 @@
     <string name="ts_settings">Desktop settings</string>
     <string name="ts_wallpaper">Wallpaper</string>
     <string name="ts_system">TV settings</string>
-    <string name="ts_inputs">Inputs</string>
-    <string name="ts_input_hint">Open the TV’s input menu</string>
     <string name="ts_unavailable">This action is not available on this TV</string>
     <string name="ts_save_failed">Could not save your change. Please try again.</string>
     <string name="ts_favorite_description">%1$s, favourite</string>
@@ -48,5 +46,4 @@
     <string name="ts_refresh_films">Refresh film recommendations</string>
     <string name="ts_catalog_refreshing">Updating</string>
     <string name="ts_catalog_cached">Update unavailable; showing saved titles</string>
-    <string name="ts_catalog_wait">Updated less than an hour ago. Showing saved titles.</string>
 </resources>

@@ -39,6 +39,9 @@ public class PlatformRecommendationsLiveTest {
         }
         JSONObject root=new JSONObject().put("schema",2).put("items",all);
         assertEquals(all.length(),FilmCatalog.parseCandidates(root).size());
+        long movies=FilmCatalog.parse(root).stream().filter(entry -> entry.kind.equals("movie")).count();
+        System.out.println("Live distinct movies="+movies);
+        assertTrue("Expected at least ten TV-eligible movies after merging",movies>=10);
         Files.write(output.resolve("candidates.json"),root.toString(2).getBytes(StandardCharsets.UTF_8));
     }
 }

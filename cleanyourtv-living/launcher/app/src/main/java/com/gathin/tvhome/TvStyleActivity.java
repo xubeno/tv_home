@@ -18,9 +18,6 @@ import android.graphics.Rect;
 import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
-import android.media.tv.TvContract;
-import android.media.tv.TvInputInfo;
-import android.media.tv.TvInputManager;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
@@ -74,7 +71,8 @@ public class TvStyleActivity extends Activity {
     private Config config;
     private FrameLayout root, pageHost;
     private LinearLayout main, homePage, appsPage;
-    private View navigation, headerTools;
+    private View navigation, headerTools, settingsButton;
+    private AlertDialog settingsDialog;
     private ScrollView homeScroll;
     private FilmPanels films;
     private FilmPanels.CornerArtwork homeArtwork;
@@ -90,7 +88,7 @@ public class TvStyleActivity extends Activity {
     private WallpaperPlayer wallpaper;
     private int page = HOME, generation;
     private boolean switchingPage;
-    private boolean managing, resumed, destroyed, registered, loaded;
+    private boolean managing, resumed, destroyed, registered, loaded, catalogCheckPending;
     private long revision;
     private String returnPackage;
     private boolean restoreTileFocus;
@@ -182,12 +180,16 @@ public class TvStyleActivity extends Activity {
                 }
                 tab.setBackground(new TabMark(key == page, focused));
             });
-            tab.setOnClickListener(v -> { managing = false; showPage(key); focusPage(); if (key == HOME) requestCatalog(false); });
+            tab.setOnClickListener(v -> { managing = false; showPage(key); focusPage(); });
             tab.setOnKeyListener((v, code, event) -> {
                 if (code == KeyEvent.KEYCODE_DPAD_LEFT || code == KeyEvent.KEYCODE_DPAD_RIGHT) {
                     if (event.getAction() == KeyEvent.ACTION_DOWN && event.getRepeatCount() == 0) {
-                        int next = Math.max(0, Math.min(order.length - 1, index + (code == KeyEvent.KEYCODE_DPAD_LEFT ? -1 : 1)));
-                        tabs[order[next]].requestFocus();
+                        if (code == KeyEvent.KEYCODE_DPAD_RIGHT && index == order.length - 1 && headerTools.isShown()) {
+                            settingsButton.requestFocus();
+                        } else {
+                            int next = Math.max(0, Math.min(order.length - 1, index + (code == KeyEvent.KEYCODE_DPAD_LEFT ? -1 : 1)));
+                            tabs[order[next]].requestFocus();
+                        }
                     }
                     return true;
                 }
@@ -201,9 +203,18 @@ public class TvStyleActivity extends Activity {
         View spacer = new View(this); row.addView(spacer, new LinearLayout.LayoutParams(0, 1, 1));
         LinearLayout tools = new LinearLayout(this); tools.setGravity(Gravity.CENTER_VERTICAL); tools.setId(R.id.ts_header_tools); headerTools = tools;
         row.addView(tools, new LinearLayout.LayoutParams(-2, -1));
-        tools.addView(iconButton(2, R.string.ts_inputs, this::showInputs), new LinearLayout.LayoutParams(dp(37), dp(37)));
-        LinearLayout.LayoutParams gear = new LinearLayout.LayoutParams(dp(37), dp(37)); gear.setMarginStart(dp(12));
-        tools.addView(iconButton(1, R.string.ts_settings, this::showSettings), gear);
+        settingsButton = iconButton(1, R.string.ts_settings, this::showSettings);
+        settingsButton.setId(R.id.ts_settings_button);
+        settingsButton.setOnKeyListener((v, code, event) -> {
+            if (code != KeyEvent.KEYCODE_DPAD_LEFT && code != KeyEvent.KEYCODE_DPAD_RIGHT
+                    && code != KeyEvent.KEYCODE_DPAD_UP && code != KeyEvent.KEYCODE_DPAD_DOWN) return false;
+            if (event.getAction() == KeyEvent.ACTION_DOWN && event.getRepeatCount() == 0) {
+                if (code == KeyEvent.KEYCODE_DPAD_LEFT) tabs[APPS].requestFocus();
+                else if (code == KeyEvent.KEYCODE_DPAD_DOWN) focusPage();
+            }
+            return true;
+        });
+        tools.addView(settingsButton, new LinearLayout.LayoutParams(dp(37), dp(37)));
         clock = text("", 19, MUTED); clock.setGravity(Gravity.CENTER_VERTICAL | Gravity.END);
         LinearLayout.LayoutParams time = new LinearLayout.LayoutParams(dp(78), -1); time.setMarginStart(dp(13)); tools.addView(clock, time);
         return row;
@@ -289,6 +300,7 @@ public class TvStyleActivity extends Activity {
         }
         if (appTiles != null) render();
         } finally { switchingPage = false; }
+        if (next == HOME) activateHome();
     }
 
     private void manage() { managing = true; showPage(APPS); focusPage(); }
@@ -320,11 +332,16 @@ public class TvStyleActivity extends Activity {
     }
 
     // Cache decoding and network fetching use separate workers: slow HTTP never blocks app discovery.
+    private void activateHome() {
+        catalogCheckPending = true;
+        requestCatalog(false);
+    }
     private void requestCatalog(boolean manual) {
+        if (!manual && (page != HOME || !catalogCheckPending)) return;
         if (!resumed || !loaded || checkSelfPermission(android.Manifest.permission.INTERNET) != PackageManager.PERMISSION_GRANTED) return;
+        catalogCheckPending = false;
         if (catalogRepository == null) catalogRepository = FilmCatalogRepository.get(this);
-        if (catalogRepository.request(filmRefresh, films.cachedAt())) films.refreshState(true, false);
-        else if (manual) toast(R.string.ts_catalog_wait);
+        if (catalogRepository.request(filmRefresh, manual)) films.refreshState(true, false);
     }
 
     void displayCatalog(FilmCatalog catalog) {
@@ -471,33 +488,15 @@ public class TvStyleActivity extends Activity {
         return nativeSettings != null ? nativeSettings : SystemSettings.intent(this, Settings.ACTION_SETTINGS);
     }
     private void showSettings() {
+        if (settingsDialog != null && settingsDialog.isShowing()) return;
         String[] names = {getString(R.string.ts_wallpaper), getString(R.string.ts_system), getString(R.string.ts_manage), getString(R.string.ts_refresh_films)};
-        new AlertDialog.Builder(this).setTitle(R.string.ts_settings).setItems(names, (d, i) -> {
+        settingsDialog = new AlertDialog.Builder(this).setTitle(R.string.ts_settings).setItems(names, (d, i) -> {
             if (i == 0) open(new Intent(this, WallpaperActivity.class));
             else if (i == 1) open(tvSettingsIntent());
             else if (i == 2) manage();
             else requestCatalog(true);
         }).show();
-    }
-    private void showInputs() {
-        TvInputManager manager = (TvInputManager) getSystemService(TV_INPUT_SERVICE);
-        List<TvInputInfo> inputs = new ArrayList<>(); List<String> names = new ArrayList<>();
-        if (manager != null) for (TvInputInfo info : manager.getTvInputList()) {
-            if (info.isPassthroughInput() && !info.isHidden(this) && !Integer.valueOf(-1).equals(InputSources.mapped(config.inputSources, info.getId()))) {
-                inputs.add(info); names.add(String.valueOf(info.loadLabel(this)));
-            }
-        }
-        if (inputs.isEmpty()) { open(SystemSettings.intent(this, "android.settings.TV_INPUT_SETTINGS")); return; }
-        new AlertDialog.Builder(this).setTitle(R.string.ts_inputs).setItems(names.toArray(new String[0]), (d, index) -> {
-            TvInputInfo info = inputs.get(index); String sourceId = info.getParentId() == null ? info.getId() : info.getParentId();
-            Integer source = InputSources.mapped(config.inputSources, sourceId);
-            if (source != null && source >= 0 && !config.inputAction.isEmpty()) {
-                open(new Intent(config.inputAction).putExtra("input", source)); return;
-            }
-            Intent intent = new Intent(Intent.ACTION_VIEW).setDataAndType(TvContract.buildChannelUriForPassthroughInput(info.getId()), "vnd.android.cursor.item/channel");
-            if (!config.liveTvPackage.isEmpty()) intent.setPackage(config.liveTvPackage);
-            open(intent);
-        }).show();
+        settingsDialog.setOnDismissListener(dialog -> { if (settingsDialog == dialog) settingsDialog = null; });
     }
     private RecyclerView parentList(View tile) { return tile.getParent() instanceof RecyclerView ? (RecyclerView) tile.getParent() : null; }
 
@@ -510,6 +509,7 @@ public class TvStyleActivity extends Activity {
         if (current != revision) { recreate(); return; }
         if (page != LIVE) wallpaper.start();
         if (live != null) live.setActive(page == LIVE);
+        if (page == HOME) activateHome();
         handler.removeCallbacks(tick); tick.run(); restartIdle(); loadApps();
     }
     @Override protected void onStart() {
@@ -531,8 +531,12 @@ public class TvStyleActivity extends Activity {
         super.onSaveInstanceState(out); if (!usesTvStyleHome()) return; out.putInt("page", page); out.putBoolean("managing", managing);
         out.putString("focus", returnPackage);
     }
-    @Override protected void onNewIntent(Intent intent) { super.onNewIntent(intent); if (!usesTvStyleHome()) return; managing = false; returnPackage = null; restoreTileFocus = false; showPage(HOME); homeScroll.scrollTo(0, 0); tabs[HOME].requestFocus(); requestCatalog(false); }
+    @Override protected void onNewIntent(Intent intent) { super.onNewIntent(intent); if (!usesTvStyleHome()) return; managing = false; returnPackage = null; restoreTileFocus = false; showPage(HOME); homeScroll.scrollTo(0, 0); tabs[HOME].requestFocus(); }
     @Override public boolean dispatchKeyEvent(KeyEvent event) {
+        if (usesTvStyleHome() && (page == HOME || page == APPS) && event.getKeyCode() == KeyEvent.KEYCODE_MENU) {
+            if (event.getAction() == KeyEvent.ACTION_DOWN && event.getRepeatCount() == 0) showSettings();
+            return true;
+        }
         if (usesTvStyleHome() && live != null && live.dispatchKey(event)) return true;
         return super.dispatchKeyEvent(event);
     }
@@ -712,9 +716,6 @@ public class TvStyleActivity extends Activity {
                     if (i == 0) gear.moveTo(x, y); else gear.lineTo(x, y);
                 }
                 gear.close(); canvas.drawPath(gear, paint); canvas.drawCircle(12, 12, 3.2f, paint);
-            } else if (type == 2) {
-                canvas.drawRoundRect(3, 4, 21, 18, 2, 2, paint); canvas.drawLine(9, 22, 15, 22, paint); canvas.drawLine(12, 18, 12, 22, paint);
-                canvas.drawLine(1, 11, 13, 11, paint); canvas.drawLine(10, 8, 13, 11, paint); canvas.drawLine(10, 14, 13, 11, paint);
             } else { canvas.drawLine(12, 6, 12, 18, paint); canvas.drawLine(6, 12, 18, 12, paint); }
             canvas.restoreToCount(save);
         }

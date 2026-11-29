@@ -24,8 +24,6 @@
     <string name="ts_settings">桌面设置</string>
     <string name="ts_wallpaper">桌面壁纸</string>
     <string name="ts_system">电视设置</string>
-    <string name="ts_inputs">信号源</string>
-    <string name="ts_input_hint">打开电视的信号源菜单</string>
     <string name="ts_unavailable">当前电视暂不支持此操作</string>
     <string name="ts_save_failed">保存失败，请重试</string>
     <string name="ts_favorite_description">%1$s，已收藏</string>
@@ -48,5 +46,4 @@
     <string name="ts_refresh_films">刷新影视推荐</string>
     <string name="ts_catalog_refreshing">正在更新</string>
     <string name="ts_catalog_cached">更新暂不可用，显示已缓存内容</string>
-    <string name="ts_catalog_wait">距离上次请求未满1小时，继续显示缓存</string>
 </resources>

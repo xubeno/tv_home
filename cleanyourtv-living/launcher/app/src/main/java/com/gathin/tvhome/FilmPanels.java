@@ -90,7 +90,6 @@ final class FilmPanels {
         updateSource();
     }
 
-    String cachedAt() { return catalog.updated; }
     void refreshState(boolean running, boolean failed) {
         refreshing = running; refreshFailed = failed; updateSource();
     }

@@ -116,10 +116,90 @@ public class FilmCatalogRepositoryTest {
         assertFalse(RecommendationHttp.artworkUrl("https://alicdn.com.evil.example/a.jpg"));
         assertFalse(RecommendationHttp.artworkUrl("https://user@a.alicdn.com/a.jpg"));
     }
-    @Test public void refreshThrottleKeepsOneHourMinimum() {
-        assertFalse(FilmCatalogRepository.refreshDue(4_599_999,1_000_000));
-        assertTrue(FilmCatalogRepository.refreshDue(4_600_000,1_000_000));
+    @Test public void automaticRefreshRequiresSixHours() {
+        assertFalse(FilmCatalogRepository.refreshDue(4_600_000,1_000_000));
+        assertFalse(FilmCatalogRepository.refreshDue(22_599_999,1_000_000));
+        assertTrue(FilmCatalogRepository.refreshDue(22_600_000,1_000_000));
         assertFalse(FilmCatalogRepository.refreshDue(999_999,1_000_000));
+    }
+    @Test public void manualRefreshBypassesRecentPersistedAndInProcessAttempts() throws Exception {
+        android.content.Context context = org.robolectric.RuntimeEnvironment.getApplication();
+        android.content.SharedPreferences prefs = context.getSharedPreferences("platform_recommendation_sync", 0);
+        prefs.edit().clear().putLong("last_attempt", System.currentTimeMillis()).putString("platforms", "")
+                .putInt("metadata_revision", FilmCatalogRepository.METADATA_REVISION).commit();
+        FilmCatalogRepository repository = org.robolectric.util.ReflectionHelpers.callConstructor(FilmCatalogRepository.class,
+                org.robolectric.util.ReflectionHelpers.ClassParameter.from(android.content.Context.class, context));
+        java.util.concurrent.atomic.AtomicInteger completed = new java.util.concurrent.atomic.AtomicInteger();
+        FilmCatalogRepository.Callback callback = updated -> { assertTrue(updated); completed.incrementAndGet(); };
+        try {
+            assertFalse(repository.request(callback, false));
+            for (int round = 1; round <= 2; round++) {
+                assertTrue(repository.request(callback, true));
+                long deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(5);
+                while (completed.get() < round && System.nanoTime() < deadline) {
+                    org.robolectric.shadows.ShadowLooper.idleMainLooper(); Thread.sleep(5);
+                }
+                assertEquals(round, completed.get());
+                assertFalse(repository.request(callback, false));
+            }
+        } finally {
+            java.util.concurrent.ExecutorService worker = org.robolectric.util.ReflectionHelpers.getField(repository, "worker");
+            worker.shutdownNow();
+        }
+    }
+    private JSONObject tencentCard(int number, String title, boolean movie) throws Exception {
+        return new JSONObject().put("cid", "samplefilm" + number).put("title", title).put("type", movie ? "1" : "2")
+                .put("image_url_vertical", "https://puui.qpic.cn/" + number + ".jpg");
+    }
+    private byte[] tencentList(JSONArray cards) throws Exception {
+        return bytes(new JSONObject().put("ret", 0).put("data", new JSONObject().put("CardList", cards)));
+    }
+    private byte[] tencentSearch(int number, String title, boolean eligible) throws Exception {
+        JSONObject cell = new JSONObject().put("cell_type", 0).put("outside_type", eligible ? 0 : 1)
+                .put("id", "samplefilm" + number).put("title", title);
+        JSONObject match = new JSONObject().put("cell_info", cell).put("action", new JSONObject().put("actionId", 1)
+                .put("actionArgs", new JSONObject().put("cover_id", new JSONObject().put("strVal", "samplefilm" + number))));
+        return bytes(new JSONObject().put("result", new JSONObject().put("ret", 0).put("code", 0)).put("data", match));
+    }
+    @Test public void mixedHomepageIsToppedUpToTwelveDistinctTvEligibleMovies() throws Exception {
+        JSONArray home = new JSONArray(), movies = new JSONArray();
+        for (int i = 0; i < 6; i++) home.put(tencentCard(i, "电影" + i, true));
+        home.put(tencentCard(99, "剧集99", false));
+        movies.put(tencentCard(0, "电影0", true)); // Same CID across the two channels.
+        movies.put(tencentCard(100, "电影0", true)); // Same title with a different CID is still one film.
+        for (int i = 6; i < 20; i++) movies.put(tencentCard(i, "电影" + i, true));
+        java.util.List<String> searched = new java.util.ArrayList<>();
+        FilmCatalogRepository.refresh(dir, Collections.singletonMap(RecommendationPlatform.TENCENT, "20.4"), (u,b,m,d) -> {
+            if (RecommendationHttp.artworkUrl(u)) return image;
+            if (u.equals(PlatformRecommendations.TENCENT_API)) {
+                JSONObject body = new JSONObject(b);
+                String channel = body.getJSONObject("page_params").getString("page_id");
+                assertEquals(channel, body.getJSONObject("page_bypass_params").getJSONObject("params").getString("page_id"));
+                return tencentList(channel.equals("100101") ? home : movies);
+            }
+            if (u.startsWith(PlatformRecommendations.TENCENT_SEARCH)) {
+                String title = java.net.URLDecoder.decode(u.substring(PlatformRecommendations.TENCENT_SEARCH.length()), "UTF-8");
+                searched.add(title); int number = Integer.parseInt(title.replaceAll("[^0-9]", ""));
+                return tencentSearch(number, title, number != 6); // An unavailable movie cannot satisfy the target.
+            }
+            throw new IOException("No optional synopsis");
+        });
+        FilmCatalog catalog = new FilmCatalog(FilmCatalog.parse(new JSONObject(new String(cache(), StandardCharsets.UTF_8))), "");
+        assertEquals(12, catalog.select("movie", "", "").size());
+        assertEquals(1, catalog.select("tv", "", "").size());
+        assertEquals(1, java.util.Collections.frequency(searched, "电影0"));
+        assertFalse(searched.contains("电影13"));
+        assertFalse(catalog.entries.stream().anyMatch(entry -> entry.title.equals("电影6")));
+    }
+    @Test public void movieChannelOutagePreservesEligibleHomepage() throws Exception {
+        java.util.List<JSONObject> items = PlatformRecommendations.fetch(RecommendationPlatform.TENCENT, "20.4", (u,b,m,d) -> {
+            if (u.equals(PlatformRecommendations.TENCENT_API)) {
+                if (new JSONObject(b).getJSONObject("page_params").getString("page_id").equals("100173")) throw new IOException("Channel unavailable");
+                return tencentList(new JSONArray().put(tencentCard(0, "电影0", true)));
+            }
+            return tencentSearch(0, "电影0", true);
+        }, Long.MAX_VALUE);
+        assertEquals(1, items.size()); assertEquals("tencent_tv_catalog", items.get(0).getString("tv_check"));
     }
     @Test public void platformDetailsFillMissingMovieSeriesAndSeasonOverviews() throws Exception {
         JSONObject tencent=FilmCatalogTest.item("tencent","samplemovie","电影测试","movie");

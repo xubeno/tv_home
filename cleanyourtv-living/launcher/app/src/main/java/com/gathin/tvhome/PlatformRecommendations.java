@@ -16,6 +16,7 @@ import java.util.regex.Pattern;
 /** Discovery is separate from TV eligibility. Only eligible candidates reach the cache/merge. */
 final class PlatformRecommendations {
     static final int PER_PLATFORM = 12;
+    static final int MOVIE_TARGET = 12;
     static final String TENCENT_API = "https://pbaccess.video.qq.com/trpc.vector_layout.page_view.PageService/getPage?video_appid=3000010&vversion_platform=2";
     static final String TENCENT_SEARCH = "https://tv6.aiseet.atianqi.com/i-tvbin/qtv_video/search/get_search_all_type?format=json&page_size=10&page_num=0&tv_cgi_ver=2.1&Q-UA=QV%3D1%26PR%3DVIDEO%26PT%3DSNMAPP%26VN%3D20.4.0%26VN_CODE%3D1278008&key=";
     static final String YOUKU_PAGE = "https://www.youku.com/ku/webhome";
@@ -70,7 +71,10 @@ final class PlatformRecommendations {
         return info != null && FilmCatalog.titleKey(item.optString("title")).equals(FilmCatalog.titleKey(info.optString("title")));
     }
     static String tencentBody() throws Exception {
-        JSONObject page = new JSONObject().put("page_type", "channel").put("page_id", "100101").put("scene", "channel").put("new_mark_label_enabled", "1");
+        return tencentBody("100101");
+    }
+    private static String tencentBody(String channel) throws Exception {
+        JSONObject page = new JSONObject().put("page_type", "channel").put("page_id", channel).put("scene", "channel").put("new_mark_label_enabled", "1");
         JSONObject params = new JSONObject(page.toString()).put("vl_to_mvl", "").put("ad_exp_ids", "").put("ams_cookies", "")
                 .put("skip_privacy_types", "0").put("support_click_scan", "1");
         JSONObject bypass = new JSONObject(page.toString()).put("platform_id", "2").put("caller_id", "3000010")
@@ -83,24 +87,48 @@ final class PlatformRecommendations {
         if (root.optInt("ret", -1) != 0 || root.optJSONObject("data") == null) throw new IOException("Invalid Tencent list");
         List<JSONObject> candidates = new ArrayList<>(); collectTencent(root.getJSONObject("data").opt("CardList"), candidates, new HashSet<>(), 0);
         List<JSONObject> result = new ArrayList<>();
+        Set<String> checked = new HashSet<>(), movies = new HashSet<>();
         for (JSONObject item : candidates) {
             // Check the full bounded homepage pool before cross-platform merging; a late Tencent
             // duplicate must still outrank an early Mango card for the same film.
             if (System.nanoTime() >= deadline) break;
-            try {
-                JSONObject tv = json(http, TENCENT_SEARCH + encode(item.getString("title")), null, deadline);
-                JSONObject status = tv.optJSONObject("result");
-                JSONObject cell = tencentCell(tv.opt("data"), item.getString("content_id"), item.getString("title"), 0);
-                if (status != null && status.optInt("ret", -1) == 0 && status.optInt("code", -1) == 0 && cell != null) {
-                    String descriptions = String.valueOf(cell.opt("descs"));
-                    if (descriptions.contains("电影")) item.put("kind", "movie");
-                    Matcher year = Pattern.compile("(?<![0-9])(?:19|20)[0-9]{2}(?![0-9])").matcher(descriptions);
-                    if (year.find()) item.put("year", Integer.parseInt(year.group()));
-                    item.put("tv_check", "tencent_tv_catalog"); result.add(item);
-                }
-            } catch (Exception ignored) { /* Unknown TV availability is excluded, including request failures. */ }
+            checked.add(item.getString("content_id"));
+            if (checkTencent(item, http, deadline)) {
+                result.add(item);
+                if (item.optString("kind").equals("movie")) movies.add(FilmCatalog.titleKey(item.getString("title")));
+            }
         }
+        // The mixed homepage often has only a handful of films. Top up from the actual
+        // movie channel, counting distinct titles after the same TV catalogue check.
+        if (movies.size() < MOVIE_TARGET && System.nanoTime() < deadline) try {
+            JSONObject movieRoot = json(http, TENCENT_API, tencentBody("100173"), deadline);
+            if (movieRoot.optInt("ret", -1) == 0 && movieRoot.optJSONObject("data") != null) {
+                List<JSONObject> extra = new ArrayList<>();
+                collectTencent(movieRoot.getJSONObject("data").opt("CardList"), extra, new HashSet<>(), 0);
+                for (JSONObject item : extra) {
+                    if (movies.size() >= MOVIE_TARGET || System.nanoTime() >= deadline) break;
+                    if (!item.optString("kind").equals("movie") || !checked.add(item.getString("content_id"))) continue;
+                    if (movies.contains(FilmCatalog.titleKey(item.getString("title")))) continue;
+                    if (checkTencent(item, http, deadline) && item.optString("kind").equals("movie")) {
+                        result.add(item); movies.add(FilmCatalog.titleKey(item.getString("title")));
+                    }
+                }
+            }
+        } catch (Exception ignored) { /* An optional channel outage must preserve the usable homepage. */ }
         return result;
+    }
+    private static boolean checkTencent(JSONObject item, RecommendationHttp.Fetcher http, long deadline) {
+        try {
+            JSONObject tv = json(http, TENCENT_SEARCH + encode(item.getString("title")), null, deadline);
+            JSONObject status = tv.optJSONObject("result");
+            JSONObject cell = tencentCell(tv.opt("data"), item.getString("content_id"), item.getString("title"), 0);
+            if (status == null || status.optInt("ret", -1) != 0 || status.optInt("code", -1) != 0 || cell == null) return false;
+            String descriptions = String.valueOf(cell.opt("descs"));
+            if (descriptions.contains("电影")) item.put("kind", "movie");
+            Matcher year = Pattern.compile("(?<![0-9])(?:19|20)[0-9]{2}(?![0-9])").matcher(descriptions);
+            if (year.find()) item.put("year", Integer.parseInt(year.group()));
+            item.put("tv_check", "tencent_tv_catalog"); return true;
+        } catch (Exception ignored) { return false; }
     }
     static void collectTencent(Object value, List<JSONObject> result, Set<String> ids, int depth) throws Exception {
         if (depth > 24 || result.size() >= 30) return;

@@ -31,8 +31,8 @@ import java.util.concurrent.TimeUnit;
 final class FilmCatalogRepository {
     interface Callback { void completed(boolean updated); }
     private static FilmCatalogRepository instance;
-    static final long MIN_REFRESH_MILLIS = TimeUnit.HOURS.toMillis(1);
-    static final int METADATA_REVISION = 1;
+    static final long MIN_REFRESH_MILLIS = TimeUnit.HOURS.toMillis(6);
+    static final int METADATA_REVISION = 2;
     private static final int IMAGE_LIMIT = 5 * 1024 * 1024;
     private final Context context;
     private final File directory;
@@ -51,7 +51,7 @@ final class FilmCatalogRepository {
         if (instance == null) instance = new FilmCatalogRepository(context.getApplicationContext());
         return instance;
     }
-    synchronized boolean request(Callback callback, String cachedAt) {
+    synchronized boolean request(Callback callback, boolean manual) {
         if (inFlight) { listeners.add(callback); return true; }
         Map<RecommendationPlatform, String> installed = RecommendationPlatform.installed(context);
         String platforms = fingerprint(installed);
@@ -59,7 +59,7 @@ final class FilmCatalogRepository {
         boolean changed = !platforms.equals(preferences.getString("platforms", null))
                 || preferences.getInt("metadata_revision", 0) != METADATA_REVISION;
         long previous = preferences.getLong("last_attempt", 0);
-        if (!changed && ((lastPlatforms.equals(platforms) && lastAttempt >= 0 && now - lastAttempt < MIN_REFRESH_MILLIS)
+        if (!manual && !changed && ((lastPlatforms.equals(platforms) && lastAttempt >= 0 && now - lastAttempt < MIN_REFRESH_MILLIS)
                 || !refreshDue(wall, previous))) return false;
         listeners.add(callback); inFlight = true; lastAttempt = now; lastPlatforms = platforms;
         worker.execute(() -> {

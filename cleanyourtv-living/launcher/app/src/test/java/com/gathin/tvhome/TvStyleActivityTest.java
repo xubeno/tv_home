@@ -1,6 +1,7 @@
 package com.gathin.tvhome;
 
 import android.view.View;
+import android.view.KeyEvent;
 import androidx.recyclerview.widget.RecyclerView;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -44,6 +45,45 @@ public class TvStyleActivityTest {
             }
         }
     }
+    @Test public void rightFromAppsReachesSettingsAndLeftReturnsToApps() {
+        try (ActivityController<TvStyleActivity> c = Robolectric.buildActivity(TvStyleActivity.class).setup().visible()) {
+            TvStyleActivity a = c.get();
+            View apps = a.findViewById(R.id.ts_tab_apps), settings = a.findViewById(R.id.ts_settings_button);
+            assertTrue(apps.requestFocus());
+            apps.dispatchKeyEvent(new KeyEvent(KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_DPAD_RIGHT));
+            apps.dispatchKeyEvent(new KeyEvent(KeyEvent.ACTION_UP, KeyEvent.KEYCODE_DPAD_RIGHT));
+            assertTrue("The rightmost tab must lead to the visible gear", settings.hasFocus());
+            settings.dispatchKeyEvent(new KeyEvent(KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_DPAD_LEFT));
+            settings.dispatchKeyEvent(new KeyEvent(KeyEvent.ACTION_UP, KeyEvent.KEYCODE_DPAD_LEFT));
+            assertTrue(apps.hasFocus());
+            assertEquals("Only settings is actionable beside the clock", 1,
+                    a.findViewById(R.id.ts_header_tools).getFocusables(View.FOCUS_FORWARD).size());
+            settings.performClick();
+            assertTrue(org.robolectric.shadows.ShadowAlertDialog.getLatestAlertDialog().isShowing());
+        }
+    }
+    @Test public void menuOpensSettingsOnHomeAndAppsWithoutDuplicateDialogs() {
+        try (ActivityController<TvStyleActivity> c = Robolectric.buildActivity(TvStyleActivity.class).setup().visible()) {
+            TvStyleActivity a = c.get();
+            for (int tab : new int[]{R.id.ts_tab_home, R.id.ts_tab_apps}) {
+                a.findViewById(tab).performClick();
+                View previous = a.findViewById(tab == R.id.ts_tab_home ? R.id.ts_film_hero : tab);
+                assertTrue(previous.requestFocus());
+                assertTrue(a.dispatchKeyEvent(new KeyEvent(KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_MENU)));
+                android.app.AlertDialog dialog = org.robolectric.shadows.ShadowAlertDialog.getLatestAlertDialog();
+                assertTrue(dialog.isShowing());
+                assertEquals(4, dialog.getListView().getCount());
+                assertEquals(a.getString(R.string.ts_wallpaper), dialog.getListView().getAdapter().getItem(0));
+                assertEquals(a.getString(R.string.ts_refresh_films), dialog.getListView().getAdapter().getItem(3));
+                a.dispatchKeyEvent(new KeyEvent(0, 0, KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_MENU, 1));
+                a.dispatchKeyEvent(new KeyEvent(KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_MENU));
+                assertSame(dialog, org.robolectric.shadows.ShadowAlertDialog.getLatestAlertDialog());
+                assertTrue(a.dispatchKeyEvent(new KeyEvent(KeyEvent.ACTION_UP, KeyEvent.KEYCODE_MENU)));
+                dialog.dismiss();
+                assertTrue("Closing settings keeps the original page focus", previous.hasFocus());
+            }
+        }
+    }
 
     @Test public void sameAppArtworkKeepsIndependentBoundsAcrossShelves() {
         android.content.res.Resources resources = org.robolectric.RuntimeEnvironment.getApplication().getResources();
@@ -68,6 +108,35 @@ public class TvStyleActivityTest {
             assertTrue(a.findViewById(R.id.ts_film_hero).isShown());
             assertTrue(a.findViewById(R.id.ts_corner_artwork).isShown());
             assertFalse(a.findViewById(R.id.ts_all_apps).isShown());
+        }
+    }
+    @Test public void expiredRecommendationsWaitForHomeActivation() throws Exception {
+        try (ActivityController<TvStyleActivity> c = Robolectric.buildActivity(TvStyleActivity.class).setup()) {
+            TvStyleActivity a = c.get();
+            android.content.Context context = a.getApplicationContext();
+            android.content.SharedPreferences prefs = context.getSharedPreferences("platform_recommendation_sync", 0);
+            long previous = System.currentTimeMillis() - java.util.concurrent.TimeUnit.HOURS.toMillis(7);
+            prefs.edit().clear().putLong("last_attempt", previous).putString("platforms", "")
+                    .putInt("metadata_revision", FilmCatalogRepository.METADATA_REVISION).commit();
+            FilmCatalogRepository repository = org.robolectric.util.ReflectionHelpers.callConstructor(FilmCatalogRepository.class,
+                    org.robolectric.util.ReflectionHelpers.ClassParameter.from(android.content.Context.class, context));
+            java.util.concurrent.ExecutorService worker = org.robolectric.util.ReflectionHelpers.getField(repository, "worker");
+            try {
+                org.robolectric.util.ReflectionHelpers.setField(a, "catalogRepository", repository);
+                org.robolectric.util.ReflectionHelpers.setField(a, "loaded", true);
+                org.robolectric.Shadows.shadowOf(org.robolectric.RuntimeEnvironment.getApplication())
+                        .grantPermissions(android.Manifest.permission.INTERNET);
+                a.findViewById(R.id.ts_tab_apps).performClick();
+                c.pause().resume();
+                java.util.concurrent.ExecutorService loader = org.robolectric.util.ReflectionHelpers.getField(a, "loader");
+                loader.submit(() -> { }).get(5, java.util.concurrent.TimeUnit.SECONDS);
+                org.robolectric.shadows.ShadowLooper.idleMainLooper();
+                worker.submit(() -> { }).get(5, java.util.concurrent.TimeUnit.SECONDS);
+                assertEquals("Apps must not refresh even an expired catalogue", previous, prefs.getLong("last_attempt", 0));
+                a.findViewById(R.id.ts_tab_home).performClick();
+                worker.submit(() -> { }).get(5, java.util.concurrent.TimeUnit.SECONDS);
+                assertTrue("Entering Home starts the due refresh", prefs.getLong("last_attempt", 0) > previous);
+            } finally { worker.shutdownNow(); }
         }
     }
     @Test
