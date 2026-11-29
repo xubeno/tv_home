@@ -102,4 +102,38 @@ public class FilmCatalogTest {
         pm.setApplicationEnabledSetting(pkg,android.content.pm.PackageManager.COMPONENT_ENABLED_STATE_DISABLED_USER,0);
         assertFalse(RecommendationPlatform.installed(context).containsKey(RecommendationPlatform.TENCENT));
     }
+    @Test public void firstFrameArtworkIsBoundedWithoutTruncatingMoviesOrBypassingInstallationChecks() throws Exception {
+        android.content.Context context = org.robolectric.RuntimeEnvironment.getApplication();
+        android.content.pm.PackageManager pm = context.getPackageManager(); String pkg = RecommendationPlatform.MANGO.packageName;
+        android.content.pm.PackageInfo info = new android.content.pm.PackageInfo(); info.packageName = pkg; info.versionName = "7.1";
+        info.applicationInfo = new android.content.pm.ApplicationInfo(); info.applicationInfo.packageName = pkg; info.applicationInfo.enabled = true;
+        org.robolectric.Shadows.shadowOf(pm).installPackage(info);
+        android.content.pm.ResolveInfo resolve = new android.content.pm.ResolveInfo(); resolve.activityInfo = new android.content.pm.ActivityInfo();
+        resolve.activityInfo.packageName = pkg; resolve.activityInfo.name = pkg + ".Main"; resolve.activityInfo.applicationInfo = info.applicationInfo;
+        org.robolectric.Shadows.shadowOf(pm).addResolveInfoForIntent(new android.content.Intent(android.content.Intent.ACTION_MAIN)
+                .addCategory(android.content.Intent.CATEGORY_LEANBACK_LAUNCHER).setPackage(pkg), resolve);
+        java.io.File dir = com.gathin.tvhome.Config.dir(context), images = new java.io.File(dir, FilmCatalog.ARTWORK);
+        assertTrue(images.isDirectory() || images.mkdirs());
+        JSONArray items = new JSONArray(); android.graphics.Bitmap bitmap = android.graphics.Bitmap.createBitmap(2, 3, android.graphics.Bitmap.Config.ARGB_8888);
+        for (int i = 0; i < 12; i++) {
+            org.json.JSONObject movie = item("mango", "" + (300 + i), "电影" + i, "movie"); items.put(movie);
+            try (java.io.FileOutputStream out = new java.io.FileOutputStream(new java.io.File(images, movie.getString("id") + "-poster.jpg"))) {
+                bitmap.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, out);
+            }
+        }
+        java.nio.file.Files.write(new java.io.File(dir, FilmCatalog.FILE).toPath(), new JSONObject().put("schema", 2).put("items", items).toString().getBytes(java.nio.charset.StandardCharsets.UTF_8));
+        FilmCatalog full = FilmCatalog.read(context);
+        TvStyleCache.writeFilms(context, full);
+        FilmCatalog preview = FilmCatalog.readPreview(context);
+        assertEquals(12, preview.select("movie", "", "").size());
+        assertEquals(8, preview.entries.stream().filter(entry -> entry.poster != null).count());
+        assertEquals(12, FilmCatalog.read(context).entries.stream().filter(entry -> entry.poster != null).count());
+        // Eligibility/order can change without changing the source file's update timestamp.
+        items.remove(0);
+        java.nio.file.Files.write(new java.io.File(dir, FilmCatalog.FILE).toPath(), new JSONObject().put("schema", 2).put("items", items).toString().getBytes(java.nio.charset.StandardCharsets.UTF_8));
+        TvStyleCache.writeFilms(context, FilmCatalog.read(context));
+        assertEquals(8, FilmCatalog.readPreview(context).entries.stream().filter(entry -> entry.poster != null).count());
+        pm.setApplicationEnabledSetting(pkg, android.content.pm.PackageManager.COMPONENT_ENABLED_STATE_DISABLED_USER, 0);
+        assertTrue(FilmCatalog.readPreview(context).entries.isEmpty());
+    }
 }

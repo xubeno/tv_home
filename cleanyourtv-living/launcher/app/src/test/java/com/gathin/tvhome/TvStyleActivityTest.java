@@ -211,6 +211,24 @@ public class TvStyleActivityTest {
             assertEquals(1, row.getAdapter().getItemCount());
         }
     }
+    @Test public void cachedFavouritesArePresentBeforeTheDiscoveryWorkerCanRun() throws Exception {
+        android.content.Context context = org.robolectric.RuntimeEnvironment.getApplication();
+        TvStyleActivity.App cached = TvStyleCacheTest.app("test.saved.favourite", 0xff00ff00);
+        TvStyleCache.write(context, java.util.Collections.singletonList(cached));
+        assertTrue(LibraryApps.save(context, cached.pkg, true));
+        java.util.concurrent.CountDownLatch entered = new java.util.concurrent.CountDownLatch(1);
+        java.util.concurrent.CountDownLatch release = new java.util.concurrent.CountDownLatch(1);
+        try (ActivityController<TvStyleActivity> c = Robolectric.buildActivity(TvStyleActivity.class)) {
+            java.util.concurrent.ExecutorService worker = org.robolectric.util.ReflectionHelpers.getField(c.get(), "loader");
+            worker.submit(() -> { entered.countDown(); try { release.await(); } catch (InterruptedException e) { Thread.currentThread().interrupt(); } });
+            assertTrue(entered.await(2, java.util.concurrent.TimeUnit.SECONDS));
+            c.setup().visible();
+            RecyclerView favourites = c.get().findViewById(R.id.ts_favorites);
+            assertEquals("Saved favourite plus Add must exist in the first frame", 2, favourites.getAdapter().getItemCount());
+            assertTrue(org.robolectric.util.ReflectionHelpers.<Boolean>getField(c.get(), "loaded"));
+            assertEquals("The slow discovery is still blocked", 1, release.getCount());
+        } finally { release.countDown(); }
+    }
     @Test public void recreationKeepsAppsPage() {
         try (ActivityController<TvStyleActivity> c = Robolectric.buildActivity(TvStyleActivity.class).setup()) {
             c.get().findViewById(R.id.ts_tab_apps).performClick();

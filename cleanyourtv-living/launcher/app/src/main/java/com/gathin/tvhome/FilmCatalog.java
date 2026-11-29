@@ -21,12 +21,14 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.TimeUnit;
+import java.util.regex.Pattern;
 
 /** Cache candidates before merging, so uninstalling the winner reveals an installed alternative. */
 final class FilmCatalog {
     static final Object CACHE_LOCK = new Object();
     static final String FILE = "platform_recommendations.json", ARTWORK = "platform_artwork";
     static final long MAX_CACHE_AGE = TimeUnit.HOURS.toMillis(24);
+    private static final Pattern HTML = Pattern.compile("<[^>]*>"), PUNCTUATION = Pattern.compile("[^\\p{L}\\p{N}]");
     final List<Entry> entries;
     final String updated;
     FilmCatalog(List<Entry> entries, String updated) { this.entries = Collections.unmodifiableList(new ArrayList<>(entries)); this.updated = updated; }
@@ -59,20 +61,28 @@ final class FilmCatalog {
         boolean fresh(long now) { return checkedAt > 0 && now >= checkedAt - TimeUnit.MINUTES.toMillis(5) && now - checkedAt <= MAX_CACHE_AGE; }
     }
     static FilmCatalog read(Context context) {
-        synchronized (CACHE_LOCK) {
-            File dir = Config.dir(context); if (dir == null) return empty();
-            JSONObject root = readRoot(dir);
-            Map<RecommendationPlatform, String> installed = RecommendationPlatform.installed(context);
-            List<Entry> candidates = parseCandidates(root); long now = System.currentTimeMillis();
-            candidates.removeIf(entry -> !installed.containsKey(entry.platform) || !entry.fresh(now)
-                    || entry.tvCheck.equals("native_verified") && !entry.verifiedVersion.equals(installed.get(entry.platform)));
-            List<Entry> entries = merge(candidates);
-            for (Entry entry : entries) {
-                entry.poster = decode(context, new File(dir, ARTWORK + "/" + entry.id + "-poster.jpg"), 240, 360);
-                entry.hero = decode(context, new File(dir, ARTWORK + "/" + entry.id + "-hero.jpg"), 1280, 720);
-            }
-            return new FilmCatalog(entries, bounded(root.optString("updated_at"), 40));
+        return read(context, false);
+    }
+    /** Bound first-frame work to the visible shelf art; full decoding stays on the worker. */
+    static FilmCatalog readPreview(Context context) {
+        return read(context, true);
+    }
+    private static FilmCatalog read(Context context, boolean preview) {
+        File dir = Config.dir(context); if (dir == null) return empty();
+        JSONObject root;
+        synchronized (CACHE_LOCK) { root = readRoot(dir); }
+        Map<RecommendationPlatform, String> installed = RecommendationPlatform.installed(context);
+        List<Entry> candidates = parseCandidates(root); long now = System.currentTimeMillis();
+        candidates.removeIf(entry -> !installed.containsKey(entry.platform) || !entry.fresh(now)
+                || entry.tvCheck.equals("native_verified") && !entry.verifiedVersion.equals(installed.get(entry.platform)));
+        List<Entry> entries = merge(candidates);
+        FilmCatalog catalog = new FilmCatalog(entries, bounded(root.optString("updated_at"), 40));
+        if (preview) TvStyleCache.readFilms(context, catalog);
+        else for (Entry entry : entries) {
+            entry.poster = decode(context, new File(dir, ARTWORK + "/" + entry.id + "-poster.jpg"), 240, 360);
+            entry.hero = decode(context, new File(dir, ARTWORK + "/" + entry.id + "-hero.jpg"), 1280, 720);
         }
+        return catalog;
     }
     static JSONObject readRoot(File directory) {
         try {
@@ -101,17 +111,18 @@ final class FilmCatalog {
     static List<Entry> parse(JSONObject root) { return merge(parseCandidates(root)); }
     static List<Entry> merge(List<Entry> candidates) {
         List<Entry> ordered = new ArrayList<>(candidates), result = new ArrayList<>();
+        Map<String, List<Entry>> titles = new java.util.HashMap<>();
         ordered.sort(Comparator.comparingInt(entry -> entry.platform.ordinal()));
         for (Entry entry : ordered) {
-            String key = titleKey(entry.title); boolean duplicate = false;
-            for (Entry existing : result) if (existing.kind.equals(entry.kind) && titleKey(existing.title).equals(key)
-                    && (existing.year == 0 || entry.year == 0 || existing.year == entry.year)) { duplicate = true; break; }
-            if (!duplicate) result.add(entry);
+            String key = entry.kind + ":" + titleKey(entry.title); boolean duplicate = false;
+            List<Entry> sameTitle = titles.computeIfAbsent(key, ignored -> new ArrayList<>());
+            for (Entry existing : sameTitle) if (existing.year == 0 || entry.year == 0 || existing.year == entry.year) { duplicate = true; break; }
+            if (!duplicate) { result.add(entry); sameTitle.add(entry); }
         }
         return result;
     }
     static String titleKey(String title) {
-        return Normalizer.normalize(title.replaceAll("<[^>]*>", ""), Normalizer.Form.NFKC).toLowerCase(Locale.ROOT).replaceAll("[^\\p{L}\\p{N}]", "");
+        return PUNCTUATION.matcher(Normalizer.normalize(HTML.matcher(title).replaceAll(""), Normalizer.Form.NFKC).toLowerCase(Locale.ROOT)).replaceAll("");
     }
     List<Entry> select(String kind, String genre, String query) {
         List<Entry> result = new ArrayList<>();

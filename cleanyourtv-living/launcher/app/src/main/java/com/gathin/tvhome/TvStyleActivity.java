@@ -25,6 +25,7 @@ import android.os.Looper;
 import android.provider.Settings;
 import android.text.TextUtils;
 import android.text.format.DateFormat;
+import android.util.Log;
 import android.view.Gravity;
 import android.view.KeyEvent;
 import android.view.View;
@@ -86,9 +87,9 @@ public class TvStyleActivity extends Activity {
     private Tiles favoriteTiles, recentTiles, appTiles;
     private TextView clock, appsTitle, recentTitle;
     private WallpaperPlayer wallpaper;
-    private int page = HOME, generation;
+    private int page = HOME;
     private boolean switchingPage;
-    private boolean managing, resumed, destroyed, registered, loaded, catalogCheckPending;
+    private boolean managing, resumed, destroyed, registered, loaded, catalogCheckPending, loadingApps, reloadAppsPending;
     private long revision;
     private String returnPackage;
     private boolean restoreTileFocus;
@@ -160,6 +161,13 @@ public class TvStyleActivity extends Activity {
         pageParams.topMargin = dp(20); main.addView(pageHost, pageParams);
         buildPages();
         showPage(page);
+        long cachedStart = android.os.SystemClock.elapsedRealtime();
+        List<App> cachedApps = TvStyleCache.read(this);
+        if (!cachedApps.isEmpty()) applyApps(cachedApps, false);
+        FilmCatalog cachedFilms = FilmCatalog.readPreview(this);
+        displayCatalog(cachedFilms);
+        Log.i("TvHome.Load", "Cached home apps=" + cachedApps.size() + ", films=" + cachedFilms.entries.size()
+                + ", elapsed=" + (android.os.SystemClock.elapsedRealtime() - cachedStart) + "ms");
         tabs[page].requestFocus();
     }
 
@@ -314,21 +322,48 @@ public class TvStyleActivity extends Activity {
     }
 
     private void loadApps() {
-        final int request = ++generation;
+        if (destroyed) return;
+        if (loadingApps) { reloadAppsPending = true; return; }
+        loadingApps = true;
+        Map<String, App> previous = new HashMap<>(byPackage);
         loader.execute(() -> {
-            FilmCatalog.removeLegacy(this);
-            FilmCatalog catalog = FilmCatalog.read(this);
-            List<App> found = discover();
-            handler.post(() -> {
-                if (destroyed || request != generation) return;
-                apps.clear(); apps.addAll(found); byPackage.clear();
-                for (App app : apps) byPackage.put(app.pkg, app);
-                seedFavorites(); loaded = true;
-                displayCatalog(catalog);
-                if (restoreTileFocus && returnPackage != null) restoreFocus(returnPackage);
-                requestCatalog(false);
-            });
+            long start = android.os.SystemClock.elapsedRealtime();
+            try {
+                List<App> found = discover(previous);
+                long appsReady = android.os.SystemClock.elapsedRealtime();
+                if (found.isEmpty() && !previous.isEmpty()) throw new IllegalStateException("Applications temporarily unavailable");
+                handler.post(() -> {
+                    if (destroyed) return;
+                    applyApps(found, true);
+                    if (restoreTileFocus && returnPackage != null) restoreFocus(returnPackage);
+                    requestCatalog(false);
+                });
+                FilmCatalog.removeLegacy(this);
+                FilmCatalog catalog = FilmCatalog.read(this);
+                long filmsReady = android.os.SystemClock.elapsedRealtime();
+                handler.post(() -> { if (!destroyed) displayCatalog(catalog); });
+                if (!Thread.currentThread().isInterrupted()) {
+                    TvStyleCache.write(this, found);
+                    TvStyleCache.writeFilms(this, catalog);
+                }
+                Log.i("TvHome.Load", "Validated home apps=" + found.size() + ", films=" + catalog.entries.size()
+                        + ", scan=" + (appsReady - start) + "ms, films=" + (filmsReady - appsReady)
+                        + "ms, snapshot=" + (android.os.SystemClock.elapsedRealtime() - filmsReady) + "ms");
+            } catch (Exception failure) { Log.i("TvHome.Load", "Keeping home cache: " + failure.getClass().getSimpleName()); }
+            finally {
+                handler.post(() -> {
+                    loadingApps = false;
+                    if (!destroyed && reloadAppsPending) { reloadAppsPending = false; loadApps(); }
+                });
+            }
         });
+    }
+
+    private void applyApps(List<App> found, boolean seed) {
+        apps.clear(); apps.addAll(found); byPackage.clear();
+        for (App app : apps) byPackage.put(app.pkg, app);
+        if (seed) seedFavorites();
+        loaded = true; render();
     }
 
     // Cache decoding and network fetching use separate workers: slow HTTP never blocks app discovery.
@@ -356,7 +391,7 @@ public class TvStyleActivity extends Activity {
         } finally { switchingPage = false; }
     }
 
-    private List<App> discover() {
+    private List<App> discover(Map<String, App> previous) {
         PackageManager pm = getPackageManager(); Map<String, ResolveInfo> found = new LinkedHashMap<>();
         // Prefer real TV entry points, then include side-loaded apps that expose only a normal launcher.
         for (String category : new String[]{Intent.CATEGORY_LEANBACK_LAUNCHER, Intent.CATEGORY_LAUNCHER}) {
@@ -377,8 +412,12 @@ public class TvStyleActivity extends Activity {
                     || pkg.equals("com.google.android.gsf")) continue;
             try {
                 String label = Cards.cleanLabel(ri.loadLabel(pm).toString(), pkg);
-                Drawable art = TvAppArtwork.create(this, pkg, ri.activityInfo.loadBanner(pm), ri.loadIcon(pm));
-                result.add(new App(pkg, label, new ComponentName(pkg, ri.activityInfo.name), art));
+                String stamp = ri.activityInfo.applicationInfo.sourceDir;
+                if (stamp == null) stamp = "";
+                App cached = previous.get(pkg);
+                Drawable art = cached != null && stamp.equals(cached.stamp) ? cached.art
+                        : TvAppArtwork.create(this, pkg, ri.activityInfo.loadBanner(pm), ri.loadIcon(pm));
+                result.add(new App(pkg, label, new ComponentName(pkg, ri.activityInfo.name), art, stamp));
             } catch (RuntimeException ignored) { /* A package can be replaced during this read. */ }
         }
         Collator collator = Collator.getInstance(); result.sort((a, b) -> collator.compare(a.label, b.label)); return result;
@@ -563,9 +602,11 @@ public class TvStyleActivity extends Activity {
         GradientDrawable shape = new GradientDrawable(); shape.setColor(color); shape.setCornerRadius(dp(radius));
         if (stroke != 0) shape.setStroke(dp(1.5f), stroke); return shape;
     }
-    private static final class App {
-        final String pkg, label; final ComponentName component; final Drawable art;
-        App(String pkg, String label, ComponentName component, Drawable art) { this.pkg = pkg; this.label = label; this.component = component; this.art = art; }
+    static final class App {
+        final String pkg, label, stamp; final ComponentName component; final Drawable art;
+        App(String pkg, String label, ComponentName component, Drawable art, String stamp) {
+            this.pkg = pkg; this.label = label; this.component = component; this.art = art; this.stamp = stamp;
+        }
     }
 
     private final class Tiles extends RecyclerView.Adapter<Tile> {
