@@ -1,0 +1,10 @@
+<resources>
+    <style name="LiveTvDialog" parent="android:style/Theme.Material.Dialog.Alert">
+        <item name="android:colorBackground">#171d28</item>
+        <item name="android:colorAccent">#dce5f2</item>
+        <item name="android:textColorPrimary">#f1f3f4</item>
+        <item name="android:textColorSecondary">#9ba5b4</item>
+        <item name="android:windowMinWidthMajor">65%</item>
+        <item name="android:windowMinWidthMinor">65%</item>
+    </style>
+</resources>

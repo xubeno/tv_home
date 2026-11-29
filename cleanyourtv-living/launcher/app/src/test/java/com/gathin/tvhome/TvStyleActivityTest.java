@@ -25,7 +25,7 @@ public class TvStyleActivityTest {
             assertEquals("应用", ((android.widget.TextView)a.findViewById(R.id.ts_tab_apps)).getText().toString());
             assertNull(a.findViewById(R.id.ts_tab_search));
             assertNull(a.findViewById(R.id.ts_query));
-            a.findViewById(R.id.ts_tab_apps).requestFocus();
+            a.findViewById(R.id.ts_tab_apps).performClick();
             assertTrue(a.findViewById(R.id.ts_all_apps).isShown());
             a.onBackPressed();
             assertTrue(a.findViewById(R.id.ts_favorites).isShown());
@@ -37,7 +37,7 @@ public class TvStyleActivityTest {
             RecyclerView grid = c.get().findViewById(R.id.ts_all_apps);
             org.robolectric.util.ReflectionHelpers.setField(grid, "mLayoutOrScrollCounter", 1);
             try {
-                c.get().findViewById(R.id.ts_tab_apps).requestFocus();
+                c.get().findViewById(R.id.ts_tab_apps).performClick();
                 assertTrue(grid.isShown());
             } finally {
                 org.robolectric.util.ReflectionHelpers.setField(grid, "mLayoutOrScrollCounter", 0);
@@ -144,7 +144,7 @@ public class TvStyleActivityTest {
     }
     @Test public void recreationKeepsAppsPage() {
         try (ActivityController<TvStyleActivity> c = Robolectric.buildActivity(TvStyleActivity.class).setup()) {
-            c.get().findViewById(R.id.ts_tab_apps).requestFocus();
+            c.get().findViewById(R.id.ts_tab_apps).performClick();
             c.recreate();
             assertTrue(c.get().findViewById(R.id.ts_all_apps).isShown());
             assertTrue(c.get().findViewById(R.id.ts_tab_apps).hasFocus());

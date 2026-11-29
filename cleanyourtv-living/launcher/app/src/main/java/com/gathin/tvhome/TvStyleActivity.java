@@ -73,7 +73,8 @@ public class TvStyleActivity extends Activity {
     private SharedPreferences state;
     private Config config;
     private FrameLayout root, pageHost;
-    private LinearLayout homePage, appsPage;
+    private LinearLayout main, homePage, appsPage;
+    private View navigation, headerTools;
     private ScrollView homeScroll;
     private FilmPanels films;
     private FilmPanels.CornerArtwork homeArtwork;
@@ -150,10 +151,12 @@ public class TvStyleActivity extends Activity {
                 artParams.width = width; artParams.height = height; homeArtwork.setLayoutParams(artParams);
             }
         });
-        LinearLayout main = vertical();
+        main = vertical();
         main.setPadding(dp(48), dp(25), dp(48), dp(12));
         root.addView(main, new FrameLayout.LayoutParams(-1, -1));
-        main.addView(header(), new LinearLayout.LayoutParams(-1, dp(49)));
+        navigation = header();
+        main.addView(navigation, new LinearLayout.LayoutParams(-1, dp(49)));
+        if (live != null) live.bindNavigation(navigation, () -> tabs[LIVE].requestFocus());
         pageHost = new FrameLayout(this);
         LinearLayout.LayoutParams pageParams = new LinearLayout.LayoutParams(-1, 0, 1);
         pageParams.topMargin = dp(20); main.addView(pageHost, pageParams);
@@ -163,32 +166,46 @@ public class TvStyleActivity extends Activity {
     }
 
     private View header() {
-        LinearLayout row = new LinearLayout(this); row.setGravity(Gravity.CENTER_VERTICAL);
+        LinearLayout row = new LinearLayout(this); row.setGravity(Gravity.CENTER_VERTICAL); row.setId(R.id.ts_navigation);
         row.setClipChildren(false); row.setClipToPadding(false);
-        for (int key : live == null ? new int[]{HOME, APPS} : new int[]{HOME, LIVE, APPS}) {
+        int[] order = live == null ? new int[]{HOME, APPS} : new int[]{LIVE, HOME, APPS};
+        for (int position = 0; position < order.length; position++) {
+            final int index = position, key = order[position];
             TextView tab = text(key == HOME ? R.string.ts_home : key == LIVE ? R.string.ts_live : R.string.ts_apps, 19, MUTED);
             tab.setId(key == HOME ? R.id.ts_tab_home : key == LIVE ? R.id.ts_tab_live : R.id.ts_tab_apps); tab.setGravity(Gravity.CENTER_VERTICAL);
             tab.setPadding(dp(13), dp(2), dp(13), dp(8)); tab.setFocusableInTouchMode(true);
             tab.setOnFocusChangeListener((v, focused) -> {
                 tab.setTextColor(focused ? WHITE : key == page ? WHITE : MUTED);
-                if (focused && !switchingPage && key != page) { managing = false; showPage(key); }
-                tab.setBackground(new TabMark(key == page));
+                if (focused && !switchingPage) {
+                    if (page == LIVE && live != null) live.navigationFocused();
+                    else if (live == null && key != page) { managing = false; showPage(key); }
+                }
+                tab.setBackground(new TabMark(key == page, focused));
             });
             tab.setOnClickListener(v -> { managing = false; showPage(key); focusPage(); if (key == HOME) requestCatalog(false); });
             tab.setOnKeyListener((v, code, event) -> {
-                if (code != KeyEvent.KEYCODE_DPAD_DOWN) return false;
-                if (event.getAction() == KeyEvent.ACTION_DOWN) focusPage();
+                if (code == KeyEvent.KEYCODE_DPAD_LEFT || code == KeyEvent.KEYCODE_DPAD_RIGHT) {
+                    if (event.getAction() == KeyEvent.ACTION_DOWN && event.getRepeatCount() == 0) {
+                        int next = Math.max(0, Math.min(order.length - 1, index + (code == KeyEvent.KEYCODE_DPAD_LEFT ? -1 : 1)));
+                        tabs[order[next]].requestFocus();
+                    }
+                    return true;
+                }
+                if (code != KeyEvent.KEYCODE_DPAD_DOWN && code != KeyEvent.KEYCODE_DPAD_UP) return false;
+                if (code == KeyEvent.KEYCODE_DPAD_DOWN && key == page && event.getAction() == KeyEvent.ACTION_DOWN) focusPage();
                 return true;
             });
             tabs[key] = tab;
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-2, -1); lp.setMarginEnd(dp(13)); row.addView(tab, lp);
         }
         View spacer = new View(this); row.addView(spacer, new LinearLayout.LayoutParams(0, 1, 1));
-        row.addView(iconButton(2, R.string.ts_inputs, this::showInputs), new LinearLayout.LayoutParams(dp(37), dp(37)));
+        LinearLayout tools = new LinearLayout(this); tools.setGravity(Gravity.CENTER_VERTICAL); tools.setId(R.id.ts_header_tools); headerTools = tools;
+        row.addView(tools, new LinearLayout.LayoutParams(-2, -1));
+        tools.addView(iconButton(2, R.string.ts_inputs, this::showInputs), new LinearLayout.LayoutParams(dp(37), dp(37)));
         LinearLayout.LayoutParams gear = new LinearLayout.LayoutParams(dp(37), dp(37)); gear.setMarginStart(dp(12));
-        row.addView(iconButton(1, R.string.ts_settings, this::showSettings), gear);
+        tools.addView(iconButton(1, R.string.ts_settings, this::showSettings), gear);
         clock = text("", 19, MUTED); clock.setGravity(Gravity.CENTER_VERTICAL | Gravity.END);
-        LinearLayout.LayoutParams time = new LinearLayout.LayoutParams(dp(78), -1); time.setMarginStart(dp(13)); row.addView(clock, time);
+        LinearLayout.LayoutParams time = new LinearLayout.LayoutParams(dp(78), -1); time.setMarginStart(dp(13)); tools.addView(clock, time);
         return row;
     }
 
@@ -226,7 +243,7 @@ public class TvStyleActivity extends Activity {
         appTiles = new Tiles(false); allApps = tiles(appTiles, false); allApps.setId(R.id.ts_all_apps);
         appsPage.addView(allApps, new LinearLayout.LayoutParams(-1, 0, 1));
         pageHost.addView(appsPage, new FrameLayout.LayoutParams(-1, -1));
-        if (live != null) pageHost.addView(live.view(), new FrameLayout.LayoutParams(-1, -1));
+        if (live != null) root.addView(live.view(), root.indexOfChild(main), new FrameLayout.LayoutParams(-1, -1));
 
     }
 
@@ -260,13 +277,15 @@ public class TvStyleActivity extends Activity {
         page = next; homeScroll.setVisibility(next == HOME ? View.VISIBLE : View.GONE);
         homeArtwork.setVisibility(next == HOME ? View.VISIBLE : View.GONE);
         appsPage.setVisibility(next == APPS ? View.VISIBLE : View.GONE);
+        headerTools.setVisibility(next == LIVE ? View.INVISIBLE : View.VISIBLE);
+        if (next != LIVE) navigation.setVisibility(View.VISIBLE);
         if (resumed && next == LIVE) wallpaper.stop();
         if (live != null) { live.view().setVisibility(next == LIVE ? View.VISIBLE : View.GONE); live.setActive(next == LIVE && resumed); }
         if (resumed) { if (next != LIVE) wallpaper.start(); restartIdle(); }
         for (int i = 0; i < tabs.length; i++) if (tabs[i] != null) {
             tabs[i].setTextColor(i == next || tabs[i].hasFocus() ? WHITE : MUTED);
             tabs[i].setTypeface(Typeface.create("sans-serif", i == next ? Typeface.BOLD : Typeface.NORMAL));
-            tabs[i].setBackground(new TabMark(i == next));
+            tabs[i].setBackground(new TabMark(i == next, tabs[i].hasFocus()));
         }
         if (appTiles != null) render();
         } finally { switchingPage = false; }
@@ -513,6 +532,10 @@ public class TvStyleActivity extends Activity {
         out.putString("focus", returnPackage);
     }
     @Override protected void onNewIntent(Intent intent) { super.onNewIntent(intent); if (!usesTvStyleHome()) return; managing = false; returnPackage = null; restoreTileFocus = false; showPage(HOME); homeScroll.scrollTo(0, 0); tabs[HOME].requestFocus(); requestCatalog(false); }
+    @Override public boolean dispatchKeyEvent(KeyEvent event) {
+        if (usesTvStyleHome() && live != null && live.dispatchKey(event)) return true;
+        return super.dispatchKeyEvent(event);
+    }
     @Override public void onBackPressed() {
         if (!usesTvStyleHome()) { super.onBackPressed(); return; }
         if (page == LIVE && live != null && live.back()) return;
@@ -651,12 +674,17 @@ public class TvStyleActivity extends Activity {
     }
 
     private final class TabMark extends Drawable {
-        private final boolean selected;
+        private final boolean selected, focused;
         private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
-        TabMark(boolean selected) { this.selected = selected; }
+        TabMark(boolean selected, boolean focused) { this.selected = selected; this.focused = focused; }
         @Override public void draw(@NonNull Canvas canvas) {
+            Rect r = getBounds();
+            if (focused && !selected) {
+                paint.setColor(0x603e5265);
+                canvas.drawRoundRect(r.left, r.top, r.right, r.bottom - dp(6), dp(9), dp(9), paint);
+            }
             if (!selected) return;
-            Rect r = getBounds(); paint.setColor(WHITE);
+            paint.setColor(WHITE);
             float middle = r.exactCenterX();
             canvas.drawRoundRect(middle - dp(12), r.bottom - dp(3), middle + dp(12), r.bottom,
                     dp(2), dp(2), paint);

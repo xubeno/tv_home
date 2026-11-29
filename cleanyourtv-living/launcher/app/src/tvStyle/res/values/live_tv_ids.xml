@@ -1,0 +1,7 @@
+<resources>
+    <item type="id" name="ts_live_groups" />
+    <item type="id" name="ts_live_options" />
+    <item type="id" name="ts_live_directory" />
+    <item type="id" name="ts_live_status_panel" />
+    <item type="id" name="ts_live_status" />
+</resources>

@@ -18,6 +18,7 @@ import androidx.media3.exoplayer.DefaultRenderersFactory;
 import androidx.media3.exoplayer.ExoPlayer;
 import androidx.media3.exoplayer.source.DefaultMediaSourceFactory;
 import androidx.media3.ui.PlayerView;
+import androidx.media3.ui.AspectRatioFrameLayout;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -34,6 +35,7 @@ final class Media3LivePlayback implements LiveTvPlayback {
     Media3LivePlayback(Context context) {
         this.context = context;
         view = new PlayerView(context); view.setUseController(false);
+        view.setResizeMode(AspectRatioFrameLayout.RESIZE_MODE_FIT);
         view.setFocusable(false); view.setDescendantFocusability(ViewGroup.FOCUS_BLOCK_DESCENDANTS);
     }
     @Override public View view() { return view; }

@@ -7,8 +7,6 @@ import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.pm.PackageManager;
 import android.graphics.Color;
-import android.graphics.Typeface;
-import android.graphics.drawable.GradientDrawable;
 import android.os.Handler;
 import android.os.Looper;
 import android.text.InputType;
@@ -16,19 +14,17 @@ import android.view.Gravity;
 import android.view.KeyEvent;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.AdapterView;
-import android.widget.ArrayAdapter;
 import android.widget.EditText;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
-import android.widget.Spinner;
+import android.widget.ProgressBar;
+import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.DiffUtil;
 import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.HashSet;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -37,139 +33,207 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 
-/** In-process TV page. No external Activity launches or third-party app lifecycle. */
+/** Full-page television inside the desktop, sharing its navigation and Activity. */
 public final class NativeLiveTvPage implements LiveTvPage {
+    private static final int HIDDEN = 0, DIRECTORY = 1, NAVIGATION = 2;
+    private static final long HIDE_DELAY_MS = 5000;
     private final Activity activity;
-    private final FrameLayout host;
     private final Runnable playbackChanged;
     private final LiveTvSources sources;
     private final LiveTvPlayback.Factory players;
     private final ExecutorService worker = Executors.newSingleThreadExecutor();
     private final Handler handler = new Handler(Looper.getMainLooper());
-    private final LinearLayout page, body, screenColumn;
-    private final FrameLayout video;
-    private final TextView sourceButton, status, channelTitle, lineButton, favoriteButton, settingsButton, emptyChannels;
-    private final Spinner groups;
+    private final FrameLayout page, video, directory;
+    private final LinearLayout groupColumn, statusPanel;
+    private final View topShade;
+    private final TextView status, settingsButton, optionsButton, emptyChannels;
+    private final ProgressBar spinner;
     private final RecyclerView channelList;
     private final Channels adapter = new Channels();
+    private final List<TextView> groupButtons = new ArrayList<>();
     private final List<String> groupNames = new ArrayList<>();
     private final List<LivePlaylist.Channel> filtered = new ArrayList<>();
-    private final Set<Integer> attemptedLines = new HashSet<>();
+    private final Set<Integer> attemptedLines = new HashSet<>(), consumedKeys = new HashSet<>();
+    private final Runnable hideControls = () -> setControls(HIDDEN, true);
+    private View navigation;
+    private Runnable focusNavigation = () -> {};
     private LivePlaylist playlist;
     private LiveTvSources.Source source;
     private LivePlaylist.Channel channel;
     private LiveTvPlayback player;
-    private FrameLayout fullScreen;
     private Future<?> loading;
     private Runnable timeout;
     private AlertDialog dialog;
-    private long loadToken, playToken;
-    private int line;
-    private boolean active, closed, loadingChannels, watching, rebuildingGroups;
+    private long loadToken, playToken, focusToken;
+    private int line, groupIndex, controls = DIRECTORY;
+    private boolean active, closed, loadingChannels, watching, ready, changingControls;
 
     public NativeLiveTvPage(Activity activity, FrameLayout host, Runnable playbackChanged) {
         this(activity, host, playbackChanged, new LiveTvSources(activity), Media3LivePlayback::new);
     }
     NativeLiveTvPage(Activity activity, FrameLayout host, Runnable playbackChanged, LiveTvSources sources, LiveTvPlayback.Factory players) {
-        this.activity = activity; this.host = host; this.playbackChanged = playbackChanged;
-        this.sources = sources; this.players = players;
-        page = column(); page.setId(R.id.ts_live_page);
-        LinearLayout toolbar = row();
-        sourceButton = button(R.string.live_no_source, this::chooseSource);
-        toolbar.addView(sourceButton, new LinearLayout.LayoutParams(0, dp(40), 1));
-        toolbar.addView(button(R.string.live_refresh, () -> load(true)), new LinearLayout.LayoutParams(-2, dp(40)));
-        settingsButton = button(R.string.live_sources, this::settings); settingsButton.setId(R.id.ts_live_settings);
-        toolbar.addView(settingsButton, new LinearLayout.LayoutParams(-2, dp(40)));
-        page.addView(toolbar, new LinearLayout.LayoutParams(-1, dp(45)));
-        body = row(); body.setGravity(Gravity.TOP);
-        LinearLayout selection = column();
-        groups = new Spinner(activity); groups.setContentDescription(activity.getString(R.string.live_all));
-        selection.addView(groups, new LinearLayout.LayoutParams(-1, dp(42)));
+        this.activity = activity; this.playbackChanged = playbackChanged; this.sources = sources; this.players = players;
+        page = new FrameLayout(activity); page.setId(R.id.ts_live_page); page.setBackgroundColor(Color.BLACK);
+        video = new FrameLayout(activity); video.setId(R.id.ts_live_player); video.setFocusableInTouchMode(true);
+        video.setContentDescription(activity.getString(R.string.live_player_accessibility));
+        video.setOnClickListener(v -> { if (controls == HIDDEN) focus(); else setControls(HIDDEN, true); });
+        video.setOnKeyListener((v, key, event) -> dispatchKey(event));
+        page.addView(video, new FrameLayout.LayoutParams(-1, -1));
+
+        statusPanel = column(); statusPanel.setId(R.id.ts_live_status_panel); statusPanel.setGravity(Gravity.CENTER);
+        statusPanel.setPadding(dp(24), dp(20), dp(24), dp(16));
+        statusPanel.setBackground(LiveTvUi.surface(activity, 0xee141b25, 0, 14));
+        spinner = new ProgressBar(activity); spinner.setIndeterminateTintList(android.content.res.ColorStateList.valueOf(LiveTvUi.WHITE));
+        LinearLayout.LayoutParams progress = new LinearLayout.LayoutParams(dp(24), dp(24)); progress.bottomMargin = dp(12); statusPanel.addView(spinner, progress); spinner.setVisibility(View.GONE);
+        status = text(activity.getString(R.string.live_empty), 14); status.setId(R.id.ts_live_status); status.setGravity(Gravity.CENTER);
+        statusPanel.addView(status, new LinearLayout.LayoutParams(-1, -2));
+        settingsButton = LiveTvUi.pill(activity, activity.getString(R.string.live_sources), () -> { if (source == null) settings(); else playbackOptions(); });
+        settingsButton.setId(R.id.ts_live_settings);
+        LinearLayout.LayoutParams sourceSize = new LinearLayout.LayoutParams(-2, dp(36)); sourceSize.topMargin = dp(12); statusPanel.addView(settingsButton, sourceSize);
+        video.addView(statusPanel, new FrameLayout.LayoutParams(dp(300), -2, Gravity.CENTER));
+
+        topShade = new LiveTvUi.Shade(activity, true);
+        page.addView(topShade, new FrameLayout.LayoutParams(-1, dp(108), Gravity.TOP));
+        directory = new FrameLayout(activity); directory.setId(R.id.ts_live_directory);
+        directory.setBackground(new LiveTvUi.MenuBackground());
+        page.addView(directory, new FrameLayout.LayoutParams(dp(394), -1, Gravity.START));
+        LinearLayout lists = new LinearLayout(activity); lists.setClipChildren(false); lists.setClipToPadding(false);
+        FrameLayout.LayoutParams listSize = new FrameLayout.LayoutParams(-1, -1); listSize.setMargins(dp(48), dp(115), dp(46), dp(110)); directory.addView(lists, listSize);
+        ScrollView groupScroll = new ScrollView(activity); groupScroll.setId(R.id.ts_live_groups); groupScroll.setVerticalScrollBarEnabled(false); groupScroll.setClipToPadding(false);
+        groupColumn = column(); groupColumn.setPadding(0, dp(2), 0, 0); groupScroll.addView(groupColumn, new ScrollView.LayoutParams(-1, -2));
+        lists.addView(groupScroll, new LinearLayout.LayoutParams(dp(56), -1));
+        View divider = new View(activity); divider.setBackgroundColor(0x305a6978);
+        LinearLayout.LayoutParams dividerSize = new LinearLayout.LayoutParams(dp(1), -1); dividerSize.setMargins(dp(10), 0, dp(10), 0); lists.addView(divider, dividerSize);
+        FrameLayout channels = new FrameLayout(activity); lists.addView(channels, new LinearLayout.LayoutParams(0, -1, 1));
         channelList = new RecyclerView(activity); channelList.setId(R.id.ts_live_channels);
-        channelList.setLayoutManager(new LinearLayoutManager(activity)); channelList.setItemAnimator(null);
-        channelList.setAdapter(adapter);
-        FrameLayout channelHost = new FrameLayout(activity);
-        channelHost.addView(channelList, new FrameLayout.LayoutParams(-1, -1));
-        emptyChannels = text(activity.getString(R.string.live_no_channels), 13); emptyChannels.setGravity(Gravity.CENTER);
-        channelHost.addView(emptyChannels, new FrameLayout.LayoutParams(-1, -1));
-        selection.addView(channelHost, new LinearLayout.LayoutParams(-1, 0, 1));
-        body.addView(selection, new LinearLayout.LayoutParams(dp(230), -1));
-        screenColumn = column(); screenColumn.setPadding(dp(16), 0, 0, 0);
-        video = new FrameLayout(activity); video.setId(R.id.ts_live_player); video.setBackgroundColor(Color.BLACK);
-        video.setFocusableInTouchMode(true); video.setClickable(true);
-        video.setOnClickListener(v -> { if (channel != null) { if (fullScreen == null) enterFullScreen(); else exitFullScreen(); } });
-        video.setOnKeyListener((v, key, event) -> videoKey(key, event));
-        video.setOnFocusChangeListener((v, focused) -> video.setForeground(focused && fullScreen == null ? border() : null));
-        status = text(activity.getString(R.string.live_empty), 16); status.setGravity(Gravity.CENTER);
-        status.setPadding(dp(24), dp(8), dp(24), dp(8));
-        video.addView(status, new FrameLayout.LayoutParams(-1, -1));
-        screenColumn.addView(video, new LinearLayout.LayoutParams(-1, 0, 1));
-        channelTitle = text("", 17); channelTitle.setPadding(0, dp(8), 0, dp(6));
-        screenColumn.addView(channelTitle, new LinearLayout.LayoutParams(-1, dp(34)));
-        LinearLayout actions = row();
-        actions.addView(button(R.string.live_previous, () -> stepChannel(-1)));
-        actions.addView(button(R.string.live_next, () -> stepChannel(1)));
-        lineButton = button(R.string.live_retry, this::chooseLine); actions.addView(lineButton);
-        favoriteButton = button(R.string.live_favorite, this::favorite); actions.addView(favoriteButton);
-        actions.addView(button(R.string.live_retry, this::retry));
-        screenColumn.addView(actions, new LinearLayout.LayoutParams(-1, dp(38)));
-        TextView hint = text(activity.getString(R.string.live_fullscreen_hint), 11); hint.setTextColor(0xffa1a5ab);
-        screenColumn.addView(hint, new LinearLayout.LayoutParams(-1, dp(26)));
-        body.addView(screenColumn, new LinearLayout.LayoutParams(0, -1, 1));
-        page.addView(body, new LinearLayout.LayoutParams(-1, 0, 1));
-        groups.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
-            @Override public void onItemSelected(AdapterView<?> parent, View view, int position, long id) { if (!rebuildingGroups) filter(); }
-            @Override public void onNothingSelected(AdapterView<?> parent) { }
+        channelList.setLayoutManager(new LinearLayoutManager(activity, RecyclerView.VERTICAL, false)); channelList.setItemAnimator(null);
+        channelList.setFocusable(true); channelList.setClipToPadding(false); channelList.setClipChildren(false);
+        channelList.setAdapter(adapter); channels.addView(channelList, new FrameLayout.LayoutParams(-1, -1));
+        channelList.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> {
+            if (active && controls == DIRECTORY && dialog == null && !directory.hasFocus()) focusChannel();
         });
-        source = sources.selected(); updateSourceTitle(); rebuildGroups(); updateChannelTitle();
+        emptyChannels = text(activity.getString(R.string.live_no_channels), 13); emptyChannels.setTextColor(LiveTvUi.MUTED);
+        emptyChannels.setGravity(Gravity.CENTER); channels.addView(emptyChannels, new FrameLayout.LayoutParams(-1, -1));
+
+        LinearLayout footer = column();
+        TextView hint = text(activity.getString(R.string.live_directory_hint), 11); hint.setTextColor(LiveTvUi.MUTED); footer.addView(hint, new LinearLayout.LayoutParams(-1, dp(23)));
+        optionsButton = text(activity.getString(R.string.live_menu_hint), 12); optionsButton.setId(R.id.ts_live_options);
+        optionsButton.setFocusableInTouchMode(true); optionsButton.setClickable(true); optionsButton.setOnClickListener(v -> playbackOptions());
+        optionsButton.setOnFocusChangeListener((v, focus) -> optionsButton.setTextColor(focus ? LiveTvUi.WHITE : LiveTvUi.MUTED));
+        optionsButton.setTextColor(LiveTvUi.MUTED); footer.addView(optionsButton, new LinearLayout.LayoutParams(-1, dp(29)));
+        optionsButton.setOnKeyListener((v, key, event) -> {
+            if (key != KeyEvent.KEYCODE_DPAD_UP && key != KeyEvent.KEYCODE_DPAD_LEFT && key != KeyEvent.KEYCODE_DPAD_DOWN) return false;
+            if (event.getAction() == KeyEvent.ACTION_DOWN) { if (key == KeyEvent.KEYCODE_DPAD_UP) focusChannel(); else if (key == KeyEvent.KEYCODE_DPAD_LEFT) focusGroup(); } return true;
+        });
+        FrameLayout.LayoutParams footerSize = new FrameLayout.LayoutParams(-1, -2, Gravity.BOTTOM | Gravity.START); footerSize.setMargins(dp(48), 0, dp(24), dp(38)); directory.addView(footer, footerSize);
+        source = sources.selected(); rebuildGroups(); updateChannelTitle();
     }
 
     @Override public View view() { return page; }
     @Override public boolean isWatching() { return active && (watching || loadingChannels); }
+    @Override public void bindNavigation(View navigation, Runnable focusNavigation) {
+        this.navigation = navigation; this.focusNavigation = focusNavigation;
+    }
+    @Override public void navigationFocused() {
+        if (active && !changingControls && dialog == null && controls != HIDDEN && navigation != null && navigation.isShown()) setControls(NAVIGATION, false);
+    }
     @Override public void setActive(boolean value) {
         if (closed || active == value) return;
         active = value;
         if (active) {
+            setControls(DIRECTORY, false);
             LiveTvSources.Source selected = sources.selected();
             if (selected != null && (source == null || !source.id.equals(selected.id))) { source = selected; playlist = null; channel = null; }
-            if (playlist == null) load(false);
-            else if (channel != null) startChannel(channel);
+            if (playlist == null) load(false); else if (channel != null) startChannel(channel);
         } else {
-            cancelLoad(); exitFullScreen(); dismissDialog(); stopPlayer();
+            focusToken++; consumedKeys.clear(); cancelAutoHide(); cancelLoad(); dismissDialog(); stopPlayer();
+            if (navigation != null) navigation.setVisibility(View.VISIBLE);
         }
     }
-    @Override public void focus() {
-        if (filtered.isEmpty()) settingsButton.requestFocus();
-        else {
-            int index = channel == null ? 0 : Math.max(0, filtered.indexOf(channel));
-            channelList.scrollToPosition(index);
-            channelList.post(() -> { RecyclerView.ViewHolder holder = channelList.findViewHolderForAdapterPosition(index); if (holder != null) holder.itemView.requestFocus(); });
-        }
+    @Override public void focus() { setControls(DIRECTORY, true); }
+    @Override public boolean back() {
+        if (!active) return false;
+        if (controls == DIRECTORY) { setControls(HIDDEN, true); return true; }
+        if (controls == HIDDEN) { setControls(NAVIGATION, true); return true; }
+        return false;
     }
-    @Override public boolean back() { if (fullScreen != null) { exitFullScreen(); focus(); return true; } return false; }
     @Override public void close() {
         if (closed) return;
         setActive(false); closed = true; cancelLoad(); dismissDialog(); stopPlayer();
         worker.shutdownNow(); handler.removeCallbacksAndMessages(null);
     }
+    private void setControls(int next, boolean focus) {
+        controls = next; focusToken++; changingControls = true;
+        try {
+            if (next == HIDDEN) video.requestFocus();
+            if (navigation != null) navigation.setVisibility(next == HIDDEN ? View.INVISIBLE : View.VISIBLE);
+            topShade.setVisibility(next == HIDDEN ? View.GONE : View.VISIBLE);
+            directory.setVisibility(next == DIRECTORY ? View.VISIBLE : View.GONE);
+            if (focus && next == DIRECTORY) focusChannel();
+            else if (focus && next == NAVIGATION) focusNavigation.run();
+        } finally { changingControls = false; }
+        armAutoHide();
+    }
+    private void focusChannel() {
+        if (filtered.isEmpty()) { if (statusPanel.isShown()) settingsButton.requestFocus(); else optionsButton.requestFocus(); return; }
+        focusChannelAt(channel == null ? 0 : Math.max(0, filtered.indexOf(channel)));
+    }
+    private void focusChannelAt(int index) {
+        long token = ++focusToken; channelList.scrollToPosition(index);
+        RecyclerView.ViewHolder attached = channelList.findViewHolderForAdapterPosition(index);
+        if (attached != null) { attached.itemView.requestFocus(); return; }
+        channelList.post(() -> {
+            if (!active || controls != DIRECTORY || token != focusToken || dialog != null) return;
+            RecyclerView.ViewHolder holder = channelList.findViewHolderForAdapterPosition(index);
+            if (holder != null) holder.itemView.requestFocus(); else channelList.requestFocus();
+        });
+    }
+    private void focusGroup() { if (!groupButtons.isEmpty()) groupButtons.get(groupIndex).requestFocus(); }
+    private void cancelAutoHide() { handler.removeCallbacks(hideControls); }
+    private void armAutoHide() {
+        cancelAutoHide();
+        if (active && ready && controls != HIDDEN && dialog == null) handler.postDelayed(hideControls, HIDE_DELAY_MS);
+    }
+    @Override public boolean dispatchKey(KeyEvent event) {
+        int key = event.getKeyCode();
+        if (event.getAction() == KeyEvent.ACTION_UP && consumedKeys.remove(key)) return true;
+        if (!active || closed || dialog != null) return false;
+        if (event.getAction() == KeyEvent.ACTION_DOWN) armAutoHide();
+        boolean action = event.getAction() == KeyEvent.ACTION_DOWN && event.getRepeatCount() == 0;
+        boolean handled = false;
+        if (key == KeyEvent.KEYCODE_MENU) { if (action) playbackOptions(); handled = true; }
+        else if (key == KeyEvent.KEYCODE_BACK) {
+            if (controls != NAVIGATION) { if (action) back(); handled = true; }
+        } else if (controls == HIDDEN) {
+            if (key == KeyEvent.KEYCODE_DPAD_UP || key == KeyEvent.KEYCODE_DPAD_DOWN) {
+                if (action) stepChannel(key == KeyEvent.KEYCODE_DPAD_UP ? -1 : 1); handled = true;
+            } else if (key == KeyEvent.KEYCODE_DPAD_CENTER || key == KeyEvent.KEYCODE_ENTER) { if (action) focus(); handled = true; }
+            else if (key == KeyEvent.KEYCODE_DPAD_LEFT || key == KeyEvent.KEYCODE_DPAD_RIGHT) handled = true;
+        } else if (controls == NAVIGATION && (key == KeyEvent.KEYCODE_DPAD_DOWN || key == KeyEvent.KEYCODE_DPAD_UP)) {
+            if (action && key == KeyEvent.KEYCODE_DPAD_DOWN) focus(); handled = true;
+        } else if (controls == DIRECTORY && (key == KeyEvent.KEYCODE_DPAD_CENTER || key == KeyEvent.KEYCODE_ENTER)
+                && !directory.hasFocus() && !statusPanel.hasFocus()) { if (action) focusChannel(); handled = true; }
+        if (handled && event.getAction() == KeyEvent.ACTION_DOWN) consumedKeys.add(key);
+        return handled;
+    }
 
     private void load(boolean force) {
-        cancelLoad(); updateSourceTitle();
+        cancelLoad();
         if (!active || source == null) {
-            status.setText(R.string.live_empty); return;
+            showStatus(R.string.live_empty, false); return;
         }
         if (activity.checkSelfPermission(android.Manifest.permission.INTERNET) != PackageManager.PERMISSION_GRANTED) {
-            status.setText(R.string.live_permission); return;
+            showStatus(R.string.live_permission, false); return;
         }
         long token = ++loadToken; LiveTvSources.Source requested = source;
         loadingChannels = true; changed();
-        if (player == null) status.setText(R.string.live_loading);
+        if (player == null) showStatus(R.string.live_loading, true);
         loading = worker.submit(() -> {
             try {
                 LiveTvSources.Loaded loaded = sources.load(requested, force);
                 handler.post(() -> {
                     if (!active || closed || token != loadToken) return;
-                    loadingChannels = false; playlist = loaded.playlist; rebuildGroups(); updateSourceTitle();
+                    loadingChannels = false; playlist = loaded.playlist; rebuildGroups();
                     String last = channel == null ? sources.lastChannel(source) : channel.key;
                     LivePlaylist.Channel selected = playlist.channels.get(0);
                     for (LivePlaylist.Channel item : playlist.channels) if (item.key.equals(last)) { selected = item; break; }
@@ -180,7 +244,7 @@ public final class NativeLiveTvPage implements LiveTvPage {
                 handler.post(() -> {
                     if (!active || closed || token != loadToken) return;
                     loadingChannels = false;
-                    if (player == null) status.setText(R.string.live_load_failed);
+                    if (player == null) showStatus(R.string.live_load_failed, false);
                     else toast(R.string.live_load_failed);
                     changed();
                 });
@@ -196,29 +260,64 @@ public final class NativeLiveTvPage implements LiveTvPage {
         playlist = null; channel = null; rebuildGroups(); updateChannelTitle(); load(false);
     }
     private void rebuildGroups() {
-        String selected = groups.getSelectedItemPosition() >= 0 && groups.getSelectedItemPosition() < groupNames.size()
-                ? groupNames.get(groups.getSelectedItemPosition()) : null;
-        groupNames.clear(); groupNames.add(activity.getString(R.string.live_all)); groupNames.add(activity.getString(R.string.live_favorites));
+        String selected = groupIndex >= 0 && groupIndex < groupNames.size() ? groupNames.get(groupIndex) : null;
+        groupNames.clear(); groupNames.add(activity.getString(R.string.live_all));
+        groupNames.add(activity.getString(R.string.live_cctv)); groupNames.add(activity.getString(R.string.live_satellite)); groupNames.add(activity.getString(R.string.live_local));
         if (playlist != null) {
             Set<String> unique = new LinkedHashSet<>();
-            for (LivePlaylist.Channel item : playlist.channels) unique.add(item.group.isEmpty() ? activity.getString(R.string.live_other) : item.group);
+            for (LivePlaylist.Channel item : playlist.channels) { String group = displayGroup(item.group); if (!groupNames.contains(group)) unique.add(group); }
             groupNames.addAll(unique);
         }
-        rebuildingGroups = true;
-        ArrayAdapter<String> choices = new ArrayAdapter<>(activity, android.R.layout.simple_spinner_item, groupNames);
-        choices.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item); groups.setAdapter(choices);
-        groups.setSelection(selected == null ? 0 : Math.max(0, groupNames.indexOf(selected)));
-        rebuildingGroups = false; filter();
+        groupIndex = selected == null ? 0 : Math.max(0, groupNames.indexOf(selected));
+        groupColumn.removeAllViews(); groupButtons.clear();
+        for (int i = 0; i < groupNames.size(); i++) {
+            final int index = i;
+            TextView button = text(groupNames.get(i), groupNames.get(i).length() > 4 ? 14 : 17); button.setMaxLines(2); button.setEllipsize(android.text.TextUtils.TruncateAt.END);
+            button.setFocusableInTouchMode(true); button.setClickable(true); button.setId(View.generateViewId());
+            button.setOnClickListener(v -> { selectGroup(index); focusChannel(); });
+            button.setOnFocusChangeListener((v, focus) -> { if (focus) selectGroup(index); paintGroups(); });
+            button.setOnKeyListener((v, key, event) -> {
+                if (key == KeyEvent.KEYCODE_DPAD_RIGHT || key == KeyEvent.KEYCODE_DPAD_LEFT
+                        || key == KeyEvent.KEYCODE_DPAD_UP || key == KeyEvent.KEYCODE_DPAD_DOWN) {
+                    if (event.getAction() == KeyEvent.ACTION_DOWN) {
+                        if (key == KeyEvent.KEYCODE_DPAD_RIGHT) focusChannel();
+                        else if (key == KeyEvent.KEYCODE_DPAD_UP) { if (index == 0) setControls(NAVIGATION, true); else groupButtons.get(index - 1).requestFocus(); }
+                        else if (key == KeyEvent.KEYCODE_DPAD_DOWN) { if (index == groupNames.size() - 1) optionsButton.requestFocus(); else groupButtons.get(index + 1).requestFocus(); }
+                    }
+                    return true;
+                }
+                return false;
+            });
+            groupColumn.addView(button, new LinearLayout.LayoutParams(-1, dp(44))); groupButtons.add(button);
+        }
+        paintGroups(); filter();
+    }
+    private void selectGroup(int index) {
+        if (groupIndex != index) { groupIndex = index; filter(); channelList.scrollToPosition(0); }
+        paintGroups(); armAutoHide();
+    }
+    private void paintGroups() {
+        for (int i = 0; i < groupButtons.size(); i++) {
+            TextView button = groupButtons.get(i); boolean selected = i == groupIndex;
+            button.setSelected(selected); button.setTextColor(selected ? LiveTvUi.ACCENT : LiveTvUi.WHITE);
+            button.setBackground(button.hasFocus() ? LiveTvUi.surface(activity, 0x60304458, 0, 7) : null);
+        }
     }
     private void filter() {
-        filtered.clear(); int index = groups.getSelectedItemPosition();
-        Set<String> favorites = source == null ? Collections.emptySet() : sources.favorites(source);
+        filtered.clear();
         if (playlist != null) for (LivePlaylist.Channel item : playlist.channels) {
-            String group = item.group.isEmpty() ? activity.getString(R.string.live_other) : item.group;
-            if (index <= 0 || index == 1 && favorites.contains(item.key) || index >= 2 && index < groupNames.size() && group.equals(groupNames.get(index))) filtered.add(item);
+            String group = displayGroup(item.group), name = item.name.toUpperCase(java.util.Locale.ROOT);
+            if (groupIndex == 0 || groupIndex < groupNames.size() && group.equals(groupNames.get(groupIndex))
+                    || groupIndex == 1 && (name.startsWith("CCTV") || name.startsWith("CGTN"))
+                    || groupIndex == 2 && item.name.contains("卫视")) filtered.add(item);
         }
-        emptyChannels.setVisibility(filtered.isEmpty() ? View.VISIBLE : View.GONE);
-        adapter.refresh();
+        emptyChannels.setVisibility(filtered.isEmpty() ? View.VISIBLE : View.GONE); adapter.refresh();
+    }
+    private String displayGroup(String group) {
+        if (group.contains("央视")) return activity.getString(R.string.live_cctv);
+        if (group.contains("卫视")) return activity.getString(R.string.live_satellite);
+        if (group.contains("地方")) return activity.getString(R.string.live_local);
+        return group.isEmpty() ? activity.getString(R.string.live_other) : group;
     }
     private void startChannel(LivePlaylist.Channel next) {
         channel = next; sources.remember(source, next); attemptedLines.clear();
@@ -227,11 +326,10 @@ public final class NativeLiveTvPage implements LiveTvPage {
     }
     private void playLine() {
         if (!active || channel == null || closed) return;
-        if (activity.checkSelfPermission(android.Manifest.permission.INTERNET) != PackageManager.PERMISSION_GRANTED) { status.setText(R.string.live_permission); return; }
+        if (activity.checkSelfPermission(android.Manifest.permission.INTERNET) != PackageManager.PERMISSION_GRANTED) { showStatus(R.string.live_permission, false); return; }
         stopPlayer(); long token = ++playToken;
         attemptedLines.add(line); updateChannelTitle();
-        status.setText(R.string.live_buffering); status.setBackgroundColor(0x90000000);
-        FrameLayout.LayoutParams overlay = new FrameLayout.LayoutParams(-1, dp(48), Gravity.BOTTOM); status.setLayoutParams(overlay);
+        playbackUi(LiveTvPlayback.BUFFERING);
         watching = true; changed();
         try {
             player = players.create(activity);
@@ -239,9 +337,9 @@ public final class NativeLiveTvPage implements LiveTvPage {
             armTimeout(token);
             player.play(channel.lines.get(line), state -> {
                 if (!active || closed || token != playToken) return;
-                if (state == LiveTvPlayback.BUFFERING) { status.setText(R.string.live_buffering); armTimeout(token); }
+                if (state == LiveTvPlayback.BUFFERING) { playbackUi(state); armTimeout(token); }
                 else if (state == LiveTvPlayback.READY) {
-                    cancelTimeout(); status.setText(fullScreen == null ? R.string.live_playing : R.string.live_fullscreen_keys);
+                    cancelTimeout(); playbackUi(state);
                     sources.rememberLine(source, channel, line);
                 } else fallback(token);
             });
@@ -257,26 +355,43 @@ public final class NativeLiveTvPage implements LiveTvPage {
             int candidate = (line + step) % channel.lines.size();
             if (!attemptedLines.contains(candidate)) { line = candidate; playLine(); return; }
         }
-        stopPlayer(); status.setText(R.string.live_failed);
+        stopPlayer(); playbackUi(LiveTvPlayback.FAILED);
     }
     private void stopPlayer() {
         playToken++; cancelTimeout();
         if (player != null) { View surface = player.view(); player.close(); video.removeView(surface); player = null; }
-        watching = false; changed();
+        watching = false; ready = false; cancelAutoHide(); changed();
     }
     private void changed() {
         if (page != null) page.setKeepScreenOn(isWatching());
-        if (fullScreen != null) fullScreen.setKeepScreenOn(isWatching());
         playbackChanged.run();
     }
-    private void updateSourceTitle() {
-        sourceButton.setText(source == null ? activity.getString(R.string.live_no_source) : playlist == null ? source.name
-                : activity.getString(R.string.live_source_summary, source.name, playlist.channels.size()));
+    private void updateChannelTitle() { video.setContentDescription(channel == null ? activity.getString(R.string.live_player_accessibility) : activity.getString(R.string.live_now_channel, channel.name)); }
+    private void showStatus(int message, boolean busy) {
+        status.setText(message); statusPanel.setVisibility(View.VISIBLE); spinner.setVisibility(busy ? View.VISIBLE : View.GONE);
+        settingsButton.setVisibility(busy ? View.GONE : View.VISIBLE);
     }
-    private void updateChannelTitle() {
-        channelTitle.setText(channel == null ? "" : channel.name);
-        lineButton.setText(channel == null ? activity.getString(R.string.live_line, 0, 0) : activity.getString(R.string.live_line, line + 1, channel.lines.size()));
-        favoriteButton.setText(channel != null && source != null && sources.favorites(source).contains(channel.key) ? R.string.live_unfavorite : R.string.live_favorite);
+    private void playbackUi(int state) {
+        ready = state == LiveTvPlayback.READY;
+        if (ready) {
+            boolean focus = controls == DIRECTORY && (statusPanel.hasFocus() || !directory.hasFocus());
+            changingControls = true;
+            try { statusPanel.setVisibility(View.GONE); } finally { changingControls = false; }
+            if (focus) focusChannel();
+        }
+        else {
+            showStatus(state == LiveTvPlayback.BUFFERING ? R.string.live_buffering : R.string.live_failed, state == LiveTvPlayback.BUFFERING);
+            if (state == LiveTvPlayback.FAILED && controls == HIDDEN) setControls(DIRECTORY, true);
+        }
+        armAutoHide();
+    }
+    private void playbackOptions() {
+        String[] choices = {activity.getString(R.string.live_choose_line), activity.getString(R.string.live_retry),
+                activity.getString(R.string.live_switch_source), activity.getString(R.string.live_refresh), activity.getString(R.string.live_sources)};
+        show(builder().setTitle(R.string.live_options).setItems(choices, (d, index) -> {
+            if (index == 0) chooseLine(); else if (index == 1) retry(); else if (index == 2) chooseSource();
+            else if (index == 3) load(true); else settings();
+        }).setNegativeButton(android.R.string.cancel, null).create());
     }
     private void retry() { if (channel != null) { attemptedLines.clear(); playLine(); } else load(true); }
     private void stepChannel(int step) {
@@ -285,71 +400,37 @@ public final class NativeLiveTvPage implements LiveTvPage {
         int current = items.indexOf(channel); if (current < 0) current = step > 0 ? -1 : 0;
         startChannel(items.get((current + step + items.size()) % items.size()));
     }
-    private void stepLine(int step) {
-        if (channel == null) return;
-        line = (line + step + channel.lines.size()) % channel.lines.size(); attemptedLines.clear(); playLine();
-    }
-    private void favorite() {
-        if (channel == null || source == null) return;
-        sources.favorite(source, channel); filter(); updateChannelTitle();
-    }
     private void chooseLine() {
         if (channel == null) return;
         String[] choices = new String[channel.lines.size()];
         for (int i = 0; i < choices.length; i++) choices[i] = activity.getString(R.string.live_line, i + 1, choices.length);
-        show(new AlertDialog.Builder(activity).setTitle(channel.name).setSingleChoiceItems(choices, line, (d, selected) -> {
+        show(builder().setTitle(channel.name).setSingleChoiceItems(choices, line, (d, selected) -> {
             d.dismiss(); line = selected; attemptedLines.clear(); playLine();
         }).setNegativeButton(android.R.string.cancel, null).create());
     }
-    private void enterFullScreen() {
-        if (fullScreen != null) return;
-        screenColumn.removeView(video); fullScreen = new FrameLayout(activity); fullScreen.setBackgroundColor(Color.BLACK);
-        fullScreen.addView(video, new FrameLayout.LayoutParams(-1, -1));
-        host.addView(fullScreen, new FrameLayout.LayoutParams(-1, -1));
-        status.setText(R.string.live_fullscreen_keys); video.setForeground(null); video.requestFocus(); changed();
-    }
-    private void exitFullScreen() {
-        if (fullScreen == null) return;
-        fullScreen.removeView(video); host.removeView(fullScreen); fullScreen = null;
-        screenColumn.addView(video, 0, new LinearLayout.LayoutParams(-1, 0, 1));
-        if (watching) status.setText(R.string.live_playing);
-    }
-    private boolean videoKey(int key, KeyEvent event) {
-        if (key == KeyEvent.KEYCODE_MENU) { if (event.getAction() == KeyEvent.ACTION_DOWN && event.getRepeatCount() == 0) settings(); return true; }
-        if (fullScreen == null) return false;
-        if (key == KeyEvent.KEYCODE_DPAD_UP || key == KeyEvent.KEYCODE_DPAD_DOWN || key == KeyEvent.KEYCODE_DPAD_LEFT || key == KeyEvent.KEYCODE_DPAD_RIGHT) {
-            if (event.getAction() == KeyEvent.ACTION_DOWN && event.getRepeatCount() == 0) {
-                if (key == KeyEvent.KEYCODE_DPAD_UP || key == KeyEvent.KEYCODE_DPAD_DOWN) stepChannel(key == KeyEvent.KEYCODE_DPAD_UP ? -1 : 1);
-                else stepLine(key == KeyEvent.KEYCODE_DPAD_LEFT ? -1 : 1);
-            }
-            return true;
-        }
-        return false;
-    }
-
     private void chooseSource() {
         List<LiveTvSources.Source> items = sources.list();
         if (items.isEmpty()) { settings(); return; }
         String[] labels = new String[items.size()]; int current = 0;
         for (int i = 0; i < labels.length; i++) { labels[i] = items.get(i).name; if (source != null && items.get(i).id.equals(source.id)) current = i; }
-        show(new AlertDialog.Builder(activity).setTitle(R.string.live_sources).setSingleChoiceItems(labels, current, (d, selected) -> {
+        show(builder().setTitle(R.string.live_sources).setSingleChoiceItems(labels, current, (d, selected) -> {
             d.dismiss(); selectSource(items.get(selected));
         }).setNegativeButton(android.R.string.cancel, null).create());
     }
     private void settings() {
         String[] choices = {activity.getString(R.string.live_add_url), activity.getString(R.string.live_add_text), activity.getString(R.string.live_import_file), activity.getString(R.string.live_manage)};
-        show(new AlertDialog.Builder(activity).setTitle(R.string.live_sources).setItems(choices, (d, selected) -> {
+        show(builder().setTitle(R.string.live_sources).setItems(choices, (d, selected) -> {
             if (selected == 0) edit(null, false); else if (selected == 1) edit(null, true); else if (selected == 2) importFile(); else manageSources();
         }).setNegativeButton(android.R.string.cancel, null).create());
     }
     private void importFile() {
         List<java.io.File> files = sources.importFiles();
         if (files.isEmpty()) {
-            show(new AlertDialog.Builder(activity).setTitle(R.string.live_import_file).setMessage(R.string.live_import_empty)
+            show(builder().setTitle(R.string.live_import_file).setMessage(R.string.live_import_empty)
                     .setPositiveButton(android.R.string.ok, null).create()); return;
         }
         String[] names = new String[files.size()]; for (int i = 0; i < names.length; i++) names[i] = files.get(i).getName();
-        show(new AlertDialog.Builder(activity).setTitle(R.string.live_import_file).setItems(names, (d, index) -> {
+        show(builder().setTitle(R.string.live_import_file).setItems(names, (d, index) -> {
             try { selectSource(sources.importFile(files.get(index))); toast(R.string.live_saved); }
             catch (Exception failure) { toast(R.string.live_invalid); }
         }).setNegativeButton(android.R.string.cancel, null).create());
@@ -358,11 +439,11 @@ public final class NativeLiveTvPage implements LiveTvPage {
         List<LiveTvSources.Source> items = sources.list();
         if (items.isEmpty()) { edit(null, false); return; }
         String[] labels = new String[items.size()]; for (int i = 0; i < labels.length; i++) labels[i] = items.get(i).name;
-        show(new AlertDialog.Builder(activity).setTitle(R.string.live_manage).setItems(labels, (d, index) -> {
+        show(builder().setTitle(R.string.live_manage).setItems(labels, (d, index) -> {
             LiveTvSources.Source item = items.get(index);
-            show(new AlertDialog.Builder(activity).setTitle(item.name).setItems(new String[]{activity.getString(R.string.live_edit), activity.getString(R.string.live_delete)}, (sub, action) -> {
+            show(builder().setTitle(item.name).setItems(new String[]{activity.getString(R.string.live_edit), activity.getString(R.string.live_delete)}, (sub, action) -> {
                 if (action == 0) edit(item, item.url.isEmpty());
-                else show(new AlertDialog.Builder(activity).setTitle(item.name).setMessage(R.string.live_delete_confirm)
+                else show(builder().setTitle(item.name).setMessage(R.string.live_delete_confirm)
                         .setPositiveButton(R.string.live_delete, (confirm, ignored) -> {
                             try {
                                 sources.delete(item);
@@ -380,10 +461,10 @@ public final class NativeLiveTvPage implements LiveTvPage {
         LinearLayout form = column(); form.setPadding(dp(24), dp(8), dp(24), dp(8));
         TextView formats = text(activity.getString(R.string.live_url_only), 12);
         form.addView(formats, new LinearLayout.LayoutParams(-1, -2));
-        EditText name = new EditText(activity); name.setSingleLine(true); name.setHint(R.string.live_name);
+        EditText name = new EditText(new android.view.ContextThemeWrapper(activity, R.style.LiveTvDialog)); name.setSingleLine(true); name.setHint(R.string.live_name);
         name.setInputType(InputType.TYPE_CLASS_TEXT); if (previous != null) name.setText(previous.name);
         form.addView(name, new LinearLayout.LayoutParams(-1, dp(48)));
-        EditText input = new EditText(activity); input.setHint(local ? R.string.live_content : R.string.live_address);
+        EditText input = new EditText(new android.view.ContextThemeWrapper(activity, R.style.LiveTvDialog)); input.setHint(local ? R.string.live_content : R.string.live_address);
         input.setInputType(InputType.TYPE_CLASS_TEXT | (local ? InputType.TYPE_TEXT_FLAG_MULTI_LINE : InputType.TYPE_TEXT_VARIATION_URI));
         input.setSingleLine(!local); input.setMinLines(local ? 4 : 1); input.setMaxLines(local ? 7 : 1);
         input.setFilters(new android.text.InputFilter[]{new android.text.InputFilter.LengthFilter(local ? LivePlaylist.MAX_BYTES : 4096)});
@@ -391,7 +472,7 @@ public final class NativeLiveTvPage implements LiveTvPage {
             try { input.setText(local ? sources.read(previous) : previous.url); } catch (Exception ignored) { }
         }
         form.addView(input, new LinearLayout.LayoutParams(-1, local ? dp(180) : dp(52)));
-        AlertDialog editor = new AlertDialog.Builder(activity).setTitle(local ? R.string.live_add_text : R.string.live_add_url).setView(form)
+        AlertDialog editor = builder().setTitle(local ? R.string.live_add_text : R.string.live_add_url).setView(form)
                 .setPositiveButton(R.string.live_save, null).setNegativeButton(android.R.string.cancel, null).create();
         editor.setOnShowListener(ignored -> editor.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
             try {
@@ -401,30 +482,33 @@ public final class NativeLiveTvPage implements LiveTvPage {
         }));
         show(editor);
     }
-    private void show(AlertDialog next) { dismissDialog(); dialog = next; next.show(); }
-    private void dismissDialog() { if (dialog != null) dialog.dismiss(); dialog = null; }
+    private AlertDialog.Builder builder() { return new AlertDialog.Builder(new android.view.ContextThemeWrapper(activity, R.style.LiveTvDialog)); }
+    private void show(AlertDialog next) {
+        AlertDialog previous = dialog; dialog = next; cancelAutoHide(); focusToken++;
+        if (previous != null) previous.dismiss();
+        next.setOnDismissListener(ignored -> {
+            if (dialog != next) return;
+            dialog = null;
+            handler.post(() -> {
+                if (!active || closed || dialog != null) return;
+                if (controls == DIRECTORY) focusChannel(); else if (controls == NAVIGATION) focusNavigation.run(); else video.requestFocus();
+                armAutoHide();
+            });
+        });
+        next.show();
+        if (next.getWindow() != null) { next.getWindow().setBackgroundDrawable(LiveTvUi.surface(activity, 0xff171d28, 0xff303b4c, 20)); next.getWindow().setDimAmount(.65f); }
+    }
+    private void dismissDialog() { AlertDialog previous = dialog; dialog = null; if (previous != null) previous.dismiss(); }
     private void toast(int message) { Toast.makeText(activity, message, Toast.LENGTH_LONG).show(); }
     private int dp(float value) { return Math.round(value * activity.getResources().getDisplayMetrics().density); }
-    private LinearLayout row() { LinearLayout view = new LinearLayout(activity); view.setGravity(Gravity.CENTER_VERTICAL); return view; }
     private LinearLayout column() { LinearLayout view = new LinearLayout(activity); view.setOrientation(LinearLayout.VERTICAL); return view; }
-    private TextView text(String value, int size) { TextView view = new TextView(activity); view.setText(value); view.setTextSize(size); view.setTextColor(0xfff1f3f4); view.setGravity(Gravity.CENTER_VERTICAL); return view; }
-    private TextView button(int label, Runnable action) {
-        TextView view = text(activity.getString(label), 12); view.setPadding(dp(10), dp(5), dp(10), dp(5));
-        view.setFocusable(true); view.setClickable(true); view.setGravity(Gravity.CENTER);
-        view.setOnClickListener(v -> action.run());
-        view.setOnFocusChangeListener((v, focus) -> view.setBackgroundColor(focus ? 0xff394453 : 0xff202731));
-        view.setBackgroundColor(0xff202731); return view;
-    }
-    private android.graphics.drawable.Drawable border() {
-        GradientDrawable border = new GradientDrawable(); border.setColor(Color.TRANSPARENT); border.setStroke(dp(2), 0xffd0e1ff); return border;
-    }
+    private TextView text(String value, int size) { TextView view = new TextView(activity); view.setText(value); view.setTextSize(size); view.setTextColor(LiveTvUi.WHITE); view.setGravity(Gravity.CENTER_VERTICAL); view.setIncludeFontPadding(false); return view; }
     private final class Channels extends RecyclerView.Adapter<ChannelHolder> {
         private List<ChannelRow> rows = new ArrayList<>(), pending;
         private boolean posted;
         void refresh() {
-            Set<String> favorites = source == null ? Collections.emptySet() : sources.favorites(source);
             pending = new ArrayList<>();
-            for (LivePlaylist.Channel item : filtered) pending.add(new ChannelRow(item, item == channel, favorites.contains(item.key)));
+            for (LivePlaylist.Channel item : filtered) pending.add(new ChannelRow(item, item == channel));
             apply();
         }
         private void apply() {
@@ -439,36 +523,43 @@ public final class NativeLiveTvPage implements LiveTvPage {
                 @Override public int getNewListSize() { return next.size(); }
                 @Override public boolean areItemsTheSame(int old, int fresh) { return previous.get(old).channel.key.equals(next.get(fresh).channel.key); }
                 @Override public boolean areContentsTheSame(int old, int fresh) {
-                    ChannelRow a = previous.get(old), b = next.get(fresh);
-                    return a.channel == b.channel && a.playing == b.playing && a.favorite == b.favorite;
+                    ChannelRow a = previous.get(old), b = next.get(fresh); return a.channel == b.channel && a.playing == b.playing;
                 }
             });
             rows = next; diff.dispatchUpdatesTo(this);
         }
         @Override public int getItemCount() { return rows.size(); }
         @Override public ChannelHolder onCreateViewHolder(ViewGroup parent, int type) {
-            TextView label = text("", 15); label.setPadding(dp(10), 0, dp(8), 0); label.setSingleLine(true);
-            label.setEllipsize(android.text.TextUtils.TruncateAt.END); label.setFocusable(true); label.setClickable(true);
-            label.setLayoutParams(new RecyclerView.LayoutParams(-1, dp(43))); return new ChannelHolder(label);
+            LiveTvUi.ChannelRow row = new LiveTvUi.ChannelRow(activity);
+            RecyclerView.LayoutParams size = new RecyclerView.LayoutParams(-1, dp(44)); size.bottomMargin = dp(4); row.setLayoutParams(size);
+            return new ChannelHolder(row);
         }
         @Override public void onBindViewHolder(ChannelHolder holder, int position) {
             ChannelRow row = rows.get(position); LivePlaylist.Channel item = row.channel;
-            TextView label = holder.label;
-            label.setText(activity.getString(R.string.live_channel_label, row.playing ? "▶ " : "", item.name, row.favorite ? " ★" : ""));
-            label.setTypeface(Typeface.DEFAULT, item == channel ? Typeface.BOLD : Typeface.NORMAL);
-            label.setBackgroundColor(label.hasFocus() ? 0xff394453 : item == channel ? 0xff253247 : Color.TRANSPARENT);
-            label.setOnFocusChangeListener((v, focused) -> label.setBackgroundColor(focused ? 0xff394453 : item == channel ? 0xff253247 : Color.TRANSPARENT));
-            label.setOnClickListener(v -> { startChannel(item); video.requestFocus(); });
-            label.setOnLongClickListener(v -> { if (source != null) { sources.favorite(source, item); filter(); updateChannelTitle(); } return true; });
+            holder.row.bind(position + 1, item.name, row.playing);
+            holder.row.setContentDescription(row.playing ? activity.getString(R.string.live_now_channel, item.name) : item.name);
+            holder.row.setOnClickListener(v -> { if (item != channel || !watching) startChannel(item); armAutoHide(); });
+            holder.row.setOnKeyListener((v, key, event) -> {
+                int index = holder.getBindingAdapterPosition();
+                if (key == KeyEvent.KEYCODE_DPAD_LEFT || key == KeyEvent.KEYCODE_DPAD_RIGHT
+                        || key == KeyEvent.KEYCODE_DPAD_UP || key == KeyEvent.KEYCODE_DPAD_DOWN) {
+                    if (event.getAction() == KeyEvent.ACTION_DOWN) {
+                        if (key == KeyEvent.KEYCODE_DPAD_LEFT) focusGroup();
+                        else if (key == KeyEvent.KEYCODE_DPAD_UP) { if (index <= 0) setControls(NAVIGATION, true); else focusChannelAt(index - 1); }
+                        else if (key == KeyEvent.KEYCODE_DPAD_DOWN) { if (index >= rows.size() - 1) optionsButton.requestFocus(); else focusChannelAt(index + 1); }
+                    }
+                    return true;
+                }
+                return false;
+            });
         }
     }
     private static final class ChannelRow {
-        final LivePlaylist.Channel channel;
-        final boolean playing, favorite;
-        ChannelRow(LivePlaylist.Channel channel, boolean playing, boolean favorite) { this.channel = channel; this.playing = playing; this.favorite = favorite; }
+        final LivePlaylist.Channel channel; final boolean playing;
+        ChannelRow(LivePlaylist.Channel channel, boolean playing) { this.channel = channel; this.playing = playing; }
     }
     private static final class ChannelHolder extends RecyclerView.ViewHolder {
-        final TextView label;
-        ChannelHolder(TextView label) { super(label); this.label = label; }
+        final LiveTvUi.ChannelRow row;
+        ChannelHolder(LiveTvUi.ChannelRow row) { super(row); this.row = row; }
     }
 }

@@ -1,4 +1,6 @@
 <resources>
+    <item type="id" name="ts_navigation" />
+    <item type="id" name="ts_header_tools" />
     <item type="id" name="ts_tab_home" />
     <item type="id" name="ts_tab_live" />
     <item type="id" name="ts_live_page" />

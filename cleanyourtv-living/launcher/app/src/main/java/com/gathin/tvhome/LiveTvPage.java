@@ -11,6 +11,9 @@ interface LiveTvPage {
     void focus();
     boolean back();
     boolean isWatching();
+    default void bindNavigation(View navigation, Runnable focusNavigation) { }
+    default void navigationFocused() { }
+    default boolean dispatchKey(android.view.KeyEvent event) { return false; }
     void close();
 
     static LiveTvPage create(Activity activity, FrameLayout root, Runnable playbackChanged) {
