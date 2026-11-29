@@ -26,16 +26,12 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.provider.Settings;
-import android.text.Editable;
 import android.text.TextUtils;
-import android.text.TextWatcher;
 import android.text.format.DateFormat;
 import android.view.Gravity;
 import android.view.KeyEvent;
 import android.view.View;
 import android.view.ViewGroup;
-import android.view.inputmethod.InputMethodManager;
-import android.widget.EditText;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
@@ -64,33 +60,31 @@ import java.util.concurrent.Executors;
 
 /** A local, native TV desktop. Cached public film information, with no account, Play services or Google APK resources. */
 public class TvStyleActivity extends Activity {
-    private static final int HOME = 0, APPS = 1, SEARCH = 2;
+    private static final int HOME = 0, APPS = 1;
     private static final int WHITE = 0xfff1f3f4, MUTED = 0xffa1a5ab, BG = 0xff0b0c0f;
     private final Handler handler = new Handler(Looper.getMainLooper());
     private final ExecutorService loader = Executors.newSingleThreadExecutor();
     private final List<App> apps = new ArrayList<>();
     private final Map<String, App> byPackage = new HashMap<>();
-    private final TextView[] tabs = new TextView[3];
+    private final TextView[] tabs = new TextView[2];
     private final List<String> favoriteOrder = new ArrayList<>();
     private final Set<String> selectedFavorites = new HashSet<>();
     private SharedPreferences state;
     private Config config;
     private FrameLayout root, pageHost;
-    private LinearLayout homePage, appsPage, searchPage;
+    private LinearLayout homePage, appsPage;
     private ScrollView homeScroll;
     private FilmPanels films;
     private FilmPanels.CornerArtwork homeArtwork;
-    private TextView searchAppsTitle;
     private FilmCatalogRepository catalogRepository;
     private final FilmCatalogRepository.Callback filmRefresh = updated -> {
         if (this.destroyed) return;
         films.refreshState(false, !updated);
         if (updated) loadApps();
     };
-    private RecyclerView favorites, recent, allApps, searchResults;
-    private Tiles favoriteTiles, recentTiles, appTiles, searchTiles;
-    private EditText query;
-    private TextView clock, appsTitle, recentTitle, searchEmpty;
+    private RecyclerView favorites, recent, allApps;
+    private Tiles favoriteTiles, recentTiles, appTiles;
+    private TextView clock, appsTitle, recentTitle;
     private WallpaperPlayer wallpaper;
     private int page = HOME, generation;
     private boolean switchingPage;
@@ -126,7 +120,8 @@ public class TvStyleActivity extends Activity {
         config = Config.load(this);
         state = getSharedPreferences("tv_style", MODE_PRIVATE);
         revision = getSharedPreferences(Config.SETTINGS_NAME, MODE_PRIVATE).getLong(Config.SETTINGS_REVISION_KEY, 0);
-        page = saved == null ? HOME : saved.getInt("page", HOME);
+        // Older versions could save the removed search page; resume those sessions on Home.
+        page = saved != null && saved.getInt("page", HOME) == APPS ? APPS : HOME;
         managing = saved != null && saved.getBoolean("managing");
         returnPackage = saved == null ? null : saved.getString("focus");
         readOrder();
@@ -160,21 +155,16 @@ public class TvStyleActivity extends Activity {
         pageParams.topMargin = dp(20); main.addView(pageHost, pageParams);
         buildPages();
         showPage(page);
-        if (saved != null) query.setText(saved.getString("query", ""));
         tabs[page].requestFocus();
     }
 
     private View header() {
         LinearLayout row = new LinearLayout(this); row.setGravity(Gravity.CENTER_VERTICAL);
         row.setClipChildren(false); row.setClipToPadding(false);
-        for (int key : new int[]{SEARCH, HOME, APPS}) {
-            TextView tab = text(key == SEARCH ? R.string.ts_search : key == HOME ? R.string.ts_home : R.string.ts_apps, 19, MUTED);
-            tab.setId(key == HOME ? R.id.ts_tab_home : key == APPS ? R.id.ts_tab_apps : R.id.ts_tab_search); tab.setGravity(Gravity.CENTER_VERTICAL);
+        for (int key : new int[]{HOME, APPS}) {
+            TextView tab = text(key == HOME ? R.string.ts_home : R.string.ts_apps, 19, MUTED);
+            tab.setId(key == HOME ? R.id.ts_tab_home : R.id.ts_tab_apps); tab.setGravity(Gravity.CENTER_VERTICAL);
             tab.setPadding(dp(13), dp(2), dp(13), dp(8)); tab.setFocusableInTouchMode(true);
-            if (key == SEARCH) {
-                Drawable icon = new Icon(0, MUTED); icon.setBounds(0, 0, dp(19), dp(19));
-                tab.setCompoundDrawables(icon, null, null, null); tab.setCompoundDrawablePadding(dp(9));
-            }
             tab.setOnFocusChangeListener((v, focused) -> {
                 tab.setTextColor(focused ? WHITE : key == page ? WHITE : MUTED);
                 if (focused && !switchingPage && key != page) { managing = false; showPage(key); }
@@ -233,38 +223,6 @@ public class TvStyleActivity extends Activity {
         appsPage.addView(allApps, new LinearLayout.LayoutParams(-1, 0, 1));
         pageHost.addView(appsPage, new FrameLayout.LayoutParams(-1, -1));
 
-        searchPage = vertical(); query = new EditText(this); query.setId(R.id.ts_query);
-        query.setSingleLine(true); query.setTextSize(18); query.setTextColor(WHITE); query.setHintTextColor(MUTED);
-        query.setHint(R.string.ts_search_hint); query.setPadding(dp(18), 0, dp(18), 0);
-        query.setBackground(background(0xff20242c, 25, 0)); query.setSelectAllOnFocus(true);
-        query.setInputType(android.text.InputType.TYPE_CLASS_TEXT);
-        searchPage.addView(query, new LinearLayout.LayoutParams(dp(490), dp(48)));
-        TextView help = text(R.string.ts_search_help, 12, MUTED);
-        help.setPadding(0, dp(13), 0, dp(6)); searchPage.addView(help, new LinearLayout.LayoutParams(-1, dp(40)));
-        searchPage.addView(films.searchShelf, new LinearLayout.LayoutParams(-1, -2));
-        searchAppsTitle = text(R.string.ts_installed, 12, MUTED);
-        searchPage.addView(searchAppsTitle, new LinearLayout.LayoutParams(-1, dp(23)));
-        searchEmpty = text(R.string.ts_no_results, 15, MUTED); searchPage.addView(searchEmpty);
-        searchTiles = new Tiles(false); searchResults = tiles(searchTiles, false); searchResults.setId(R.id.ts_search_results);
-        searchPage.addView(searchResults, new LinearLayout.LayoutParams(-1, 0, 1));
-        pageHost.addView(searchPage, new FrameLayout.LayoutParams(-1, -1));
-        query.addTextChangedListener(new TextWatcher() {
-            @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
-            @Override public void onTextChanged(CharSequence s, int start, int before, int count) { filter(); }
-            @Override public void afterTextChanged(Editable e) {}
-        });
-        query.setOnKeyListener((v, code, event) -> {
-            if (code == KeyEvent.KEYCODE_DPAD_DOWN) {
-                if (event.getAction() == KeyEvent.ACTION_DOWN) { hideKeyboard(); if (!films.focusSearchResult()) focusFirst(searchResults); }
-                return true;
-            }
-            if (code == KeyEvent.KEYCODE_DPAD_UP) {
-                if (event.getAction() == KeyEvent.ACTION_DOWN) { hideKeyboard(); tabs[SEARCH].requestFocus(); }
-                return true;
-            }
-            return false;
-        });
-        query.setOnEditorActionListener((v, action, e) -> { hideKeyboard(); if (!films.focusSearchResult()) focusFirst(searchResults); return true; });
     }
 
     private View customize() {
@@ -297,20 +255,18 @@ public class TvStyleActivity extends Activity {
         page = next; homeScroll.setVisibility(next == HOME ? View.VISIBLE : View.GONE);
         homeArtwork.setVisibility(next == HOME ? View.VISIBLE : View.GONE);
         appsPage.setVisibility(next == APPS ? View.VISIBLE : View.GONE);
-        searchPage.setVisibility(next == SEARCH ? View.VISIBLE : View.GONE);
         for (int i = 0; i < tabs.length; i++) if (tabs[i] != null) {
             tabs[i].setTextColor(i == next || tabs[i].hasFocus() ? WHITE : MUTED);
             tabs[i].setTypeface(Typeface.create("sans-serif", i == next ? Typeface.BOLD : Typeface.NORMAL));
             tabs[i].setBackground(new TabMark(i == next));
         }
-        if (next != SEARCH) hideKeyboard();
         if (appTiles != null) render();
         } finally { switchingPage = false; }
     }
 
     private void manage() { managing = true; showPage(APPS); focusPage(); }
     private void focusPage() {
-        if (page == SEARCH) query.requestFocus(); else if (page == HOME) films.focusStart(); else focusFirst(allApps);
+        if (page == HOME) films.focusStart(); else focusFirst(allApps);
     }
     private void focusFirst(RecyclerView list) {
         if (list.getAdapter().getItemCount() == 0) { tabs[page].requestFocus(); return; }
@@ -417,19 +373,7 @@ public class TvStyleActivity extends Activity {
         history.sort((a, b) -> Long.compare(LastOpened.get(this, b.pkg), LastOpened.get(this, a.pkg)));
         if (history.size() > 8) history = new ArrayList<>(history.subList(0, 8));
         recentTiles.set(history); recent.setVisibility(history.isEmpty() ? View.GONE : View.VISIBLE);
-        recentTitle.setVisibility(history.isEmpty() ? View.GONE : View.VISIBLE); filter();
-    }
-
-    private void filter() {
-        if (searchTiles == null) return;
-        List<App> result = new ArrayList<>(); String value = query.getText().toString();
-        for (App app : apps) if (TvStyleModel.matches(app.label, app.pkg, value)) result.add(app);
-        films.search(value);
-        searchTiles.set(result);
-        boolean showApps = !value.trim().isEmpty() && !result.isEmpty();
-        searchResults.setVisibility(showApps ? View.VISIBLE : View.GONE);
-        searchAppsTitle.setVisibility(showApps ? View.VISIBLE : View.GONE);
-        searchEmpty.setVisibility(loaded && !value.trim().isEmpty() && result.isEmpty() && !films.hasSearchResults() ? View.VISIBLE : View.GONE);
+        recentTitle.setVisibility(history.isEmpty() ? View.GONE : View.VISIBLE);
     }
 
     private void toggleFavorite(App app) {
@@ -467,7 +411,7 @@ public class TvStyleActivity extends Activity {
     private void saveOrder() { state.edit().putString("favorite_order", new JSONArray(favoriteOrder).toString()).apply(); }
 
     private void restoreFocus(String key) {
-        RecyclerView list = page == HOME ? favorites : page == APPS ? allApps : searchResults;
+        RecyclerView list = page == HOME ? favorites : allApps;
         Tiles adapter = (Tiles) list.getAdapter(); int position = -1;
         for (int i = 0; i < adapter.items.size(); i++) if (adapter.items.get(i).pkg.equals(key)) { position = i; break; }
         if (position < 0) return;
@@ -475,7 +419,7 @@ public class TvStyleActivity extends Activity {
         list.post(() -> { if (!resumed) return; RecyclerView.ViewHolder holder = list.findViewHolderForAdapterPosition(target); if (holder != null) holder.itemView.requestFocus(); });
     }
     private void launch(App app) {
-        returnPackage = app.pkg; restoreTileFocus = true; hideKeyboard();
+        returnPackage = app.pkg; restoreTileFocus = true;
         // Keep a normal app launch in this desktop task, so Back returns here even while the
         // preview is not the system HOME owner. Single-task apps may still choose their own task.
         Intent intent = new Intent(Intent.ACTION_MAIN).setComponent(app.component);
@@ -490,7 +434,7 @@ public class TvStyleActivity extends Activity {
                 || getPackageManager().resolveActivity(intent, 0) == null) {
             toast(R.string.ts_unavailable); loadApps(); return;
         }
-        hideKeyboard(); restoreTileFocus = false; returnPackage = entry.platform.packageName;
+        restoreTileFocus = false; returnPackage = entry.platform.packageName;
         try { startActivity(intent); LastOpened.record(this, entry.platform.packageName); }
         catch (RuntimeException failure) { toast(R.string.ts_unavailable); }
     }
@@ -530,10 +474,6 @@ public class TvStyleActivity extends Activity {
     }
     private RecyclerView parentList(View tile) { return tile.getParent() instanceof RecyclerView ? (RecyclerView) tile.getParent() : null; }
 
-    private void hideKeyboard() {
-        if (query == null) return; InputMethodManager input = (InputMethodManager) getSystemService(INPUT_METHOD_SERVICE);
-        if (input != null) input.hideSoftInputFromWindow(query.getWindowToken(), 0);
-    }
     private void toast(int message) { Toast.makeText(this, message, Toast.LENGTH_SHORT).show(); }
 
     @Override protected void onResume() {
@@ -560,13 +500,11 @@ public class TvStyleActivity extends Activity {
     private void restartIdle() { handler.removeCallbacks(idle); if (config.homeIdleClockMinutes > 0) handler.postDelayed(idle, config.homeIdleClockMinutes * 60_000L); }
     @Override protected void onSaveInstanceState(Bundle out) {
         super.onSaveInstanceState(out); if (!usesTvStyleHome()) return; out.putInt("page", page); out.putBoolean("managing", managing);
-        out.putString("query", query.getText().toString()); out.putString("focus", returnPackage);
+        out.putString("focus", returnPackage);
     }
     @Override protected void onNewIntent(Intent intent) { super.onNewIntent(intent); if (!usesTvStyleHome()) return; managing = false; returnPackage = null; restoreTileFocus = false; showPage(HOME); homeScroll.scrollTo(0, 0); tabs[HOME].requestFocus(); requestCatalog(false); }
     @Override public void onBackPressed() {
         if (!usesTvStyleHome()) { super.onBackPressed(); return; }
-        hideKeyboard();
-        if (page == SEARCH && query.length() > 0) { query.setText(""); query.requestFocus(); return; }
         if (page != HOME || managing) { managing = false; showPage(HOME); tabs[HOME].requestFocus(); return; }
         homeScroll.smoothScrollTo(0, 0);
         tabs[HOME].requestFocus();
@@ -653,7 +591,7 @@ public class TvStyleActivity extends Activity {
         @Override public void onBindViewHolder(@NonNull Tile holder, int position) {
             App app = position < items.size() ? items.get(position) : null;
             // Each ImageView needs its own Drawable bounds/callback. The same app is visible
-            // in favourites, recents and search; only the immutable bitmap may be shared.
+            // in favourites, recents and all apps; only the immutable bitmap may be shared.
             Drawable art = app == null ? new Icon(3, MUTED) : app.art;
             if (app != null) art = tileArtwork(art, getResources());
             holder.image.setImageDrawable(art);
@@ -688,9 +626,7 @@ public class TvStyleActivity extends Activity {
                 if (page == HOME) return false;
                 if (pos < 6) {
                     if (event.getAction() == KeyEvent.ACTION_DOWN) {
-                        if (page == SEARCH) query.requestFocus();
-                        else if (page == HOME && parentList(holder.itemView) == recent) focusFirst(favorites);
-                        else tabs[page].requestFocus();
+                        tabs[page].requestFocus();
                     }
                     return true;
                 }

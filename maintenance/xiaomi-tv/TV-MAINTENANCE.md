@@ -4,6 +4,8 @@
 
 ## 最新实际状态：已恢复小米桌面
 
+2026-11-29 搜索分页移除：独立 `com.gathin.tvhome.tvstyle` 已同签名更新至23 / 3.0-living.7.2-preview。顶部仅保留“首页、应用”，旧搜索页保存状态恢复首页。348项回归中346通过、2项条件跳过，lint无Error/Fatal，实机ADB页面切换、左侧边界、上下导航与返回首页检查通过。已有22版APK保存在 `cleanyourtv-living/private/home-label-cleanup-20261129/living-label-cleanup-v22.apk`；新包与验证在 `cleanyourtv-living/private/remove-search-tab-20261129/`。本轮未导出额外设备快照，未改系统Home或桌面配置；实体遥控器和重启未重测。
+
 2026-11-29 首页文字简化：独立 `com.gathin.tvhome.tvstyle` 已同签名更新至22 / 3.0-living.7.1-preview。按用户最新要求，喜欢的App下方名称隐藏；顶部精选标签只显示精选电影／精选剧集，不再拼接平台；电影和其他视频卡片移除来源行，只保留片名，相应占位同步收紧。347项回归中345通过、2项条件跳过，lint无Error/Fatal；实机UI、滚动后片名与来源检查、ADB导航和简介通过。主题、片单、系统状态相同，应用页18张卡片内部逐像素不变。21版实际APK、改动前差异和验证在 `cleanyourtv-living/private/home-label-cleanup-20261129/`；实体遥控器和重启未重测。
 
 2026-11-29 沉浸海报首页：按用户确认的预览，独立 `com.gathin.tvhome.tvstyle` 已同签名更新至21 / 3.0-living.7-preview。海报仅在右上角局部露出，以左侧／底部透明蒙版融入酒红黑壁纸，顶部补强衰减保证时钟与设置图标清楚；左侧显示影片信息，下方依次为喜欢的App、电影推荐、剧集与视频推荐，App名称常显。347项测试中345通过、2项条件跳过，lint无Error/Fatal。实机截图、ADB上下导航、加号向上、简介及页面切换检查通过；应用页18张卡片内部逐像素不变，主题和系统状态不变。片单按既有1小时规则从13:04刷新为14:04缓存。备份20版实际APK、原源码差异及全部验收位于 `cleanyourtv-living/private/corner-home-20261129/`；实体遥控器和重启未重测，默认Home仍小米。

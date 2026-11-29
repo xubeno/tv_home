@@ -1,7 +1,6 @@
 package com.gathin.tvhome;
 
 import android.view.View;
-import android.widget.EditText;
 import androidx.recyclerview.widget.RecyclerView;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -23,10 +22,11 @@ public class TvStyleActivityTest {
         try (ActivityController<TvStyleActivity> c = Robolectric.buildActivity(TvStyleActivity.class).setup()) {
             TvStyleActivity a = c.get();
             assertEquals("首页", ((android.widget.TextView)a.findViewById(R.id.ts_tab_home)).getText().toString());
-            a.findViewById(R.id.ts_tab_search).requestFocus();
-            EditText query = a.findViewById(R.id.ts_query);
-            assertTrue(query.isShown());
-            query.setText("腾讯"); a.onBackPressed(); assertEquals("", query.getText().toString());
+            assertEquals("应用", ((android.widget.TextView)a.findViewById(R.id.ts_tab_apps)).getText().toString());
+            assertNull(a.findViewById(R.id.ts_tab_search));
+            assertNull(a.findViewById(R.id.ts_query));
+            a.findViewById(R.id.ts_tab_apps).requestFocus();
+            assertTrue(a.findViewById(R.id.ts_all_apps).isShown());
             a.onBackPressed();
             assertTrue(a.findViewById(R.id.ts_favorites).isShown());
             assertFalse(a.isFinishing());
@@ -50,27 +50,24 @@ public class TvStyleActivityTest {
         android.graphics.drawable.Drawable source = new android.graphics.drawable.BitmapDrawable(resources,
                 android.graphics.Bitmap.createBitmap(4, 4, android.graphics.Bitmap.Config.ARGB_8888));
         android.graphics.drawable.Drawable home = TvStyleActivity.tileArtwork(source, resources);
-        android.graphics.drawable.Drawable search = TvStyleActivity.tileArtwork(source, resources);
-        assertNotSame(home, search);
+        android.graphics.drawable.Drawable apps = TvStyleActivity.tileArtwork(source, resources);
+        assertNotSame(home, apps);
         home.setBounds(0, 0, 260, 148);
-        search.setBounds(0, 0, 255, 148);
+        apps.setBounds(0, 0, 255, 148);
         assertEquals(260, home.getBounds().width());
-        assertEquals(255, search.getBounds().width());
+        assertEquals(255, apps.getBounds().width());
     }
 
-    @Test public void clickingTabsWithoutFocusSelectsThreeDifferentPages() {
+    @Test public void clickingTabsWithoutFocusSwitchesBetweenHomeAndApps() {
         try (ActivityController<TvStyleActivity> c = Robolectric.buildActivity(TvStyleActivity.class).setup()) {
             TvStyleActivity a = c.get();
             a.findViewById(R.id.ts_tab_apps).performClick();
             assertTrue(a.findViewById(R.id.ts_all_apps).isShown());
             assertFalse(a.findViewById(R.id.ts_corner_artwork).isShown());
-            a.findViewById(R.id.ts_tab_search).performClick();
-            assertTrue(a.findViewById(R.id.ts_query).isShown());
-            assertFalse(a.findViewById(R.id.ts_all_apps).isShown());
             a.findViewById(R.id.ts_tab_home).performClick();
             assertTrue(a.findViewById(R.id.ts_film_hero).isShown());
             assertTrue(a.findViewById(R.id.ts_corner_artwork).isShown());
-            assertFalse(a.findViewById(R.id.ts_query).isShown());
+            assertFalse(a.findViewById(R.id.ts_all_apps).isShown());
         }
     }
     @Test
@@ -134,7 +131,7 @@ public class TvStyleActivityTest {
             assertNotSame(movie, replacement);
             assertTrue(replacement.hasFocus());
             assertTrue(activity.findViewById(R.id.ts_film_hero).isShown());
-            assertFalse(activity.findViewById(R.id.ts_query).isShown());
+            assertFalse(activity.findViewById(R.id.ts_all_apps).isShown());
             assertTrue(activity.findViewById(R.id.ts_film_hero).getContentDescription().toString().contains("电影测试更新"));
         }
     }
@@ -145,13 +142,22 @@ public class TvStyleActivityTest {
             assertEquals(1, row.getAdapter().getItemCount());
         }
     }
-    @Test public void recreationKeepsSearchQueryAndPage() {
+    @Test public void recreationKeepsAppsPage() {
         try (ActivityController<TvStyleActivity> c = Robolectric.buildActivity(TvStyleActivity.class).setup()) {
-            c.get().findViewById(R.id.ts_tab_search).requestFocus();
-            ((EditText)c.get().findViewById(R.id.ts_query)).setText("video");
+            c.get().findViewById(R.id.ts_tab_apps).requestFocus();
             c.recreate();
-            EditText query = c.get().findViewById(R.id.ts_query);
-            assertTrue(query.isShown()); assertEquals("video", query.getText().toString());
+            assertTrue(c.get().findViewById(R.id.ts_all_apps).isShown());
+            assertTrue(c.get().findViewById(R.id.ts_tab_apps).hasFocus());
+        }
+    }
+    @Test public void removedSearchPageStateRestoresHome() {
+        android.os.Bundle saved = new android.os.Bundle();
+        saved.putInt("page", 2);
+        saved.putString("query", "video");
+        try (ActivityController<TvStyleActivity> c = Robolectric.buildActivity(TvStyleActivity.class).setup(saved)) {
+            assertTrue(c.get().findViewById(R.id.ts_favorites).isShown());
+            assertTrue(c.get().findViewById(R.id.ts_tab_home).hasFocus());
+            assertNull(c.get().findViewById(R.id.ts_query));
         }
     }
 }
