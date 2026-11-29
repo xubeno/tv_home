@@ -1,4 +1,5 @@
 <resources>
+    <string name="ts_live">Live TV</string>
     <string name="ts_preview_name">Living Home · Preview</string>
     <string name="ts_search">Search</string>
     <string name="ts_home">Home</string>

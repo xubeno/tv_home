@@ -60,13 +60,14 @@ import java.util.concurrent.Executors;
 
 /** A local, native TV desktop. Cached public film information, with no account, Play services or Google APK resources. */
 public class TvStyleActivity extends Activity {
-    private static final int HOME = 0, APPS = 1;
+    private static final int HOME = 0, APPS = 1, LIVE = 3; // 2 was the removed search page.
     private static final int WHITE = 0xfff1f3f4, MUTED = 0xffa1a5ab, BG = 0xff0b0c0f;
     private final Handler handler = new Handler(Looper.getMainLooper());
     private final ExecutorService loader = Executors.newSingleThreadExecutor();
     private final List<App> apps = new ArrayList<>();
     private final Map<String, App> byPackage = new HashMap<>();
-    private final TextView[] tabs = new TextView[2];
+    private final TextView[] tabs = new TextView[4];
+    private LiveTvPage live;
     private final List<String> favoriteOrder = new ArrayList<>();
     private final Set<String> selectedFavorites = new HashSet<>();
     private SharedPreferences state;
@@ -121,7 +122,8 @@ public class TvStyleActivity extends Activity {
         state = getSharedPreferences("tv_style", MODE_PRIVATE);
         revision = getSharedPreferences(Config.SETTINGS_NAME, MODE_PRIVATE).getLong(Config.SETTINGS_REVISION_KEY, 0);
         // Older versions could save the removed search page; resume those sessions on Home.
-        page = saved != null && saved.getInt("page", HOME) == APPS ? APPS : HOME;
+        int restored = saved == null ? HOME : saved.getInt("page", HOME);
+        page = restored == APPS || restored == LIVE ? restored : HOME;
         managing = saved != null && saved.getBoolean("managing");
         returnPackage = saved == null ? null : saved.getString("focus");
         readOrder();
@@ -132,6 +134,8 @@ public class TvStyleActivity extends Activity {
         root = new FrameLayout(this);
         root.setBackgroundColor(BG);
         setContentView(root);
+        live = LiveTvPage.create(this, root, this::restartIdle);
+        if (page == LIVE && live == null) page = HOME;
         wallpaper = new WallpaperPlayer(this, root, config);
         if (config.wallpaperEnabled) {
             View shade = new View(this); shade.setBackgroundColor(0x70080a0e);
@@ -161,9 +165,9 @@ public class TvStyleActivity extends Activity {
     private View header() {
         LinearLayout row = new LinearLayout(this); row.setGravity(Gravity.CENTER_VERTICAL);
         row.setClipChildren(false); row.setClipToPadding(false);
-        for (int key : new int[]{HOME, APPS}) {
-            TextView tab = text(key == HOME ? R.string.ts_home : R.string.ts_apps, 19, MUTED);
-            tab.setId(key == HOME ? R.id.ts_tab_home : R.id.ts_tab_apps); tab.setGravity(Gravity.CENTER_VERTICAL);
+        for (int key : live == null ? new int[]{HOME, APPS} : new int[]{HOME, LIVE, APPS}) {
+            TextView tab = text(key == HOME ? R.string.ts_home : key == LIVE ? R.string.ts_live : R.string.ts_apps, 19, MUTED);
+            tab.setId(key == HOME ? R.id.ts_tab_home : key == LIVE ? R.id.ts_tab_live : R.id.ts_tab_apps); tab.setGravity(Gravity.CENTER_VERTICAL);
             tab.setPadding(dp(13), dp(2), dp(13), dp(8)); tab.setFocusableInTouchMode(true);
             tab.setOnFocusChangeListener((v, focused) -> {
                 tab.setTextColor(focused ? WHITE : key == page ? WHITE : MUTED);
@@ -222,6 +226,7 @@ public class TvStyleActivity extends Activity {
         appTiles = new Tiles(false); allApps = tiles(appTiles, false); allApps.setId(R.id.ts_all_apps);
         appsPage.addView(allApps, new LinearLayout.LayoutParams(-1, 0, 1));
         pageHost.addView(appsPage, new FrameLayout.LayoutParams(-1, -1));
+        if (live != null) pageHost.addView(live.view(), new FrameLayout.LayoutParams(-1, -1));
 
     }
 
@@ -255,6 +260,9 @@ public class TvStyleActivity extends Activity {
         page = next; homeScroll.setVisibility(next == HOME ? View.VISIBLE : View.GONE);
         homeArtwork.setVisibility(next == HOME ? View.VISIBLE : View.GONE);
         appsPage.setVisibility(next == APPS ? View.VISIBLE : View.GONE);
+        if (resumed && next == LIVE) wallpaper.stop();
+        if (live != null) { live.view().setVisibility(next == LIVE ? View.VISIBLE : View.GONE); live.setActive(next == LIVE && resumed); }
+        if (resumed) { if (next != LIVE) wallpaper.start(); restartIdle(); }
         for (int i = 0; i < tabs.length; i++) if (tabs[i] != null) {
             tabs[i].setTextColor(i == next || tabs[i].hasFocus() ? WHITE : MUTED);
             tabs[i].setTypeface(Typeface.create("sans-serif", i == next ? Typeface.BOLD : Typeface.NORMAL));
@@ -266,7 +274,7 @@ public class TvStyleActivity extends Activity {
 
     private void manage() { managing = true; showPage(APPS); focusPage(); }
     private void focusPage() {
-        if (page == HOME) films.focusStart(); else focusFirst(allApps);
+        if (page == HOME) films.focusStart(); else if (page == LIVE && live != null) live.focus(); else focusFirst(allApps);
     }
     private void focusFirst(RecyclerView list) {
         if (list.getAdapter().getItemCount() == 0) { tabs[page].requestFocus(); return; }
@@ -481,7 +489,9 @@ public class TvStyleActivity extends Activity {
         if (!usesTvStyleHome()) return; resumed = true;
         long current = getSharedPreferences(Config.SETTINGS_NAME, MODE_PRIVATE).getLong(Config.SETTINGS_REVISION_KEY, 0);
         if (current != revision) { recreate(); return; }
-        wallpaper.start(); handler.removeCallbacks(tick); tick.run(); restartIdle(); loadApps();
+        if (page != LIVE) wallpaper.start();
+        if (live != null) live.setActive(page == LIVE);
+        handler.removeCallbacks(tick); tick.run(); restartIdle(); loadApps();
     }
     @Override protected void onStart() {
         super.onStart();
@@ -492,12 +502,12 @@ public class TvStyleActivity extends Activity {
     }
     @Override protected void onPause() {
         super.onPause();
-        if (!usesTvStyleHome()) return; resumed = false; wallpaper.stop(); handler.removeCallbacks(tick); handler.removeCallbacks(idle);
+        if (!usesTvStyleHome()) return; resumed = false; if (live != null) live.setActive(false); wallpaper.stop(); handler.removeCallbacks(tick); handler.removeCallbacks(idle);
     }
     @Override protected void onStop() { super.onStop(); if (!usesTvStyleHome()) return; if (registered) { unregisterReceiver(packages); registered = false; } }
-    @Override protected void onDestroy() { destroyed = true; super.onDestroy(); if (!usesTvStyleHome()) return; wallpaper.close(); films.close(); if (catalogRepository != null) catalogRepository.remove(filmRefresh); loader.shutdownNow(); handler.removeCallbacksAndMessages(null); }
+    @Override protected void onDestroy() { destroyed = true; super.onDestroy(); if (!usesTvStyleHome()) return; if (live != null) live.close(); wallpaper.close(); films.close(); if (catalogRepository != null) catalogRepository.remove(filmRefresh); loader.shutdownNow(); handler.removeCallbacksAndMessages(null); }
     @Override public void onUserInteraction() { super.onUserInteraction(); if (usesTvStyleHome()) restartIdle(); }
-    private void restartIdle() { handler.removeCallbacks(idle); if (config.homeIdleClockMinutes > 0) handler.postDelayed(idle, config.homeIdleClockMinutes * 60_000L); }
+    private void restartIdle() { handler.removeCallbacks(idle); if (resumed && config.homeIdleClockMinutes > 0 && !(live != null && live.isWatching())) handler.postDelayed(idle, config.homeIdleClockMinutes * 60_000L); }
     @Override protected void onSaveInstanceState(Bundle out) {
         super.onSaveInstanceState(out); if (!usesTvStyleHome()) return; out.putInt("page", page); out.putBoolean("managing", managing);
         out.putString("focus", returnPackage);
@@ -505,6 +515,7 @@ public class TvStyleActivity extends Activity {
     @Override protected void onNewIntent(Intent intent) { super.onNewIntent(intent); if (!usesTvStyleHome()) return; managing = false; returnPackage = null; restoreTileFocus = false; showPage(HOME); homeScroll.scrollTo(0, 0); tabs[HOME].requestFocus(); requestCatalog(false); }
     @Override public void onBackPressed() {
         if (!usesTvStyleHome()) { super.onBackPressed(); return; }
+        if (page == LIVE && live != null && live.back()) return;
         if (page != HOME || managing) { managing = false; showPage(HOME); tabs[HOME].requestFocus(); return; }
         homeScroll.smoothScrollTo(0, 0);
         tabs[HOME].requestFocus();

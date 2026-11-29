@@ -1,8 +1,14 @@
 from pathlib import Path
+import argparse
 import json
 ROOT=Path(__file__).resolve().parents[1]
+parser=argparse.ArgumentParser()
+parser.add_argument('--tv-style', action='store_true', help='Check the opt-in launcher with embedded Media3 (4 MiB budget).')
+parser.add_argument('--launcher-only', action='store_true', help='Check only the standard offline launcher.')
+args=parser.parse_args()
 results=[]
-for project,budget in [('launcher',768*1024),('companion/android',256*1024)]:
+projects=[('launcher',4*1024*1024)] if args.tv_style else [('launcher',768*1024)] if args.launcher_only else [('launcher',768*1024),('companion/android',256*1024)]
+for project,budget in projects:
     paths=list((ROOT/project/'app/build/outputs/apk/release').glob('*.apk'))
     if not paths:raise SystemExit('No release APK: '+project)
     for p in paths:

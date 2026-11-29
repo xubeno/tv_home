@@ -7,6 +7,8 @@
 | Outfit 字体 | launcher/FONT-LICENSE-OFL.txt；OFL-1.1 |
 | 新增适配工具、文档、SVG功能示意与网络/Companion源码 | MIT；保留仓库及 companion/LICENSE 的署名 |
 | SmartTube 源补丁涉及原代码 | integrations/smarttube/LICENSE；MIT；补丁不附带品牌替换图片或完整客户端 |
+| 内置直播的源解析、播放与换台逻辑 | yaoxieyoulei/mytv-android（天光云影）@ 00893f81017efca8b1c1da6a842b5e4d432597f5；Java 适配，保留 [MIT 许可](licenses/MYTV-ANDROID.txt)；具体文件和边界见 [直播说明](docs/LIVE-TV.md) |
+| 直播构建使用的 Media3 1.8.1 | AndroidX Media3，Apache-2.0；通过 Google Maven 获取，不携带第三方 APK 或 IJK 原生库 |
 | Gradle wrapper / AndroidX / Android SDK / 测试工具 | 各自原许可证；不因本仓库 MIT 改变；随附 wrapper 内原许可证另见 [GRADLE-WRAPPER.txt](licenses/GRADLE-WRAPPER.txt) |
 | Clash Meta for Android 与其他外部软件 | 仅来源链接和版本记录，未捆绑其二进制/源码；不把外部许可改成 MIT |
 

@@ -8,3 +8,6 @@ maintenance/xiaomi-tv/recovery/tv-app-artwork-20261128/
 
 # Keep the downloaded Play Store recovery APK local.
 maintenance/xiaomi-tv/recovery/google-home-gms-20261128/playstore.apk
+
+# Private installation backups, device records and user channel lists.
+maintenance/xiaomi-tv/recovery/embedded-live-tv-20261129/

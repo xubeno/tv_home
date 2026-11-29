@@ -1,4 +1,5 @@
 <resources>
+    <string name="ts_live">直播</string>
     <string name="ts_preview_name">客厅桌面 · 试用版</string>
     <string name="ts_search">搜索</string>
     <string name="ts_home">首页</string>

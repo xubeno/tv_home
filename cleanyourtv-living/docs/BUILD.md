@@ -21,6 +21,8 @@ python scripts/check_public.py
 
 Debug 生成 app-debug.apk（开发签名，可安装）；未提供签名时 Release 生成 app-release-unsigned.apk（不能直接安装）。Launcher 体积预算 768 KiB，Companion 256 KiB，用 `python scripts/check_apk_size.py` 检查。它们是本分支预算，不冒充通过上游 576 KiB 门槛。
 
+影视／内置直播版使用 `-PtvStyleHome=true -PlauncherApplicationId=com.gathin.tvhome.tvstyle` 构建，并运行同样的 `testReleaseUnitTest lintRelease assembleDebug assembleRelease`。仅该构建编译 `src/tvStyle/java`、合入联网与 HTTP 支持及 Media3 1.8.1，并加入 `src/testTvStyle/java` 测试。该版 Release 单独使用 4 MiB 预算，执行 `python scripts/check_apk_size.py --tv-style`；标准桌面的 768 KiB 预算不变。详见 [内置直播](LIVE-TV.md)。
+
 ## 自己签名、长期更新
 
 两模块均只从进程环境读取：`CYT_STORE_FILE`、`CYT_STORE_PASSWORD`、`CYT_KEY_ALIAS`、`CYT_KEY_PASSWORD`。四项全部未设置就输出 unsigned；只设置部分会明确报错。密钥放仓库外，由本人保管。不要把密码放命令行参数、工作流文件或共享终端日志。

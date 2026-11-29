@@ -2,6 +2,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <!-- Only merged by the explicitly opted-in tvStyleHome build. -->
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- User-configured LAN and IPTV servers commonly use HTTP. TV-style build only. -->
+    <application android:usesCleartextTraffic="true" />
     <queries>
         <package android:name="com.ktcp.video" />
         <package android:name="com.cibn.tv" />

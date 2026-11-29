@@ -1,5 +1,10 @@
 <resources>
     <item type="id" name="ts_tab_home" />
+    <item type="id" name="ts_tab_live" />
+    <item type="id" name="ts_live_page" />
+    <item type="id" name="ts_live_player" />
+    <item type="id" name="ts_live_channels" />
+    <item type="id" name="ts_live_settings" />
     <item type="id" name="ts_tab_apps" />
     <item type="id" name="ts_tab_search" />
     <item type="id" name="ts_query" />

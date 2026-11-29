@@ -20,8 +20,8 @@ android {
         applicationId providers.gradleProperty('launcherApplicationId').getOrElse('com.gathin.tvhome')
         minSdk 26
         targetSdk 34
-        versionCode providers.gradleProperty('tvStyleHome').getOrElse('false') == 'true' ? 23 : 12
-        versionName providers.gradleProperty('tvStyleHome').getOrElse('false') == 'true' ? '3.0-living.7.2-preview' : '3.0-living.1'
+        versionCode providers.gradleProperty('tvStyleHome').getOrElse('false') == 'true' ? 25 : 12
+        versionName providers.gradleProperty('tvStyleHome').getOrElse('false') == 'true' ? '3.0-living.8.1-preview' : '3.0-living.1'
         // An independent preview can opt in without changing the established desktop build.
         resValue 'bool', 'tv_style_home_enabled', providers.gradleProperty('tvStyleHome').getOrElse('false')
         manifestPlaceholders = [launcherLabel: providers.gradleProperty('tvStyleHome').getOrElse('false') == 'true'
@@ -33,6 +33,10 @@ android {
         sourceSets {
             release.manifest.srcFile 'src/tvStyle/AndroidManifest.xml'
             debug.manifest.srcFile 'src/tvStyle/AndroidManifest.xml'
+            main.java.srcDir 'src/tvStyle/java'
+            main.res.srcDir 'src/tvStyle/res'
+            main.assets.srcDir 'src/tvStyle/assets'
+            test.java.srcDir 'src/testTvStyle/java'
         }
     }
 
@@ -73,6 +77,13 @@ android {
 }
 
 dependencies {
+    if (providers.gradleProperty('tvStyleHome').getOrElse('false') == 'true') {
+        implementation 'androidx.media3:media3-exoplayer:1.8.1'
+        implementation 'androidx.media3:media3-exoplayer-hls:1.8.1'
+        implementation 'androidx.media3:media3-exoplayer-dash:1.8.1'
+        implementation 'androidx.media3:media3-exoplayer-rtsp:1.8.1'
+        implementation 'androidx.media3:media3-ui:1.8.1'
+    }
     implementation 'androidx.recyclerview:recyclerview:1.3.2'
     implementation 'androidx.dynamicanimation:dynamicanimation:1.0.0'
     // Test only (never in the APK): plain JVM tests for the module card validators, src/test.
