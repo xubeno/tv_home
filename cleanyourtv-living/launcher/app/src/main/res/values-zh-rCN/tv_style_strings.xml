@@ -3,7 +3,7 @@
     <string name="ts_search">搜索</string>
     <string name="ts_home">首页</string>
     <string name="ts_apps">应用</string>
-    <string name="ts_favorites">已收藏的应用</string>
+    <string name="ts_favorites">喜欢的 App</string>
     <string name="ts_installed">已安装的应用</string>
     <string name="ts_recent">最近打开</string>
     <string name="ts_add">添加应用</string>
@@ -34,7 +34,6 @@
     <string name="ts_featured_series">精选视频</string>
     <string name="ts_catalog_loading">正在加载影视推荐…</string>
     <string name="ts_view_intro">查看简介</string>
-    <string name="ts_all_genres">全部分类</string>
     <string name="ts_movies">电影推荐</string>
     <string name="ts_series">剧集与视频推荐</string>
     <string name="ts_catalog_empty">影视推荐暂不可用</string>

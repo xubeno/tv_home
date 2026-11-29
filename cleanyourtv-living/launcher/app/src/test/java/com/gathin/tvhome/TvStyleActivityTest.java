@@ -63,13 +63,36 @@ public class TvStyleActivityTest {
             TvStyleActivity a = c.get();
             a.findViewById(R.id.ts_tab_apps).performClick();
             assertTrue(a.findViewById(R.id.ts_all_apps).isShown());
+            assertFalse(a.findViewById(R.id.ts_corner_artwork).isShown());
             a.findViewById(R.id.ts_tab_search).performClick();
             assertTrue(a.findViewById(R.id.ts_query).isShown());
             assertFalse(a.findViewById(R.id.ts_all_apps).isShown());
             a.findViewById(R.id.ts_tab_home).performClick();
             assertTrue(a.findViewById(R.id.ts_film_hero).isShown());
+            assertTrue(a.findViewById(R.id.ts_corner_artwork).isShown());
             assertFalse(a.findViewById(R.id.ts_query).isShown());
         }
+    }
+    @Test
+    @org.robolectric.annotation.GraphicsMode(org.robolectric.annotation.GraphicsMode.Mode.NATIVE)
+    public void cornerArtworkMasksRevealTheRealWallpaper() {
+        android.content.Context context = org.robolectric.RuntimeEnvironment.getApplication();
+        FilmPanels.CornerArtwork view = new FilmPanels.CornerArtwork(context);
+        android.graphics.Bitmap art = android.graphics.Bitmap.createBitmap(4, 4, android.graphics.Bitmap.Config.ARGB_8888);
+        art.eraseColor(android.graphics.Color.WHITE); view.setImageBitmap(art);
+        view.layout(0, 0, 160, 100);
+        android.graphics.Bitmap frame = android.graphics.Bitmap.createBitmap(160, 100, android.graphics.Bitmap.Config.ARGB_8888);
+        int wallpaper = 0xff542337; frame.eraseColor(wallpaper);
+        view.draw(new android.graphics.Canvas(frame));
+        // Gradient sampling at a pixel centre can leave 1-2 colour levels at the edge.
+        for (int shift : new int[]{0, 8, 16})
+            assertTrue(Math.abs(((frame.getPixel(0, 10) >> shift) & 255) - ((wallpaper >> shift) & 255)) <= 3);
+        int navigation = android.graphics.Color.red(frame.getPixel(145, 10));
+        assertTrue(navigation > android.graphics.Color.red(wallpaper) && navigation < 160);
+        int middle = android.graphics.Color.red(frame.getPixel(120, 60));
+        assertTrue(middle > android.graphics.Color.red(wallpaper) && middle < 255);
+        int bottom = android.graphics.Color.red(frame.getPixel(120, 99));
+        assertTrue(Math.abs(bottom - android.graphics.Color.red(wallpaper)) < 5);
     }
     @Test public void loadedFilmHasNativeDetailsAndSeparateShelves() throws Exception {
         try (ActivityController<TvStyleActivity> c = Robolectric.buildActivity(TvStyleActivity.class).setup()) {

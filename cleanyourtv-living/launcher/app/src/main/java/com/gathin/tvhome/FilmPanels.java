@@ -2,7 +2,15 @@ package com.gathin.tvhome;
 
 import android.app.Activity;
 import android.app.AlertDialog;
+import android.content.Context;
+import android.graphics.Canvas;
 import android.graphics.Color;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.Shader;
 import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
@@ -17,21 +25,19 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
-import java.util.ArrayList;
 import java.util.List;
 
 /** Native editorial shelves and film details. Opening a player is explicitly separate from playback. */
 final class FilmPanels {
     private final Activity activity;
-    private final Runnable homeTab;
+    private final Runnable homeTab, focusFavorites;
     private final java.util.function.Consumer<FilmCatalog.Entry> openFilm;
     private final FrameLayout hero;
-    private final ImageView heroImage;
+    private final CornerArtwork heroImage;
     private final TextView heroTitle, heroMeta, heroOverview, heroKind, source;
-    private final LinearLayout genres, movieShelf, tvShelf;
+    private final LinearLayout movieShelf, tvShelf;
     final LinearLayout searchShelf;
     private FilmCatalog catalog = FilmCatalog.empty();
-    private String genre = "";
     private FilmCatalog.Entry featured;
     private View firstSearch;
     private boolean closed, refreshing, refreshFailed;
@@ -40,65 +46,47 @@ final class FilmPanels {
     private String lastSearch = "";
     private static final int WHITE = 0xfff1f3f4, MUTED = 0xffa9afb9;
 
-    FilmPanels(Activity activity, LinearLayout home, Runnable homeTab, java.util.function.Consumer<FilmCatalog.Entry> openFilm) {
-        this.home = home; this.activity = activity; this.homeTab = homeTab; this.openFilm = openFilm;
+    FilmPanels(Activity activity, LinearLayout home, CornerArtwork artwork, Runnable homeTab,
+            Runnable focusFavorites, java.util.function.Consumer<FilmCatalog.Entry> openFilm) {
+        this.home = home; this.activity = activity; this.homeTab = homeTab; this.focusFavorites = focusFavorites; this.openFilm = openFilm;
+        heroImage = artwork;
         hero = new FrameLayout(activity); hero.setTag("film:hero"); hero.setId(R.id.ts_film_hero); hero.setFocusableInTouchMode(true); hero.setClickable(true);
-        hero.setBackground(shape(0xff17202c, 10, 0)); hero.setClipToOutline(true);
-        home.addView(hero, new LinearLayout.LayoutParams(-1, dp(175)));
-        heroImage = new ImageView(activity); heroImage.setScaleType(ImageView.ScaleType.CENTER_CROP);
-        hero.addView(heroImage, new FrameLayout.LayoutParams(-1, -1));
-        View shade = new View(activity);
-        shade.setBackground(new GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT,
-                new int[]{0xff080b11, 0xed080b11, 0x75080b11, 0x16080b11}));
-        hero.addView(shade, new FrameLayout.LayoutParams(-1, -1));
-        LinearLayout copy = column(); copy.setPadding(dp(23), dp(16), dp(12), dp(12));
+        home.addView(hero, new LinearLayout.LayoutParams(-1, dp(145)));
+        LinearLayout copy = column(); copy.setPadding(0, dp(4), dp(14), dp(4));
         hero.addView(copy, new FrameLayout.LayoutParams(dp(440), -1));
         heroKind = label(activity.getString(R.string.ts_featured), 11, 0xffb3d5ff); copy.addView(heroKind);
-        heroTitle = label(activity.getString(R.string.ts_featured), 29, WHITE); heroTitle.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
-        heroTitle.setSingleLine(true); heroTitle.setEllipsize(TextUtils.TruncateAt.END); add(copy, heroTitle, 7);
-        heroMeta = label("", 11, MUTED); heroMeta.setSingleLine(true); heroMeta.setEllipsize(TextUtils.TruncateAt.END); add(copy, heroMeta, 7);
+        heroTitle = label(activity.getString(R.string.ts_featured), 27, WHITE); heroTitle.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        heroTitle.setSingleLine(true); heroTitle.setEllipsize(TextUtils.TruncateAt.END); add(copy, heroTitle, 5);
+        heroMeta = label("", 11, MUTED); heroMeta.setSingleLine(true); heroMeta.setEllipsize(TextUtils.TruncateAt.END); add(copy, heroMeta, 5);
         heroOverview = label(activity.getString(R.string.ts_catalog_loading), 12, 0xffd0d5de);
-        heroOverview.setMaxLines(2); heroOverview.setEllipsize(TextUtils.TruncateAt.END); heroOverview.setLineSpacing(dp(2), 1); add(copy, heroOverview, 8);
-        TextView action = label(activity.getString(R.string.ts_view_intro) + "  ›", 12, WHITE); add(copy, action, 10);
-        hero.setOnFocusChangeListener((v, focused) -> hero.setForeground(focused ? shape(0, 10, WHITE) : null));
+        heroOverview.setMaxLines(2); heroOverview.setEllipsize(TextUtils.TruncateAt.END); heroOverview.setLineSpacing(dp(2), 1); add(copy, heroOverview, 6);
+        TextView action = label(activity.getString(R.string.ts_view_intro) + "  ›", 12, WHITE); add(copy, action, 8);
+        hero.setOnFocusChangeListener((v, focused) -> {
+            action.setTextColor(focused ? 0xffb3d5ff : WHITE);
+            action.setPaintFlags(focused ? action.getPaintFlags() | Paint.UNDERLINE_TEXT_FLAG : action.getPaintFlags() & ~Paint.UNDERLINE_TEXT_FLAG);
+        });
         hero.setOnClickListener(v -> { if (featured != null) detail(featured); });
         hero.setOnKeyListener((v, key, event) -> {
-            if (key != KeyEvent.KEYCODE_DPAD_UP) return false;
-            if (event.getAction() == KeyEvent.ACTION_DOWN) homeTab.run(); return true;
+            if (key != KeyEvent.KEYCODE_DPAD_UP && key != KeyEvent.KEYCODE_DPAD_DOWN) return false;
+            if (event.getAction() == KeyEvent.ACTION_DOWN) {
+                if (key == KeyEvent.KEYCODE_DPAD_UP) homeTab.run(); else focusFavorites.run();
+            }
+            return true;
         });
-        genres = new LinearLayout(activity); genres.setGravity(Gravity.CENTER_VERTICAL); genres.setId(R.id.ts_genres);
-        HorizontalScrollView filters = horizontal(); filters.addView(genres);
-        home.addView(filters, new LinearLayout.LayoutParams(-1, dp(42)));
-        movieShelf = column(); movieShelf.setId(R.id.ts_movie_shelf); home.addView(movieShelf);
-        tvShelf = column(); tvShelf.setId(R.id.ts_tv_shelf); home.addView(tvShelf);
-        source = label("", 10, MUTED); source.setPadding(dp(4), dp(10), 0, dp(15)); home.addView(source);
+        movieShelf = column(); movieShelf.setId(R.id.ts_movie_shelf);
+        tvShelf = column(); tvShelf.setId(R.id.ts_tv_shelf);
+        source = label("", 10, MUTED); source.setPadding(dp(4), dp(10), 0, dp(15));
         searchShelf = column(); searchShelf.setId(R.id.ts_film_search);
+    }
+
+    void appendRecommendations() {
+        home.addView(movieShelf); home.addView(tvShelf); home.addView(source);
     }
 
     void setCatalog(FilmCatalog next) {
         if (closed) return; String oldFeatured = featured == null ? "" : featured.id; catalog = next; catalogSerial++;
-        genres.removeAllViews();
-        List<String> tags = new ArrayList<>(); tags.add("");
-        for (FilmCatalog.Entry entry : next.entries) for (String tag : entry.genres)
-            if (tags.size() < 10 && !tags.contains(tag)) tags.add(tag);
-        if (!tags.contains(genre)) genre = "";
-        for (String tag : tags) {
-            TextView chip = label(tag.isEmpty() ? activity.getString(R.string.ts_all_genres) : tag, 12, MUTED);
-            chip.setTag("genre:" + tag); chip.setFocusable(true); chip.setGravity(Gravity.CENTER); chip.setPadding(dp(15), 0, dp(15), 0);
-            LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(-2, dp(29)); params.setMarginEnd(dp(9)); genres.addView(chip, params);
-            chip.setSelected(tag.equals(genre)); chip.setBackground(shape(tag.equals(genre) ? 0xff34455e : 0xff1b2029, 16, 0));
-            chip.setOnFocusChangeListener((v, focused) -> chip.setBackground(shape(focused ? 0xff3b4d67 : chip.isSelected() ? 0xff34455e : 0xff1b2029, 16, focused ? 0xffaccbff : 0)));
-            chip.setOnClickListener(v -> {
-                genre = tag;
-                for (int i = 0; i < genres.getChildCount(); i++) {
-                    View child = genres.getChildAt(i); child.setSelected(child == chip);
-                    child.setBackground(shape(child == chip ? 0xff34455e : 0xff1b2029, 16, child.hasFocus() ? 0xffaccbff : 0));
-                }
-                updateShelves();
-            });
-        }
         updateShelves();
-        for (FilmCatalog.Entry entry : catalog.select("", genre, "")) if (entry.id.equals(oldFeatured)) { feature(entry); break; }
+        for (FilmCatalog.Entry entry : catalog.entries) if (entry.id.equals(oldFeatured)) { feature(entry); break; }
         updateSource();
     }
 
@@ -134,7 +122,7 @@ final class FilmPanels {
     }
 
     private void updateShelves() {
-        List<FilmCatalog.Entry> movies = catalog.select("movie", genre, ""), tv = catalog.select("tv", genre, "");
+        List<FilmCatalog.Entry> movies = catalog.select("movie", "", ""), tv = catalog.select("tv", "", "");
         shelf(movieShelf, activity.getString(R.string.ts_movies), movies, false);
         shelf(tvShelf, activity.getString(R.string.ts_series), tv, false);
         FilmCatalog.Entry selected = !movies.isEmpty() ? movies.get(0) : !tv.isEmpty() ? tv.get(0) : null;
@@ -156,6 +144,13 @@ final class FilmPanels {
     boolean hasSearchResults() { return firstSearch != null; }
     boolean focusSearchResult() { return firstSearch != null && firstSearch.requestFocus(); }
     void focusStart() { hero.requestFocus(); }
+    void focusMovies() {
+        for (LinearLayout shelf : new LinearLayout[]{movieShelf, tvShelf}) {
+            for (View view : shelf.getFocusables(View.FOCUS_DOWN)) {
+                if (view.getTag() instanceof String && ((String)view.getTag()).startsWith("film:") && view.requestFocus()) return;
+            }
+        }
+    }
     void close() { closed = true; }
 
     private View shelf(LinearLayout container, String title, List<FilmCatalog.Entry> entries, boolean compact) {
@@ -180,13 +175,16 @@ final class FilmPanels {
             imageFrame.addView(poster, new FrameLayout.LayoutParams(-1, -1));
             TextView name = label(entry.title, compact ? 11 : 12, WHITE); name.setSingleLine(true); name.setEllipsize(TextUtils.TruncateAt.END);
             name.setPadding(0, dp(8), 0, 0); card.addView(name, new LinearLayout.LayoutParams(-1, dp(28)));
-            TextView meta = label(entry.platform.label, 10, MUTED);
-            card.addView(meta, new LinearLayout.LayoutParams(-1, dp(15)));
             card.setOnFocusChangeListener((v, focused) -> {
                 imageFrame.setForeground(focused ? shape(0, 6, WHITE) : null);
                 if (focused && !compact) feature(entry);
             });
             card.setOnClickListener(v -> detail(entry));
+            if (!compact && container == movieShelf) card.setOnKeyListener((v, key, event) -> {
+                if (key != KeyEvent.KEYCODE_DPAD_UP) return false;
+                if (event.getAction() == KeyEvent.ACTION_DOWN) focusFavorites.run();
+                return true;
+            });
             if (first == null) first = card;
         }
         container.addView(scroll, new LinearLayout.LayoutParams(-1, -2)); return first;
@@ -197,8 +195,8 @@ final class FilmPanels {
         Drawable art = entry.hero != null ? entry.hero : entry.poster;
         heroImage.setImageDrawable(art == null ? null : TvStyleActivity.tileArtwork(art, activity.getResources()));
         heroTitle.setText(entry.title); heroMeta.setText(entry.subtitle);
-        heroKind.setText(activity.getString(entry.kind.equals("tv") ? R.string.ts_featured_series : R.string.ts_featured_movie)
-                + "  ·  " + entry.platform.label);
+        heroMeta.setVisibility(entry.subtitle.isEmpty() ? View.GONE : View.VISIBLE);
+        heroKind.setText(activity.getString(entry.kind.equals("tv") ? R.string.ts_featured_series : R.string.ts_featured_movie));
         heroOverview.setText(entry.overview.isEmpty() ? entry.subtitle : entry.overview);
         hero.setContentDescription(entry.title + "，" + activity.getString(R.string.ts_view_intro));
     }
@@ -236,4 +234,54 @@ final class FilmPanels {
         GradientDrawable d = new GradientDrawable(); d.setColor(color); d.setCornerRadius(dp(radius)); if (stroke != 0) d.setStroke(dp(2), stroke); return d;
     }
     private int dp(float value) { return Math.round(value * activity.getResources().getDisplayMetrics().density); }
+
+    /** Alpha masks reveal the actual wallpaper at the left and bottom, without painting a fake backdrop. */
+    static final class CornerArtwork extends ImageView {
+        private final Paint mask = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final Matrix crop = new Matrix();
+        private Shader left, bottom, top;
+
+        CornerArtwork(Context context) {
+            super(context); setScaleType(ScaleType.MATRIX);
+            setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+            mask.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_IN));
+        }
+
+        @Override public void setImageDrawable(Drawable drawable) {
+            super.setImageDrawable(drawable); updateCrop();
+        }
+
+        @Override protected void onSizeChanged(int w, int h, int oldw, int oldh) {
+            super.onSizeChanged(w, h, oldw, oldh);
+            if (w > 0 && h > 0) {
+                left = new LinearGradient(0, 0, w * .36f, 0, Color.TRANSPARENT, Color.BLACK, Shader.TileMode.CLAMP);
+                bottom = new LinearGradient(0, h * .30f, 0, h, Color.BLACK, Color.TRANSPARENT, Shader.TileMode.CLAMP);
+                // Bright artwork must not reduce contrast behind the clock and settings icons.
+                top = new LinearGradient(0, 0, 0, h * .32f,
+                        new int[]{0x30ffffff, 0x50ffffff, Color.BLACK}, new float[]{0, .55f, 1}, Shader.TileMode.CLAMP);
+            }
+            updateCrop();
+        }
+
+        private void updateCrop() {
+            Drawable art = getDrawable();
+            if (crop == null || art == null || getWidth() <= 0 || getHeight() <= 0) return;
+            int w = art.getIntrinsicWidth(), h = art.getIntrinsicHeight();
+            if (w <= 0 || h <= 0) return;
+            float scale = Math.max(getWidth() / (float)w, getHeight() / (float)h) * (w > h ? 1.15f : 1f);
+            crop.setScale(scale, scale);
+            crop.postTranslate((getWidth() - w * scale) * .62f, (getHeight() - h * scale) * .20f);
+            setImageMatrix(crop);
+        }
+
+        @Override protected void onDraw(Canvas canvas) {
+            if (getDrawable() == null || left == null || bottom == null) return;
+            int layer = canvas.saveLayer(0, 0, getWidth(), getHeight(), null);
+            super.onDraw(canvas);
+            mask.setShader(left); canvas.drawRect(0, 0, getWidth(), getHeight(), mask);
+            mask.setShader(bottom); canvas.drawRect(0, 0, getWidth(), getHeight(), mask);
+            mask.setShader(top); canvas.drawRect(0, 0, getWidth(), getHeight(), mask);
+            mask.setShader(null); canvas.restoreToCount(layer);
+        }
+    }
 }

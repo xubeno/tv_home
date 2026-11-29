@@ -34,7 +34,6 @@
     <string name="ts_featured_series">Featured video</string>
     <string name="ts_catalog_loading">Loading film recommendations…</string>
     <string name="ts_view_intro">View details</string>
-    <string name="ts_all_genres">All genres</string>
     <string name="ts_movies">Movie picks</string>
     <string name="ts_series">Series &amp; video picks</string>
     <string name="ts_catalog_empty">Film recommendations are not available yet</string>

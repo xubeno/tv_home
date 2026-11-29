@@ -79,6 +79,7 @@ public class TvStyleActivity extends Activity {
     private LinearLayout homePage, appsPage, searchPage;
     private ScrollView homeScroll;
     private FilmPanels films;
+    private FilmPanels.CornerArtwork homeArtwork;
     private TextView searchAppsTitle;
     private FilmCatalogRepository catalogRepository;
     private final FilmCatalogRepository.Callback filmRefresh = updated -> {
@@ -141,6 +142,15 @@ public class TvStyleActivity extends Activity {
             View shade = new View(this); shade.setBackgroundColor(0x70080a0e);
             root.addView(shade, new FrameLayout.LayoutParams(-1, -1));
         }
+        homeArtwork = new FilmPanels.CornerArtwork(this); homeArtwork.setId(R.id.ts_corner_artwork);
+        FrameLayout.LayoutParams artParams = new FrameLayout.LayoutParams(0, 0, Gravity.TOP | Gravity.END);
+        root.addView(homeArtwork, artParams);
+        root.addOnLayoutChangeListener((v, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom) -> {
+            int width = Math.round((right - left) * .58f), height = Math.round((right - left) * .31f);
+            if (artParams.width != width || artParams.height != height) {
+                artParams.width = width; artParams.height = height; homeArtwork.setLayoutParams(artParams);
+            }
+        });
         LinearLayout main = vertical();
         main.setPadding(dp(48), dp(25), dp(48), dp(12));
         root.addView(main, new FrameLayout.LayoutParams(-1, -1));
@@ -204,12 +214,14 @@ public class TvStyleActivity extends Activity {
         homeScroll = new ScrollView(this); homeScroll.setFillViewport(true);
         homeScroll.setVerticalScrollBarEnabled(false); homeScroll.setClipChildren(false);
         homeScroll.addView(homePage, new ScrollView.LayoutParams(-1, -2));
-        films = new FilmPanels(this, homePage, () -> tabs[HOME].requestFocus(), this::launchFilm);
-        TextView favoritesHeading = text(R.string.ts_favorites, 13, MUTED);
-        favoritesHeading.setPadding(0, dp(15), 0, 0);
-        homePage.addView(favoritesHeading, new LinearLayout.LayoutParams(-1, dp(41)));
+        homeScroll.setOnScrollChangeListener((v, x, y, oldX, oldY) -> homeArtwork.setTranslationY(-y));
+        films = new FilmPanels(this, homePage, homeArtwork, () -> tabs[HOME].requestFocus(), () -> focusFirst(favorites), this::launchFilm);
+        TextView favoritesHeading = text(R.string.ts_favorites, 14, WHITE);
+        favoritesHeading.setPadding(dp(3), dp(5), 0, dp(5));
+        homePage.addView(favoritesHeading, new LinearLayout.LayoutParams(-1, dp(29)));
         favoriteTiles = new Tiles(true); favorites = tiles(favoriteTiles, true); favorites.setId(R.id.ts_favorites);
-        homePage.addView(favorites, new LinearLayout.LayoutParams(-1, dp(125)));
+        homePage.addView(favorites, new LinearLayout.LayoutParams(-1, dp(94)));
+        films.appendRecommendations();
         // Keep the existing recent-app model available without making Home another app-list page.
         recentTitle = text(R.string.ts_recent, 13, MUTED);
         recentTiles = new Tiles(false); recent = tiles(recentTiles, true);
@@ -283,6 +295,7 @@ public class TvStyleActivity extends Activity {
         switchingPage = true;
         try {
         page = next; homeScroll.setVisibility(next == HOME ? View.VISIBLE : View.GONE);
+        homeArtwork.setVisibility(next == HOME ? View.VISIBLE : View.GONE);
         appsPage.setVisibility(next == APPS ? View.VISIBLE : View.GONE);
         searchPage.setVisibility(next == SEARCH ? View.VISIBLE : View.GONE);
         for (int i = 0; i < tabs.length; i++) if (tabs[i] != null) {
@@ -619,8 +632,9 @@ public class TvStyleActivity extends Activity {
             tile.setPadding(dp(5), dp(4), dp(10), dp(2));
             boolean horizontal = ((RecyclerView) parent).getLayoutManager() instanceof LinearLayoutManager
                     && !(((RecyclerView) parent).getLayoutManager() instanceof GridLayoutManager);
+            boolean favoriteRow = add && horizontal;
             int width = horizontal ? dp(145) : Math.max(dp(100), (parent.getMeasuredWidth() - dp(8)) / 6);
-            tile.setLayoutParams(new RecyclerView.LayoutParams(width, dp(116)));
+            tile.setLayoutParams(new RecyclerView.LayoutParams(width, dp(favoriteRow ? 86 : 116)));
             FrameLayout card = new FrameLayout(TvStyleActivity.this);
             card.setBackground(background(0xff202731, 5, 0)); card.setClipToOutline(true);
             tile.addView(card, new LinearLayout.LayoutParams(-1, dp(74)));
@@ -631,7 +645,9 @@ public class TvStyleActivity extends Activity {
             FrameLayout.LayoutParams mark = new FrameLayout.LayoutParams(dp(21), dp(21), Gravity.TOP | Gravity.END);
             mark.topMargin = dp(5); mark.setMarginEnd(dp(5)); card.addView(badge, mark);
             TextView name = text("", 12, MUTED); name.setGravity(Gravity.CENTER); name.setSingleLine(true); name.setEllipsize(TextUtils.TruncateAt.END);
-            LinearLayout.LayoutParams caption = new LinearLayout.LayoutParams(-1, dp(24)); caption.topMargin = dp(7); tile.addView(name, caption);
+            name.setVisibility(add ? View.GONE : View.VISIBLE);
+            LinearLayout.LayoutParams caption = new LinearLayout.LayoutParams(-1, dp(favoriteRow ? 20 : 24));
+            caption.topMargin = dp(favoriteRow ? 5 : 7); tile.addView(name, caption);
             return new Tile(tile, card, image, name, badge);
         }
         @Override public void onBindViewHolder(@NonNull Tile holder, int position) {
@@ -651,7 +667,6 @@ public class TvStyleActivity extends Activity {
             holder.itemView.setOnFocusChangeListener((v, focused) -> {
                 holder.card.animate().cancel(); holder.card.setScaleX(focused ? 1.075f : 1); holder.card.setScaleY(focused ? 1.075f : 1);
                 holder.card.setElevation(focused ? dp(8) : 0); holder.name.setTextColor(focused ? WHITE : MUTED);
-                holder.name.setAlpha(focused || !add ? 1 : 0);
                 holder.card.setForeground(focused ? background(0, 5, 0xffe8eef8) : null);
                 if (focused) { returnPackage = app == null ? null : app.pkg; restoreTileFocus = true; }
             });
@@ -659,8 +674,14 @@ public class TvStyleActivity extends Activity {
             holder.card.setScaleX(focused ? 1.075f : 1); holder.card.setScaleY(focused ? 1.075f : 1);
             holder.card.setForeground(focused ? background(0, 5, 0xffe8eef8) : null);
             holder.name.setTextColor(focused ? WHITE : MUTED);
-            holder.name.setAlpha(focused || !add ? 1 : 0);
             holder.itemView.setOnKeyListener((v, code, event) -> {
+                if (page == HOME && parentList(holder.itemView) == favorites
+                        && (code == KeyEvent.KEYCODE_DPAD_UP || code == KeyEvent.KEYCODE_DPAD_DOWN)) {
+                    if (event.getAction() == KeyEvent.ACTION_DOWN) {
+                        if (code == KeyEvent.KEYCODE_DPAD_UP) films.focusStart(); else films.focusMovies();
+                    }
+                    return true;
+                }
                 if (code != KeyEvent.KEYCODE_DPAD_UP) return false;
                 int pos = holder.getBindingAdapterPosition();
                 if (pos == RecyclerView.NO_POSITION) return false;
