@@ -1,0 +1,31 @@
+{
+  "time": "2026-11-29T13:25:34+08:00",
+  "device": "MiTV-MFTR0 / OS3.0.28.0.UFTMATV",
+  "target_package": "com.gathin.tvhome.tvstyle",
+  "source_attachment": "codex-clipboard-8c951a53-ba16-4464-ad93-c0535be74463.png",
+  "saved_original": "selected-wallpaper.png",
+  "source_resolution": [
+    3840,
+    2160
+  ],
+  "source_sha256": "f4a2ec3e38f0a7be52005162d90241defe37533f74fc6dae68cc5dc4304c60f6",
+  "method": "System photo picker from wallpaper editor; imported into app static-wallpapers; tapped Apply wallpaper.",
+  "before": {
+    "wallpaper_label": "深红渐变",
+    "dim_percent": 0,
+    "theme_wallpaper_file": "Absent; previous picture was app-private built-in preset."
+  },
+  "after": {
+    "wallpaper_label": "自己的图片",
+    "dim_percent": 0,
+    "applied": true,
+    "homepage_loaded": true,
+    "screenshot": "final-home.png"
+  },
+  "theme_config_unchanged": true,
+  "system_home_before_and_after": "com.mitv.tvhome/.MainActivityUserMode",
+  "television_source_file": "/sdcard/Download/TV-Wallpaper-burgundy-20261129.png",
+  "temporary_collection_copy_removed": true,
+  "restore_previous": "桌面设置 → 桌面壁纸 → 深红渐变；压暗0%；应用壁纸。",
+  "validation_scope": "Actual imported image preview and loaded homepage checked. No reboot performed."
+}

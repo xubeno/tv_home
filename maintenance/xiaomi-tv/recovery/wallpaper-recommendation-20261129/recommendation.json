@@ -1,0 +1,23 @@
+{
+  "time": "2026-11-29T13:16:37+08:00",
+  "device": "192.168.2.120:5555",
+  "model": "MiTV_MFTR0",
+  "foreground_activity": "com.gathin.tvhome.tvstyle/com.gathin.tvhome.MainActivity",
+  "screenshot": "current-screen.png",
+  "screenshot_resolution": [
+    1920,
+    1080
+  ],
+  "wallpaper": "dark-burgundy-gradient-4k.jpg",
+  "wallpaper_resolution": [
+    3840,
+    2160
+  ],
+  "wallpaper_sha256": "402fbcabdce641ed60cdd831d98fbfa95371dde402cd373b94787189c0ab97c9",
+  "source_page": "https://wallpapershome.com/simple-background/black-background/black-background-dark-gradient-smooth-textures-27575.html",
+  "source_image": "https://wallpapershome.com/images/wallpapers/black-background-3840x2160-dark-textures-elegant-27575.jpg",
+  "license_notice": "For personal use only (source page)",
+  "observed_watermark": "Faint WallpapersHome.com at bottom right",
+  "recommendation": "Smooth dark burgundy-to-black gradient matching the current dark cinema-style launcher, with little detail behind white text and posters.",
+  "tv_changes": "None. Connected and read current screen only; wallpaper was downloaded to the computer and has not been applied."
+}

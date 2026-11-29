@@ -29381,3 +29381,9 @@ Operations: backed up actual installed APK/theme/system state; routed existing c
 }
 
 2026-11-28T12:35:04+08:00 应用图标确认版：仅八个明确包名适配，10个原横幅像素不变；备份v16，核对签名后adb install -r v17，am start打开，应用分页截图，日历打开/返回焦点验证；338 tests（337通过1跳过）、lint无错误；主题/收藏/系统配置不变。未重启、未改Home、未提交或发布。记录 recovery/tv-app-artwork-20261128/approved/README.md。
+
+[2026-11-29T13:16:37+08:00] 连接电视并按当前风格推荐壁纸。adb connect 192.168.2.120:5555 成功；exec-out screencap -p 保存当前1920×1080截图；dumpsys activity 确认前台为独立tvstyle试用桌面。找到并下载WallpapersHome暗酒红黑渐变，sips核验3840×2160，已目视检查（右下角有淡水印）。截图、原图、来源和哈希见 recovery/wallpaper-recommendation-20261129/recommendation.json。未应用壁纸、未安装、未修改电视设置、未切换Home、未重启。
+
+[2026-11-29T13:20:30+08:00] 按用户“太暗”“不要风景”更新壁纸候选：蓝紫抽象波纹2000×1125、粉橙抽象波纹1600×900，均已下载、目视检查并核验尺寸。来源与哈希见 recovery/wallpaper-recommendation-20261129/brighter-abstract-options.json；本轮未连接或修改电视。
+
+[2026-11-29T13:25:34+08:00] 按用户附件将深酒红黑渐变设为tvstyle桌面壁纸。已保存原主题配置、原首页/编辑页和附件原图；原选择为内置“深红渐变”、压暗0%。通过系统照片选择器导入3840×2160附件，在桌面壁纸页点击应用。首页影视海报加载完成，实际截图final-home.png已目视检查，壁纸压暗仍0%，主题JSON字节不变，系统默认Home仍小米。新增中转collection副本和/data/local/tmp副本已清理，下载目录原图保留。回退选内置深红渐变并应用即可。本次没有改源码、安装APK、force-stop、改变Home或重启。证据见recovery/wallpaper-applied-20261129/validation.json。

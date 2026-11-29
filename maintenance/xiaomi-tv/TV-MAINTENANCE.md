@@ -4,6 +4,8 @@
 
 ## 最新实际状态：已恢复小米桌面
 
+2026-11-29 壁纸更新：按用户附件，已在独立 `com.gathin.tvhome.tvstyle` 的壁纸页经系统照片选择器导入3840×2160深酒红黑柔和渐变并应用，壁纸压暗为0%。主题JSON未改，系统默认Home仍小米。当前画面和恢复依据见 `recovery/wallpaper-applied-20261129/validation.json` 与 `final-home.png`；原选择是内置“深红渐变”，在壁纸页重新选择即可回退。此更新仅涉及试用桌面的壁纸。
+
 2026-11-28 新增独立“客厅桌面 · 试用版” `com.gathin.tvhome.tvstyle`，基于本地 CleanYourTV 源码，原生主入口 `com.gathin.tvhome.MainActivity` 直接绘制 Android TV Home 风格界面。默认 Home/角色仍为小米，旧 `com.ts.launcher` 和 `com.gathin.tvhome` 的启用状态与数据未改。不是 Google APK 改包，无 Google 服务依赖；不要用此试用版的签名覆盖旧桌面。
 
 最新影视版为versionCode15 / 3.0-living.3-preview，已原位更新到同一试用包。精选大图、电影与电视剧海报、简介评分、分类及影片搜索保留；豆瓣公开资料改为电视端实时请求并落本地缓存。按用户最新要求，最短请求间隔1小时，开始请求前保存时间，失败或进程重开也不会立即重试；新请求未完成或失败时显示旧缓存。设置中的手动刷新同样遵守1小时限制。当前20条资料已实际由电视请求成功；“打开视频应用”仍是应用入口，不代表影片直达播放。

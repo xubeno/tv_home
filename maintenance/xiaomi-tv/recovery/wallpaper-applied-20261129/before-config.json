@@ -1,0 +1,23 @@
+{
+  "dock_apps": [
+    "com.xiaodianshi.tv.yst",
+    "com.ktcp.video",
+    "com.netease.filmlytv",
+    "com.quark.yun.tv",
+    "com.google.android.youtube.tv"
+  ],
+  "input_action": "com.xiaomi.mitv.tvplayer.EXTSRC_PLAY",
+  "input_sources": [
+    "HW5=23",
+    "HW6=24",
+    "HW7=25",
+    "HW8=-",
+    "HW2=2"
+  ],
+  "live_tv_package": "com.xiaomi.mitv.tvplayer",
+  "wallpaper": false,
+  "animations": false,
+  "advanced_effects": false,
+  "background_color": "#0B0C0F",
+  "home_idle_clock_minutes": 0
+}

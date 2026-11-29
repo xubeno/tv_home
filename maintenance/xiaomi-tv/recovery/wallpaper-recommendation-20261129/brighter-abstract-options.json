@@ -1,0 +1,30 @@
+{
+  "time": "2026-11-29T13:20:30+08:00",
+  "user_preferences": [
+    "brighter than the previous dark wallpaper",
+    "no scenery"
+  ],
+  "candidates": [
+    {
+      "file": "blue-purple-waves.jpg",
+      "resolution": [
+        2000,
+        1125
+      ],
+      "source": "https://www.pixground.com/wallpapers/p88gH1wbwy/abstract-blue-purple-pink-digital-art-waves-wallpaper",
+      "recommendation": "Preferred: brighter blue-purple abstract waves, medium brightness and few details.",
+      "sha256": "bc5b911daf20ad0abeb8981e944e4c4bc1ef6996a8394ad409db7c0f4de8da7f"
+    },
+    {
+      "file": "pink-peach-waves.jpg",
+      "resolution": [
+        1600,
+        900
+      ],
+      "source": "https://wallpapers.com/wallpapers/aesthetic-minimalist-pink-waves-fdnoccjuijf7wkix.html",
+      "recommendation": "Brighter warm pastel abstract waves.",
+      "sha256": "c776dba70b929914aa73269389adfc8b3de16163d18e7d5f55166f89904ece66"
+    }
+  ],
+  "tv_changes": "None"
+}
