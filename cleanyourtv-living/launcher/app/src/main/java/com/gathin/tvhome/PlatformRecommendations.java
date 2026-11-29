@@ -22,6 +22,9 @@ final class PlatformRecommendations {
     static final String BILI_POPULAR = "https://api.bilibili.com/x/web-interface/popular?pn=1&ps=20";
     static final String BILI_TV = "https://api.bilibili.com/x/tv/ugc/view?aid=";
     static final String MANGO_OTT = "https://pianku.api.mgtv.com/rider/list/ott?platform=ott&pn=1&pc=30&sort=c2";
+    static final String TENCENT_DETAIL = "https://node.video.qq.com/x/api/float_vinfo2?cid=";
+    static final String BILI_SEASON = "https://api.bilibili.com/pgc/view/web/season?season_id=";
+    static final String MANGO_DETAIL = "https://pcweb.api.mgtv.com/video/info?vid=";
     private static final int DATA_LIMIT = 5 * 1024 * 1024;
     private static final Pattern INITIAL = Pattern.compile("window\\.__INITIAL_DATA__\\s*=\\s*");
     private PlatformRecommendations() { }
@@ -36,6 +39,35 @@ final class PlatformRecommendations {
         byte[] data = http.request(url, body, DATA_LIMIT, deadline);
         if (data.length > DATA_LIMIT) throw new IOException("Response too large");
         return new JSONObject(new String(data, StandardCharsets.UTF_8));
+    }
+    /** Optional programme metadata, after TV eligibility. Failure never removes a usable card. */
+    static void enrichOverview(JSONObject item, RecommendationHttp.Fetcher http, long deadline) {
+        if (!item.optString("overview").trim().isEmpty() || System.nanoTime() >= deadline) return;
+        try {
+            String platform = item.optString("platform"), id = item.optString("content_id"), overview = "";
+            JSONObject info = null;
+            if (platform.equals("tencent") && id.matches("[A-Za-z0-9]{8,40}")) {
+                info = json(http, TENCENT_DETAIL + id, null, deadline).optJSONObject("c");
+                if (sameTitle(item, info)) overview = info.optString("description");
+            } else if (platform.equals("bilibili") && item.optString("content_type").equals("pgc") && id.matches("[1-9][0-9]{0,17}")) {
+                JSONObject root = json(http, BILI_SEASON + id, null, deadline);
+                info = root.optJSONObject("result");
+                if (root.optInt("code", -1) == 0 && info != null && id.equals(info.optString("season_id"))
+                        && (sameTitle(item, info) || FilmCatalog.titleKey(item.optString("title")).equals(FilmCatalog.titleKey(info.optString("season_title")))))
+                    overview = info.optString("evaluate");
+            } else if (platform.equals("mango") && id.matches("[1-9][0-9]{0,11}") && item.optString("part_id").matches("[1-9][0-9]{0,11}")) {
+                JSONObject root = json(http, MANGO_DETAIL + item.optString("part_id"), null, deadline), data = root.optJSONObject("data");
+                info = data == null ? null : data.optJSONObject("info");
+                JSONObject detail = info == null ? null : info.optJSONObject("detail");
+                if (root.optInt("code", -1) == 200 && sameTitle(item, info) && id.equals(info.optString("clipId")) && detail != null)
+                    overview = detail.optString("story");
+            }
+            overview = overview.trim();
+            if (!overview.isEmpty()) item.put("overview", text(overview, 600));
+        } catch (Exception ignored) { /* Keep list metadata and any existing description on detail outages. */ }
+    }
+    private static boolean sameTitle(JSONObject item, JSONObject info) {
+        return info != null && FilmCatalog.titleKey(item.optString("title")).equals(FilmCatalog.titleKey(info.optString("title")));
     }
     static String tencentBody() throws Exception {
         JSONObject page = new JSONObject().put("page_type", "channel").put("page_id", "100101").put("scene", "channel").put("new_mark_label_enabled", "1");

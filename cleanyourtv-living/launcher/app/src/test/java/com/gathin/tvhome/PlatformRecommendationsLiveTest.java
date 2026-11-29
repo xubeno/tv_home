@@ -26,10 +26,16 @@ public class PlatformRecommendationsLiveTest {
             List<JSONObject> items = PlatformRecommendations.fetch(platform,version,RecommendationHttp::request,
                     System.nanoTime()+TimeUnit.SECONDS.toNanos(45));
             JSONArray array = new JSONArray();
-            for (JSONObject item : items) { item.put("checked_at",System.currentTimeMillis()); array.put(item); all.put(item); }
+            long overviewDeadline=System.nanoTime()+TimeUnit.SECONDS.toNanos(20); int overviews=0;
+            for (JSONObject item : items) {
+                PlatformRecommendations.enrichOverview(item,RecommendationHttp::request,overviewDeadline);
+                if(!item.optString("overview").isEmpty()) overviews++;
+                item.put("checked_at",System.currentTimeMillis()); array.put(item); all.put(item);
+            }
             Files.write(output.resolve(platform.key+".json"),array.toString(2).getBytes(StandardCharsets.UTF_8));
-            System.out.println("Live eligible "+platform.key+"="+items.size());
+            System.out.println("Live eligible "+platform.key+"="+items.size()+", overviews="+overviews);
             assertFalse("No eligible candidates from "+platform.key,items.isEmpty());
+            assertTrue("No real overviews from "+platform.key,overviews>0);
         }
         JSONObject root=new JSONObject().put("schema",2).put("items",all);
         assertEquals(all.length(),FilmCatalog.parseCandidates(root).size());

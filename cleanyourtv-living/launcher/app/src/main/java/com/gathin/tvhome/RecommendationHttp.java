@@ -13,7 +13,7 @@ import java.util.concurrent.TimeUnit;
 final class RecommendationHttp {
     interface Fetcher { byte[] request(String url, String body, int limit, long deadline) throws Exception; }
     private static final Set<String> APIS = new java.util.HashSet<>(java.util.Arrays.asList("pbaccess.video.qq.com", "tv6.aiseet.atianqi.com",
-            "www.youku.com", "api.bilibili.com", "pianku.api.mgtv.com"));
+            "www.youku.com", "api.bilibili.com", "pianku.api.mgtv.com", "node.video.qq.com", "pcweb.api.mgtv.com"));
     private static final String[] IMAGE_DOMAINS = {"qpic.cn", "gtimg.cn", "gtimg.com", "alicdn.com", "ykimg.com", "hdslb.com", "hitv.com"};
     private RecommendationHttp() { }
     static boolean artworkUrl(String address) {

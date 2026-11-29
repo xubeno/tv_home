@@ -20,8 +20,8 @@ android {
         applicationId providers.gradleProperty('launcherApplicationId').getOrElse('com.gathin.tvhome')
         minSdk 26
         targetSdk 34
-        versionCode providers.gradleProperty('tvStyleHome').getOrElse('false') == 'true' ? 18 : 12
-        versionName providers.gradleProperty('tvStyleHome').getOrElse('false') == 'true' ? '3.0-living.6-preview' : '3.0-living.1'
+        versionCode providers.gradleProperty('tvStyleHome').getOrElse('false') == 'true' ? 19 : 12
+        versionName providers.gradleProperty('tvStyleHome').getOrElse('false') == 'true' ? '3.0-living.6.1-preview' : '3.0-living.1'
         // An independent preview can opt in without changing the established desktop build.
         resValue 'bool', 'tv_style_home_enabled', providers.gradleProperty('tvStyleHome').getOrElse('false')
         manifestPlaceholders = [launcherLabel: providers.gradleProperty('tvStyleHome').getOrElse('false') == 'true'

@@ -34,12 +34,17 @@ public class FilmCatalogRepositoryTest {
     private byte[] bytes(JSONObject value) { return value.toString().getBytes(StandardCharsets.UTF_8); }
     private byte[] response(String url, String body, int max, long deadline) throws Exception {
         if (RecommendationHttp.artworkUrl(url)) return image;
+        if (url.startsWith(PlatformRecommendations.MANGO_DETAIL)) {
+            String id = url.substring(url.lastIndexOf('=') + 1);
+            return bytes(new JSONObject().put("code",200).put("data",new JSONObject().put("info",new JSONObject()
+                    .put("clipId",id).put("title","片目"+id).put("detail",new JSONObject().put("story","平台完整剧情"+id)))));
+        }
         assertTrue("No uninstalled platform request: " + url, url.startsWith(PlatformRecommendations.MANGO_OTT));
         JSONArray list = new JSONArray();
         for (int category : new int[]{3,2,1}) {
             String id = category + "11";
             list.put(new JSONObject().put("clipId",id).put("fstlvlId",String.valueOf(category)).put("fstlvlName","类型"+category)
-                    .put("playPartId","777").put("contentType",0).put("jumpKind","0").put("title","片目"+id)
+                    .put("playPartId",id).put("contentType",0).put("jumpKind","0").put("title","片目"+id)
                     .put("img","http://1img.hitv.com/"+id+".png").put("imgUrlH","http://1img.hitv.com/"+id+"-wide.png"));
         }
         return bytes(new JSONObject().put("code",200).put("data",new JSONObject().put("hitDocs",list)));
@@ -50,6 +55,8 @@ public class FilmCatalogRepositoryTest {
         JSONObject root = new JSONObject(new String(cache(), StandardCharsets.UTF_8));
         assertEquals(3, FilmCatalog.parse(root).size());
         assertEquals("mango", root.getJSONArray("items").getJSONObject(0).getString("platform"));
+        assertEquals("平台完整剧情311",root.getJSONArray("items").getJSONObject(0).getString("overview"));
+        assertEquals(FilmCatalogRepository.METADATA_REVISION,root.getInt("metadata_revision"));
         assertTrue(new File(dir, FilmCatalog.ARTWORK + "/mango_311-poster.jpg").isFile());
         assertTrue(new File(dir, FilmCatalog.ARTWORK + "/mango_311-hero.jpg").isFile());
         assertTrue(new File(dir, FilmCatalog.ARTWORK + "/mango_211-hero.jpg").isFile());
@@ -113,5 +120,48 @@ public class FilmCatalogRepositoryTest {
         assertFalse(FilmCatalogRepository.refreshDue(4_599_999,1_000_000));
         assertTrue(FilmCatalogRepository.refreshDue(4_600_000,1_000_000));
         assertFalse(FilmCatalogRepository.refreshDue(999_999,1_000_000));
+    }
+    @Test public void platformDetailsFillMissingMovieSeriesAndSeasonOverviews() throws Exception {
+        JSONObject tencent=FilmCatalogTest.item("tencent","samplemovie","电影测试","movie");
+        PlatformRecommendations.enrichOverview(tencent,(u,b,m,d)->{
+            assertEquals(PlatformRecommendations.TENCENT_DETAIL+"samplemovie",u);
+            return bytes(new JSONObject().put("c",new JSONObject().put("title","电影测试").put("description","电影的真实剧情")));
+        },Long.MAX_VALUE);
+        assertEquals("电影的真实剧情",tencent.getString("overview"));
+        JSONObject bili=FilmCatalogTest.item("bilibili","46585","灵笼 第二季","tv").put("content_type","pgc");
+        PlatformRecommendations.enrichOverview(bili,(u,b,m,d)->bytes(new JSONObject().put("code",0).put("result",new JSONObject()
+                .put("season_id",46585).put("season_title","灵笼 第二季").put("evaluate","第二季的真实故事"))),Long.MAX_VALUE);
+        assertEquals("第二季的真实故事",bili.getString("overview"));
+        JSONObject mango=FilmCatalogTest.item("mango","841794","八仙！","movie").put("part_id","24769816");
+        PlatformRecommendations.enrichOverview(mango,(u,b,m,d)->bytes(new JSONObject().put("code",200).put("data",new JSONObject()
+                .put("info",new JSONObject().put("title","八仙！").put("clipId","841794")
+                        .put("detail",new JSONObject().put("story","八仙的完整剧情"))))),Long.MAX_VALUE);
+        assertEquals("八仙的完整剧情",mango.getString("overview"));
+        JSONObject existing=FilmCatalogTest.item("youku","adcf514e1f7b412a91e3","十万狂花入梦来","tv").put("overview","现有简介");
+        PlatformRecommendations.enrichOverview(existing,(u,b,m,d)->{fail("Existing overview must not trigger another request");return null;},Long.MAX_VALUE);
+        assertEquals("现有简介",existing.getString("overview"));
+    }
+    @Test public void wrongProgrammeOrFailedDetailCannotInjectSynopsis() throws Exception {
+        JSONObject item=FilmCatalogTest.item("tencent","samplemovie","电影测试","movie");
+        PlatformRecommendations.enrichOverview(item,(u,b,m,d)->bytes(new JSONObject().put("c",new JSONObject()
+                .put("title","其他电影").put("description","不应使用的简介"))),Long.MAX_VALUE);
+        assertTrue(item.optString("overview").isEmpty());
+        JSONObject mango=FilmCatalogTest.item("mango","841794","八仙！","movie").put("part_id","24769816");
+        PlatformRecommendations.enrichOverview(mango,(u,b,m,d)->bytes(new JSONObject().put("code",200).put("data",new JSONObject().put("info",new JSONObject()
+                .put("title","八仙！").put("clipId","999").put("detail",new JSONObject().put("story","错误节目ID"))))),Long.MAX_VALUE);
+        assertTrue(mango.optString("overview").isEmpty());
+        PlatformRecommendations.enrichOverview(item,(u,b,m,d)->{throw new IOException("Offline");},Long.MAX_VALUE);
+        assertTrue(item.optString("overview").isEmpty());
+        assertEquals(1,FilmCatalog.parse(new JSONObject().put("schema",2).put("items",new JSONArray().put(item))).size());
+    }
+    @Test public void descriptionOutageKeepsLastRealOverviewAndEligibleCards() throws Exception {
+        FilmCatalogRepository.refresh(dir,mango,this::response);
+        FilmCatalogRepository.refresh(dir,mango,(u,b,m,d)->{
+            if (u.startsWith(PlatformRecommendations.MANGO_DETAIL)) throw new IOException("Description unavailable");
+            return response(u,b,m,d);
+        });
+        JSONObject root=new JSONObject(new String(cache(),StandardCharsets.UTF_8));
+        assertEquals(3,root.getJSONArray("items").length());
+        for(int i=0;i<3;i++) assertTrue(root.getJSONArray("items").getJSONObject(i).getString("overview").startsWith("平台完整剧情"));
     }
 }

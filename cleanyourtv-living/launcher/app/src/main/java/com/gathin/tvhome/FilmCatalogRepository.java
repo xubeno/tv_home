@@ -32,6 +32,7 @@ final class FilmCatalogRepository {
     interface Callback { void completed(boolean updated); }
     private static FilmCatalogRepository instance;
     static final long MIN_REFRESH_MILLIS = TimeUnit.HOURS.toMillis(1);
+    static final int METADATA_REVISION = 1;
     private static final int IMAGE_LIMIT = 5 * 1024 * 1024;
     private final Context context;
     private final File directory;
@@ -55,7 +56,8 @@ final class FilmCatalogRepository {
         Map<RecommendationPlatform, String> installed = RecommendationPlatform.installed(context);
         String platforms = fingerprint(installed);
         long now = SystemClock.elapsedRealtime(), wall = System.currentTimeMillis();
-        boolean changed = !platforms.equals(preferences.getString("platforms", null));
+        boolean changed = !platforms.equals(preferences.getString("platforms", null))
+                || preferences.getInt("metadata_revision", 0) != METADATA_REVISION;
         long previous = preferences.getLong("last_attempt", 0);
         if (!changed && ((lastPlatforms.equals(platforms) && lastAttempt >= 0 && now - lastAttempt < MIN_REFRESH_MILLIS)
                 || !refreshDue(wall, previous))) return false;
@@ -63,7 +65,8 @@ final class FilmCatalogRepository {
         worker.execute(() -> {
             boolean updated = false;
             try {
-                if (!preferences.edit().putLong("last_attempt", wall).putString("platforms", platforms).commit()) throw new IOException("Cannot save refresh time");
+                if (!preferences.edit().putLong("last_attempt", wall).putString("platforms", platforms)
+                        .putInt("metadata_revision", METADATA_REVISION).commit()) throw new IOException("Cannot save refresh time");
                 refresh(directory, installed, RecommendationHttp::request); updated = true;
             } catch (Exception e) { Log.i("FilmCatalog", "Platform refresh unavailable: " + e.getClass().getSimpleName()); }
             final boolean result = updated;
@@ -122,6 +125,11 @@ final class FilmCatalogRepository {
         } finally { for (Future<?> task : pending.values()) if (!task.isDone()) task.cancel(true); pool.shutdownNow(); }
         if (!installed.isEmpty() && successes == 0 && (old.optInt("schema") != 2 || fingerprint(installed).equals(old.optString("platforms")))) throw new IOException("All sources unavailable");
         JSONArray items = new JSONArray(); ExecutorService artwork = Executors.newFixedThreadPool(3);
+        long overviewDeadline = Math.min(deadline, System.nanoTime() + TimeUnit.SECONDS.toNanos(20));
+        Map<String, JSONObject> previousItems = new java.util.HashMap<>(); JSONArray previous = old.optJSONArray("items");
+        if (previous != null) for (int i = 0; i < previous.length(); i++) {
+            JSONObject item = previous.optJSONObject(i); if (item != null) previousItems.put(item.optString("id"), item);
+        }
         List<Future<JSONObject>> saved = new ArrayList<>(); Map<RecommendationPlatform, Set<String>> heroKinds = new LinkedHashMap<>();
         try {
             Set<String> ids = new HashSet<>();
@@ -132,6 +140,13 @@ final class FilmCatalogRepository {
                 boolean landscape = !item.optString("hero_url").isEmpty() && kinds.add(item.optString("kind"));
                 saved.add(artwork.submit(() -> {
                     try {
+                        PlatformRecommendations.enrichOverview(item, http, overviewDeadline);
+                        JSONObject prior = previousItems.get(id);
+                        if (item.optString("overview").trim().isEmpty() && prior != null
+                                && item.optString("platform").equals(prior.optString("platform"))
+                                && item.optString("content_id").equals(prior.optString("content_id"))
+                                && FilmCatalog.titleKey(item.optString("title")).equals(FilmCatalog.titleKey(prior.optString("title"))))
+                            item.put("overview", prior.optString("overview"));
                         ensureArtwork(images, id + "-poster.jpg", item.optString("poster_url"), http, deadline);
                         if (landscape && !item.optString("hero_url").isEmpty()) try {
                             ensureArtwork(images, id + "-hero.jpg", item.optString("hero_url"), http, deadline);
@@ -145,7 +160,8 @@ final class FilmCatalogRepository {
                 JSONObject item = job.get(remaining, TimeUnit.NANOSECONDS); if (item != null) items.put(item);
             }
         } finally { for (Future<?> task : saved) if (!task.isDone()) task.cancel(true); artwork.shutdownNow(); }
-        JSONObject root = new JSONObject().put("schema", 2).put("platforms", fingerprint(installed)).put("platform_status", states)
+        JSONObject root = new JSONObject().put("schema", 2).put("metadata_revision", METADATA_REVISION)
+                .put("platforms", fingerprint(installed)).put("platform_status", states)
                 .put("updated_at", OffsetDateTime.now(ZoneOffset.ofHours(8)).toString()).put("items", items);
         if (FilmCatalog.parseCandidates(root).size() != items.length()) throw new IOException("Invalid platform catalogue");
         byte[] bytes = root.toString().getBytes(StandardCharsets.UTF_8); if (bytes.length > 512 * 1024) throw new IOException("Catalogue too large");

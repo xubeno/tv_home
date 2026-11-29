@@ -74,14 +74,26 @@ public class TvStyleActivityTest {
     @Test public void loadedFilmHasNativeDetailsAndSeparateShelves() throws Exception {
         try (ActivityController<TvStyleActivity> c = Robolectric.buildActivity(TvStyleActivity.class).setup()) {
             FilmPanels panels = org.robolectric.util.ReflectionHelpers.getField(c.get(), "films");
-            panels.setCatalog(new FilmCatalog(FilmCatalog.parse(FilmCatalogTest.sample()), "2026-11-28"));
+            org.json.JSONObject sample=FilmCatalogTest.sample();
+            sample.getJSONArray("items").getJSONObject(0).put("overview","平台详情中的真实剧情简介");
+            panels.setCatalog(new FilmCatalog(FilmCatalog.parse(sample), "2026-11-28"));
             assertTrue(c.get().findViewById(R.id.ts_movie_shelf).isShown());
             assertTrue(c.get().findViewById(R.id.ts_tv_shelf).isShown());
             c.get().findViewById(R.id.ts_film_hero).performClick();
             android.app.AlertDialog dialog = org.robolectric.shadows.ShadowAlertDialog.getLatestAlertDialog();
             assertNotNull(dialog); assertTrue(dialog.isShowing());
             assertEquals("腾讯视频 · 打开影片", dialog.getButton(android.app.AlertDialog.BUTTON_POSITIVE).getText().toString());
+            assertTrue(containsText(dialog.getWindow().getDecorView(),"平台详情中的真实剧情简介"));
+            assertFalse(containsText(dialog.getWindow().getDecorView(),"暂无剧情简介"));
         }
+    }
+    private static boolean containsText(View view,String expected) {
+        if(view instanceof android.widget.TextView && expected.contentEquals(((android.widget.TextView)view).getText())) return true;
+        if(view instanceof android.view.ViewGroup) {
+            android.view.ViewGroup group=(android.view.ViewGroup)view;
+            for(int i=0;i<group.getChildCount();i++) if(containsText(group.getChildAt(i),expected)) return true;
+        }
+        return false;
     }
 
     @Test public void backgroundRefreshKeepsFilmFocusAndCurrentPage() throws Exception {
