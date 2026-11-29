@@ -80,7 +80,7 @@ public class TvStyleActivityTest {
             c.get().findViewById(R.id.ts_film_hero).performClick();
             android.app.AlertDialog dialog = org.robolectric.shadows.ShadowAlertDialog.getLatestAlertDialog();
             assertNotNull(dialog); assertTrue(dialog.isShowing());
-            assertEquals("打开视频应用", dialog.getButton(android.app.AlertDialog.BUTTON_POSITIVE).getText().toString());
+            assertEquals("腾讯视频 · 打开影片", dialog.getButton(android.app.AlertDialog.BUTTON_POSITIVE).getText().toString());
         }
     }
 
@@ -88,14 +88,14 @@ public class TvStyleActivityTest {
         try (ActivityController<TvStyleActivity> c = Robolectric.buildActivity(TvStyleActivity.class).setup().visible()) {
             TvStyleActivity activity = c.get();
             activity.displayCatalog(new FilmCatalog(FilmCatalog.parse(FilmCatalogTest.sample()), "2026-11-28T10:00"));
-            View movie = activity.findViewById(R.id.ts_movie_shelf).findViewWithTag("film:123");
+            View movie = activity.findViewById(R.id.ts_movie_shelf).findViewWithTag("film:tencent_samplemovie");
             assertTrue(movie.requestFocus());
             // ShadowActivity exposes a separate current-focus slot; native Views still track their own focus.
             org.robolectric.Shadows.shadowOf(activity).setCurrentFocus(movie);
             org.json.JSONObject update = FilmCatalogTest.sample();
             update.getJSONArray("items").getJSONObject(0).put("title", "电影测试更新");
             activity.displayCatalog(new FilmCatalog(FilmCatalog.parse(update), "2026-11-28T11:00"));
-            View replacement = activity.findViewById(R.id.ts_movie_shelf).findViewWithTag("film:123");
+            View replacement = activity.findViewById(R.id.ts_movie_shelf).findViewWithTag("film:tencent_samplemovie");
             assertNotSame(movie, replacement);
             assertTrue(replacement.hasFocus());
             assertTrue(activity.findViewById(R.id.ts_film_hero).isShown());

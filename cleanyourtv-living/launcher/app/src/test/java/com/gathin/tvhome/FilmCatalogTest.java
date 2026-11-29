@@ -1,32 +1,105 @@
 package com.gathin.tvhome;
+
+import org.json.JSONArray;
 import org.json.JSONObject;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.robolectric.RobolectricTestRunner;
 import org.robolectric.annotation.Config;
+import java.util.List;
 import static org.junit.Assert.*;
 
 @RunWith(RobolectricTestRunner.class)
 @Config(sdk=28)
 public class FilmCatalogTest {
+    static JSONObject item(String platform, String id, String title, String kind) throws Exception {
+        String type = platform.equals("bilibili") ? "ugc" : "show";
+        return new JSONObject().put("id", platform + "_" + (platform.equals("bilibili") ? "ugc_" : "") + id)
+                .put("platform", platform).put("content_id", id).put("content_type", type).put("part_id", "777")
+                .put("title", title).put("kind", kind).put("checked_at", System.currentTimeMillis())
+                .put("tv_check", platform.equals("tencent") ? "tencent_tv_catalog" : platform.equals("mango") ? "mango_ott_catalog"
+                        : platform.equals("bilibili") ? "bilibili_tv_detail" : "native_verified")
+                .put("verified_version", "14.0.1.15");
+    }
     static JSONObject sample() throws Exception {
-        return new JSONObject("{\"schema\":1,\"items\":["
-                + "{\"id\":\"123\",\"kind\":\"movie\",\"title\":\"电影测试\",\"subtitle\":\"演员甲\",\"genres\":[\"剧情\"],\"overview\":\"测试简介\"},"
-                + "{\"id\":\"456\",\"kind\":\"tv\",\"title\":\"剧集测试\",\"genres\":[\"悬疑\"]}]}");
+        return new JSONObject().put("schema", 2).put("items", new JSONArray()
+                .put(item("tencent", "samplemovie", "电影测试", "movie").put("subtitle", "演员甲").put("genres", new JSONArray().put("剧情")))
+                .put(item("tencent", "sampletv00", "剧集测试", "tv").put("genres", new JSONArray().put("悬疑"))));
     }
-    @Test public void categoriesSearchAndMovieSeriesRemainDistinct() throws Exception {
-        FilmCatalog catalog = new FilmCatalog(FilmCatalog.parse(sample()), "2026-11-28");
+    @Test public void categoriesSearchAndSourceSearchWork() throws Exception {
+        FilmCatalog catalog = new FilmCatalog(FilmCatalog.parse(sample()), "2026-11-29");
         assertEquals(1, catalog.select("movie", "", "").size());
-        assertEquals("456", catalog.select("", "悬疑", "").get(0).id);
+        assertEquals("tencent_sampletv00", catalog.select("", "悬疑", "").get(0).id);
         assertEquals(1, catalog.select("", "", "演员甲").size());
-        assertTrue(catalog.select("tv", "剧情", "").isEmpty());
+        assertEquals(2, catalog.select("", "", "腾讯").size());
     }
-    @Test public void catalogueCannotInjectArtworkPathsOrDuplicateCards() throws Exception {
-        JSONObject value = sample();
-        value.getJSONArray("items").put(new JSONObject("{\"id\":\"../config\",\"kind\":\"movie\",\"title\":\"bad\"}"));
-        value.getJSONArray("items").put(value.getJSONArray("items").getJSONObject(0));
-        value.getJSONArray("items").put(new JSONObject("{\"id\":\"789\",\"kind\":\"app\",\"title\":\"bad\"}"));
-        assertEquals(2, FilmCatalog.parse(value).size());
-        value.put("schema", 99); assertTrue(FilmCatalog.parse(value).isEmpty());
+    @Test public void duplicatePreferenceIsTencentThenYoukuThenBiliThenMango() throws Exception {
+        JSONArray items = new JSONArray()
+                .put(item("mango", "321", "欢迎来龙餐馆", "movie"))
+                .put(item("bilibili", "117684452728667", "欢迎来龙餐馆", "movie"))
+                .put(item("youku", "defb2de92bf046259ffb", "欢迎来龙餐馆", "movie"))
+                .put(item("tencent", "samplemovie", "欢迎来龙餐馆", "movie"));
+        JSONObject root = new JSONObject().put("schema", 2).put("items", items);
+        List<FilmCatalog.Entry> raw = FilmCatalog.parseCandidates(root);
+        assertEquals(4, raw.size());
+        for (RecommendationPlatform expected : RecommendationPlatform.values()) {
+            assertEquals(1, FilmCatalog.merge(raw).size()); assertEquals(expected, FilmCatalog.merge(raw).get(0).platform);
+            raw.removeIf(entry -> entry.platform == expected);
+        }
+    }
+    @Test public void punctuationMergesButSeasonsAndKnownRemakesStaySeparate() throws Exception {
+        JSONArray items = new JSONArray().put(item("mango", "321", "八仙！", "movie"))
+                .put(item("tencent", "samplemovie", "八仙!", "movie"))
+                .put(item("tencent", "sampleseas1", "剧集 第1季", "tv"))
+                .put(item("mango", "123", "剧集 第2季", "tv"))
+                .put(item("tencent", "sampleremak1", "同名电影", "movie").put("year", 2000))
+                .put(item("mango", "456", "同名电影", "movie").put("year", 2026));
+        assertEquals(5, FilmCatalog.parse(new JSONObject().put("schema", 2).put("items", items)).size());
+    }
+    @Test public void legacyDataUnverifiedContentAndUnsafePathsAreRejected() throws Exception {
+        JSONObject root = sample(); root.getJSONArray("items")
+                .put(item("tencent", "badpath123", "bad", "tv").put("id", "../config"))
+                .put(item("youku", "unknownshow000", "未知影片", "tv"))
+                .put(item("bilibili", "123", "未检查", "tv").put("tv_check", "web_only"));
+        assertEquals(2, FilmCatalog.parse(root).size());
+        root.put("schema", 1); assertTrue(FilmCatalog.parse(root).isEmpty());
+    }
+    @Test public void linksKeepPlatformIdentityAndLargeVideoIds() throws Exception {
+        FilmCatalog.Entry entry = new FilmCatalog.Entry(item("bilibili", "117684452728667", "测试", "tv"));
+        assertEquals("com.xiaodianshi.tv.yst", entry.intent().getPackage());
+        assertEquals("117684452728667", entry.intent().getData().getQueryParameter("avId"));
+        assertNull(RecommendationPlatform.TENCENT.uri("../escape", "show", ""));
+        assertNull(RecommendationPlatform.MANGO.uri("123", "show", "0"));
+    }
+    @Test public void legacyCleanupPreservesWallpaperConfigAndNewCache() throws Exception {
+        android.content.Context context = org.robolectric.RuntimeEnvironment.getApplication();
+        java.io.File dir = com.gathin.tvhome.Config.dir(context); assertNotNull(dir); dir.mkdirs();
+        java.nio.file.Files.write(new java.io.File(dir,"config.json").toPath(),new byte[]{1,2,3});
+        java.nio.file.Files.write(new java.io.File(dir,"wallpaper.jpg").toPath(),new byte[]{4,5,6});
+        java.nio.file.Files.write(new java.io.File(dir,FilmCatalog.FILE).toPath(),sample().toString().getBytes(java.nio.charset.StandardCharsets.UTF_8));
+        for (String suffix : new String[]{"", ".bak", ".new"}) java.nio.file.Files.write(new java.io.File(dir,"film_catalog.json"+suffix).toPath(),new byte[]{7});
+        java.io.File images = new java.io.File(dir,"recommendations"); images.mkdir();
+        java.nio.file.Files.write(new java.io.File(images,"123-poster.jpg").toPath(),new byte[]{8});
+        FilmCatalog.removeLegacy(context);
+        assertFalse(new java.io.File(dir,"film_catalog.json").exists()); assertFalse(images.exists());
+        assertArrayEquals(new byte[]{1,2,3},java.nio.file.Files.readAllBytes(new java.io.File(dir,"config.json").toPath()));
+        assertArrayEquals(new byte[]{4,5,6},java.nio.file.Files.readAllBytes(new java.io.File(dir,"wallpaper.jpg").toPath()));
+        assertEquals(2,FilmCatalog.parse(FilmCatalog.readRoot(dir)).size());
+    }
+    @Test public void installationDetectionIgnoresUninstalledAndDisabledApps() throws Exception {
+        android.content.Context context = org.robolectric.RuntimeEnvironment.getApplication();
+        android.content.pm.PackageManager pm = context.getPackageManager();
+        assertTrue(RecommendationPlatform.installed(context).isEmpty());
+        String pkg = RecommendationPlatform.TENCENT.packageName;
+        android.content.pm.PackageInfo info = new android.content.pm.PackageInfo(); info.packageName=pkg; info.versionName="20.4.0.2013";
+        info.applicationInfo=new android.content.pm.ApplicationInfo(); info.applicationInfo.packageName=pkg; info.applicationInfo.enabled=true;
+        org.robolectric.Shadows.shadowOf(pm).installPackage(info);
+        android.content.pm.ResolveInfo resolve = new android.content.pm.ResolveInfo(); resolve.activityInfo = new android.content.pm.ActivityInfo();
+        resolve.activityInfo.packageName=pkg; resolve.activityInfo.name=pkg+".Main"; resolve.activityInfo.applicationInfo=info.applicationInfo;
+        org.robolectric.Shadows.shadowOf(pm).addResolveInfoForIntent(new android.content.Intent(android.content.Intent.ACTION_MAIN)
+                .addCategory(android.content.Intent.CATEGORY_LEANBACK_LAUNCHER).setPackage(pkg),resolve);
+        assertTrue(RecommendationPlatform.installed(context).containsKey(RecommendationPlatform.TENCENT));
+        pm.setApplicationEnabledSetting(pkg,android.content.pm.PackageManager.COMPONENT_ENABLED_STATE_DISABLED_USER,0);
+        assertFalse(RecommendationPlatform.installed(context).containsKey(RecommendationPlatform.TENCENT));
     }
 }

@@ -10,44 +10,41 @@ import android.util.AtomicFile;
 import android.util.Log;
 import org.json.JSONArray;
 import org.json.JSONObject;
-import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
-import java.io.InputStream;
-import java.net.HttpURLConnection;
-import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.time.OffsetDateTime;
 import java.time.ZoneOffset;
 import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
 
-/** Process-wide request coalescing and last-good storage; UI callbacks detach on destruction. */
+/** One background refresh per process; independent platform failures, bounded cache and atomic commit. */
 final class FilmCatalogRepository {
-    interface Fetcher { byte[] get(String url, int limit, long deadline) throws Exception; }
     interface Callback { void completed(boolean updated); }
     private static FilmCatalogRepository instance;
+    static final long MIN_REFRESH_MILLIS = TimeUnit.HOURS.toMillis(1);
+    private static final int IMAGE_LIMIT = 5 * 1024 * 1024;
+    private final Context context;
     private final File directory;
     private final SharedPreferences preferences;
-    static final long MIN_REFRESH_MILLIS = TimeUnit.HOURS.toMillis(1);
     private final ExecutorService worker = Executors.newSingleThreadExecutor();
     private final Handler main = new Handler(Looper.getMainLooper());
     private final Set<Callback> listeners = new HashSet<>();
     private long lastAttempt = -1;
+    private String lastPlatforms = "";
     private boolean inFlight;
-    private static final int JSON_LIMIT = 2 * 1024 * 1024, IMAGE_LIMIT = 5 * 1024 * 1024;
-    private static final String API = "https://m.douban.com/rexxar/api/v2/movie/";
-
     private FilmCatalogRepository(Context context) {
-        directory = Config.dir(context);
-        preferences = context.getSharedPreferences("film_catalog_sync", Context.MODE_PRIVATE);
+        this.context = context; directory = Config.dir(context);
+        preferences = context.getSharedPreferences("platform_recommendation_sync", Context.MODE_PRIVATE);
     }
     static synchronized FilmCatalogRepository get(Context context) {
         if (instance == null) instance = new FilmCatalogRepository(context.getApplicationContext());
@@ -55,30 +52,24 @@ final class FilmCatalogRepository {
     }
     synchronized boolean request(Callback callback, String cachedAt) {
         if (inFlight) { listeners.add(callback); return true; }
+        Map<RecommendationPlatform, String> installed = RecommendationPlatform.installed(context);
+        String platforms = fingerprint(installed);
         long now = SystemClock.elapsedRealtime(), wall = System.currentTimeMillis();
+        boolean changed = !platforms.equals(preferences.getString("platforms", null));
         long previous = preferences.getLong("last_attempt", 0);
-        // Imported or already successful data is also fresh for the same minimum interval.
-        try { previous = Math.max(previous, OffsetDateTime.parse(cachedAt).toInstant().toEpochMilli()); }
-        catch (Exception ignored) { }
-        if ((lastAttempt >= 0 && now - lastAttempt < MIN_REFRESH_MILLIS) || !refreshDue(wall, previous)) return false;
-        listeners.add(callback);
-        inFlight = true; lastAttempt = now;
+        if (!changed && ((lastPlatforms.equals(platforms) && lastAttempt >= 0 && now - lastAttempt < MIN_REFRESH_MILLIS)
+                || !refreshDue(wall, previous))) return false;
+        listeners.add(callback); inFlight = true; lastAttempt = now; lastPlatforms = platforms;
         worker.execute(() -> {
             boolean updated = false;
-            Log.i("FilmCatalog", "Refreshing recommendations; retaining last good cache");
             try {
-                // Persist before sending HTTP, so a process restart cannot bypass the one-hour minimum.
-                if (!preferences.edit().putLong("last_attempt", wall).commit()) throw new IOException("Request time not saved");
-                refresh(directory, FilmCatalogRepository::download); updated = true;
-            }
-            catch (Exception e) { Log.i("FilmCatalog", "Refresh unavailable; keeping cache (" + e.getClass().getSimpleName() + ")"); }
+                if (!preferences.edit().putLong("last_attempt", wall).putString("platforms", platforms).commit()) throw new IOException("Cannot save refresh time");
+                refresh(directory, installed, RecommendationHttp::request); updated = true;
+            } catch (Exception e) { Log.i("FilmCatalog", "Platform refresh unavailable: " + e.getClass().getSimpleName()); }
             final boolean result = updated;
             main.post(() -> {
                 List<Callback> callbacks;
-                synchronized (FilmCatalogRepository.this) {
-                    inFlight = false; callbacks = new ArrayList<>(listeners); listeners.clear();
-                }
-                if (result) Log.i("FilmCatalog", "Recommendations cached successfully");
+                synchronized (FilmCatalogRepository.this) { inFlight = false; callbacks = new ArrayList<>(listeners); listeners.clear(); }
                 for (Callback listener : callbacks) listener.completed(result);
             });
         });
@@ -88,153 +79,101 @@ final class FilmCatalogRepository {
     static boolean refreshDue(long now, long previous) {
         return previous <= 0 || (now >= previous && now - previous >= MIN_REFRESH_MILLIS);
     }
-
-    /** Both lists and every required poster must succeed before the atomic JSON commit. */
-    static void refresh(File directory, Fetcher fetcher) throws Exception {
+    static String fingerprint(Map<RecommendationPlatform, String> installed) {
+        StringBuilder key = new StringBuilder();
+        for (RecommendationPlatform platform : RecommendationPlatform.values()) if (installed.containsKey(platform))
+            key.append(platform.key).append('=').append(installed.get(platform)).append(';');
+        return key.toString();
+    }
+    static void refresh(File directory, Map<RecommendationPlatform, String> installed, RecommendationHttp.Fetcher http) throws Exception {
         if (directory == null) throw new IOException("Storage unavailable");
-        File images = new File(directory, "recommendations");
+        File images = new File(directory, FilmCatalog.ARTWORK);
         if (!images.isDirectory() && !images.mkdirs()) throw new IOException("Cache unavailable");
-        long deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(60);
-        List<JSONObject> subjects = new ArrayList<>(); Set<String> ids = new HashSet<>();
-        for (String kind : new String[]{"movie", "tv"}) {
-            String url = "https://movie.douban.com/j/search_subjects?type=" + kind
-                    + "&tag=%E7%83%AD%E9%97%A8&sort=recommend&page_limit=10&page_start=0";
-            JSONArray list = json(fetcher, url, deadline).optJSONArray("subjects");
-            if (list == null || list.length() == 0) throw new IOException("Empty listing");
-            for (int i = 0; i < Math.min(10, list.length()); i++) {
-                JSONObject subject = new JSONObject(list.getJSONObject(i).toString());
-                String id = subject.optString("id");
-                if (!id.matches("[0-9]{1,12}") || !ids.add(id)) throw new IOException("Invalid listing");
-                subject.put("kind", kind); subject.put("landscape", i < 2); subjects.add(subject);
-            }
-        }
-        ExecutorService pool = Executors.newFixedThreadPool(2);
-        List<Future<JSONObject>> pending = new ArrayList<>(); JSONArray items = new JSONArray();
+        JSONObject old;
+        synchronized (FilmCatalog.CACHE_LOCK) { old = FilmCatalog.readRoot(directory); }
+        long now = System.currentTimeMillis(), start = System.nanoTime();
+        long metadataDeadline = start + TimeUnit.SECONDS.toNanos(45), deadline = start + TimeUnit.SECONDS.toNanos(90);
+        Map<RecommendationPlatform, Future<List<JSONObject>>> pending = new LinkedHashMap<>();
+        ExecutorService pool = Executors.newFixedThreadPool(4);
+        List<JSONObject> candidates = new ArrayList<>(); JSONObject states = new JSONObject(); int successes = 0;
         try {
-            for (JSONObject subject : subjects) pending.add(pool.submit(() -> subject(images, subject, fetcher, deadline)));
-            for (Future<JSONObject> future : pending) {
-                long remaining = deadline - System.nanoTime();
-                if (remaining <= 0) throw new IOException("Refresh timed out");
-                items.put(future.get(remaining, TimeUnit.NANOSECONDS));
-            }
-        } finally {
-            for (Future<?> future : pending) if (!future.isDone()) future.cancel(true);
-            pool.shutdownNow();
-        }
-        JSONObject root = new JSONObject().put("schema", 1).put("source", "豆瓣公开影视资料")
-                .put("updated_at", OffsetDateTime.now(ZoneOffset.ofHours(8)).toString()).put("items", items);
-        if (FilmCatalog.parse(root).size() != subjects.size()) throw new IOException("Invalid catalogue");
-        byte[] data = root.toString().getBytes(StandardCharsets.UTF_8);
-        if (data.length > 256 * 1024) throw new IOException("Catalogue exceeds limit");
-        synchronized (FilmCatalog.CACHE_LOCK) {
-        AtomicFile target = new AtomicFile(new File(directory, FilmCatalog.FILE));
-        FileOutputStream stream = null;
-        try { stream = target.startWrite(); stream.write(data); target.finishWrite(stream); }
-        catch (Exception e) { target.failWrite(stream); throw e; }
-        Set<String> keep = new HashSet<>();
-        for (String id : ids) { keep.add(id + "-poster.jpg"); keep.add(id + "-hero.jpg"); }
-        File[] stale = images.listFiles((dir, name) -> name.matches("[0-9]{1,12}-(poster|hero)\\.jpg") && !keep.contains(name));
-        if (stale != null) for (File file : stale) if (!file.delete()) Log.d("FilmCatalog", "Old artwork cleanup deferred");
-        }
-    }
-
-    private static JSONObject subject(File images, JSONObject listed, Fetcher fetcher, long deadline) throws Exception {
-        String id = listed.getString("id"); JSONObject detail = json(fetcher, API + id, deadline);
-        String title = text(detail.optString("title", listed.optString("title")), 100);
-        if (title.isEmpty()) throw new IOException("Missing title");
-        String poster = id + "-poster.jpg";
-        ensureArtwork(images, poster, listed.optString("cover"), fetcher, deadline);
-        String hero = "";
-        File existing = new File(images, id + "-hero.jpg");
-        if (validArtwork(existing)) hero = existing.getName();
-        else if (listed.optBoolean("landscape") && deadline - System.nanoTime() > TimeUnit.SECONDS.toNanos(10)) {
-            try {
-                JSONArray photos = json(fetcher, API + id + "/photos?start=0&count=8&type=S", deadline).optJSONArray("photos");
-                if (photos != null) for (int i = 0; i < Math.min(8, photos.length()); i++) {
-                    JSONObject image = photos.getJSONObject(i).getJSONObject("image").getJSONObject("large");
-                    if (image.optInt("width") >= image.optInt("height", 1) * 1.5) {
-                        ensureArtwork(images, existing.getName(), image.optString("url"), fetcher, deadline);
-                        hero = existing.getName(); break;
+            for (RecommendationPlatform platform : RecommendationPlatform.values()) if (installed.containsKey(platform))
+                pending.put(platform, pool.submit(() -> PlatformRecommendations.fetch(platform, installed.get(platform), http, metadataDeadline)));
+            for (Map.Entry<RecommendationPlatform, Future<List<JSONObject>>> task : pending.entrySet()) {
+                RecommendationPlatform platform = task.getKey();
+                try {
+                    long remaining = metadataDeadline - System.nanoTime(); if (remaining <= 0) throw new IOException("Metadata deadline exceeded");
+                    List<JSONObject> items = task.getValue().get(remaining, TimeUnit.NANOSECONDS); successes++;
+                    for (JSONObject item : items) { item.put("checked_at", now); candidates.add(item); }
+                    states.put(platform.key, new JSONObject().put("status", "updated").put("eligible", items.size()));
+                } catch (Exception failure) {
+                    // A source outage may reuse only this installed platform's still-fresh, previously checked entries.
+                    JSONArray items = old.optJSONArray("items"); int kept = 0;
+                    if (items != null) for (int i = 0; i < items.length(); i++) {
+                        JSONObject item = items.optJSONObject(i); if (item == null || !item.optString("platform").equals(platform.key)) continue;
+                        FilmCatalog.Entry entry = new FilmCatalog.Entry(item);
+                        if (entry.fresh(now) && (!entry.tvCheck.equals("native_verified") || entry.verifiedVersion.equals(installed.get(platform)))) {
+                            candidates.add(new JSONObject(item.toString())); kept++;
+                        }
                     }
+                    states.put(platform.key, new JSONObject().put("status", "cached").put("eligible", kept));
                 }
-            } catch (Exception ignored) { /* A landscape is optional; the required poster remains available. */ }
+            }
+        } finally { for (Future<?> task : pending.values()) if (!task.isDone()) task.cancel(true); pool.shutdownNow(); }
+        if (!installed.isEmpty() && successes == 0 && (old.optInt("schema") != 2 || fingerprint(installed).equals(old.optString("platforms")))) throw new IOException("All sources unavailable");
+        JSONArray items = new JSONArray(); ExecutorService artwork = Executors.newFixedThreadPool(3);
+        List<Future<JSONObject>> saved = new ArrayList<>(); Map<RecommendationPlatform, Set<String>> heroKinds = new LinkedHashMap<>();
+        try {
+            Set<String> ids = new HashSet<>();
+            for (JSONObject item : candidates) {
+                String id = item.optString("id"); if (!id.matches("[A-Za-z0-9_]{1,96}") || !ids.add(id)) continue;
+                RecommendationPlatform platform = RecommendationPlatform.from(item.optString("platform"));
+                Set<String> kinds = heroKinds.computeIfAbsent(platform, ignored -> new HashSet<>());
+                boolean landscape = !item.optString("hero_url").isEmpty() && kinds.add(item.optString("kind"));
+                saved.add(artwork.submit(() -> {
+                    try {
+                        ensureArtwork(images, id + "-poster.jpg", item.optString("poster_url"), http, deadline);
+                        if (landscape && !item.optString("hero_url").isEmpty()) try {
+                            ensureArtwork(images, id + "-hero.jpg", item.optString("hero_url"), http, deadline);
+                        } catch (Exception ignored) { }
+                        return item;
+                    } catch (Exception ignored) { return null; }
+                }));
+            }
+            for (Future<JSONObject> job : saved) {
+                long remaining = deadline - System.nanoTime(); if (remaining <= 0) throw new IOException("Artwork deadline exceeded");
+                JSONObject item = job.get(remaining, TimeUnit.NANOSECONDS); if (item != null) items.put(item);
+            }
+        } finally { for (Future<?> task : saved) if (!task.isDone()) task.cancel(true); artwork.shutdownNow(); }
+        JSONObject root = new JSONObject().put("schema", 2).put("platforms", fingerprint(installed)).put("platform_status", states)
+                .put("updated_at", OffsetDateTime.now(ZoneOffset.ofHours(8)).toString()).put("items", items);
+        if (FilmCatalog.parseCandidates(root).size() != items.length()) throw new IOException("Invalid platform catalogue");
+        byte[] bytes = root.toString().getBytes(StandardCharsets.UTF_8); if (bytes.length > 512 * 1024) throw new IOException("Catalogue too large");
+        synchronized (FilmCatalog.CACHE_LOCK) {
+            AtomicFile target = new AtomicFile(new File(directory, FilmCatalog.FILE)); FileOutputStream stream = null;
+            try { stream = target.startWrite(); stream.write(bytes); target.finishWrite(stream); }
+            catch (Exception e) { target.failWrite(stream); throw e; }
+            Set<String> keep = new HashSet<>();
+            for (int i = 0; i < items.length(); i++) { String id = items.getJSONObject(i).getString("id"); keep.add(id + "-poster.jpg"); keep.add(id + "-hero.jpg"); }
+            File[] stale = images.listFiles((dir, name) -> name.matches("[A-Za-z0-9_]{1,96}-(poster|hero)\\.jpg") && !keep.contains(name));
+            if (stale != null) for (File file : stale) file.delete();
         }
-        JSONArray genres = new JSONArray(); JSONArray tags = detail.optJSONArray("genres");
-        if (tags != null) for (int i = 0; i < Math.min(8, tags.length()); i++) genres.put(text(tags.optString(i), 12));
-        JSONObject rating = detail.optJSONObject("rating");
-        String score = rating == null ? "" : text(rating.optString("value"), 6);
-        return new JSONObject().put("id", id).put("kind", listed.getString("kind")).put("title", title)
-                .put("subtitle", text(detail.optString("card_subtitle"), 220)).put("genres", genres)
-                .put("overview", text(detail.optString("intro"), 600)).put("rating", score)
-                .put("poster", poster).put("hero", hero).put("source_url", "https://movie.douban.com/subject/" + id + "/");
+        Log.i("FilmCatalog", "Platform candidates=" + items.length() + ", displayed=" + FilmCatalog.parse(root).size());
     }
-    private static String text(String value, int limit) { return value.length() <= limit ? value : value.substring(0, limit); }
-    private static JSONObject json(Fetcher fetcher, String url, long deadline) throws Exception {
-        byte[] data = fetcher.get(url, JSON_LIMIT, deadline);
-        if (data.length > JSON_LIMIT) throw new IOException("JSON exceeds limit");
-        return new JSONObject(new String(data, StandardCharsets.UTF_8));
-    }
-    private static void ensureArtwork(File images, String name, String url, Fetcher fetcher, long deadline) throws Exception {
-        File target = new File(images, name);
-        if (validArtwork(target)) return;
-        if (!artworkUrl(url)) throw new IOException("Invalid artwork host");
-        byte[] data = fetcher.get(url, IMAGE_LIMIT, deadline);
-        if (data.length < 2 || data.length > IMAGE_LIMIT || data[0] != (byte)0xff || data[1] != (byte)0xd8)
-            throw new IOException("Invalid JPEG");
+    private static void ensureArtwork(File images, String name, String url, RecommendationHttp.Fetcher http, long deadline) throws Exception {
+        File target = new File(images, name); if (validArtwork(target)) return;
+        if (!RecommendationHttp.artworkUrl(url)) throw new IOException("Invalid artwork URL");
+        byte[] data = http.request(url, null, IMAGE_LIMIT, deadline);
+        if (data.length < 2 || data.length > IMAGE_LIMIT) throw new IOException("Invalid artwork size");
         File temp = new File(images, name + ".tmp");
         try {
             try (FileOutputStream output = new FileOutputStream(temp)) { output.write(data); }
             if (!validArtwork(temp) || !temp.renameTo(target)) throw new IOException("Invalid artwork");
-        } finally { if (temp.exists() && !temp.delete()) Log.d("FilmCatalog", "Temporary artwork cleanup deferred"); }
+        } finally { if (temp.exists()) temp.delete(); }
     }
     private static boolean validArtwork(File file) {
         if (!file.isFile() || file.length() < 2 || file.length() > IMAGE_LIMIT) return false;
-        BitmapFactory.Options bounds = new BitmapFactory.Options(); bounds.inJustDecodeBounds = true;
-        BitmapFactory.decodeFile(file.getPath(), bounds);
+        BitmapFactory.Options bounds = new BitmapFactory.Options(); bounds.inJustDecodeBounds = true; BitmapFactory.decodeFile(file.getPath(), bounds);
         return bounds.outWidth > 0 && bounds.outHeight > 0 && bounds.outWidth <= 12000 && bounds.outHeight <= 12000;
-    }
-    static boolean artworkUrl(String value) {
-        try {
-            URL url = new URL(value);
-            return url.getProtocol().equals("https") && url.getHost().endsWith(".doubanio.com")
-                    && url.getUserInfo() == null && (url.getPort() == -1 || url.getPort() == 443);
-        } catch (Exception ignored) { return false; }
-    }
-    private static boolean allowedUrl(URL url) {
-        return url.getProtocol().equals("https") && url.getUserInfo() == null && (url.getPort() == -1 || url.getPort() == 443)
-                && (url.getHost().equals("movie.douban.com") || url.getHost().equals("m.douban.com") || artworkUrl(url.toString()));
-    }
-    private static byte[] download(String address, int limit, long deadline) throws Exception {
-        URL url = new URL(address);
-        for (int redirects = 0; redirects < 4; redirects++) {
-            if (!allowedUrl(url) || Thread.currentThread().isInterrupted()) throw new IOException("Request cancelled");
-            long remaining = TimeUnit.NANOSECONDS.toMillis(deadline - System.nanoTime());
-            if (remaining <= 0) throw new IOException("Refresh timed out");
-            HttpURLConnection connection = (HttpURLConnection)url.openConnection();
-            connection.setConnectTimeout((int)Math.min(5000, remaining));
-            connection.setReadTimeout((int)Math.min(6000, remaining));
-            connection.setInstanceFollowRedirects(false);
-            connection.setRequestProperty("User-Agent", "Mozilla/5.0");
-            connection.setRequestProperty("Referer", "https://m.douban.com/");
-            try {
-                int status = connection.getResponseCode();
-                if (status >= 300 && status <= 399) {
-                    String location = connection.getHeaderField("Location");
-                    if (location == null) throw new IOException("Missing redirect");
-                    url = new URL(url, location); continue;
-                }
-                if (status != 200 || connection.getContentLengthLong() > limit) throw new IOException("Response unavailable");
-                try (InputStream stream = connection.getInputStream(); ByteArrayOutputStream data = new ByteArrayOutputStream()) {
-                    byte[] buffer = new byte[8192]; int count;
-                    while ((count = stream.read(buffer)) != -1) {
-                        if (Thread.currentThread().isInterrupted() || System.nanoTime() >= deadline) throw new IOException("Refresh timed out");
-                        if (data.size() + count > limit) throw new IOException("Response exceeds limit");
-                        data.write(buffer, 0, count);
-                    }
-                    return data.toByteArray();
-                }
-            } finally { connection.disconnect(); }
-        }
-        throw new IOException("Too many redirects");
     }
 }

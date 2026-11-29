@@ -29379,3 +29379,5 @@ Operations: backed up actual installed APK/theme/system state; routed existing c
   "reboot": "not_tested",
   "adb": "Left available per existing maintenance preference."
 }
+
+2026-11-28T12:35:04+08:00 应用图标确认版：仅八个明确包名适配，10个原横幅像素不变；备份v16，核对签名后adb install -r v17，am start打开，应用分页截图，日历打开/返回焦点验证；338 tests（337通过1跳过）、lint无错误；主题/收藏/系统配置不变。未重启、未改Home、未提交或发布。记录 recovery/tv-app-artwork-20261128/approved/README.md。

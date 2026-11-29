@@ -23,7 +23,8 @@ import java.util.List;
 /** Native editorial shelves and film details. Opening a player is explicitly separate from playback. */
 final class FilmPanels {
     private final Activity activity;
-    private final Runnable homeTab, openPlayers;
+    private final Runnable homeTab;
+    private final java.util.function.Consumer<FilmCatalog.Entry> openFilm;
     private final FrameLayout hero;
     private final ImageView heroImage;
     private final TextView heroTitle, heroMeta, heroOverview, heroKind, source;
@@ -39,8 +40,8 @@ final class FilmPanels {
     private String lastSearch = "";
     private static final int WHITE = 0xfff1f3f4, MUTED = 0xffa9afb9;
 
-    FilmPanels(Activity activity, LinearLayout home, Runnable homeTab, Runnable openPlayers) {
-        this.home = home; this.activity = activity; this.homeTab = homeTab; this.openPlayers = openPlayers;
+    FilmPanels(Activity activity, LinearLayout home, Runnable homeTab, java.util.function.Consumer<FilmCatalog.Entry> openFilm) {
+        this.home = home; this.activity = activity; this.homeTab = homeTab; this.openFilm = openFilm;
         hero = new FrameLayout(activity); hero.setTag("film:hero"); hero.setId(R.id.ts_film_hero); hero.setFocusableInTouchMode(true); hero.setClickable(true);
         hero.setBackground(shape(0xff17202c, 10, 0)); hero.setClipToOutline(true);
         home.addView(hero, new LinearLayout.LayoutParams(-1, dp(175)));
@@ -179,7 +180,7 @@ final class FilmPanels {
             imageFrame.addView(poster, new FrameLayout.LayoutParams(-1, -1));
             TextView name = label(entry.title, compact ? 11 : 12, WHITE); name.setSingleLine(true); name.setEllipsize(TextUtils.TruncateAt.END);
             name.setPadding(0, dp(8), 0, 0); card.addView(name, new LinearLayout.LayoutParams(-1, dp(28)));
-            TextView meta = label(entry.rating.isEmpty() ? activity.getString(R.string.ts_view_intro) : "豆瓣 " + entry.rating, 10, MUTED);
+            TextView meta = label(entry.platform.label, 10, MUTED);
             card.addView(meta, new LinearLayout.LayoutParams(-1, dp(15)));
             card.setOnFocusChangeListener((v, focused) -> {
                 imageFrame.setForeground(focused ? shape(0, 6, WHITE) : null);
@@ -197,7 +198,7 @@ final class FilmPanels {
         heroImage.setImageDrawable(art == null ? null : TvStyleActivity.tileArtwork(art, activity.getResources()));
         heroTitle.setText(entry.title); heroMeta.setText(entry.subtitle);
         heroKind.setText(activity.getString(entry.kind.equals("tv") ? R.string.ts_featured_series : R.string.ts_featured_movie)
-                + (entry.rating.isEmpty() ? "" : "  ·  豆瓣 " + entry.rating));
+                + "  ·  " + entry.platform.label);
         heroOverview.setText(entry.overview.isEmpty() ? entry.subtitle : entry.overview);
         hero.setContentDescription(entry.title + "，" + activity.getString(R.string.ts_view_intro));
     }
@@ -210,12 +211,12 @@ final class FilmPanels {
         ScrollView scroll = new ScrollView(activity); LinearLayout content = column(); content.setPadding(dp(24), 0, 0, 0); scroll.addView(content);
         TextView title = label(entry.title, 24, WHITE); content.addView(title);
         TextView info = label(entry.subtitle, 12, MUTED); add(content, info, 12);
-        TextView tags = label(String.join("  /  ", entry.genres) + (entry.rating.isEmpty() ? "" : "  ·  豆瓣 " + entry.rating), 12, 0xffb3d5ff); add(content, tags, 9);
+        TextView tags = label(String.join("  /  ", entry.genres) + "  ·  " + entry.platform.label, 12, 0xffb3d5ff); add(content, tags, 9);
         TextView summary = label(entry.overview.isEmpty() ? activity.getString(R.string.ts_no_overview) : entry.overview, 14, WHITE); summary.setLineSpacing(dp(4), 1); add(content, summary, 18);
         TextView note = label(activity.getString(R.string.ts_player_hint), 11, MUTED); add(content, note, 18);
         panel.addView(scroll, new LinearLayout.LayoutParams(dp(430), dp(255)));
         AlertDialog dialog = new AlertDialog.Builder(activity).setView(panel)
-                .setPositiveButton(R.string.ts_open_player, (d, which) -> openPlayers.run())
+                .setPositiveButton(entry.platform.label + " · " + activity.getString(R.string.ts_open_player), (d, which) -> openFilm.accept(entry))
                 .setNegativeButton(android.R.string.cancel, null).create();
         dialog.show(); dialog.getWindow().setLayout(dp(665), ViewGroup.LayoutParams.WRAP_CONTENT);
     }

@@ -24,9 +24,9 @@ final class ThemeFiles {
                 && (collectionImage(segments.get(1)) || WallpaperCaptions.FILE_NAME.equals(segments.get(1)))) {
             return WALLPAPERS + "/" + segments.get(1);
         }
-        if (segments.size() == 2 && "recommendations".equals(segments.get(0))
-                && segments.get(1).matches("[0-9]{1,12}-(poster|hero)\\.jpg"))
-            return "recommendations/" + segments.get(1);
+        if (segments.size() == 2 && FilmCatalog.ARTWORK.equals(segments.get(0))
+                && segments.get(1).matches("[A-Za-z0-9_]{1,96}-(poster|hero)\\.jpg"))
+            return FilmCatalog.ARTWORK + "/" + segments.get(1);
         return null;
     }
 

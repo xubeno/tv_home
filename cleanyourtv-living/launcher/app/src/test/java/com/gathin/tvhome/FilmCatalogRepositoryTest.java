@@ -15,107 +15,103 @@ import java.io.File;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
+import java.util.Collections;
+import java.util.Map;
 import java.util.concurrent.CountDownLatch;
-import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
-import java.util.concurrent.atomic.AtomicBoolean;
 import static org.junit.Assert.*;
 
 @RunWith(RobolectricTestRunner.class)
 @Config(sdk=28)
 public class FilmCatalogRepositoryTest {
     @Rule public TemporaryFolder folder = new TemporaryFolder();
-    private File dir;
-    private byte[] old, jpeg;
-    @Before public void cache() throws Exception {
-        dir = folder.getRoot(); old = FilmCatalogTest.sample().toString().getBytes(StandardCharsets.UTF_8);
-        Files.write(new File(dir, FilmCatalog.FILE).toPath(), old);
-        ByteArrayOutputStream buffer = new ByteArrayOutputStream();
-        Bitmap.createBitmap(4, 6, Bitmap.Config.RGB_565).compress(Bitmap.CompressFormat.JPEG, 80, buffer);
-        jpeg = buffer.toByteArray();
+    private File dir; private byte[] image;
+    private final Map<RecommendationPlatform, String> mango = Collections.singletonMap(RecommendationPlatform.MANGO, "7.1");
+    @Before public void setup() throws Exception {
+        dir = folder.getRoot(); ByteArrayOutputStream buffer = new ByteArrayOutputStream();
+        Bitmap.createBitmap(4, 6, Bitmap.Config.RGB_565).compress(Bitmap.CompressFormat.PNG, 100, buffer); image = buffer.toByteArray();
     }
-    private byte[] response(String url) throws Exception {
-        if (url.contains(".doubanio.com")) return jpeg;
-        if (url.contains("/photos?")) return "{\"photos\":[]}".getBytes(StandardCharsets.UTF_8);
-        if (url.contains("search_subjects")) {
-            String id = url.contains("type=movie") ? "111" : "222";
-            return new JSONObject().put("subjects", new JSONArray().put(new JSONObject().put("id", id)
-                    .put("cover", "https://img1.doubanio.com/" + id + ".jpg"))).toString().getBytes(StandardCharsets.UTF_8);
+    private byte[] bytes(JSONObject value) { return value.toString().getBytes(StandardCharsets.UTF_8); }
+    private byte[] response(String url, String body, int max, long deadline) throws Exception {
+        if (RecommendationHttp.artworkUrl(url)) return image;
+        assertTrue("No uninstalled platform request: " + url, url.startsWith(PlatformRecommendations.MANGO_OTT));
+        JSONArray list = new JSONArray();
+        for (int category : new int[]{3,2,1}) {
+            String id = category + "11";
+            list.put(new JSONObject().put("clipId",id).put("fstlvlId",String.valueOf(category)).put("fstlvlName","类型"+category)
+                    .put("playPartId","777").put("contentType",0).put("jumpKind","0").put("title","片目"+id)
+                    .put("img","http://1img.hitv.com/"+id+".png").put("imgUrlH","http://1img.hitv.com/"+id+"-wide.png"));
         }
-        return new JSONObject().put("title", "Updated title " + url.substring(url.lastIndexOf('/') + 1))
-                .put("intro", "New description").put("genres", new JSONArray().put("剧情"))
-                .put("rating", new JSONObject().put("value", 8.1)).toString().getBytes(StandardCharsets.UTF_8);
+        return bytes(new JSONObject().put("code",200).put("data",new JSONObject().put("hitDocs",list)));
     }
-    @Test public void oldCacheRemainsReadableWhileNewRequestIsPendingThenCommits() throws Exception {
+    private byte[] cache() throws Exception { return Files.readAllBytes(new File(dir, FilmCatalog.FILE).toPath()); }
+    @Test public void onlyInstalledPlatformsAreFetchedAndPngArtworkIsAccepted() throws Exception {
+        FilmCatalogRepository.refresh(dir, mango, this::response);
+        JSONObject root = new JSONObject(new String(cache(), StandardCharsets.UTF_8));
+        assertEquals(3, FilmCatalog.parse(root).size());
+        assertEquals("mango", root.getJSONArray("items").getJSONObject(0).getString("platform"));
+        assertTrue(new File(dir, FilmCatalog.ARTWORK + "/mango_311-poster.jpg").isFile());
+        assertTrue(new File(dir, FilmCatalog.ARTWORK + "/mango_311-hero.jpg").isFile());
+        assertTrue(new File(dir, FilmCatalog.ARTWORK + "/mango_211-hero.jpg").isFile());
+        assertFalse(new File(dir, FilmCatalog.ARTWORK + "/mango_111-hero.jpg").exists());
+    }
+    @Test public void pendingRefreshDoesNotReplaceCacheAndOfflineKeepsLastGoodBytes() throws Exception {
+        FilmCatalogRepository.refresh(dir, mango, this::response); byte[] before = cache();
         CountDownLatch started = new CountDownLatch(1), release = new CountDownLatch(1);
-        java.util.concurrent.ExecutorService worker = Executors.newSingleThreadExecutor();
-        java.util.concurrent.Future<?> job = worker.submit(() -> {
-            try { FilmCatalogRepository.refresh(dir, (url, limit, deadline) -> {
-                started.countDown(); if (!release.await(5, TimeUnit.SECONDS)) throw new IOException("Test timed out");
-                return response(url);
+        java.util.concurrent.ExecutorService executor = java.util.concurrent.Executors.newSingleThreadExecutor();
+        java.util.concurrent.Future<?> job = executor.submit(() -> {
+            try { FilmCatalogRepository.refresh(dir, mango, (u,b,m,d) -> {
+                started.countDown(); if (!release.await(5, TimeUnit.SECONDS)) throw new IOException("Timeout"); return response(u,b,m,d);
             }); } catch (Exception e) { throw new RuntimeException(e); }
         });
-        try {
-            assertTrue(started.await(5, TimeUnit.SECONDS));
-            assertArrayEquals(old, Files.readAllBytes(new File(dir, FilmCatalog.FILE).toPath()));
-            release.countDown(); job.get(10, TimeUnit.SECONDS);
-            JSONObject next = new JSONObject(new String(Files.readAllBytes(new File(dir, FilmCatalog.FILE).toPath()), StandardCharsets.UTF_8));
-            assertEquals(2, FilmCatalog.parse(next).size());
-            assertEquals("Updated title 111", next.getJSONArray("items").getJSONObject(0).getString("title"));
-            assertEquals("tv", next.getJSONArray("items").getJSONObject(1).getString("kind"));
-            assertTrue(new File(dir, "recommendations/111-poster.jpg").isFile());
-        } finally { release.countDown(); worker.shutdownNow(); }
-    }
-    @Test public void networkFailureNeverReplacesLastGoodCatalogue() throws Exception {
-        try { FilmCatalogRepository.refresh(dir, (url, limit, deadline) -> { throw new IOException("Offline"); }); fail(); }
+        try { assertTrue(started.await(5, TimeUnit.SECONDS)); assertArrayEquals(before, cache()); release.countDown(); job.get(10, TimeUnit.SECONDS); }
+        finally { release.countDown(); executor.shutdownNow(); }
+        before = cache();
+        try { FilmCatalogRepository.refresh(dir, mango, (u,b,m,d) -> { throw new IOException("Offline"); }); fail(); }
         catch (IOException expected) { }
-        assertArrayEquals(old, Files.readAllBytes(new File(dir, FilmCatalog.FILE).toPath()));
+        assertArrayEquals(before, cache());
     }
-    @Test public void missingRequiredPosterPreservesOldCacheAndLaterRetryRecovers() throws Exception {
-        try {
-            FilmCatalogRepository.refresh(dir, (url, limit, deadline) -> url.contains(".doubanio.com") ? new byte[]{1,2,3} : response(url));
-            fail();
-        } catch (Exception expected) { }
-        assertArrayEquals(old, Files.readAllBytes(new File(dir, FilmCatalog.FILE).toPath()));
-        FilmCatalogRepository.refresh(dir, (url, limit, deadline) -> response(url));
-        assertEquals(2, FilmCatalog.parse(new JSONObject(new String(Files.readAllBytes(new File(dir, FilmCatalog.FILE).toPath()), StandardCharsets.UTF_8))).size());
+    @Test public void uninstallingAllPlatformsClearsCacheWithoutNetwork() throws Exception {
+        FilmCatalogRepository.refresh(dir, mango, this::response);
+        FilmCatalogRepository.refresh(dir, Collections.emptyMap(), (u,b,m,d) -> { fail("No network without installed apps"); return null; });
+        assertTrue(FilmCatalog.parse(new JSONObject(new String(cache(), StandardCharsets.UTF_8))).isEmpty());
+        assertFalse(new File(dir, FilmCatalog.ARTWORK + "/mango_311-poster.jpg").exists());
     }
-    @Test public void emptyOrPartialListsDoNotEraseEitherShelf() throws Exception {
-        try {
-            FilmCatalogRepository.refresh(dir, (url, limit, deadline) -> url.contains("type=tv")
-                    ? "{\"subjects\":[]}".getBytes(StandardCharsets.UTF_8) : response(url));
-            fail();
-        } catch (IOException expected) { }
-        assertArrayEquals(old, Files.readAllBytes(new File(dir, FilmCatalog.FILE).toPath()));
-    }
-    @Test public void validArtworkIsReusedAndUnusedOldArtworkIsPrunedAfterSuccess() throws Exception {
-        File images = new File(dir, "recommendations"); assertTrue(images.mkdir());
-        Files.write(new File(images, "999-poster.jpg").toPath(), jpeg);
-        FilmCatalogRepository.refresh(dir, (url, limit, deadline) -> response(url));
-        assertFalse(new File(images, "999-poster.jpg").exists());
-        AtomicBoolean downloaded = new AtomicBoolean();
-        FilmCatalogRepository.refresh(dir, (url, limit, deadline) -> {
-            if (url.endsWith(".jpg")) { downloaded.set(true); throw new IOException("Poster should be reused"); }
-            return response(url);
+    @Test public void explicitlyRejectedBiliVideoDoesNotSurviveFromOldCache() throws Exception {
+        Map<RecommendationPlatform,String> installed = Collections.singletonMap(RecommendationPlatform.BILIBILI, "1.8.9");
+        JSONObject old = new JSONObject().put("schema", 2).put("platforms", FilmCatalogRepository.fingerprint(installed))
+                .put("items", new JSONArray().put(FilmCatalogTest.item("bilibili", "117691952209292", "狗熊岭决战", "tv")));
+        Files.write(new File(dir, FilmCatalog.FILE).toPath(), bytes(old));
+        FilmCatalogRepository.refresh(dir, installed, (u,b,m,d) -> {
+            if (RecommendationHttp.artworkUrl(u)) return image;
+            if (u.contains("/pgc/web/rank/")) return bytes(new JSONObject().put("code",0).put("result",new JSONObject().put("list",new JSONArray())));
+            if (u.equals(PlatformRecommendations.BILI_POPULAR)) return bytes(new JSONObject().put("code",0).put("data",new JSONObject().put("list", new JSONArray()
+                    .put(new JSONObject().put("aid","117691952209292").put("title","狗熊岭决战").put("pic","https://i0.hdslb.com/a.jpg"))
+                    .put(new JSONObject().put("aid","117684452728667").put("title","可用片目").put("pic","https://i0.hdslb.com/b.jpg")))));
+            if (u.endsWith("117691952209292")) return bytes(new JSONObject().put("code",-689));
+            return bytes(new JSONObject().put("code",0).put("data",new JSONObject().put("aid","117684452728667").put("title","可用片目").put("state",0)));
         });
-        assertFalse(downloaded.get());
+        assertEquals(1, FilmCatalog.parse(new JSONObject(new String(cache(), StandardCharsets.UTF_8))).size());
+        assertFalse(new String(cache(), StandardCharsets.UTF_8).contains("狗熊岭决战"));
     }
-    @Test public void recentAttemptBlocksRefreshUntilOneHourBoundary() {
-        long savedAttempt = 1_000_000;
-        assertTrue(FilmCatalogRepository.refreshDue(savedAttempt, 0));
-        assertFalse(FilmCatalogRepository.refreshDue(savedAttempt + 60_000, savedAttempt));
-        assertFalse(FilmCatalogRepository.refreshDue(savedAttempt + 3_599_999, savedAttempt));
-        assertTrue(FilmCatalogRepository.refreshDue(savedAttempt + 3_600_000, savedAttempt));
-        assertFalse(FilmCatalogRepository.refreshDue(savedAttempt - 1, savedAttempt));
+    @Test public void sourceMatchingRejectsExternalResultsAndAnonymousUnknownShows() throws Exception {
+        JSONObject cell = new JSONObject().put("cell_type",0).put("outside_type",0).put("id","samplemovie").put("title","八仙！");
+        JSONObject match = new JSONObject().put("cell_info",cell).put("action",new JSONObject().put("actionId",1)
+                .put("actionArgs",new JSONObject().put("cover_id",new JSONObject().put("strVal","samplemovie"))));
+        assertTrue(PlatformRecommendations.tencentMatches(match,"samplemovie","八仙!",0));
+        cell.put("outside_type",1); assertFalse(PlatformRecommendations.tencentMatches(match,"samplemovie","八仙!",0));
+        String html = "window.__INITIAL_DATA__={\"moduleList\":[{\"components\":[{\"itemList\":[{\"action_type\":\"JUMP_TO_SHOW\","
+                + "\"action_value\":\"adcf514e1f7b412a91e3\",\"title\":\"十万狂花入梦来\",\"img\":\"https://a.alicdn.com/a.jpg\",\"desc\":\"literal undefined\",\"unused\":undefined}]}]}]};";
+        assertEquals("literal undefined",PlatformRecommendations.parseYouku(html,"14.0.1.15").get(0).getString("overview"));
+        String longField = new String(new char[200_000]).replace('\0', 'x');
+        assertEquals(1,PlatformRecommendations.parseYouku(html.replace("\"unused\":undefined", "\"unused\":undefined,\"long\":\""+longField+"\""),"14.0.1.15").size());
+        assertTrue(PlatformRecommendations.parseYouku(html,"new-version").isEmpty());
+        assertFalse(RecommendationHttp.artworkUrl("https://alicdn.com.evil.example/a.jpg"));
+        assertFalse(RecommendationHttp.artworkUrl("https://user@a.alicdn.com/a.jpg"));
     }
-    @Test public void artworkHostsAndInjectedIdsAreRejected() throws Exception {
-        assertTrue(FilmCatalogRepository.artworkUrl("https://img1.doubanio.com/view/photo/test.jpg"));
-        assertFalse(FilmCatalogRepository.artworkUrl("http://img1.doubanio.com/a.jpg"));
-        assertFalse(FilmCatalogRepository.artworkUrl("https://doubanio.com.evil.example/a.jpg"));
-        assertFalse(FilmCatalogRepository.artworkUrl("https://user@img1.doubanio.com/a.jpg"));
-        try {
-            FilmCatalogRepository.refresh(dir, (url, limit, deadline) -> "{\"subjects\":[{\"id\":\"../config\"}]}".getBytes(StandardCharsets.UTF_8)); fail();
-        } catch (IOException expected) { }
-        assertArrayEquals(old, Files.readAllBytes(new File(dir, FilmCatalog.FILE).toPath()));
+    @Test public void refreshThrottleKeepsOneHourMinimum() {
+        assertFalse(FilmCatalogRepository.refreshDue(4_599_999,1_000_000));
+        assertTrue(FilmCatalogRepository.refreshDue(4_600_000,1_000_000));
+        assertFalse(FilmCatalogRepository.refreshDue(999_999,1_000_000));
     }
 }

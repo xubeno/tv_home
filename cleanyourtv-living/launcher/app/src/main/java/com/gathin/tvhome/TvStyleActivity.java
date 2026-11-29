@@ -80,7 +80,6 @@ public class TvStyleActivity extends Activity {
     private ScrollView homeScroll;
     private FilmPanels films;
     private TextView searchAppsTitle;
-    private long catalogStamp = Long.MIN_VALUE;
     private FilmCatalogRepository catalogRepository;
     private final FilmCatalogRepository.Callback filmRefresh = updated -> {
         if (this.destroyed) return;
@@ -205,7 +204,7 @@ public class TvStyleActivity extends Activity {
         homeScroll = new ScrollView(this); homeScroll.setFillViewport(true);
         homeScroll.setVerticalScrollBarEnabled(false); homeScroll.setClipChildren(false);
         homeScroll.addView(homePage, new ScrollView.LayoutParams(-1, -2));
-        films = new FilmPanels(this, homePage, () -> tabs[HOME].requestFocus(), this::showVideoApps);
+        films = new FilmPanels(this, homePage, () -> tabs[HOME].requestFocus(), this::launchFilm);
         TextView favoritesHeading = text(R.string.ts_favorites, 13, MUTED);
         favoritesHeading.setPadding(0, dp(15), 0, 0);
         homePage.addView(favoritesHeading, new LinearLayout.LayoutParams(-1, dp(41)));
@@ -309,16 +308,15 @@ public class TvStyleActivity extends Activity {
     private void loadApps() {
         final int request = ++generation;
         loader.execute(() -> {
-            FileStamp stamp = new FileStamp(this);
-            FilmCatalog catalog = stamp.value != catalogStamp ? FilmCatalog.read(this) : null;
+            FilmCatalog.removeLegacy(this);
+            FilmCatalog catalog = FilmCatalog.read(this);
             List<App> found = discover();
             handler.post(() -> {
                 if (destroyed || request != generation) return;
                 apps.clear(); apps.addAll(found); byPackage.clear();
                 for (App app : apps) byPackage.put(app.pkg, app);
                 seedFavorites(); loaded = true;
-                if (catalog != null) { displayCatalog(catalog); catalogStamp = stamp.value; }
-                else render();
+                displayCatalog(catalog);
                 if (restoreTileFocus && returnPackage != null) restoreFocus(returnPackage);
                 requestCatalog(false);
             });
@@ -358,7 +356,7 @@ public class TvStyleActivity extends Activity {
         Set<String> homes = new HashSet<>();
         for (ResolveInfo ri : pm.queryIntentActivities(new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME), 0))
             homes.add(ri.activityInfo.packageName);
-        List<App> result = new ArrayList<>(); StaticAppBanners covers = new StaticAppBanners(null);
+        List<App> result = new ArrayList<>();
         for (Map.Entry<String, ResolveInfo> entry : found.entrySet()) {
             String pkg = entry.getKey(); ResolveInfo ri = entry.getValue();
             if (homes.contains(pkg) || config.hiddenApps.contains(pkg)
@@ -366,8 +364,7 @@ public class TvStyleActivity extends Activity {
                     || pkg.equals("com.google.android.gsf")) continue;
             try {
                 String label = Cards.cleanLabel(ri.loadLabel(pm).toString(), pkg);
-                Drawable art = ri.activityInfo.loadBanner(pm);
-                if (art == null) art = covers.render(this, pkg, label, ri.loadIcon(pm));
+                Drawable art = TvAppArtwork.create(this, pkg, ri.activityInfo.loadBanner(pm), ri.loadIcon(pm));
                 result.add(new App(pkg, label, new ComponentName(pkg, ri.activityInfo.name), art));
             } catch (RuntimeException ignored) { /* A package can be replaced during this read. */ }
         }
@@ -474,22 +471,15 @@ public class TvStyleActivity extends Activity {
         catch (RuntimeException e) { toast(R.string.ts_unavailable); }
     }
     private void open(Intent intent) { try { startActivity(intent); } catch (RuntimeException e) { toast(R.string.ts_unavailable); } }
-    private void showVideoApps() {
-        Set<String> players = new HashSet<>(java.util.Arrays.asList("com.xiaodianshi.tv.yst", "com.ktcp.video",
-                "com.netease.filmlytv", "com.youku.tv", "com.hunantv.market", "com.google.android.youtube.tv"));
-        List<App> targets = new ArrayList<>(); List<String> names = new ArrayList<>();
-        for (App app : apps) if (players.contains(app.pkg)) { targets.add(app); names.add(app.label); }
-        if (targets.isEmpty()) { toast(R.string.ts_unavailable); return; }
-        new AlertDialog.Builder(this).setTitle(R.string.ts_open_player)
-                .setItems(names.toArray(new String[0]), (dialog, index) -> launch(targets.get(index))).show();
-    }
-    private static final class FileStamp {
-        final long value;
-        FileStamp(Context context) {
-            java.io.File dir = Config.dir(context);
-            java.io.File file = dir == null ? null : new java.io.File(dir, FilmCatalog.FILE);
-            value = file != null && file.isFile() ? file.lastModified() * 31 + file.length() : 0;
+    private void launchFilm(FilmCatalog.Entry entry) {
+        Intent intent = entry.intent();
+        if (intent == null || !RecommendationPlatform.installed(this).containsKey(entry.platform)
+                || getPackageManager().resolveActivity(intent, 0) == null) {
+            toast(R.string.ts_unavailable); loadApps(); return;
         }
+        hideKeyboard(); restoreTileFocus = false; returnPackage = entry.platform.packageName;
+        try { startActivity(intent); LastOpened.record(this, entry.platform.packageName); }
+        catch (RuntimeException failure) { toast(R.string.ts_unavailable); }
     }
 
     private Intent tvSettingsIntent() {
@@ -634,7 +624,7 @@ public class TvStyleActivity extends Activity {
             FrameLayout card = new FrameLayout(TvStyleActivity.this);
             card.setBackground(background(0xff202731, 5, 0)); card.setClipToOutline(true);
             tile.addView(card, new LinearLayout.LayoutParams(-1, dp(74)));
-            ImageView image = new ImageView(TvStyleActivity.this); image.setScaleType(ImageView.ScaleType.FIT_XY);
+            ImageView image = new ImageView(TvStyleActivity.this); image.setScaleType(ImageView.ScaleType.FIT_CENTER);
             card.addView(image, new FrameLayout.LayoutParams(-1, -1));
             TextView badge = text("★", 11, WHITE); badge.setGravity(Gravity.CENTER);
             badge.setBackground(background(0xd9202630, 11, 0));
@@ -651,7 +641,7 @@ public class TvStyleActivity extends Activity {
             Drawable art = app == null ? new Icon(3, MUTED) : app.art;
             if (app != null) art = tileArtwork(art, getResources());
             holder.image.setImageDrawable(art);
-            holder.image.setScaleType(app == null ? ImageView.ScaleType.CENTER_INSIDE : ImageView.ScaleType.FIT_XY);
+            holder.image.setScaleType(app == null ? ImageView.ScaleType.CENTER_INSIDE : ImageView.ScaleType.FIT_CENTER);
             holder.name.setText(app == null ? getString(R.string.ts_add) : app.label);
             holder.badge.setVisibility(app != null && isFavorite(app.pkg) && !add ? View.VISIBLE : View.GONE);
             holder.itemView.setContentDescription(app == null ? getString(R.string.ts_add)
