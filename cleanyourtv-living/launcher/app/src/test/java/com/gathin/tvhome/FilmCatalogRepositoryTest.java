@@ -16,6 +16,7 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.util.Collections;
+import java.util.List;
 import java.util.Map;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
@@ -73,10 +74,40 @@ public class FilmCatalogRepositoryTest {
         });
         try { assertTrue(started.await(5, TimeUnit.SECONDS)); assertArrayEquals(before, cache()); release.countDown(); job.get(10, TimeUnit.SECONDS); }
         finally { release.countDown(); executor.shutdownNow(); }
+        JSONObject stale = new JSONObject(new String(cache(), StandardCharsets.UTF_8));
+        for (int i = 0; i < stale.getJSONArray("items").length(); i++)
+            stale.getJSONArray("items").getJSONObject(i).put("checked_at", System.currentTimeMillis() - TimeUnit.DAYS.toMillis(3));
+        Files.write(new File(dir, FilmCatalog.FILE).toPath(), bytes(stale));
         before = cache();
         try { FilmCatalogRepository.refresh(dir, mango, (u,b,m,d) -> { throw new IOException("Offline"); }); fail(); }
         catch (IOException expected) { }
         assertArrayEquals(before, cache());
+    }
+    @Test public void partialOutageKeepsStaleSourceWhileOtherSourceUpdatesWithoutChangingOldCheckTime() throws Exception {
+        Map<RecommendationPlatform, String> installed = new java.util.EnumMap<>(RecommendationPlatform.class);
+        installed.put(RecommendationPlatform.TENCENT, "20.4"); installed.putAll(mango);
+        long checked = System.currentTimeMillis() - TimeUnit.DAYS.toMillis(3);
+        JSONObject movie = FilmCatalogTest.item("tencent", "samplemovie", "旧腾讯电影", "movie")
+                .put("checked_at", checked).put("overview", "原简介");
+        JSONObject old = new JSONObject().put("schema", 2).put("platforms", FilmCatalogRepository.fingerprint(installed))
+                .put("items", new JSONArray().put(movie));
+        Files.write(new File(dir, FilmCatalog.FILE).toPath(), bytes(old));
+        File artwork = new File(dir, FilmCatalog.ARTWORK); assertTrue(artwork.mkdirs());
+        Files.write(new File(artwork, "tencent_samplemovie-poster.jpg").toPath(), image);
+        FilmCatalogRepository.refresh(dir, installed, (u,b,m,d) -> {
+            if (u.startsWith(PlatformRecommendations.MANGO_OTT) || u.startsWith(PlatformRecommendations.MANGO_DETAIL)
+                    || RecommendationHttp.artworkUrl(u)) return response(u,b,m,d);
+            throw new IOException("Tencent unavailable");
+        });
+        JSONObject updated = new JSONObject(new String(cache(), StandardCharsets.UTF_8));
+        List<FilmCatalog.Entry> items = FilmCatalog.parse(updated);
+        assertEquals(4, items.size());
+        FilmCatalog.Entry retained = items.stream().filter(entry -> entry.platform == RecommendationPlatform.TENCENT).findFirst().get();
+        assertEquals(checked, retained.checkedAt);
+        assertEquals("原简介", retained.overview);
+        assertTrue(new File(artwork, "tencent_samplemovie-poster.jpg").isFile());
+        assertEquals("cached", updated.getJSONObject("platform_status").getJSONObject("tencent").getString("status"));
+        assertEquals("updated", updated.getJSONObject("platform_status").getJSONObject("mango").getString("status"));
     }
     @Test public void uninstallingAllPlatformsClearsCacheWithoutNetwork() throws Exception {
         FilmCatalogRepository.refresh(dir, mango, this::response);
@@ -87,7 +118,8 @@ public class FilmCatalogRepositoryTest {
     @Test public void explicitlyRejectedBiliVideoDoesNotSurviveFromOldCache() throws Exception {
         Map<RecommendationPlatform,String> installed = Collections.singletonMap(RecommendationPlatform.BILIBILI, "1.8.9");
         JSONObject old = new JSONObject().put("schema", 2).put("platforms", FilmCatalogRepository.fingerprint(installed))
-                .put("items", new JSONArray().put(FilmCatalogTest.item("bilibili", "117691952209292", "狗熊岭决战", "tv")));
+                .put("items", new JSONArray().put(FilmCatalogTest.item("bilibili", "117691952209292", "狗熊岭决战", "tv")
+                        .put("checked_at", System.currentTimeMillis() - TimeUnit.DAYS.toMillis(3))));
         Files.write(new File(dir, FilmCatalog.FILE).toPath(), bytes(old));
         FilmCatalogRepository.refresh(dir, installed, (u,b,m,d) -> {
             if (RecommendationHttp.artworkUrl(u)) return image;

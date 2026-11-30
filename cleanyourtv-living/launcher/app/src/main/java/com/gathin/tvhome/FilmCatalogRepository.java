@@ -110,12 +110,12 @@ final class FilmCatalogRepository {
                     for (JSONObject item : items) { item.put("checked_at", now); candidates.add(item); }
                     states.put(platform.key, new JSONObject().put("status", "updated").put("eligible", items.size()));
                 } catch (Exception failure) {
-                    // A source outage may reuse only this installed platform's still-fresh, previously checked entries.
+                    // Keep previously checked content for an installed source during an outage, regardless of age.
                     JSONArray items = old.optJSONArray("items"); int kept = 0;
                     if (items != null) for (int i = 0; i < items.length(); i++) {
                         JSONObject item = items.optJSONObject(i); if (item == null || !item.optString("platform").equals(platform.key)) continue;
                         FilmCatalog.Entry entry = new FilmCatalog.Entry(item);
-                        if (entry.fresh(now) && (!entry.tvCheck.equals("native_verified") || entry.verifiedVersion.equals(installed.get(platform)))) {
+                        if (entry.hasValidCheckTime(now) && (!entry.tvCheck.equals("native_verified") || entry.verifiedVersion.equals(installed.get(platform)))) {
                             candidates.add(new JSONObject(item.toString())); kept++;
                         }
                     }

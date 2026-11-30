@@ -27,7 +27,6 @@ import java.util.regex.Pattern;
 final class FilmCatalog {
     static final Object CACHE_LOCK = new Object();
     static final String FILE = "platform_recommendations.json", ARTWORK = "platform_artwork";
-    static final long MAX_CACHE_AGE = TimeUnit.HOURS.toMillis(24);
     private static final Pattern HTML = Pattern.compile("<[^>]*>"), PUNCTUATION = Pattern.compile("[^\\p{L}\\p{N}]");
     final List<Entry> entries;
     final String updated;
@@ -58,7 +57,8 @@ final class FilmCatalog {
             return (title + " " + subtitle + " " + platform.label + " " + String.join(" ", genres)).toLowerCase(Locale.ROOT).contains(q);
         }
         Intent intent() { return platform.intent(contentId, contentType, partId); }
-        boolean fresh(long now) { return checkedAt > 0 && now >= checkedAt - TimeUnit.MINUTES.toMillis(5) && now - checkedAt <= MAX_CACHE_AGE; }
+        // A missed refresh must not blank the home screen; age alone never invalidates cached content.
+        boolean hasValidCheckTime(long now) { return checkedAt > 0 && now >= checkedAt - TimeUnit.MINUTES.toMillis(5); }
     }
     static FilmCatalog read(Context context) {
         return read(context, false);
@@ -73,7 +73,7 @@ final class FilmCatalog {
         synchronized (CACHE_LOCK) { root = readRoot(dir); }
         Map<RecommendationPlatform, String> installed = RecommendationPlatform.installed(context);
         List<Entry> candidates = parseCandidates(root); long now = System.currentTimeMillis();
-        candidates.removeIf(entry -> !installed.containsKey(entry.platform) || !entry.fresh(now)
+        candidates.removeIf(entry -> !installed.containsKey(entry.platform) || !entry.hasValidCheckTime(now)
                 || entry.tvCheck.equals("native_verified") && !entry.verifiedVersion.equals(installed.get(entry.platform)));
         List<Entry> entries = merge(candidates);
         FilmCatalog catalog = new FilmCatalog(entries, bounded(root.optString("updated_at"), 40));
