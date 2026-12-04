@@ -10,7 +10,24 @@ dependencyResolutionManagement {
     repositories {
         google()
         mavenCentral()
+        if (providers.gradleProperty('tvVpnEmbedded').getOrElse('false') == 'true') {
+            maven { url 'https://raw.githubusercontent.com/MetaCubeX/maven-backup/main/releases' }
+        }
+    }
+    if (providers.gradleProperty('tvVpnEmbedded').getOrElse('false') == 'true') {
+        versionCatalogs { libs { from(files(providers.gradleProperty('tvVpnSource').get() + '/gradle/libs.versions.toml')) } }
     }
 }
 rootProject.name = "tvhome"
 include ':app'
+if (providers.gradleProperty('tvVpnEmbedded').getOrElse('false') == 'true') {
+    if (providers.gradleProperty('tvStyleHome').getOrElse('false') != 'true') {
+        throw new GradleException('Embedded VPN requires tvStyleHome=true.')
+    }
+    def vpnSource = file(providers.gradleProperty('tvVpnSource').get())
+    ['core', 'service', 'design', 'common', 'hideapi'].each { module ->
+        include ':' + module
+        project(':' + module).projectDir = new File(vpnSource, module)
+    }
+    include ':vpn-ui'
+}

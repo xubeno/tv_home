@@ -1,0 +1,18 @@
+<resources>
+    <string name="tv_network_app_name">电视网络</string>
+    <style name="TvNetworkTheme" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:windowActionModeOverlay">true</item>
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:windowBackground">#1b1d20</item>
+        <item name="android:colorAccent">#4285ff</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+    <style name="TvNetworkQuickTheme" parent="TvNetworkTheme">
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowIsFloating">false</item>
+        <item name="android:backgroundDimEnabled">false</item>
+        <item name="android:windowAnimationStyle">@null</item>
+    </style>
+</resources>

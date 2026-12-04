@@ -1,0 +1,7 @@
+Embedded TV VPN frontend: GPL-3.0-only.
+Clash Meta for Android v2.11.36, commit 043a6072225405b285a73e3d7b7e53431ccfc04c.
+https://github.com/MetaCubeX/ClashMetaForAndroid/tree/v2.11.36
+Native ARMv7 build input: official cmfa-2.11.36-meta-armeabi-v7a-release.apk
+SHA-256: bd500e3d04e619e8d85e8ca196c8fd42de285fc5d3811e4cd3ee5dc355cd7dea
+TV adaptations and rebuild instructions: integrations/clashmeta-tv in this source tree.
+Launcher source retains the original CleanYourTV MIT notices. The combined VPN build is provided under GPL-3.0; source-only and non-VPN components retain their respective notices.

@@ -1,0 +1,5 @@
+<resources>
+    <string name="ts_network_connected">Network · VPN connected</string>
+    <string name="ts_network_disconnected">Network · VPN disconnected</string>
+    <string name="ts_network_client_missing">Install the TV network client first.</string>
+</resources>

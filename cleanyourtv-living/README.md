@@ -85,6 +85,6 @@ JDK 17 · Python 3.12 · Gradle 8.14.3 · Android SDK 36 / Build Tools 35.0.0 ·
 
 ## 致谢与许可
 
-原生界面、时钟、应用库、排序、主题/壁纸轮换等基础来自 CleanYourTV；本分支的价值在实机适配、细节补充、修复和交付方法。Home 守护等沿用此前 Aerial 定制工作。保留 [CleanYourTV MIT](LICENSE)、[Aerial MIT](LICENSE-AERIAL)、[Outfit 字体 OFL](launcher/FONT-LICENSE-OFL.txt)；新增代码采用 MIT。详细来源见 [第三方说明](THIRD_PARTY_NOTICES.md)。
+原生界面、时钟、应用库、排序、主题/壁纸轮换等基础来自 CleanYourTV；本分支的价值在实机适配、细节补充、修复和交付方法。Home 守护等沿用此前 Aerial 定制工作。保留 [CleanYourTV MIT](LICENSE)、[Aerial MIT](LICENSE-AERIAL)、[Outfit 字体 OFL](launcher/FONT-LICENSE-OFL.txt)；新增桌面与工具代码保留 MIT，[Clash Meta 电视网络](integrations/clashmeta-tv/README.md)及直接链接它的桌面合包按GPL-3.0提供。详细来源见 [第三方说明](THIRD_PARTY_NOTICES.md)。
 
 公开包不含个人电影壁纸、Google 图标改包、第三方 APK、网络订阅、账号和设备备份。品牌属于各自权利人，本项目与电视厂商、Google、影音或网络客户端没有官方隶属关系。

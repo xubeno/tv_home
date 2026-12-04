@@ -20,19 +20,28 @@ android {
         applicationId providers.gradleProperty('launcherApplicationId').getOrElse('com.gathin.tvhome')
         minSdk 26
         targetSdk 34
-        versionCode providers.gradleProperty('tvStyleHome').getOrElse('false') == 'true' ? 31 : 12
-        versionName providers.gradleProperty('tvStyleHome').getOrElse('false') == 'true' ? '3.0-living.9.5-preview' : '3.0-living.1'
+        versionCode providers.gradleProperty('tvStyleHome').getOrElse('false') == 'true' ? 33 : 12
+        versionName providers.gradleProperty('tvStyleHome').getOrElse('false') == 'true' ? '3.0-living.11-preview' : '3.0-living.1'
         // An independent preview can opt in without changing the established desktop build.
         resValue 'bool', 'tv_style_home_enabled', providers.gradleProperty('tvStyleHome').getOrElse('false')
+        resValue 'bool', 'ts_vpn_embedded', providers.gradleProperty('tvVpnEmbedded').getOrElse('false')
         manifestPlaceholders = [launcherLabel: providers.gradleProperty('tvStyleHome').getOrElse('false') == 'true'
                 ? '@string/ts_preview_name' : '@string/app_name']
+    }
+    if (providers.gradleProperty('tvVpnEmbedded').getOrElse('false') == 'true') {
+        buildFeatures { dataBinding true }
+        sourceSets {
+            release.manifest.srcFile 'src/tvVpn/AndroidManifest.xml'
+            debug.manifest.srcFile 'src/tvVpn/AndroidManifest.xml'
+        }
+        packagingOptions { resources { pickFirsts += ['META-INF/LICENSE', 'META-INF/LICENSE.txt', 'META-INF/NOTICE'] } }
     }
 
     // The legacy desktop keeps its offline manifest; only the film-home preview opts into HTTP.
     if (providers.gradleProperty('tvStyleHome').getOrElse('false') == 'true') {
         sourceSets {
-            release.manifest.srcFile 'src/tvStyle/AndroidManifest.xml'
-            debug.manifest.srcFile 'src/tvStyle/AndroidManifest.xml'
+            release.manifest.srcFile providers.gradleProperty('tvVpnEmbedded').getOrElse('false') == 'true' ? 'src/tvVpn/AndroidManifest.xml' : 'src/tvStyle/AndroidManifest.xml'
+            debug.manifest.srcFile providers.gradleProperty('tvVpnEmbedded').getOrElse('false') == 'true' ? 'src/tvVpn/AndroidManifest.xml' : 'src/tvStyle/AndroidManifest.xml'
             main.java.srcDir 'src/tvStyle/java'
             main.res.srcDir 'src/tvStyle/res'
             main.assets.srcDir 'src/tvStyle/assets'
@@ -77,6 +86,10 @@ android {
 }
 
 dependencies {
+    if (providers.gradleProperty('tvVpnEmbedded').getOrElse('false') == 'true') {
+        implementation project(':vpn-ui')
+        compileOnly project(':hideapi')
+    }
     if (providers.gradleProperty('tvStyleHome').getOrElse('false') == 'true') {
         implementation 'androidx.media3:media3-exoplayer:1.8.1'
         implementation 'androidx.media3:media3-exoplayer-hls:1.8.1'

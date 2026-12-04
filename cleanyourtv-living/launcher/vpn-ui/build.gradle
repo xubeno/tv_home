@@ -1,0 +1,35 @@
+// GPL-3.0-only: embedded television frontend, using the verified prepared source.
+plugins {
+    id 'com.android.library'
+    id 'org.jetbrains.kotlin.android'
+    id 'org.jetbrains.kotlin.kapt'
+}
+def vpnSource = rootProject.file(providers.gradleProperty('tvVpnSource').get())
+android {
+    sourceSets {
+        main {
+            java.srcDirs = [new File(vpnSource, 'app/src/main/java'), new File(vpnSource, 'app/src/foss/java')]
+            res.srcDirs = [new File(vpnSource, 'app/src/main/res')]
+            assets.srcDirs = ['src/main/assets', new File(vpnSource, 'app/src/main/assets')]
+        }
+        test.java.srcDirs = [new File(vpnSource, 'app/src/test/java')]
+    }
+}
+dependencies {
+    compileOnly project(':hideapi')
+    api project(':service')
+    implementation project(':core')
+    implementation project(':common')
+    implementation project(':design')
+    implementation libs.kotlin.coroutine
+    implementation libs.androidx.core
+    implementation libs.androidx.activity
+    implementation libs.androidx.fragment
+    implementation libs.androidx.appcompat
+    implementation libs.androidx.coordinator
+    implementation libs.androidx.recyclerview
+    implementation libs.google.material
+    implementation libs.quickie.bundled
+    implementation libs.androidx.activity.ktx
+    testImplementation 'junit:junit:4.13.2'
+}

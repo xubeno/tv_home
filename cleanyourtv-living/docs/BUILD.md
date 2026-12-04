@@ -25,6 +25,8 @@ Debug 生成 app-debug.apk（开发签名，可安装）；未提供签名时 Re
 
 ## 自己签名、长期更新
 
+电视网络的单包内置和独立构建另见 [构建适配](../integrations/clashmeta-tv/README.md)：固定 Clash Meta 源码与经过 SHA-256 校验的官方 ARMv7 APK 作为输入；原生库复用官方构建，电视界面和服务从源码编译。`tvVpnEmbedded=true`把服务合进桌面，合包按GPL-3.0提供，使用独立128 MiB预算；没有开启时原有离线／影视构建不链接这些模块，预算保持不变。
+
 两模块均只从进程环境读取：`CYT_STORE_FILE`、`CYT_STORE_PASSWORD`、`CYT_KEY_ALIAS`、`CYT_KEY_PASSWORD`。四项全部未设置就输出 unsigned；只设置部分会明确报错。密钥放仓库外，由本人保管。不要把密码放命令行参数、工作流文件或共享终端日志。
 
 用 Android Studio 的签名向导或 `keytool` 交互创建密钥；经本人安全方式设置上述环境变量后执行 assembleRelease。同包名升级需要兼容签名：新生成的 key 不能覆盖作者个人 local.2 或其他人的构建。遇签名冲突先备份并说明，不自动卸载、清数据或承诺恢复账号。

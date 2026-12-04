@@ -73,6 +73,7 @@ public class TvStyleActivity extends Activity {
     private FrameLayout root, pageHost;
     private LinearLayout main, homePage, appsPage;
     private View navigation, headerTools, settingsButton;
+    private TvVpnEntry vpnEntry;
     private AlertDialog settingsDialog;
     private ScrollView homeScroll;
     private FilmPanels films;
@@ -193,7 +194,7 @@ public class TvStyleActivity extends Activity {
                 if (code == KeyEvent.KEYCODE_DPAD_LEFT || code == KeyEvent.KEYCODE_DPAD_RIGHT) {
                     if (event.getAction() == KeyEvent.ACTION_DOWN && event.getRepeatCount() == 0) {
                         if (code == KeyEvent.KEYCODE_DPAD_RIGHT && index == order.length - 1 && headerTools.isShown()) {
-                            settingsButton.requestFocus();
+                            vpnEntry.view().requestFocus();
                         } else {
                             int next = Math.max(0, Math.min(order.length - 1, index + (code == KeyEvent.KEYCODE_DPAD_LEFT ? -1 : 1)));
                             tabs[order[next]].requestFocus();
@@ -211,13 +212,26 @@ public class TvStyleActivity extends Activity {
         View spacer = new View(this); row.addView(spacer, new LinearLayout.LayoutParams(0, 1, 1));
         LinearLayout tools = new LinearLayout(this); tools.setGravity(Gravity.CENTER_VERTICAL); tools.setId(R.id.ts_header_tools); headerTools = tools;
         row.addView(tools, new LinearLayout.LayoutParams(-2, -1));
+        vpnEntry = new TvVpnEntry(this);
+        vpnEntry.view().setOnKeyListener((v, code, event) -> {
+            if (code != KeyEvent.KEYCODE_DPAD_LEFT && code != KeyEvent.KEYCODE_DPAD_RIGHT
+                    && code != KeyEvent.KEYCODE_DPAD_UP && code != KeyEvent.KEYCODE_DPAD_DOWN) return false;
+            if (event.getAction() == KeyEvent.ACTION_DOWN && event.getRepeatCount() == 0) {
+                if (code == KeyEvent.KEYCODE_DPAD_LEFT) tabs[APPS].requestFocus();
+                else if (code == KeyEvent.KEYCODE_DPAD_RIGHT) settingsButton.requestFocus();
+                else if (code == KeyEvent.KEYCODE_DPAD_DOWN) focusPage();
+            }
+            return true;
+        });
+        LinearLayout.LayoutParams vpnPosition = new LinearLayout.LayoutParams(dp(37), dp(37));
+        vpnPosition.setMarginEnd(dp(8)); tools.addView(vpnEntry.view(), vpnPosition);
         settingsButton = iconButton(1, R.string.ts_settings, this::showSettings);
         settingsButton.setId(R.id.ts_settings_button);
         settingsButton.setOnKeyListener((v, code, event) -> {
             if (code != KeyEvent.KEYCODE_DPAD_LEFT && code != KeyEvent.KEYCODE_DPAD_RIGHT
                     && code != KeyEvent.KEYCODE_DPAD_UP && code != KeyEvent.KEYCODE_DPAD_DOWN) return false;
             if (event.getAction() == KeyEvent.ACTION_DOWN && event.getRepeatCount() == 0) {
-                if (code == KeyEvent.KEYCODE_DPAD_LEFT) tabs[APPS].requestFocus();
+                if (code == KeyEvent.KEYCODE_DPAD_LEFT) vpnEntry.view().requestFocus();
                 else if (code == KeyEvent.KEYCODE_DPAD_DOWN) focusPage();
             }
             return true;
@@ -544,6 +558,7 @@ public class TvStyleActivity extends Activity {
     @Override protected void onResume() {
         super.onResume();
         if (!usesTvStyleHome()) return; resumed = true;
+        if (vpnEntry != null) vpnEntry.resume();
         long current = getSharedPreferences(Config.SETTINGS_NAME, MODE_PRIVATE).getLong(Config.SETTINGS_REVISION_KEY, 0);
         if (current != revision) { recreate(); return; }
         if (page != LIVE) wallpaper.start();
@@ -563,7 +578,7 @@ public class TvStyleActivity extends Activity {
         if (!usesTvStyleHome()) return; resumed = false; if (live != null) live.setActive(false); wallpaper.stop(); handler.removeCallbacks(tick); handler.removeCallbacks(idle);
     }
     @Override protected void onStop() { super.onStop(); if (!usesTvStyleHome()) return; if (registered) { unregisterReceiver(packages); registered = false; } }
-    @Override protected void onDestroy() { destroyed = true; super.onDestroy(); if (!usesTvStyleHome()) return; if (live != null) live.close(); wallpaper.close(); films.close(); if (catalogRepository != null) catalogRepository.remove(filmRefresh); loader.shutdownNow(); handler.removeCallbacksAndMessages(null); }
+    @Override protected void onDestroy() { destroyed = true; super.onDestroy(); if (!usesTvStyleHome()) return; if (vpnEntry != null) vpnEntry.close(); if (live != null) live.close(); wallpaper.close(); films.close(); if (catalogRepository != null) catalogRepository.remove(filmRefresh); loader.shutdownNow(); handler.removeCallbacksAndMessages(null); }
     @Override public void onUserInteraction() { super.onUserInteraction(); if (usesTvStyleHome()) restartIdle(); }
     private void restartIdle() { handler.removeCallbacks(idle); if (resumed && config.homeIdleClockMinutes > 0 && !(live != null && live.isWatching())) handler.postDelayed(idle, config.homeIdleClockMinutes * 60_000L); }
     @Override protected void onSaveInstanceState(Bundle out) {

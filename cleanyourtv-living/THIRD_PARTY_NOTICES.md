@@ -10,7 +10,8 @@
 | 内置直播的源解析、播放与换台逻辑 | yaoxieyoulei/mytv-android（天光云影）@ 00893f81017efca8b1c1da6a842b5e4d432597f5；Java 适配，保留 [MIT 许可](licenses/MYTV-ANDROID.txt)；具体文件和边界见 [直播说明](docs/LIVE-TV.md) |
 | 直播构建使用的 Media3 1.8.1 | AndroidX Media3，Apache-2.0；通过 Google Maven 获取，不携带第三方 APK 或 IJK 原生库 |
 | Gradle wrapper / AndroidX / Android SDK / 测试工具 | 各自原许可证；不因本仓库 MIT 改变；随附 wrapper 内原许可证另见 [GRADLE-WRAPPER.txt](licenses/GRADLE-WRAPPER.txt) |
-| Clash Meta for Android 与其他外部软件 | 仅来源链接和版本记录，未捆绑其二进制/源码；不把外部许可改成 MIT |
+| 独立电视网络客户端及其构建适配 | integrations/clashmeta-tv，GPL-3.0；基于 MetaCubeX/ClashMetaForAndroid v2.11.36 @ 043a6072225405b285a73e3d7b7e53431ccfc04c；来源、官方原生构建输入和边界见[说明](integrations/clashmeta-tv/README.md)，保留[GPL许可](integrations/clashmeta-tv/LICENSE)；不含 APK、原生库或个人配置 |
+| 桌面的电视网络入口与单包变体 | 本分支 TvVpnEntry 保留MIT；标准变体只使用Android VPN状态与显式Activity。`tvVpnEmbedded=true`直接链接GPL模块，组合APK按GPL-3.0提供并保留桌面MIT署名；不再有独立Clash应用入口 |
 
 最初导入的文件、来源哈希见 [source-provenance.json](docs/source-provenance.json)。该记录对应公开化前输入；发布包内 SOURCE-MANIFEST.json 是最终逐文件哈希。未携带上游完整 addons/examples/themes/维护机器人，是聚焦核心的独立分发，不是全量上游镜像。
 

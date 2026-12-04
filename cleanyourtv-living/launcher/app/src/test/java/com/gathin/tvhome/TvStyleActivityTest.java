@@ -45,18 +45,24 @@ public class TvStyleActivityTest {
             }
         }
     }
-    @Test public void rightFromAppsReachesSettingsAndLeftReturnsToApps() {
+    @Test public void headerNavigationPassesThroughVpnAndReturnsWithoutLosingSettings() {
         try (ActivityController<TvStyleActivity> c = Robolectric.buildActivity(TvStyleActivity.class).setup().visible()) {
             TvStyleActivity a = c.get();
-            View apps = a.findViewById(R.id.ts_tab_apps), settings = a.findViewById(R.id.ts_settings_button);
+            View apps = a.findViewById(R.id.ts_tab_apps), vpn = a.findViewById(R.id.ts_vpn_button), settings = a.findViewById(R.id.ts_settings_button);
             assertTrue(apps.requestFocus());
             apps.dispatchKeyEvent(new KeyEvent(KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_DPAD_RIGHT));
             apps.dispatchKeyEvent(new KeyEvent(KeyEvent.ACTION_UP, KeyEvent.KEYCODE_DPAD_RIGHT));
-            assertTrue("The rightmost tab must lead to the visible gear", settings.hasFocus());
+            assertTrue("The rightmost tab leads to the network entry", vpn.hasFocus());
+            vpn.dispatchKeyEvent(new KeyEvent(KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_DPAD_RIGHT));
+            vpn.dispatchKeyEvent(new KeyEvent(KeyEvent.ACTION_UP, KeyEvent.KEYCODE_DPAD_RIGHT));
+            assertTrue(settings.hasFocus());
             settings.dispatchKeyEvent(new KeyEvent(KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_DPAD_LEFT));
             settings.dispatchKeyEvent(new KeyEvent(KeyEvent.ACTION_UP, KeyEvent.KEYCODE_DPAD_LEFT));
+            assertTrue(vpn.hasFocus());
+            vpn.dispatchKeyEvent(new KeyEvent(KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_DPAD_LEFT));
+            vpn.dispatchKeyEvent(new KeyEvent(KeyEvent.ACTION_UP, KeyEvent.KEYCODE_DPAD_LEFT));
             assertTrue(apps.hasFocus());
-            assertEquals("Only settings is actionable beside the clock", 1,
+            assertEquals("Network and settings are actionable beside the clock", 2,
                     a.findViewById(R.id.ts_header_tools).getFocusables(View.FOCUS_FORWARD).size());
             settings.performClick();
             assertTrue(org.robolectric.shadows.ShadowAlertDialog.getLatestAlertDialog().isShowing());

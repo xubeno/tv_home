@@ -1,0 +1,5 @@
+<resources>
+    <string name="ts_network_connected">网络 · VPN 已启用</string>
+    <string name="ts_network_disconnected">网络 · VPN 未连接</string>
+    <string name="ts_network_client_missing">请先安装电视网络客户端</string>
+</resources>

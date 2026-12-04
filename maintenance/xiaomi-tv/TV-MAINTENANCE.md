@@ -1,6 +1,34 @@
 # 小米电视桌面维护与恢复
 
-更新日期：2026-12-02（北京时间）。供本人和后续会话使用；本文件优先于各目录中早期试验的 README。用户要求删除的最早桌面方案及其试用材料不再纳入维护范围。
+更新日期：2026-12-05（北京时间）。供本人和后续会话使用；本文件优先于各目录中早期试验的 README。用户要求删除的最早桌面方案及其试用材料不再纳入维护范围。
+
+## 2026-12-05 当前默认桌面33版：VPN已合进同一APK
+
+按用户明确要求将VPN合进桌面安装包，实际默认包已同签名升级至 **com.ts.launcher，33 / 3.0-living.11-preview**。当前APK包含MainApplication、VPN后台服务、订阅与四个电视页面，盾牌直接打开包内Activity；实际运行服务为 `com.ts.launcher/com.github.kr328.clash.service.TunService`。不再依赖独立`org.cleantv.clash`，其用户0安装包已用设备端 `cmd package uninstall -k` 移除，私有数据保留供同签名回退。应用列表不应再出现其Clash Meta横幅。用户亲自确认了归属com.ts.launcher的新VPN授权。
+
+已通过桌面私有导入通道迁移“电视配置”备用文件和“电视订阅”URL，每天更新保留，自动组选中真实可用节点。合包Google／YouTube首次检测HTTP 204，约209／171ms；移除独立包后再测仍均HTTP 204，约66／66ms。盾牌小圆点已删除，连接时只将中间的勾改为原绿点的绿色，轮廓保留灰色／焦点样式，断开后勾恢复灰色。没有开机连接。合并前VPN已断开，本轮连接测试后按此原状态收尾。
+
+原65个桌面外部文件逐字节相同，默认Home、HOME角色、屏保、无障碍、停用包与boot_count一致，未重启、root或清桌面数据。合包390项桌面回归388通过／2跳过、5项VPN策略测试全通过、lint无Error/Fatal；标准361项359通过／2跳过且原768KiB预算通过。合包签名APK104985150字节，使用单独128MiB预算；GPL模块许可及固定来源说明已包含在APK，非调试签名与实际32版一致。首个中间包许可说明资源未打入，补齐后完整复核并覆盖安装，最终校验均通过。未提交、推送或发布。
+
+**今后本机更新必须使用 `-PtvStyleHome=true -PtvVpnEmbedded=true -PtvVpnSource=经过prepare_embedded.py准备的上游绝对路径 -PlauncherApplicationId=com.ts.launcher`，并沿用原生密钥；不能把未启用内置VPN的普通影视包覆盖当前包。** 标准构建和独立客户端仅作其他变体，不代表本机当前使用方式。合包直接链接GPL模块，组合APK按GPL-3.0提供并保留桌面MIT署名；来源、脚本和边界见 `integrations/clashmeta-tv/README.md`。
+
+本轮私有依据在 `cleanyourtv-living/private/vpn-embedded-20261205/`：`before/`含实际32版桌面、独立客户端APK和外部文件基线；`launcher-v33-embedded-signed.apk`为最终合包，`build-verification.json`／`verification.json`、lint、构建日志和screens为结果。`verify-sign.py`在包名、服务、无独立别名、许可资产、原证书和全部检查通过后才输出最终签名包；执行安装须保留`set -e`以确保失败即停。完整订阅与令牌仍只在忽略的private目录／电视私有数据内。实体遥控器、待机、重启、断电启动与长期稳定本轮仍not_tested。
+
+## 2026-12-05 历史：32版与独立电视网络客户端
+
+实际默认 Home 仍为 `com.ts.launcher/com.gathin.tvhome.MainActivity`，已使用原生密钥原位升级至 **32 / 3.0-living.10-preview**。新加右上角齿轮左侧的小盾牌，打开独立 `org.cleantv.clash`（电视网络）快捷面板；客户端为 **21103601 / 2.11.36-tv.1**，最终安装非调试 Release，和桌面使用同一证书。没有安装 Companion，没有更新已停用的独立桌面预览，没有 root、卸载、清数据、改 Home 或重启。
+
+用户确认采用右侧快捷分组面板，以及小米原生设置风格的网络状态、线路选择、订阅管理、更多设置四个全屏分类。客户端基于固定 Clash Meta v2.11.36 源码与校验过的官方 ARMv7 原生库，独立 GPL 包；桌面入口保持 MIT，仅显式 Activity、Android VPN 状态和同签名待机提示。分组读取真实配置，子分组可长按进入；节点延迟按100／200毫秒阈值显示绿／黄／红，未知与超时灰色。用户明确不要开机连接：启动广播不执行连接，同一启动周期内手动开启的会话才允许待机恢复；待机／重启尚未实测。
+
+私人证据在 `cleanyourtv-living/private/vpn-integration-20261204/`，含 `before/launcher-before.apk`（实际31版）、65个外部文件备份、基线、最终签名 APK、截图、构建和验证 JSON。升级后65个文件逐字节相同，默认 Home、HOME角色、屏保、无障碍、通知监听、停用包与boot_count一致；仅新增电视网络客户端。私有偏好留在电视中，没有声称已全量导出。收藏和影视卡在实机截图保留。回退需要兼容签名和系统版本检查；不要为安装旧低版本APK卸载桌面或清数据。
+
+影视390项测试388通过／2跳过，标准361项359通过／2跳过，两套lint无Error/Fatal；客户端5项策略测试及Release lint通过。标准APK773897字节低于768KiB，影视unsigned1835184字节低于4MiB。439文件公开预检通过，未提交、推送或发布。ADB方向键验证了首页→应用→盾牌→快捷面板、真实子分组和页面显示；实体遥控器、待机唤醒、重启、断电及长期稳定仍not_tested。
+
+用户最初的私人文件包含90个SS＋obfs节点、21个手动策略组、4282条规则，YAML与电视实际内核校验通过。用户亲自确认Android首次VPN授权。原文件的 `dns.proxy-server-nameserver` 与自身监听相同，均为 `127.0.0.1:7874`；另存电视副本仅将节点DNS改为223.5.5.5／119.29.29.29，原附件不改。修正前后默认节点Google／YouTube均未连通；电视端初始重复测试副本已清理，修正文件保留作备用。
+
+随后用户改用另一条HTTP订阅。电视在未连接VPN时已直接下载、校验、启用；包含39个代理条目（36 VLESS／2 Hysteria2／1 SS，含订阅信息占位项）、3个策略组（手动／自动测速／回退）及516条规则。订阅名为“电视订阅”，每天更新已保存；主组使用自动选择，实测自动选中“新加坡备用”，延迟约294ms。Google／YouTube分别返回HTTP 204，约216／180ms。受DUMP权限保护的私有`/subscription`管道用于填写地址，没有令牌Intent或共享存储。当前保留新订阅为启用配置并连接，未开启开机连接；全体节点、Hysteria2逐节点握手、影音吞吐及实播没有因此宣称通过。完整配置、订阅地址、令牌与节点凭证只在忽略的private目录／电视应用私有目录，不复制到公开文档。
+
+当前实际选中节点协议为Hysteria2；VLESS配置校验通过，未把这次HTTP响应写成全部VLESS节点握手通过。结束时已针对实际原生桌面的完整CleanReceiver组件调用end-maintenance，keep_adb核验为false，其余守护状态一致，系统ADB调试开关未改。最终公开允许文件与所用订阅令牌／原文件节点密码的交叉检查为零匹配。
 
 ## 2026-12-02 腾讯与优酷播放历史获取
 
@@ -8,7 +36,7 @@
 
 后续复用先读 [播放历史获取方法](PLAYBACK-HISTORY.md)：包含腾讯本地日志读取、内存解压与字段提取、云端 `reqjson` 表单／只读命令、Cookie 内存使用方式，以及优酷正确 URI、重复 Cursor 输出去重与缓存限制。脚本和结果保留在本机被忽略的 `cleanyourtv-living/private/playback-history-20261202/`，不把凭证或原始日志复制到公开文档。本次取数未接入桌面功能；Home、已有设置与应用数据保留，临时工具已清理。
 
-## 当前实际状态：默认Home为31版，过期推荐继续显示
+## 2026-11-30 历史状态：默认Home为31版，过期推荐继续显示
 
 按用户要求，先解决重开桌面先空白再出现本地内容的问题，再统一默认Home。当前系统默认Home、HOME角色与前台均为 **`com.ts.launcher/com.gathin.tvhome.MainActivity`，31 / 3.0-living.9.5-preview**。包含30版首屏缓存修复及31版过期推荐持续显示，电视／首页／应用三个分页齐全；菜单键设置、齿轮方向键路径、移除信号源、电影补足及6小时自动／手动不限时刷新保留。独立 `com.gathin.tvhome.tvstyle` 已停用（enabled=3），APK和全部数据保留，不再作为日常桌面。小米及旧山景包原停用状态保留。
 

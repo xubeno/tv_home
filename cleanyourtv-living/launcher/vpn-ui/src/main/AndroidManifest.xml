@@ -1,0 +1,19 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <application>
+        <meta-data android:name="releaseName" android:value="@string/release_name" />
+        <meta-data android:name="releaseCode" android:value="@integer/release_code" />
+        <activity android:name="com.github.kr328.clash.TvNetworkActivity" android:exported="false"
+            android:screenOrientation="landscape" android:theme="@style/TvNetworkTheme"
+            android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenSize"
+            android:label="@string/tv_network_app_name" />
+        <activity android:name="com.github.kr328.clash.TvQuickActivity" android:exported="false"
+            android:excludeFromRecents="true" android:theme="@style/TvNetworkQuickTheme"
+            android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenSize" />
+        <activity android:name="com.github.kr328.clash.ApkBrokenActivity" android:exported="false" />
+        <activity android:name="com.github.kr328.clash.AppCrashedActivity" android:exported="false" />
+        <provider android:name="com.github.kr328.clash.TvImportProvider" android:authorities="${applicationId}.tvimport"
+            android:exported="true" android:permission="android.permission.DUMP" />
+        <receiver android:name="com.github.kr328.clash.TvWakeReceiver" android:exported="false" />
+    </application>
+</manifest>

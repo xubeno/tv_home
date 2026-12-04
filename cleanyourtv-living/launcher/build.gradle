@@ -1,3 +1,40 @@
+buildscript {
+    if (providers.gradleProperty('tvVpnEmbedded').getOrElse('false') == 'true') {
+        repositories { google(); mavenCentral() }
+        dependencies {
+            classpath 'org.jetbrains.kotlin:kotlin-gradle-plugin:2.1.0'
+            classpath 'org.jetbrains.kotlin:kotlin-serialization:2.1.0'
+            classpath 'com.google.devtools.ksp:symbol-processing-gradle-plugin:2.1.0-1.0.29'
+        }
+    }
+}
 plugins {
     id 'com.android.application' version '8.12.0' apply false
+    id 'com.android.library' version '8.12.0' apply false
+}
+
+if (providers.gradleProperty('tvVpnEmbedded').getOrElse('false') == 'true') {
+    subprojects { p ->
+        if (p.name in ['core', 'service', 'design', 'common', 'hideapi', 'vpn-ui']) {
+            p.plugins.withId('com.android.library') {
+                p.android {
+                    namespace = p.name == 'vpn-ui' ? 'com.github.kr328.clash' : "com.github.kr328.clash.${p.name}"
+                    compileSdk 36
+                    buildToolsVersion '35.0.0'
+                    defaultConfig {
+                        minSdk 26
+                        buildConfigField 'boolean', 'PREMIUM', 'false'
+                        resValue 'string', 'release_name', 'v2.11.36-tv.1'
+                        resValue 'integer', 'release_code', '21103601'
+                        resValue 'string', 'application_name', '电视网络'
+                        resValue 'string', 'launch_name', '电视网络'
+                        consumerProguardFiles 'consumer-rules.pro'
+                    }
+                    buildFeatures { buildConfig true; dataBinding p.name != 'hideapi' }
+                    sourceSets.main.java.srcDir 'src/foss/java'
+                    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+                }
+            }
+        }
+    }
 }
